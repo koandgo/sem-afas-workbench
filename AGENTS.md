@@ -1,27 +1,31 @@
-# Instructions for coding agents
+# Agent guidelines
 
-Keep changes inside the component that owns the behavior. Start with the
-component's tests or a small fixture and make the smallest wiring change
-required to expose it through the CLI or notebook. Give each new method
-its own module when it can use the existing interface.
+## Planning phase
 
-## Component boundaries
+Keep all Python files empty, including notebooks, tests and package
+initializers. Limit additions to Markdown, empty Python placeholders,
+datasets and CSVs. Do not add executable examples, setup files, workflows,
+generated outputs or environments. Begin implementation only when the
+user explicitly requests it.
 
-- Adapters translate simulator calls into `Observation` and `Result`.
-  Controller code receives observations through `choose(history)`.
-- Feature code transforms images and histories. Model code fits on supplied
-  data and returns estimates. The controller turns those estimates into
-  actions. Keep file access and training outside the decision loop.
-- The evaluator owns budget accounting and terminal metrics. Keep notebook
-  cells thin so tests, CLI runs and MoLab use the same implementation.
-- Add optional dependencies with the component that needs them. Keep imports
-  free of downloads, GPU initialization and training.
+Check the working tree before editing. Preserve unrelated changes and
+original data. Verify that every Python file is zero bytes before handoff.
+No runtime checks are available during this phase.
 
-Change shared types, the evaluator, a split, or a saved result schema when
-the task requires a capability the current interface cannot express or
-when correcting a bug. In the handoff explain the reason, list affected
-callers, preserve compatible behavior where possible, and add a focused
-regression check. Avoid unrelated edits and preserve existing user changes.
+## When implementation begins
+
+Keep each method in its own module. Before changing any shared behavior,
+identify its owner, existing callers and the reason an extension will not
+suffice. Capture current behavior in a regression test, make the smallest
+necessary change and check affected callers. Report remaining risks.
+
+| Planned owner | Dependencies to check |
+|---|---|
+| contracts.py | Adapters, controllers and evaluator share action and observation definitions |
+| adapters/ | Evaluator and notebooks rely on relative positions and delivered frames |
+| evaluation.py | Controllers, reports and benchmarks depend on consistent accounting |
+| data_tools/ | Training and evaluation depend on frozen splits and dataset identity |
+| controllers/ | Preserve earlier baselines so comparisons remain reproducible |
 
 ## Evaluation rules
 
@@ -45,11 +49,3 @@ regression check. Avoid unrelated edits and preserve existing user changes.
 - Keep raw images, weights, large caches and generated runs out of Git.
   Keep coding agents in the development workflow and numerical inference
   in the microscope control loop.
-
-## Test and hand off
-
-Run `python -m unittest discover -s tests -v` and `sem-afas smoke`.
-Use small fixtures for preprocessing, action signs, budget limits and
-split overlap. Use a small real-data run when changing the FASTGym adapter.
-For each handoff list the changed module, any shared interface change,
-the checks actually run, the result path, and remaining limitations.

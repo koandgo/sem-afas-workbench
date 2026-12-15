@@ -1,48 +1,25 @@
 # SEM AFAS Workbench
 
-Test whether reusing consecutive SEM frames reduces the need for dedicated
-focus probes while preserving exact focus and stigmation success.
+**Challenge 3.25 — Fast and robust autofocus and autostigmation for scanning electron microscopy**
 
-## Start here
+How reliably can a controller reach the optimal focus and stigmation in a
+small number of steps, including on unfamiliar specimens and magnifications?
 
-Run these commands from the repo root in the same Python environment as MoLab.
+In the planned experiment, the controller will see the images collected so far, relative
+positions, previous actions and remaining budget. It can adjust focus (Z),
+adjust either stigmator (X or Y), or stop. SEM-FASTGym supplies the images
+and scores the final position against the expert optimum.
 
-```bash
-python -m pip install -e .
-python -m unittest discover -s tests -v
-sem-afas smoke
-```
+Compare exact success at the same move budgets and starting points. Report
+moves, images, wrong stops, exits and remaining distance alongside success.
+Keep results for unseen specimens and unseen magnifications separate.
 
-The smoke command runs stop-at-start on a toy microscope. It should report
-`success`, zero moves and one image.
+## Current scope
 
-## Use existing SEM-FASTGym data
+This workbench is for planning and dataset review. All Python files,
+including the notebook and tests, are empty placeholders. There is no
+installation or execution step.
 
-Use your initialized SEM-FASTGym environment. This adapter targets commit
-`95d5048`. For a fresh environment, install that checkout with
-`python -m pip install -e /path/to/SEM-FASTGym`.
-
-```bash
-sem-afas replay /path/to/sem_fastgym_v1 --volume vol_01 --start 0 0 0
-sem-afas replay /path/to/sem_fastgym_v1 --volume vol_01 --start 1 0 0
-```
-
-The path should contain `volumes.csv` and `vol_01/`. The two commands should
-return `success` and `wrong_stop`, respectively. Both check the adapter with
-stop-at-start. `notebooks/00_initialize.py` runs the toy smoke check in marimo.
-
-## Module map
-
-| Module | Responsibility |
-|---|---|
-| `contracts.py` | Shared observation, action and result types |
-| `adapters/` | Microscope or simulator I/O |
-| `data_tools/` | Dataset manifests, checks and split definitions |
-| `features/` | Image and image-pair measurements |
-| `models/` | Fit, predict and calibrate |
-| `controllers/` | Choose STOP, correction or a probe |
-| `evaluation.py` | Run episodes and count moves and images |
-| `notebooks/` and `cli.py` | Call the package and display results |
-
-See [AGENTS.md](AGENTS.md) before changing the workflow.
-The initial experiment sequence is in [docs/development.md](docs/development.md).
+- [Research plan](docs/development.md) describes proposed comparisons.
+- [Agent guidelines](AGENTS.md) define what can change in this phase.
+- Keep local datasets and CSVs under the ignored `data/` directory.
