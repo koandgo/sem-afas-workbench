@@ -4,12 +4,40 @@ Controllers for the [SEM-FASTGym](https://github.com/zzy-kevin/SEM-FASTGym) benc
 around the starting position, uses a trained model to jump straight to the predicted optimum, then checks the
 neighbours before stopping.
 
-**Status:** three controllers score 80–86% exact success on fold 0 in the official simulator, using 17–22 images
-per episode. They have been checked on folds 0 and 1 only, not yet on all 40 volumes.
+**Status:** `v2_stencil` scores 82.6% exact success over all 40 volumes and every start, using 17.3 images per
+episode on average. The other two working controllers score 80–86% on fold 0 and have not been run on all 40.
 
 ## Results
 
 Exact success means stopping exactly on the expert optimum; one step off is a failure. Budget is 50 images.
+
+### All 40 volumes (`v2_stencil`)
+
+Every start of every volume, each volume scored by a model that never saw it (5-fold cross-validation, table
+evaluator, 25,346 episodes, 50-image budget). Reproduce with `python run.py v2_stencil --folds 0 1 2 3 4 --starts all`
+(16 minutes on 8 cores).
+
+| Fold | Exact success | Mean images | Episodes |
+|---|---|---|---|
+| 0 | 80.4% | 17.1 | 4,288 |
+| 1 | 92.1% | 16.7 | 5,060 |
+| 2 | 87.9% | 16.2 | 5,060 |
+| 3 | 84.0% | 18.3 | 5,662 |
+| 4 | 68.4% | 18.1 | 5,276 |
+| **All 40** | **82.6%** | **17.3** | **25,346** |
+
+- Averaged per volume instead of per episode: 86.2%. Within one step of the optimum: 91.7%.
+- No episode left the area or ran out of images; every failure is a stop at the wrong position.
+- 25 of the 40 volumes score 97% or higher. The loss concentrates in `vol_16` and `vol_17` (0%), `vol_14` (20%),
+  `vol_21` (48%) and `vol_22` (57%); five more volumes fall between 66% and 82%.
+- Fold 4 is weak on the jump as well as the finish (within one step 79.2%).
+- Per-volume numbers are in `results/v2_stencil_all40.log` and `results/v2_stencil_all40.json`.
+
+For comparison, the baseline summary we were given reports, on the same criterion (all 40 volumes, every start,
+50-image budget): RL agent (PPO) 78.9%, quadratic line search 78.7%, hill climbing 70.9%. At a 25-image budget its
+best method scores 46.6%; ours has not been measured at 25.
+
+### Fold 0 and fold 1 (all controllers)
 
 | Controller | Fold 0, official simulator (160 episodes) | Mean images | Fold 1, table evaluator (480 episodes) | Mean images |
 |---|---|---|---|---|
@@ -18,18 +46,13 @@ Exact success means stopping exactly on the expert optimum; one step off is a fa
 | `v2_stage1` | 80.0% | 16.8 | 88.1% | 16.5 |
 | `v2_local` (learned finish, abandoned) | 29.8% (table, 480 episodes) | 18.4 | not run | |
 
-For comparison, the baseline summary we were given reports, over all 40 volumes and every start: RL agent (PPO)
-78.9%, quadratic line search 78.7%, hill climbing 70.9% at a 50-image budget; and 46.6% for the best method at a
-25-image budget. Those numbers cover 40 volumes and ours cover 8 per fold, so the comparison is not yet
-like-for-like. Run `python run.py v2_stencil --folds 0 1 2 3 4 --starts all` to close that gap.
-
 Things to know before trusting the numbers:
 
 - **The table above was produced before the random seeds were fixed**, when retraining moved scores by about one
   point. Seeds are now fixed. A fresh `python run.py <controller>` from this repo (fold 0, 160 episodes) gives:
   `v2_climb` 86.2% at 21.8 images, `v2_stencil` 83.1% at 16.8, `v2_stage1` 80.0% at 16.8. The official simulator
   gives the same 83.1% for `v2_stencil`. These are saved in `results/*.json`.
-- **Failures sit in one volume per fold.** `vol_16` scores 0% in fold 0 and `vol_21` scores 13–38% in fold 1, for
+- **Failures concentrate in a few volumes.** `vol_16` scores 0% in fold 0 and `vol_21` scores 13–38% in fold 1, for
   every controller. Without `vol_16`, `v2_stencil` is at 96.4% on fold 0. The likely cause is that on those volumes
   the sharpest image is not the position labelled as the optimum. That explanation has not been checked.
 - **Two design choices were made looking at fold 0** (the probe pattern, and climb versus learned finish), so fold 0
@@ -191,9 +214,9 @@ fold being scored. `env.py` documents the episode interface and the step-countin
 
 ## Open questions
 
-1. Check `vol_16` and `vol_21`: is the labelled optimum really not the sharpest position there? If so, a finish that
+1. Check `vol_16`, `vol_17`, `vol_14` and `vol_21`: is the labelled optimum really not the sharpest position there? If so, a finish that
    does not rely on sharpness alone is the main route past about 90%.
-2. Run all five folds for a number comparable with the baselines.
+2. Run `v2_climb` and `v2_stage1` on all five folds (done for `v2_stencil` only).
 3. Cut images: `v2_stencil` checks all six neighbours even when the jump was already exact.
 4. Success at a 25-image budget has not been measured.
 

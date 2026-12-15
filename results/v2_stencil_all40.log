@@ -1,0 +1,83 @@
+[fold 0: 1 of 5] training on 32 volumes (cached after the first run) ...
+[fold 0] models ready in 0s; evaluating 8 held-out volumes
+  vol_01: exact 100.0%  images 14.96  n=343   [343/4288 episodes, 10s elapsed, ~113s left]
+  vol_02: exact  95.6%  images 15.13  n=343   [686/4288 episodes, 16s elapsed, ~86s left]
+  vol_05: exact 100.0%  images 15.16  n=343   [1029/4288 episodes, 22s elapsed, ~70s left]
+  vol_09: exact 100.0%  images 15.90  n=343   [1372/4288 episodes, 29s elapsed, ~61s left]
+  vol_16: exact   0.0%  images 21.43  n=729   [2101/4288 episodes, 59s elapsed, ~61s left]
+  vol_20: exact  98.8%  images 17.16  n=729   [2830/4288 episodes, 74s elapsed, ~38s left]
+  vol_28: exact 100.0%  images 17.22  n=729   [3559/4288 episodes, 92s elapsed, ~19s left]
+  vol_39: exact  87.9%  images 15.86  n=729   [4288/4288 episodes, 108s elapsed, ~0s left]
+fold 0: exact 80.4%  macro 85.3%  within1 93.6%  steps 17.08  wrong 19.6%  left 0.0%  n=4288
+[fold 1: 2 of 5] training on 32 volumes (cached after the first run) ...
+[stage1] training on (20286, 944) (est. 2-4 min on 8 idle cores)
+[stage1] axis 1/3 done 34s
+[stage1] axis 2/3 done 64s
+[stage1] axis 3/3 done 95s
+[pair] fitted in 6s
+[fold 1] models ready in 102s; evaluating 8 held-out volumes
+  vol_11: exact 100.0%  images 15.14  n=343   [343/5060 episodes, 7s elapsed, ~97s left]
+  vol_12: exact  98.8%  images 16.06  n=343   [686/5060 episodes, 15s elapsed, ~94s left]
+  vol_21: exact  48.4%  images 19.10  n=729   [1415/5060 episodes, 37s elapsed, ~96s left]
+  vol_25: exact  97.5%  images 16.80  n=729   [2144/5060 episodes, 55s elapsed, ~75s left]
+  vol_26: exact 100.0%  images 16.38  n=729   [2873/5060 episodes, 71s elapsed, ~54s left]
+  vol_29: exact 100.0%  images 16.30  n=729   [3602/5060 episodes, 86s elapsed, ~35s left]
+  vol_33: exact 100.0%  images 15.91  n=729   [4331/5060 episodes, 100s elapsed, ~17s left]
+  vol_37: exact 100.0%  images 16.63  n=729   [5060/5060 episodes, 118s elapsed, ~0s left]
+fold 1: exact 92.1%  macro 93.1%  within1 95.9%  steps 16.68  wrong 7.9%  left 0.0%  n=5060
+[fold 2: 3 of 5] training on 32 volumes (cached after the first run) ...
+[stage1] training on (20286, 944) (est. 2-4 min on 8 idle cores)
+[stage1] axis 1/3 done 32s
+[stage1] axis 2/3 done 59s
+[stage1] axis 3/3 done 85s
+[pair] fitted in 4s
+[fold 2] models ready in 90s; evaluating 8 held-out volumes
+  vol_04: exact 100.0%  images 14.94  n=343   [343/5060 episodes, 5s elapsed, ~71s left]
+  vol_06: exact 100.0%  images 15.02  n=343   [686/5060 episodes, 10s elapsed, ~66s left]
+  vol_18: exact 100.0%  images 17.00  n=729   [1415/5060 episodes, 25s elapsed, ~66s left]
+  vol_19: exact 100.0%  images 16.51  n=729   [2144/5060 episodes, 39s elapsed, ~53s left]
+  vol_22: exact  57.3%  images 16.01  n=729   [2873/5060 episodes, 54s elapsed, ~41s left]
+  vol_24: exact  72.6%  images 17.22  n=729   [3602/5060 episodes, 69s elapsed, ~28s left]
+  vol_27: exact  86.1%  images 16.05  n=729   [4331/5060 episodes, 81s elapsed, ~14s left]
+  vol_35: exact 100.0%  images 15.87  n=729   [5060/5060 episodes, 93s elapsed, ~0s left]
+fold 2: exact 87.9%  macro 89.5%  within1 95.1%  steps 16.24  wrong 12.1%  left 0.0%  n=5060
+[fold 3: 4 of 5] training on 32 volumes (cached after the first run) ...
+[stage1] training on (19684, 944) (est. 2-4 min on 8 idle cores)
+[stage1] axis 1/3 done 31s
+[stage1] axis 2/3 done 61s
+[stage1] axis 3/3 done 91s
+[pair] fitted in 5s
+[fold 3] models ready in 97s; evaluating 8 held-out volumes
+  vol_07: exact 100.0%  images 14.94  n=343   [343/5662 episodes, 7s elapsed, ~108s left]
+  vol_10: exact  85.1%  images 16.50  n=343   [686/5662 episodes, 19s elapsed, ~139s left]
+  vol_15: exact  98.8%  images 22.05  n=1331   [2017/5662 episodes, 65s elapsed, ~117s left]
+  vol_17: exact   0.0%  images 20.75  n=729   [2746/5662 episodes, 90s elapsed, ~95s left]
+  vol_31: exact  97.1%  images 16.25  n=729   [3475/5662 episodes, 103s elapsed, ~65s left]
+  vol_32: exact  90.3%  images 17.57  n=729   [4204/5662 episodes, 123s elapsed, ~43s left]
+  vol_34: exact  97.8%  images 17.13  n=729   [4933/5662 episodes, 140s elapsed, ~21s left]
+  vol_40: exact 100.0%  images 15.56  n=729   [5662/5662 episodes, 151s elapsed, ~0s left]
+fold 3: exact 84.0%  macro 83.6%  within1 95.1%  steps 18.32  wrong 16.0%  left 0.0%  n=5662
+[fold 4: 5 of 5] training on 32 volumes (cached after the first run) ...
+[stage1] training on (20070, 944) (est. 2-4 min on 8 idle cores)
+[stage1] axis 1/3 done 25s
+[stage1] axis 2/3 done 56s
+[stage1] axis 3/3 done 80s
+[pair] fitted in 5s
+[fold 4] models ready in 86s; evaluating 8 held-out volumes
+  vol_03: exact 100.0%  images 14.94  n=343   [343/5276 episodes, 5s elapsed, ~78s left]
+  vol_08: exact 100.0%  images 15.56  n=343   [686/5276 episodes, 11s elapsed, ~72s left]
+  vol_13: exact  99.7%  images 16.33  n=343   [1029/5276 episodes, 17s elapsed, ~69s left]
+  vol_14: exact  19.7%  images 25.10  n=1331   [2360/5276 episodes, 61s elapsed, ~75s left]
+  vol_23: exact  99.9%  images 15.25  n=729   [3089/5276 episodes, 71s elapsed, ~50s left]
+  vol_30: exact  81.8%  images 16.21  n=729   [3818/5276 episodes, 90s elapsed, ~34s left]
+  vol_36: exact  70.1%  images 15.30  n=729   [4547/5276 episodes, 103s elapsed, ~16s left]
+  vol_38: exact  66.4%  images 16.05  n=729   [5276/5276 episodes, 115s elapsed, ~0s left]
+fold 4: exact 68.4%  macro 79.7%  within1 79.2%  steps 18.05  wrong 31.6%  left 0.0%  n=5276
+
+v2_stencil, folds [0, 1, 2, 3, 4], 25346 episodes, 50-image budget   [961s]
+  exact success      82.6%   (average over volumes: 86.2%)
+  within one step    91.7%
+  mean images        17.31
+  wrong stop 17.4%   left area 0.0%   ran out of images 0.0%
+  weakest volumes    vol_16: 0%  vol_17: 0%  vol_14: 20%  vol_21: 48%  vol_22: 57%
+written to results/v2_stencil_all40.json
