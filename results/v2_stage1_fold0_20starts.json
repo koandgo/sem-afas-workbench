@@ -1,0 +1,58 @@
+{
+ "controller": "v2_stage1",
+ "backend": "table",
+ "folds": [
+  0
+ ],
+ "n_episodes": 160,
+ "exact_success": 0.8,
+ "macro_success": 0.8,
+ "within1": 0.9,
+ "mean_steps": 16.80625,
+ "wrong_stop": 0.2,
+ "left_area": 0.0,
+ "truncated": 0.0,
+ "failure_distance": 3.75,
+ "per_volume": {
+  "vol_01": {
+   "exact_success": 1.0,
+   "mean_steps": 14.75,
+   "n": 20
+  },
+  "vol_02": {
+   "exact_success": 0.9,
+   "mean_steps": 15.0,
+   "n": 20
+  },
+  "vol_05": {
+   "exact_success": 1.0,
+   "mean_steps": 15.2,
+   "n": 20
+  },
+  "vol_09": {
+   "exact_success": 1.0,
+   "mean_steps": 16.4,
+   "n": 20
+  },
+  "vol_16": {
+   "exact_success": 0.0,
+   "mean_steps": 20.65,
+   "n": 20
+  },
+  "vol_20": {
+   "exact_success": 0.8,
+   "mean_steps": 17.55,
+   "n": 20
+  },
+  "vol_28": {
+   "exact_success": 1.0,
+   "mean_steps": 16.75,
+   "n": 20
+  },
+  "vol_39": {
+   "exact_success": 0.7,
+   "mean_steps": 18.15,
+   "n": 20
+  }
+ }
+}

@@ -1,0 +1,14 @@
+vol_01: exact 83.3%  steps 10.72  n=60  [4s]
+vol_02: exact 13.3%  steps 20.00  n=60  [12s]
+vol_05: exact 33.3%  steps 20.00  n=60  [17s]
+vol_09: exact 11.7%  steps 20.00  n=60  [26s]
+vol_16: exact 8.3%  steps 19.85  n=60  [36s]
+vol_20: exact 0.0%  steps 19.70  n=60  [45s]
+vol_28: exact 10.0%  steps 20.00  n=60  [55s]
+vol_39: exact 35.0%  steps 20.00  n=60  [65s]
+TOTAL n=480 exact 24.38%  within1 67.08%  within2 91.88%  steps 18.78
+outcomes Counter({'wrong_stop': 363, 'success': 117})
+steps histogram [(8, 37), (9, 4), (10, 4), (11, 2), (12, 3), (14, 1), (15, 1), (17, 1), (20, 427)]
+failures: chebyshev [(1, 205), (2, 119), (3, 28), (4, 11)]
+failures: axis wrong (z,x,y) [261, 152, 148]  single-axis 195 of 363
+failures: final offsets (top) [((-2, 0, 0), 53), ((-1, 0, 0), 51), ((0, 1, 0), 19), ((-1, 0, 1), 18), ((0, 0, 1), 14), ((0, 0, -1), 14), ((-1, 0, -1), 13), ((-1, 1, 0), 12), ((0, -1, 0), 11), ((0, 1, -1), 10), ((-3, 0, 0), 10), ((-2, 0, 1), 7)]

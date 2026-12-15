@@ -1,0 +1,9 @@
+job full
+  m2 [32 vols, (10976, 312)] axis 0 done 292s
+  m2 [32 vols, (10976, 312)] axis 1 done 580s
+  m2 [32 vols, (10976, 312)] axis 2 done 659s
+job in0
+  m2 [24 vols, (8232, 312)] axis 0 done 42s
+  m2 [24 vols, (8232, 312)] axis 1 done 61s
+  m2 [24 vols, (8232, 312)] axis 2 done 121s
+DONE

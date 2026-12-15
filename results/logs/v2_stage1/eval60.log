@@ -1,0 +1,10 @@
+fold 0: exact 54.8%  macro 54.8%  within1 88.8%  steps 13.20  wrong 45.2%  left 0.0%  n=480
+{'n_episodes': 480, 'exact_success': 0.5479166666666667, 'macro_success': 0.5479166666666667, 'within1': 0.8875, 'mean_steps': 13.2, 'wrong_stop': 0.45208333333333334, 'left_area': 0.0, 'truncated': 0.0, 'failure_distance': 1.8341013824884793} [45s]
+vol_01 88.3% 10.40 60
+vol_02 86.7% 13.65 60
+vol_05 95.0% 13.70 60
+vol_09 76.7% 13.73 60
+vol_16 3.3% 13.47 60
+vol_20 1.7% 13.40 60
+vol_28 46.7% 13.63 60
+vol_39 40.0% 13.62 60

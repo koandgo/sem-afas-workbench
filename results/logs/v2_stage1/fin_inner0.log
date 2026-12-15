@@ -1,0 +1,7 @@
+   finish reg 0 fitted 13s
+   finish reg 1 fitted 25s
+   finish reg 2 fitted 37s
+   finish clf fitted 48s  (n=21877, d=421, exact share 31%)
+INNER0 thr 0.6 kmax 5: exact 20.0  w1 73.8  steps 12.63  wrong 80.0 left 0.0  n=450  [59s]
+INNER0 thr 0.8 kmax 5: exact 18.2  w1 73.8  steps 12.93  wrong 81.8 left 0.0  n=450  [84s]
+INNER0 thr 0.9 kmax 6: exact 19.6  w1 73.8  steps 13.92  wrong 80.4 left 0.0  n=450  [38s]

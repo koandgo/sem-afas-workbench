@@ -1,0 +1,3 @@
+<class 'dict'>
+{'n_volumes': 8, 'n_episodes': 160, 'exact_success': 0.8, 'macro_success': 0.8, 'wrong_stop': 0.2, 'truncated': 0.0, 'left_area': 0.0, 'mean_steps': 16.80625, 'failure_distance': 3.75}
+97.75085186958313

@@ -1,0 +1,19 @@
+[stage2 full] data (42116, 670), at-opt frac 0.24 (est. 5-10 min)
+[stage2 full] regressor 1/3 done 28s
+[stage2 full] regressor 2/3 done 51s
+[stage2 full] regressor 3/3 done 73s
+[stage2 full] at-optimum classifier done 103s
+vol_01: exact 95.0%  steps 9.17  n=60  [108s]
+vol_02: exact 20.0%  steps 20.00  n=60  [120s]
+vol_05: exact 41.7%  steps 20.00  n=60  [131s]
+vol_09: exact 35.0%  steps 20.00  n=60  [142s]
+vol_16: exact 0.0%  steps 20.00  n=60  [152s]
+vol_20: exact 6.7%  steps 18.12  n=60  [161s]
+vol_28: exact 31.7%  steps 20.00  n=60  [169s]
+vol_39: exact 8.3%  steps 20.00  n=60  [177s]
+TOTAL n=480 exact 29.79%  within1 81.88%  within2 96.67%  steps 18.41
+outcomes Counter({'wrong_stop': 337, 'success': 143})
+steps histogram [(8, 43), (9, 5), (10, 9), (11, 10), (13, 1), (15, 1), (20, 411)]
+failures: chebyshev [(1, 250), (2, 71), (3, 13), (4, 3)]
+failures: axis wrong (z,x,y) [227, 167, 158]  single-axis 167 of 337
+failures: final offsets (top) [((-1, 0, 0), 68), ((0, 0, 1), 22), ((0, 0, -1), 19), ((0, 1, 1), 18), ((-1, -1, 0), 17), ((0, 1, 0), 17), ((-2, 0, 0), 16), ((-1, 0, -1), 15), ((0, -1, 0), 15), ((-1, 1, 0), 12), ((-1, 0, 1), 11), ((-2, -1, 1), 8)]

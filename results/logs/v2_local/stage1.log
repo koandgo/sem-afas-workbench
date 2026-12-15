@@ -1,0 +1,14 @@
+vol_01 (3, 3, 3) 343
+vol_06 (3, 3, 3) 343
+vol_11 (3, 3, 3) 343
+vol_16 (4, 4, 4) 729
+vol_21 (4, 4, 4) 729
+vol_26 (4, 4, 4) 729
+vol_31 (4, 4, 4) 729
+vol_36 (4, 4, 4) 729
+[stage1] data (21058, 944)  (est. 10-20 min total for 4 OOF fits + full fit)
+[stage1] oof fold 1/4 done 266s  exact 24.8 w1 83.5 w2 98.6
+[stage1] oof fold 2/4 done 533s  exact 21.3 w1 71.7 w2 86.9
+[stage1] oof fold 3/4 done 959s  exact 33.4 w1 96.7 w2 99.9
+[stage1] oof fold 4/4 done 1371s  exact 37.9 w1 94.1 w2 99.5
+[stage1] full fit done 2326s

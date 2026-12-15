@@ -1,0 +1,2 @@
+   .. hyb split 0 done 692s  exact/w1/w2 = 26.8 83.5 98.6
+RESULT hyb                                imgs 8  nfeat  1259  exact  26.8  w1  83.5  w2  98.6  per-axis exact 63.4 56.9 56.3  [692s]

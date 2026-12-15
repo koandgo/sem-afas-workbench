@@ -1,0 +1,16 @@
+fold 1/4 fitted 27s
+fold 1/4 simulated 152s
+fold 2/4 fitted 181s
+fold 2/4 simulated 281s
+fold 3/4 fitted 305s
+fold 3/4 simulated 418s
+fold 4/4 fitted 442s
+fold 4/4 simulated 533s
+axis 0: pair accuracy near optimum 93.5% (min vol 67%)  all 91.4%
+axis 1: pair accuracy near optimum 92.0% (min vol 61%)  all 88.3%
+axis 2: pair accuracy near optimum 90.4% (min vol 63%)  all 87.0%
+start distance 0: exact 87.5%  extra images 7.6  n=32
+start distance 1: exact 74.4%  extra images 12.2  n=832
+start distance 2: exact 70.7%  extra images 18.0  n=3136
+d1 per volume: 03:100  04:100  06:100  07:100  08:100  10:0  11:100  12:100  13:100  14:35  15:100  17:0  18:100  19:100  21:42  22:46  23:100  24:0  25:65  26:100  27:81  29:100  30:85  31:100  32:100  33:100  34:69  35:0  36:8  37:100  38:50  40:100
+d<=1 failures end at: [((2, 0, 0), 34), ((-1, 0, 1), 25), ((1, 0, -1), 21), ((1, -1, -1), 17), ((0, -1, -1), 16), ((0, 0, -1), 13), ((0, -1, 0), 12), ((1, 0, 0), 11), ((0, 1, 1), 11), ((0, 0, 1), 9)]

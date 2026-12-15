@@ -1,0 +1,4 @@
+   .. base split 0 done 461s  exact/w1/w2 = 26.0 84.6 98.7
+RESULT base                               imgs 8  nfeat   944  exact  26.0  w1  84.6  w2  98.7  per-axis exact 62.0 58.2 55.4  [461s]
+   .. norm_compact split 0 done 385s  exact/w1/w2 = 21.4 79.8 97.9
+RESULT norm_compact                       imgs 8  nfeat   683  exact  21.4  w1  79.8  w2  97.9  per-axis exact 60.1 51.7 53.4  [385s]

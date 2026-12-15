@@ -1,0 +1,5 @@
+job in2
+  m2 [24 vols, (8232, 312)] axis 0 done 200s
+  m2 [24 vols, (8232, 312)] axis 1 done 510s
+  m2 [24 vols, (8232, 312)] axis 2 done 649s
+DONE

@@ -1,0 +1,9 @@
+job full
+  stage1 [32 vols, 21058 rows] axis 0 done 155s
+  stage1 [32 vols, 21058 rows] axis 1 done 284s
+  stage1 [32 vols, 21058 rows] axis 2 done 432s
+job in0
+  stage1 [24 vols, 16384 rows] axis 0 done 149s
+  stage1 [24 vols, 16384 rows] axis 1 done 382s
+  stage1 [24 vols, 16384 rows] axis 2 done 656s
+job in1

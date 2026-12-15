@@ -1,0 +1,3 @@
+inner fold 2 done 30s
+TRAINING volumes, out-of-fold, 480 episodes per config
+{'mode': 'climb_only', 'near': 1}                            exact  75.0%  steps 18.06  wrong 25.0%  left  0.0%  worst vols [('21', '32'), ('30', '53'), ('15', '63'), ('25', '77')]

@@ -1,0 +1,2 @@
+<class 'dict'> 111s
+{'n_volumes': 8, 'n_episodes': 160, 'exact_success': 0.83125, 'macro_success': 0.83125, 'wrong_stop': 0.16875, 'truncated': 0.0, 'left_area': 0.0, 'mean_steps': 16.56875, 'failure_distance': 2.4074074074074074}

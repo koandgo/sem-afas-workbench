@@ -1,0 +1,4 @@
+   .. z2s1_base split 0 done 554s  exact/w1/w2 = 15.9 69.0 93.3
+RESULT z2s1_base                          imgs 8  nfeat   944  exact  15.9  w1  69.0  w2  93.3  per-axis exact 59.4 45.5 45.1  [554s]
+   .. cross2z1_base split 0 done 518s  exact/w1/w2 = 27.7 84.7 98.5
+RESULT cross2z1_base                      imgs 10  nfeat  1212  exact  27.7  w1  84.7  w2  98.5  per-axis exact 66.1 57.9 55.0  [518s]

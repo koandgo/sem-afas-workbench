@@ -1,0 +1,26 @@
+calibration volumes ['vol_04', 'vol_15', 'vol_17', 'vol_22', 'vol_26', 'vol_31', 'vol_35']
+[stage2 calib] data (31478, 670), at-opt frac 0.25 (est. 5-10 min)
+[stage2 calib] regressor 1/3 done 45s
+[stage2 calib] regressor 2/3 done 76s
+[stage2 calib] regressor 3/3 done 99s
+[stage2 calib] at-optimum classifier done 123s
+rollouts 1/7 volumes 19s
+rollouts 2/7 volumes 39s
+rollouts 3/7 volumes 57s
+rollouts 4/7 volumes 75s
+rollouts 5/7 volumes 93s
+rollouts 6/7 volumes 110s
+rollouts 7/7 volumes 126s
+thr 0.30  exact 31.1%  steps 19.12  score 17.69
+thr 0.50  exact 27.7%  steps 19.94  score 13.72
+thr 0.60  exact 27.1%  steps 20.00  score 13.14
+thr 0.70  exact 27.1%  steps 20.00  score 13.14
+thr 0.80  exact 27.1%  steps 20.00  score 13.14
+thr 0.85  exact 27.1%  steps 20.00  score 13.14
+thr 0.90  exact 27.1%  steps 20.00  score 13.14
+thr 0.93  exact 27.1%  steps 20.00  score 13.14
+thr 0.95  exact 27.1%  steps 20.00  score 13.14
+thr 0.97  exact 27.1%  steps 20.00  score 13.14
+thr 0.98  exact 27.1%  steps 20.00  score 13.14
+thr 0.99  exact 27.1%  steps 20.00  score 13.14
+chosen thr 0.3

@@ -1,0 +1,58 @@
+{
+ "controller": "v2_stencil",
+ "backend": "table",
+ "folds": [
+  0
+ ],
+ "n_episodes": 160,
+ "exact_success": 0.83125,
+ "macro_success": 0.83125,
+ "within1": 0.91875,
+ "mean_steps": 16.75625,
+ "wrong_stop": 0.16875,
+ "left_area": 0.0,
+ "truncated": 0.0,
+ "failure_distance": 2.5925925925925926,
+ "per_volume": {
+  "vol_01": {
+   "exact_success": 1.0,
+   "mean_steps": 14.8,
+   "n": 20
+  },
+  "vol_02": {
+   "exact_success": 1.0,
+   "mean_steps": 14.95,
+   "n": 20
+  },
+  "vol_05": {
+   "exact_success": 1.0,
+   "mean_steps": 15.35,
+   "n": 20
+  },
+  "vol_09": {
+   "exact_success": 1.0,
+   "mean_steps": 16.35,
+   "n": 20
+  },
+  "vol_16": {
+   "exact_success": 0.0,
+   "mean_steps": 22.6,
+   "n": 20
+  },
+  "vol_20": {
+   "exact_success": 0.95,
+   "mean_steps": 17.4,
+   "n": 20
+  },
+  "vol_28": {
+   "exact_success": 1.0,
+   "mean_steps": 16.9,
+   "n": 20
+  },
+  "vol_39": {
+   "exact_success": 0.7,
+   "mean_steps": 15.7,
+   "n": 20
+  }
+ }
+}

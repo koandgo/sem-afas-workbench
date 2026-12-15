@@ -1,0 +1,10 @@
+vol_01 exact 100% steps 17.9 fail ends: [] 8s
+vol_02 exact 78% steps 24.1 fail ends: [((-1, -1, 0), 13)] 24s
+vol_05 exact 100% steps 20.0 fail ends: [] 33s
+vol_09 exact 100% steps 19.9 fail ends: [] 41s
+vol_16 exact 0% steps 30.2 fail ends: [((0, -1, -1), 28), ((1, -3, -1), 23), ((1, -1, -2), 2), ((1, 4, -2), 2), ((0, -2, -3), 2)] 52s
+vol_20 exact 100% steps 22.1 fail ends: [] 63s
+vol_28 exact 100% steps 22.6 fail ends: [] 71s
+vol_39 exact 100% steps 14.1 fail ends: [] 76s
+ALL exact 0.8479166666666667 steps 21.333333333333332 n 480 outcomes Counter({'success': 407, 'wrong_stop': 73})
+steps percentiles 10/50/90 [15. 21. 29.]

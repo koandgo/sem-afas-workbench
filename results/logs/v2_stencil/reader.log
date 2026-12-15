@@ -1,0 +1,6 @@
+[reader] axis 0 fitted on (8232, 254) in 71s
+[reader] axis 1 fitted on (8232, 254) in 84s
+[reader] axis 2 fitted on (8232, 254) in 68s
+[reader z1] held-out train vols, centres at distance 0: exact after read 50.0%  within1 100.0%  per-axis [ 75.  75. 100.]  n=8
+[reader z1] held-out train vols, centres at distance 1: exact after read 23.1%  within1 99.0%  per-axis [59.1 52.9 53.4]  n=208
+[reader z1] held-out train vols, centres at distance 2: exact after read 31.4%  within1 89.2%  per-axis [73.  66.2 65.2]  n=784
