@@ -97,7 +97,7 @@ every new B).
 | `fc05_focuspair.py` | Focus-pair signal and the simple finish built on it | 1 min |
 | `fc06_small.py` | Option 4: small model on 22 physics inputs | see below |
 | `fc07_marginfree.py` | Jump trained without synthetic margin frames, replayed with each finish; output in `fc07.log` | 3-5 min |
-| `fc08_threshold_chart.py` | Draws `threshold_sweep.png` from the fc02 sweep | seconds |
+| `chart_threshold.py` | Draws `threshold_sweep.png` from the fc02 sweep | seconds |
 | `logs/` | Output of each run, copied from Jess | |
 
 Run order on a fresh machine: `fc01`, `fc02`, `fc04`, `fc05`, `fc06` (from the repo root, e.g.

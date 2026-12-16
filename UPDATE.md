@@ -109,6 +109,6 @@ all recorded frames.
 
 - `v3_clean/ctrl.py`: the main entry. `python run.py --folds 0 1 2 3 4 --starts all` reproduces 85.2% (about 12 min
   as 5 parallel processes).
-- `finish/`: the image-cutting experiments (`fc01` to `fc08`), logs in `finish/logs/` and `finish/fc07.log`.
-  `fc08_threshold_chart.py` redraws the chart above.
+- `finish/`: the image-cutting experiments (`fc01` to `fc07`; `fc08_onestep.py`, probes one step out, is in progress with no result yet), logs in `finish/logs/` and `finish/fc07.log`.
+  `chart_threshold.py` redraws the chart above.
 - `night/`: the overnight survey, scoring plan, dataset quirks and the list of shortcuts (`night/CHEATS.md`).

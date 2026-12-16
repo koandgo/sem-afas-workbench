@@ -1,6 +1,6 @@
 """Chart of the stop-threshold sweep (numbers from logs/fc02.log, all 40 volumes, every start).
 
-    python finish/fc08_threshold_chart.py      writes finish/threshold_sweep.png (seconds)
+    python finish/chart_threshold.py      writes finish/threshold_sweep.png (seconds)
 """
 from pathlib import Path
 
