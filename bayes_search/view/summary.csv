@@ -1,0 +1,97 @@
+sample,method,start_steps_away,outcome,images_used,final_steps_away,benchmark_success_50_percent,benchmark_success_25_percent
+vol_11,RL agent (PPO),7,success,20,0,78.6,65.7
+vol_11,Imitation (DAgger),7,success,13,0,49.2,44.1
+vol_11,Imitation + augmentation,7,wrong_stop,12,1,48.0,46.6
+vol_11,MAPFoSt,7,success,9,0,6.9,6.9
+vol_11,Hill climbing,7,truncated,50,0,70.9,9.6
+vol_11,Quadratic line search,7,success,27,0,78.7,12.8
+vol_11,Nelder-Mead,7,success,38,0,37.2,8.3
+vol_11,Fixed-step sweep,7,success,30,0,37.4,14.4
+vol_11,FFT-sector rule (Ong 1997),7,success,16,0,20.1,13.3
+vol_11,BEACON,7,left_area,1,14,24.7,10.6
+vol_11,GP regression,7,success,11,0,15.5,15.5
+vol_11,Random sampling,7,wrong_stop,50,3,8.7,1.8
+vol_11,Stop at start,7,wrong_stop,1,7,0.2,0.2
+vol_11,New search (learned prior),7,success,10,0,87.3,86.0
+vol_11,New search + Haiku check,7,success,12,0,,
+vol_11,"Guided search, no agent",7,success,24,0,71.0,60.6
+vol_11,Claude grader,7,success,24,0,,
+vol_11,Claude advisor,7,success,24,0,,
+vol_11,Claude grader + advisor,7,success,24,0,,
+vol_11,Trained grader + advisor,7,success,24,0,,
+vol_11,Claude grader + trained advisor,7,success,24,0,,
+vol_11,"Claude grader, full history",7,wrong_stop,24,6,,
+vol_11,"Claude advisor, full history",7,success,24,0,,
+vol_11,"Claude grader + advisor, full history",7,wrong_stop,24,7,,
+vol_20,RL agent (PPO),8,success,23,0,78.6,65.7
+vol_20,Imitation (DAgger),8,success,17,0,49.2,44.1
+vol_20,Imitation + augmentation,8,wrong_stop,17,1,48.0,46.6
+vol_20,MAPFoSt,8,wrong_stop,11,3,6.9,6.9
+vol_20,Hill climbing,8,success,43,0,70.9,9.6
+vol_20,Quadratic line search,8,success,36,0,78.7,12.8
+vol_20,Nelder-Mead,8,wrong_stop,29,5,37.2,8.3
+vol_20,Fixed-step sweep,8,wrong_stop,30,5,37.4,14.4
+vol_20,FFT-sector rule (Ong 1997),8,success,19,0,20.1,13.3
+vol_20,BEACON,8,left_area,2,9,24.7,10.6
+vol_20,GP regression,8,wrong_stop,8,8,15.5,15.5
+vol_20,Random sampling,8,wrong_stop,50,5,8.7,1.8
+vol_20,Stop at start,8,wrong_stop,1,8,0.2,0.2
+vol_20,New search (learned prior),8,success,14,0,87.3,86.0
+vol_20,New search + Haiku check,8,success,15,0,,
+vol_20,"Guided search, no agent",8,success,24,0,71.0,60.6
+vol_20,Claude grader,8,success,24,0,,
+vol_20,Claude advisor,8,success,24,0,,
+vol_20,Claude grader + advisor,8,success,24,0,,
+vol_20,Trained grader + advisor,8,success,24,0,,
+vol_20,Claude grader + trained advisor,8,success,24,0,,
+vol_20,"Claude grader, full history",8,success,24,0,,
+vol_20,"Claude advisor, full history",8,success,24,0,,
+vol_20,"Claude grader + advisor, full history",8,success,24,0,,
+vol_25,RL agent (PPO),7,success,21,0,78.6,65.7
+vol_25,Imitation (DAgger),7,wrong_stop,12,3,49.2,44.1
+vol_25,Imitation + augmentation,7,wrong_stop,11,2,48.0,46.6
+vol_25,MAPFoSt,7,wrong_stop,3,7,6.9,6.9
+vol_25,Hill climbing,7,success,37,0,70.9,9.6
+vol_25,Quadratic line search,7,success,27,0,78.7,12.8
+vol_25,Nelder-Mead,7,left_area,6,15,37.2,8.3
+vol_25,Fixed-step sweep,7,wrong_stop,30,3,37.4,14.4
+vol_25,FFT-sector rule (Ong 1997),7,truncated,50,6,20.1,13.3
+vol_25,BEACON,7,left_area,1,10,24.7,10.6
+vol_25,GP regression,7,wrong_stop,13,2,15.5,15.5
+vol_25,Random sampling,7,wrong_stop,50,4,8.7,1.8
+vol_25,Stop at start,7,wrong_stop,1,7,0.2,0.2
+vol_25,New search (learned prior),7,success,13,0,87.3,86.0
+vol_25,New search + Haiku check,7,success,15,0,,
+vol_25,"Guided search, no agent",7,wrong_stop,24,1,71.0,60.6
+vol_25,Claude grader,7,wrong_stop,24,1,,
+vol_25,Claude advisor,7,wrong_stop,24,1,,
+vol_25,Claude grader + advisor,7,wrong_stop,24,1,,
+vol_25,Trained grader + advisor,7,wrong_stop,24,1,,
+vol_25,Claude grader + trained advisor,7,wrong_stop,24,1,,
+vol_25,"Claude grader, full history",7,wrong_stop,24,1,,
+vol_25,"Claude advisor, full history",7,wrong_stop,24,1,,
+vol_25,"Claude grader + advisor, full history",7,wrong_stop,24,1,,
+vol_32,RL agent (PPO),7,success,24,0,78.6,65.7
+vol_32,Imitation (DAgger),7,wrong_stop,9,1,49.2,44.1
+vol_32,Imitation + augmentation,7,wrong_stop,16,1,48.0,46.6
+vol_32,MAPFoSt,7,wrong_stop,7,1,6.9,6.9
+vol_32,Hill climbing,7,success,43,0,70.9,9.6
+vol_32,Quadratic line search,7,wrong_stop,18,9,78.7,12.8
+vol_32,Nelder-Mead,7,wrong_stop,21,9,37.2,8.3
+vol_32,Fixed-step sweep,7,wrong_stop,30,9,37.4,14.4
+vol_32,FFT-sector rule (Ong 1997),7,truncated,50,6,20.1,13.3
+vol_32,BEACON,7,left_area,1,12,24.7,10.6
+vol_32,GP regression,7,wrong_stop,11,4,15.5,15.5
+vol_32,Random sampling,7,wrong_stop,50,3,8.7,1.8
+vol_32,Stop at start,7,wrong_stop,1,7,0.2,0.2
+vol_32,New search (learned prior),7,success,6,0,87.3,86.0
+vol_32,New search + Haiku check,7,success,6,0,,
+vol_32,"Guided search, no agent",7,success,24,0,71.0,60.6
+vol_32,Claude grader,7,success,24,0,,
+vol_32,Claude advisor,7,wrong_stop,24,6,,
+vol_32,Claude grader + advisor,7,success,24,0,,
+vol_32,Trained grader + advisor,7,wrong_stop,24,4,,
+vol_32,Claude grader + trained advisor,7,wrong_stop,24,5,,
+vol_32,"Claude grader, full history",7,wrong_stop,24,7,,
+vol_32,"Claude advisor, full history",7,wrong_stop,24,3,,
+vol_32,"Claude grader + advisor, full history",7,wrong_stop,24,3,,
