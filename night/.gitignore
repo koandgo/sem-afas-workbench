@@ -1,0 +1,13 @@
+# raw outputs and caches (about 300 MB); summaries are kept
+out/**/*.npz
+out/**/*.npy
+out/**/*.pt
+out/logs/
+out/aux/
+out/s1/
+cache/
+__pycache__/
+# machine-specific sync scripts (contain a private address)
+deploy.sh
+pull.sh
+waitq.sh

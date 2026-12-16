@@ -1,0 +1,181 @@
+{
+ "rules": [
+  "Sharpness only",
+  "Sharper AND ranker (sees the anchor image) above 0.2",
+  "Sharper AND ranker (sees the anchor image), order-blind training above 0.2",
+  "Sharper AND difference-only ranker above 0.2",
+  "Sharper AND difference-only ranker, order-blind training above 0.2",
+  "Ranker (sees the anchor image), order-blind training alone above 0.5",
+  "Difference-only ranker, order-blind training alone above 0.5"
+ ],
+ "S": {
+  "0|cv5|all": {
+   "exact": 0.836266077487572,
+   "images": 18.451392724690287
+  },
+  "0|cv5|Raster": {
+   "exact": 0.9858712715855573,
+   "images": 16.131195335276967
+  },
+  "0|cv5|Shell-": {
+   "exact": 0.8043280509407765,
+   "images": 18.946713266625174
+  },
+  "0|lso|all": {
+   "exact": 0.8104237355006707,
+   "images": 19.526276335516453
+  },
+  "0|lso|Raster": {
+   "exact": 0.9410181655079615,
+   "images": 18.642520744561562
+  },
+  "0|lso|Shell-": {
+   "exact": 0.7825441662277972,
+   "images": 19.71494230861301
+  },
+  "1|cv5|all": {
+   "exact": 0.8444330466345774,
+   "images": 17.472303322023198
+  },
+  "1|cv5|Raster": {
+   "exact": 0.9513343799058085,
+   "images": 15.982955819690513
+  },
+  "1|cv5|Shell-": {
+   "exact": 0.8216115287020634,
+   "images": 17.79025231004931
+  },
+  "1|lso|all": {
+   "exact": 0.8055314448039138,
+   "images": 18.459875325495148
+  },
+  "1|lso|Raster": {
+   "exact": 0.9322718098228302,
+   "images": 18.301188607311055
+  },
+  "1|lso|Shell-": {
+   "exact": 0.7784746493033945,
+   "images": 18.4937520946043
+  },
+  "2|cv5|all": {
+   "exact": 0.8317288724059023,
+   "images": 17.89201451905626
+  },
+  "2|cv5|Raster": {
+   "exact": 0.9629961874859834,
+   "images": 16.03341556402781
+  },
+  "2|cv5|Shell-": {
+   "exact": 0.8037056542346914,
+   "images": 18.288792071623497
+  },
+  "2|lso|all": {
+   "exact": 0.8106604592440622,
+   "images": 18.614929377416555
+  },
+  "2|lso|Raster": {
+   "exact": 0.9378784480825297,
+   "images": 18.322942363758692
+  },
+  "2|lso|Shell-": {
+   "exact": 0.7835016996217743,
+   "images": 18.677263369560013
+  },
+  "3|cv5|all": {
+   "exact": 0.8425787106446777,
+   "images": 17.526513059259845
+  },
+  "3|cv5|Raster": {
+   "exact": 0.9318232787620543,
+   "images": 15.94101816550796
+  },
+  "3|cv5|Shell-": {
+   "exact": 0.8235265954900177,
+   "images": 17.864987791449227
+  },
+  "3|lso|all": {
+   "exact": 0.8302690759883217,
+   "images": 18.458218259291407
+  },
+  "3|lso|Raster": {
+   "exact": 0.9351872617178739,
+   "images": 18.306122448979593
+  },
+  "3|lso|Shell-": {
+   "exact": 0.8078709244984918,
+   "images": 18.490687987743573
+  },
+  "4|cv5|all": {
+   "exact": 0.8522054762092638,
+   "images": 17.850942949577842
+  },
+  "4|cv5|Raster": {
+   "exact": 0.9829558196905136,
+   "images": 16.06997084548105
+  },
+  "4|cv5|Shell-": {
+   "exact": 0.8242926222051994,
+   "images": 18.231148561306075
+  },
+  "4|lso|all": {
+   "exact": 0.8301507141166259,
+   "images": 18.74161603408822
+  },
+  "4|lso|Raster": {
+   "exact": 0.9419152276295133,
+   "images": 18.306795245570754
+  },
+  "4|lso|Shell-": {
+   "exact": 0.8062909943984297,
+   "images": 18.83444247618136
+  },
+  "5|cv5|all": {
+   "exact": 0.7982719166732424,
+   "images": 17.494555353901998
+  },
+  "5|cv5|Raster": {
+   "exact": 0.9230769230769231,
+   "images": 16.169096209912535
+  },
+  "5|cv5|Shell-": {
+   "exact": 0.7716282855364581,
+   "images": 17.77751711590942
+  },
+  "5|lso|all": {
+   "exact": 0.807227964964886,
+   "images": 18.387950761461376
+  },
+  "5|lso|Raster": {
+   "exact": 0.9217313298945952,
+   "images": 18.41399416909621
+  },
+  "5|lso|Shell-": {
+   "exact": 0.7827835495762915,
+   "images": 18.38239096088476
+  },
+  "6|cv5|all": {
+   "exact": 0.8209184881243589,
+   "images": 17.690878245087983
+  },
+  "6|cv5|Raster": {
+   "exact": 0.9176945503476116,
+   "images": 16.295581969051355
+  },
+  "6|cv5|Shell-": {
+   "exact": 0.8002585340163738,
+   "images": 17.98874898262077
+  },
+  "6|lso|all": {
+   "exact": 0.7866329992898288,
+   "images": 18.749940819064154
+  },
+  "6|lso|Raster": {
+   "exact": 0.9224041264857591,
+   "images": 18.402332361516034
+  },
+  "6|lso|Shell-": {
+   "exact": 0.7576482979843923,
+   "images": 18.824148992196104
+  }
+ }
+}

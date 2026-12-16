@@ -1,0 +1,182 @@
+{
+ "none|rank|cv5|all": {
+  "exact": 0.8425787106446777,
+  "images": 17.526513059259845
+ },
+ "none|rank|cv5|raster": {
+  "exact": 0.9318232787620543,
+  "images": 15.94101816550796
+ },
+ "none|rank|cv5|shell": {
+  "exact": 0.8235265954900177,
+  "images": 17.864987791449227
+ },
+ "none|rank|lso|all": {
+  "exact": 0.8302690759883217,
+  "images": 18.458218259291407
+ },
+ "none|rank|lso|raster": {
+  "exact": 0.9351872617178739,
+  "images": 18.306122448979593
+ },
+ "none|rank|lso|shell": {
+  "exact": 0.8078709244984918,
+  "images": 18.490687987743573
+ },
+ "none|rank|xp|all": {
+  "exact": 0.6962834372287541,
+  "images": 22.999881638128304
+ },
+ "none|rank|xp|raster": {
+  "exact": 0.9102937878448083,
+  "images": 19.607311056290648
+ },
+ "none|rank|xp|shell": {
+  "exact": 0.6505960645377508,
+  "images": 23.724134629195195
+ },
+ "ring_stencil|rank|cv5|all": {
+  "exact": 0.8842026355243431,
+  "images": 18.393119229858755
+ },
+ "ring_stencil|rank|cv5|raster": {
+  "exact": 0.9358600583090378,
+  "images": 16.459968602825747
+ },
+ "ring_stencil|rank|cv5|shell": {
+  "exact": 0.8731747019677312,
+  "images": 18.80581222770144
+ },
+ "ring_stencil|rank|lso|all": {
+  "exact": 0.8681843288881875,
+  "images": 19.783082143138955
+ },
+ "ring_stencil|rank|lso|raster": {
+  "exact": 0.9524557075577483,
+  "images": 19.662031845705314
+ },
+ "ring_stencil|rank|lso|shell": {
+  "exact": 0.8501939005122804,
+  "images": 19.808924211231865
+ },
+ "ring_stencil|rank|xp|all": {
+  "exact": 0.7379862700228833,
+  "images": 23.886135879428707
+ },
+ "ring_stencil|rank|xp|raster": {
+  "exact": 0.9329446064139941,
+  "images": 20.20654855348733
+ },
+ "ring_stencil|rank|xp|shell": {
+  "exact": 0.6963661607698568,
+  "images": 24.671661799205246
+ },
+ "ring|rank|cv5|all": {
+  "exact": 0.8809279570740945,
+  "images": 19.710526315789473
+ },
+ "ring|rank|cv5|raster": {
+  "exact": 0.9327203408836062,
+  "images": 18.307916573222695
+ },
+ "ring|rank|cv5|shell": {
+  "exact": 0.8698712117585101,
+  "images": 20.009958347297363
+ },
+ "ring|rank|lso|all": {
+  "exact": 0.8600568136984139,
+  "images": 20.73897261895368
+ },
+ "ring|rank|lso|raster": {
+  "exact": 0.9197129401211034,
+  "images": 20.96120206324288
+ },
+ "ring|rank|lso|shell": {
+  "exact": 0.847321300330349,
+  "images": 20.691530617130272
+ },
+ "ring|rank|xp|all": {
+  "exact": 0.7178252978773771,
+  "images": 23.834135563797048
+ },
+ "ring|rank|xp|raster": {
+  "exact": 0.9105180533751962,
+  "images": 21.703072437766316
+ },
+ "ring|rank|xp|shell": {
+  "exact": 0.6766888495236272,
+  "images": 24.28907933164169
+ },
+ "none|rankob|cv5|all": {
+  "exact": 0.8522054762092638,
+  "images": 17.850942949577842
+ },
+ "none|rankob|cv5|raster": {
+  "exact": 0.9829558196905136,
+  "images": 16.06997084548105
+ },
+ "none|rankob|cv5|shell": {
+  "exact": 0.8242926222051994,
+  "images": 18.231148561306075
+ },
+ "none|rankob|lso|all": {
+  "exact": 0.8301507141166259,
+  "images": 18.74161603408822
+ },
+ "none|rankob|lso|raster": {
+  "exact": 0.9419152276295133,
+  "images": 18.306795245570754
+ },
+ "none|rankob|lso|shell": {
+  "exact": 0.8062909943984297,
+  "images": 18.83444247618136
+ },
+ "ring_stencil|rankob|cv5|all": {
+  "exact": 0.8814803124753413,
+  "images": 18.691785686104318
+ },
+ "ring_stencil|rankob|cv5|raster": {
+  "exact": 0.9878896613590491,
+  "images": 16.36398295581969
+ },
+ "ring_stencil|rankob|cv5|shell": {
+  "exact": 0.8587638243883755,
+  "images": 19.18872983195289
+ },
+ "ring_stencil|rankob|lso|all": {
+  "exact": 0.8603724453562692,
+  "images": 20.085181093663696
+ },
+ "ring_stencil|rankob|lso|raster": {
+  "exact": 0.9600807355909396,
+  "images": 19.40524781341108
+ },
+ "ring_stencil|rankob|lso|shell": {
+  "exact": 0.8390865131421459,
+  "images": 20.230334657921194
+ },
+ "ring|rankob|cv5|all": {
+  "exact": 0.8896867355795787,
+  "images": 20.047976011994002
+ },
+ "ring|rankob|cv5|raster": {
+  "exact": 0.9726396052926665,
+  "images": 18.427898631980266
+ },
+ "ring|rankob|cv5|shell": {
+  "exact": 0.8719777852252597,
+  "images": 20.39383348494279
+ },
+ "ring|rankob|lso|all": {
+  "exact": 0.8667639864278387,
+  "images": 20.96153239169889
+ },
+ "ring|rankob|lso|raster": {
+  "exact": 0.9403453689167975,
+  "images": 21.021978021978022
+ },
+ "ring|rankob|lso|shell": {
+  "exact": 0.8510556805668598,
+  "images": 20.94862833341313
+ }
+}

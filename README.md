@@ -7,6 +7,8 @@ neighbours before stopping.
 **Status:** `v2_stencil` scores 82.6% exact success over all 40 volumes and every start, using 17.3 images per
 episode on average. The other two working controllers score 80–86% on fold 0 and have not been run on all 40.
 
+> **Latest work (16 December 2026):** an overnight survey of probes, jump and final search is in [`night/`](night/README.md). It has the results, the scoring plan for the team ([`night/SCORING.md`](night/SCORING.md)), the dataset quirks we must not exploit ([`night/QUIRKS.md`](night/QUIRKS.md)) and the plan for splitting the next steps ([`night/PLAN.md`](night/PLAN.md)). The numbers below predate it.
+
 ## Results
 
 Exact success means stopping exactly on the expert optimum; one step off is a failure. Budget is 50 images.

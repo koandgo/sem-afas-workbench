@@ -1,0 +1,1 @@
+{"script": "j07_second.py", "args": ["--no-lso"], "timeout_min": 60, "stall_min": 10}

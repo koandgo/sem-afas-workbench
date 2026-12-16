@@ -1,0 +1,336 @@
+{
+ "rules": [
+  "Reference: sharper AND feature ranker above 0.2 (candidate C)",
+  "Sharpness only",
+  "Feature ranker alone above 0.5",
+  "Pixel network alone above 0.3",
+  "Pixel network alone above 0.5",
+  "Pixel network alone above 0.7",
+  "Sharper AND pixel network above 0.5",
+  "Pixel network AND feature ranker both above 0.5",
+  "Mean of pixel network and feature ranker above 0.5",
+  "Pixel network alone above 0.5, one-sided ring 0.05",
+  "Mean of pixel network and feature ranker above 0.5, one-sided ring 0.05",
+  "ORDER-BLIND feature ranker alone above 0.5",
+  "Sharper AND ORDER-BLIND feature ranker above 0.2",
+  "ORDER-BLIND pixel network alone above 0.5",
+  "Mean of ORDER-BLIND pixel network and ORDER-BLIND feature ranker above 0.5"
+ ],
+ "avail": {
+  "pp_rank": 40,
+  "pp_rank_L": 40,
+  "pp_rank_X": 40,
+  "pp_rankob": 40,
+  "pp_rankob_L": 40,
+  "pp_cnn": 40,
+  "pp_cnnob": 8,
+  "pp_both": 40,
+  "pp_mean": 40,
+  "pp_meanob": 8,
+  "pp_cnn_L": 27,
+  "pp_cnn_X": 27,
+  "pp_cnnob_L": 4,
+  "pp_both_L": 27,
+  "pp_mean_L": 27,
+  "pp_meanob_L": 4,
+  "pp_both_X": 27,
+  "pp_mean_X": 27
+ },
+ "S": {
+  "0|cv5|5 folds": {
+   "exact": 0.8444330466345774,
+   "images": 17.472303322023198,
+   "n_vols": 40
+  },
+  "1|cv5|5 folds": {
+   "exact": 0.836266077487572,
+   "images": 18.451392724690287,
+   "n_vols": 40
+  },
+  "2|cv5|5 folds": {
+   "exact": 0.7710881401404561,
+   "images": 17.456797916831057,
+   "n_vols": 40
+  },
+  "3|cv5|5 folds": {
+   "exact": 0.7986270022883295,
+   "images": 17.64286277913675,
+   "n_vols": 40
+  },
+  "4|cv5|5 folds": {
+   "exact": 0.8233251795155054,
+   "images": 17.486861832241775,
+   "n_vols": 40
+  },
+  "5|cv5|5 folds": {
+   "exact": 0.8118835319182514,
+   "images": 17.37114337568058,
+   "n_vols": 40
+  },
+  "6|cv5|5 folds": {
+   "exact": 0.8495620610747258,
+   "images": 17.029827191667323,
+   "n_vols": 40
+  },
+  "7|cv5|5 folds": {
+   "exact": 0.8108577290302217,
+   "images": 17.27511244377811,
+   "n_vols": 40
+  },
+  "8|cv5|5 folds": {
+   "exact": 0.8303479839027854,
+   "images": 17.45991477945238,
+   "n_vols": 40
+  },
+  "9|cv5|5 folds": {
+   "exact": 0.8140534995660065,
+   "images": 16.626213209184883,
+   "n_vols": 40
+  },
+  "10|cv5|5 folds": {
+   "exact": 0.8266393119229859,
+   "images": 16.654777874220784,
+   "n_vols": 40
+  },
+  "11|cv5|5 folds": {
+   "exact": 0.7982719166732424,
+   "images": 17.494555353901998,
+   "n_vols": 40
+  },
+  "12|cv5|5 folds": {
+   "exact": 0.8317288724059023,
+   "images": 17.89201451905626,
+   "n_vols": 40
+  },
+  "13|cv5|5 folds": {
+   "exact": 0.5795242537313433,
+   "images": 16.749766791044777,
+   "n_vols": 8
+  },
+  "14|cv5|5 folds": {
+   "exact": 0.6595149253731343,
+   "images": 16.81133395522388,
+   "n_vols": 8
+  },
+  "0|lso|Whole acquis": {
+   "exact": 0.8055314448039138,
+   "images": 18.459875325495148,
+   "n_vols": 40
+  },
+  "1|lso|Whole acquis": {
+   "exact": 0.8104237355006707,
+   "images": 19.526276335516453,
+   "n_vols": 40
+  },
+  "2|lso|Whole acquis": {
+   "exact": 0.765840763828612,
+   "images": 18.328730371656277,
+   "n_vols": 40
+  },
+  "3|lso|Whole acquis": {
+   "exact": 0.6709436491597645,
+   "images": 18.79034806338871,
+   "n_vols": 27
+  },
+  "4|lso|Whole acquis": {
+   "exact": 0.6710394024991622,
+   "images": 18.515631732656676,
+   "n_vols": 27
+  },
+  "5|lso|Whole acquis": {
+   "exact": 0.7050797146550486,
+   "images": 18.181021688131374,
+   "n_vols": 27
+  },
+  "6|lso|Whole acquis": {
+   "exact": 0.7841240963278594,
+   "images": 17.735433523244122,
+   "n_vols": 27
+  },
+  "7|lso|Whole acquis": {
+   "exact": 0.7355771532532197,
+   "images": 18.00541006367597,
+   "n_vols": 27
+  },
+  "8|lso|Whole acquis": {
+   "exact": 0.755062957820654,
+   "images": 18.267917843634798,
+   "n_vols": 27
+  },
+  "9|lso|Whole acquis": {
+   "exact": 0.6496385311437737,
+   "images": 17.729736199549958,
+   "n_vols": 27
+  },
+  "10|lso|Whole acquis": {
+   "exact": 0.7407478335806962,
+   "images": 17.550868961555036,
+   "n_vols": 27
+  },
+  "11|lso|Whole acquis": {
+   "exact": 0.807227964964886,
+   "images": 18.387950761461376,
+   "n_vols": 40
+  },
+  "12|lso|Whole acquis": {
+   "exact": 0.8106604592440622,
+   "images": 18.614929377416555,
+   "n_vols": 40
+  },
+  "13|lso|Whole acquis": {
+   "exact": 0.6133495145631068,
+   "images": 23.149514563106795,
+   "n_vols": 4
+  },
+  "14|lso|Whole acquis": {
+   "exact": 0.6179611650485437,
+   "images": 23.00388349514563,
+   "n_vols": 4
+  },
+  "0|lso|Days held ou": {
+   "exact": 0.38179611650485434,
+   "images": 24.907038834951457,
+   "n_vols": 4
+  },
+  "1|lso|Days held ou": {
+   "exact": 0.37087378640776697,
+   "images": 27.27111650485437,
+   "n_vols": 4
+  },
+  "2|lso|Days held ou": {
+   "exact": 0.4720873786407767,
+   "images": 22.665291262135923,
+   "n_vols": 4
+  },
+  "3|lso|Days held ou": {
+   "exact": 0.6461165048543689,
+   "images": 23.429126213592234,
+   "n_vols": 4
+  },
+  "4|lso|Days held ou": {
+   "exact": 0.6393203883495145,
+   "images": 22.84126213592233,
+   "n_vols": 4
+  },
+  "5|lso|Days held ou": {
+   "exact": 0.6432038834951457,
+   "images": 22.57645631067961,
+   "n_vols": 4
+  },
+  "6|lso|Days held ou": {
+   "exact": 0.5342233009708738,
+   "images": 21.59878640776699,
+   "n_vols": 4
+  },
+  "7|lso|Days held ou": {
+   "exact": 0.5570388349514563,
+   "images": 22.076941747572814,
+   "n_vols": 4
+  },
+  "8|lso|Days held ou": {
+   "exact": 0.5594660194174758,
+   "images": 22.659223300970872,
+   "n_vols": 4
+  },
+  "9|lso|Days held ou": {
+   "exact": 0.566990291262136,
+   "images": 22.011650485436892,
+   "n_vols": 4
+  },
+  "10|lso|Days held ou": {
+   "exact": 0.5186893203883495,
+   "images": 22.03980582524272,
+   "n_vols": 4
+  },
+  "11|lso|Days held ou": {
+   "exact": 0.49660194174757283,
+   "images": 23.29247572815534,
+   "n_vols": 4
+  },
+  "12|lso|Days held ou": {
+   "exact": 0.3813106796116505,
+   "images": 25.538834951456312,
+   "n_vols": 4
+  },
+  "13|lso|Days held ou": {
+   "exact": 0.6133495145631068,
+   "images": 23.149514563106795,
+   "n_vols": 4
+  },
+  "14|lso|Days held ou": {
+   "exact": 0.6179611650485437,
+   "images": 23.00388349514563,
+   "n_vols": 4
+  },
+  "0|xp|CROSS-PROTOC": {
+   "exact": 0.6404462105615933,
+   "images": 24.09795566620386,
+   "n_vols": 27
+  },
+  "1|xp|CROSS-PROTOC": {
+   "exact": 0.6077943218269737,
+   "images": 25.043759276104755,
+   "n_vols": 27
+  },
+  "2|xp|CROSS-PROTOC": {
+   "exact": 0.6319720400248958,
+   "images": 24.22042418729353,
+   "n_vols": 27
+  },
+  "3|xp|CROSS-PROTOC": {
+   "exact": 0.7837889596399674,
+   "images": 23.590271460717194,
+   "n_vols": 27
+  },
+  "4|xp|CROSS-PROTOC": {
+   "exact": 0.7790970460094796,
+   "images": 23.32714128405228,
+   "n_vols": 27
+  },
+  "5|xp|CROSS-PROTOC": {
+   "exact": 0.793220663570642,
+   "images": 22.974577488389908,
+   "n_vols": 27
+  },
+  "6|xp|CROSS-PROTOC": {
+   "exact": 0.7080959448460765,
+   "images": 22.08024129841528,
+   "n_vols": 27
+  },
+  "7|xp|CROSS-PROTOC": {
+   "exact": 0.6821467898692967,
+   "images": 22.076363288169674,
+   "n_vols": 27
+  },
+  "8|xp|CROSS-PROTOC": {
+   "exact": 0.8140948915593431,
+   "images": 23.25020347584622,
+   "n_vols": 27
+  },
+  "9|xp|CROSS-PROTOC": {
+   "exact": 0.6945947239909992,
+   "images": 21.72470914923158,
+   "n_vols": 27
+  },
+  "10|xp|CROSS-PROTOC": {
+   "exact": 0.7309331162924307,
+   "images": 21.718676688849524,
+   "n_vols": 27
+  },
+  "0|xp|Cross-protoc": {
+   "exact": 0.9228526575465351,
+   "images": 19.635792778649922,
+   "n_vols": 13
+  },
+  "1|xp|Cross-protoc": {
+   "exact": 0.9201614711818793,
+   "images": 20.0634671450998,
+   "n_vols": 13
+  },
+  "2|xp|Cross-protoc": {
+   "exact": 0.9203857367122673,
+   "images": 19.760484413545637,
+   "n_vols": 13
+  }
+ }
+}

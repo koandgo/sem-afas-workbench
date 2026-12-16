@@ -1,0 +1,1 @@
+{"script": "g01_pixrank.py", "args": ["--all-lso"], "timeout_min": 200, "stall_min": 6}

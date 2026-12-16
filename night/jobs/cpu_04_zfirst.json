@@ -1,0 +1,1 @@
+{"script": "j08_zfirst.py", "args": ["--schemes", "cv5"], "timeout_min": 60, "stall_min": 10}

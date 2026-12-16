@@ -1,0 +1,202 @@
+{
+ "Raster-ordered (vol_01 to vol_13)|Sharpness (normalised variance), no training": {
+  "agree": 0.8381538461538461,
+  "disagree": 0.8201025641025641,
+  "same_agree": 0.775,
+  "same_disagree": 0.7596153846153846,
+  "cross": 0.9390313390313391,
+  "vols": 13
+ },
+ "Raster-ordered (vol_01 to vol_13)|Feature ranker (sees the anchor image), 5 folds": {
+  "agree": 0.9643076923076923,
+  "disagree": 0.9641025641025641,
+  "same_agree": 0.9477564102564102,
+  "same_disagree": 0.9493589743589743,
+  "cross": 0.992022792022792,
+  "vols": 13
+ },
+ "Raster-ordered (vol_01 to vol_13)|Feature ranker (sees the anchor image), day held out": {
+  "agree": 0.945025641025641,
+  "disagree": 0.9452307692307692,
+  "same_agree": 0.9217948717948717,
+  "same_disagree": 0.926923076923077,
+  "cross": 0.982051282051282,
+  "vols": 13
+ },
+ "Raster-ordered (vol_01 to vol_13)|Feature ranker (sees the anchor image), trained on the other protocol": {
+  "agree": 0.942974358974359,
+  "disagree": 0.9388717948717948,
+  "same_agree": 0.9182692307692307,
+  "same_disagree": 0.916025641025641,
+  "cross": 0.9831908831908832,
+  "vols": 13
+ },
+ "Raster-ordered (vol_01 to vol_13)|Feature ranker, difference-only, 5 folds": {
+  "agree": 0.958974358974359,
+  "disagree": 0.9608205128205128,
+  "same_agree": 0.9419871794871795,
+  "same_disagree": 0.9471153846153846,
+  "cross": 0.9871794871794872,
+  "vols": 13
+ },
+ "Raster-ordered (vol_01 to vol_13)|Feature ranker, difference-only, day held out": {
+  "agree": 0.9380512820512821,
+  "disagree": 0.9347692307692308,
+  "same_agree": 0.9166666666666666,
+  "same_disagree": 0.9163461538461538,
+  "cross": 0.9717948717948718,
+  "vols": 13
+ },
+ "Raster-ordered (vol_01 to vol_13)|Feature ranker, difference-only, trained on the other protocol": {
+  "agree": 0.9296410256410257,
+  "disagree": 0.9306666666666666,
+  "same_agree": 0.9016025641025641,
+  "same_disagree": 0.9099358974358974,
+  "cross": 0.9735042735042735,
+  "vols": 13
+ },
+ "Raster-ordered (vol_01 to vol_13)|Feature ranker (sees the anchor image), ORDER-BLIND training, 5 folds": {
+  "agree": 0.9634871794871794,
+  "disagree": 0.9684102564102565,
+  "same_agree": 0.948076923076923,
+  "same_disagree": 0.9551282051282052,
+  "cross": 0.9914529914529915,
+  "vols": 13
+ },
+ "Raster-ordered (vol_01 to vol_13)|Feature ranker (sees the anchor image), ORDER-BLIND training, day held out": {
+  "agree": 0.953025641025641,
+  "disagree": 0.9444102564102564,
+  "same_agree": 0.9378205128205128,
+  "same_disagree": 0.9298076923076923,
+  "cross": 0.9752136752136752,
+  "vols": 13
+ },
+ "Raster-ordered (vol_01 to vol_13)|Pixel network, 5 folds": {
+  "agree": 0.9448205128205128,
+  "disagree": 0.9419487179487179,
+  "same_agree": 0.9230769230769231,
+  "same_disagree": 0.9201923076923076,
+  "cross": 0.982051282051282,
+  "vols": 13
+ },
+ "Raster-ordered (vol_01 to vol_13)|Pixel network, ORDER-BLIND training, 5 folds": {
+  "agree": 0.976,
+  "disagree": 0.966,
+  "same_agree": 0.9645833333333333,
+  "same_disagree": 0.95,
+  "cross": 0.9953703703703703,
+  "vols": 4
+ },
+ "Shell-ordered (vol_14 to vol_40)|Sharpness (normalised variance), no training": {
+  "agree": 0.6973587132949682,
+  "disagree": 0.7258064516129032,
+  "same_agree": 0.679757343550447,
+  "same_disagree": 0.7258064516129032,
+  "cross": 0.712482853223594,
+  "vols": 27
+ },
+ "Shell-ordered (vol_14 to vol_40)|Feature ranker (sees the anchor image), 5 folds": {
+  "agree": 0.9442231075697212,
+  "disagree": 0.9029271206690561,
+  "same_agree": 0.9064495530012772,
+  "same_disagree": 0.9029271206690561,
+  "cross": 0.9766803840877915,
+  "vols": 27
+ },
+ "Shell-ordered (vol_14 to vol_40)|Feature ranker (sees the anchor image), day held out": {
+  "agree": 0.9345580640401357,
+  "disagree": 0.8978494623655914,
+  "same_agree": 0.893837803320562,
+  "same_disagree": 0.8978494623655914,
+  "cross": 0.9695473251028807,
+  "vols": 27
+ },
+ "Shell-ordered (vol_14 to vol_40)|Feature ranker (sees the anchor image), trained on the other protocol": {
+  "agree": 0.7822045152722443,
+  "disagree": 0.8400537634408602,
+  "same_agree": 0.8282247765006385,
+  "same_disagree": 0.8400537634408602,
+  "cross": 0.7426611796982168,
+  "vols": 27
+ },
+ "Shell-ordered (vol_14 to vol_40)|Feature ranker, difference-only, 5 folds": {
+  "agree": 0.9367714327873691,
+  "disagree": 0.9050179211469535,
+  "same_agree": 0.9008620689655172,
+  "same_disagree": 0.9050179211469535,
+  "cross": 0.9676268861454047,
+  "vols": 27
+ },
+ "Shell-ordered (vol_14 to vol_40)|Feature ranker, difference-only, day held out": {
+  "agree": 0.9272539471742659,
+  "disagree": 0.9020310633213859,
+  "same_agree": 0.8944763729246488,
+  "same_disagree": 0.9020310633213859,
+  "cross": 0.9554183813443072,
+  "vols": 27
+ },
+ "Shell-ordered (vol_14 to vol_40)|Feature ranker, difference-only, trained on the other protocol": {
+  "agree": 0.8027888446215139,
+  "disagree": 0.8545400238948626,
+  "same_agree": 0.8349297573435505,
+  "same_disagree": 0.8545400238948626,
+  "cross": 0.7751714677640603,
+  "vols": 27
+ },
+ "Shell-ordered (vol_14 to vol_40)|Feature ranker (sees the anchor image), ORDER-BLIND training, 5 folds": {
+  "agree": 0.9019477644975653,
+  "disagree": 0.9089008363201911,
+  "same_agree": 0.9030970625798213,
+  "same_disagree": 0.9089008363201911,
+  "cross": 0.900960219478738,
+  "vols": 27
+ },
+ "Shell-ordered (vol_14 to vol_40)|Feature ranker (sees the anchor image), ORDER-BLIND training, day held out": {
+  "agree": 0.892356499926221,
+  "disagree": 0.8897849462365591,
+  "same_agree": 0.8874521072796935,
+  "same_disagree": 0.8897849462365591,
+  "cross": 0.8965706447187929,
+  "vols": 27
+ },
+ "Shell-ordered (vol_14 to vol_40)|Pixel network, 5 folds": {
+  "agree": 0.9479120554817766,
+  "disagree": 0.8862007168458781,
+  "same_agree": 0.9075670498084292,
+  "same_disagree": 0.8862007168458781,
+  "cross": 0.9825788751714678,
+  "vols": 27
+ },
+ "Shell-ordered (vol_14 to vol_40)|Pixel network, day held out": {
+  "agree": 0.9347794009148591,
+  "disagree": 0.8748506571087217,
+  "same_agree": 0.8933588761174968,
+  "same_disagree": 0.8748506571087217,
+  "cross": 0.9703703703703703,
+  "vols": 27
+ },
+ "Shell-ordered (vol_14 to vol_40)|Pixel network, trained on the other protocol": {
+  "agree": 0.8829865722296001,
+  "disagree": 0.8406511350059738,
+  "same_agree": 0.8424329501915708,
+  "same_disagree": 0.8406511350059738,
+  "cross": 0.9178326474622771,
+  "vols": 27
+ },
+ "Shell-ordered (vol_14 to vol_40)|Pixel network, ORDER-BLIND training, day held out": {
+  "agree": 0.8989043824701195,
+  "disagree": 0.8014112903225806,
+  "same_agree": 0.7941810344827587,
+  "same_disagree": 0.8014112903225806,
+  "cross": 0.9888888888888889,
+  "vols": 4
+ },
+ "Shell-ordered (vol_14 to vol_40)|Pixel network, ORDER-BLIND training, 5 folds": {
+  "agree": 0.9168326693227091,
+  "disagree": 0.8084677419354839,
+  "same_agree": 0.8566810344827587,
+  "same_disagree": 0.8084677419354839,
+  "cross": 0.9685185185185186,
+  "vols": 4
+ }
+}

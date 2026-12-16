@@ -1,0 +1,59 @@
+{
+ "rows": [
+  [
+   "Sharper only, full ring",
+   "live models, table evaluator, all starts vs fast replay",
+   "83.07%",
+   "18.561",
+   "83.07%",
+   "18.561",
+   "identical"
+  ],
+  [
+   "Sharper only, full ring",
+   "official simulator vs table evaluator, fold 0, 20 starts per volume (160 episodes)",
+   "83.75%",
+   "17.325",
+   "83.75%",
+   "17.325",
+   "identical"
+  ],
+  [
+   "Sharper only, full ring",
+   "official simulator vs table evaluator, fold 3, 20 starts per volume (160 episodes)",
+   "85.00%",
+   "19.956",
+   "85.00%",
+   "19.956",
+   "identical"
+  ],
+  [
+   "Sharper only + best 2 two-knob diagonals",
+   "live models, table evaluator, all starts vs fast replay",
+   "84.47%",
+   "20.746",
+   "84.47%",
+   "20.746",
+   "identical"
+  ],
+  [
+   "Sharper only + best 2 two-knob diagonals",
+   "official simulator vs table evaluator, fold 0, 20 starts per volume (160 episodes)",
+   "83.75%",
+   "19.725",
+   "83.75%",
+   "19.725",
+   "identical"
+  ],
+  [
+   "Sharper only + best 2 two-knob diagonals",
+   "official simulator vs table evaluator, fold 3, 20 starts per volume (160 episodes)",
+   "85.62%",
+   "22.062",
+   "85.62%",
+   "22.062",
+   "identical"
+  ]
+ ],
+ "ok": true
+}
