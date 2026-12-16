@@ -1,0 +1,11 @@
+fold 0: train (21058, 6, 134) val (4288, 6, 134)
+fold 0 | all 134 features                   inputs  804 exact 30.1% within1 90.1% mae 0.470 (110s)
+fold 0 | merge |r|>=0.95 (126 kept)         inputs  756 exact 29.5% within1 89.4% mae 0.476 (103s)
+fold 0 | merge |r|>=0.90 (117 kept)         inputs  702 exact 28.2% within1 89.7% mae 0.478 (101s)
+fold 0 | no radial                          inputs  684 exact 30.2% within1 90.6% mae 0.466 (93s)
+fold 0 | no polar                           inputs  228 exact 25.3% within1 89.1% mae 0.499 (54s)
+fold 0 | no ellipse                         inputs  708 exact 26.5% within1 87.2% mae 0.497 (125s)
+fold 0 | no scalars (kc, log variance)      inputs  792 exact 28.4% within1 89.5% mae 0.479 (107s)
+fold 0 | radial + ellipse + scalars only    inputs  228 exact 25.3% within1 89.1% mae 0.499 (40s)
+fold 0 | PCA 59 components (95% variance)       inputs  354 exact 18.1% within1 86.5% mae 0.550 (67s)
+done

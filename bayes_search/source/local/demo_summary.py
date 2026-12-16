@@ -12,6 +12,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import re
 import sys
 import zipfile
 from dataclasses import replace
@@ -22,6 +23,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts"), str(ROOT / "local")]
 
+import demo_inputs  # noqa: E402
 import demo_viewer as demo  # noqa: E402
 import run_baselines  # noqa: E402
 from afas_rl_v2 import ObservationBuilder, RLPolicy, prepare_roi  # noqa: E402
@@ -229,6 +231,12 @@ RULES = {"RL agent, 25": ("RL agent (PPO)", "The one to beat."),
          "AFAS stencil, 25": ("SEM AFAS controller + final check", "The same, and compares all six neighbors together before it stops.")}
 
 
+def spread(rows, by=(1, 1)) -> list:
+    """[mean success, mean images, SD of success, SD of images] from one (success, images) row per sample."""
+    x = np.array(rows, float)[:, :2] * by
+    return [float(v) for v in (*x.mean(0), *x.std(0, ddof=1))]
+
+
 def rules():
     """Rows for the original-and-corrected table; corrected scores come from corrected.json once they exist."""
     d = ROOT / "outputs/claude_agents"
@@ -237,7 +245,7 @@ def rules():
     odd = ("vol_14", "vol_16", "vol_17")
 
     def sums(per):
-        mean = lambda vs: [float(x) for x in np.mean([per[v] for v in vs], 0)]
+        mean = lambda vs: spread([per[v] for v in vs])
         return {"all": mean(list(per)), "rest": mean([v for v in per if v not in odd])}
 
     return [{"name": name, "how": how, "first": sums(first[key]),
@@ -245,12 +253,128 @@ def rules():
             for key, (name, how) in RULES.items()]
 
 
+# What each correction does to our search. Uses the 640-start run when it is done, else the 160-start one (log line, name).
+FIXES = [("Our search", "Original rules", "old lmin", None),
+         ("Our search", "Brightness removed, simulated images still allowed", "old lmin/mean2, lmin level", None),
+         ("Our search", "Recorded images only, strict", "recorded, lmin, strict", ("quick3", "recorded, strict, risk .3")),
+         ("Our search", "Recorded images only, learns the limits", "recorded, lmin", ("quick2", "both, fall .2")),
+         ("Our search", "Both corrections, strict", "recorded, corrected, strict", ("quick3", "mean2, lmin level, strict")),
+         ("Our search", "Both corrections, learns the limits", "recorded, corrected, lmin level", None),
+         ("Our search", "Both corrections, learns the limits, stops at 90%", "recorded, corrected, lmin level, stop 90", None),
+         ("Our search", "Both corrections, learns the limits, no maps from the same day", "recorded, corrected, not same day", None)]
+
+
+def arms() -> dict:
+    """{name: 40 x 2 array of success and images} from the runs on 640 starts."""
+    f = ROOT / "outputs/claude_agents/arms.jsonl"
+    rows = [json.loads(x) for x in f.read_text(encoding="utf-8").splitlines()] if f.is_file() else []
+    return {r["name"]: np.array(r["table"])[:, :2] for r in rows}
+
+
+def fixes() -> list:
+    """Rows for the corrected-scores table: [success %, images] for all samples, 1-13 and 14-40."""
+    done, out = arms(), []
+    cut = lambda t: [spread(t[a:b], (100, 1)) for a, b in ((0, 40), (0, 13), (13, 40))]
+    for who, what, name, early in FIXES:
+        if name in done:
+            out.append(dict(who=who, what=what, starts=640, s=cut(done[name])))
+            continue
+        log = ROOT / f"outputs/run-logs/{early[0]}.log" if early else None
+        line = next((x for x in log.read_text(encoding="utf-8").splitlines() if x[:35].strip() == early[1]), None) if log and log.is_file() else None
+        s = [[float(a), float(b)] for a, b in re.findall(r"(?:all|1-13|14-40) ([\d.]+)/([\d.]+)", line)] if line else None
+        out.append(dict(who=who, what=what, starts=160 if s else 0, s=s))
+    by = {}
+    f = ROOT / "outputs/claude_agents/real_use_rl.json"
+    for mode, rows in json.loads(f.read_text(encoding="utf-8")).items():
+        for _, v, _, end, n, _ in rows:
+            by.setdefault(mode, {}).setdefault(v, []).append((end == "ok", n))
+    for mode, what in (("open", "Original rules"), ("block", "Simulated images refused (it was trained with them), brightness not removed")):
+        out.append(dict(who="RL agent", what=what, starts=25346, s=cut(np.array([np.mean(by[mode][v], 0) for v in sorted(by[mode])]))))
+    return out
+
+
+def two() -> list:
+    """Known and New settings, each with brightness left in and divided out, beside the RL agent on the same starts."""
+    plan = {}
+    for r in csv.DictReader(open(ROOT / "outputs/fixed_starts_100.csv", encoding="utf-8")):
+        plan[r["volume_id"], int(r["order"])] = tuple(int(r[k]) for k in ("focus_dac", "stig_x_dac", "stig_y_dac"))
+    runs = {}
+    for key in ("known_raw", "known_corrected", "new_raw", "new_corrected"):
+        f, runs[key] = ROOT / f"outputs/two_settings/{key}.jsonl", {}
+        for line in f.read_text(encoding="utf-8").splitlines() if f.is_file() else []:
+            d = json.loads(line)
+            end = next((i for i, (c, im) in enumerate(zip(d["certainty"], d["imaged"]), 1) if im and c >= .8), len(d["asked"]))
+            answer = d["favourite"][end - 1]
+            runs[key][d["sample"], d["order"]] = (answer == d["best"], end + (d["asked"][end - 1] != answer))
+    cut = lambda g: [spread([np.mean(g[v], 0) for v in sorted(g) if a <= int(v[4:]) <= b], (100, 1)) for a, b in ((1, 40), (1, 13), (14, 40))]
+
+    def scores(got):  # all 100 starts per sample once every one is done, else the first 10
+        n = 100 if all(k in got for k in plan) else 10
+        g = {}
+        for (v, o) in plan:
+            if o <= n:
+                g.setdefault(v, []).extend(got[v, o] if isinstance(got[v, o], list) else [got[v, o]])
+        return dict(s=cut(g), starts=40 * n)
+
+    names = {"known": ("Our search, Known", "Learned from samples recorded on other days."), "new": ("Our search, New", "Nothing from any other sample.")}
+    out = [dict(who=names[k.split("_")[0]][0], how=names[k.split("_")[0]][1], light="Left in" if k.endswith("raw") else "Divided out", **scores(r)) for k, r in runs.items() if r]
+    small = any(r["starts"] < len(plan) for r in out)
+    by = {}
+    for mode, rows in json.loads((ROOT / "outputs/claude_agents/real_use_rl.json").read_text(encoding="utf-8")).items():
+        for _, v, at, end, n, _ in rows:
+            by.setdefault(mode, {}).setdefault((v, tuple(at)), []).append((end == "ok", n))
+    for mode, how in (("open", "As published. Simulated images allowed."), ("block", "Recorded images only, but it was trained with simulated ones.")):
+        got = {k: by[mode][k[0], at] for k, at in plan.items()}
+        if small:
+            got = {k: r for k, r in got.items() if k[1] <= 10}
+        out.append(dict(who="RL agent", how=how, light="Left in", **scores(got)))
+    f = ROOT / "outputs/claude_agents/two_settings.json"
+    done = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
+    for key, light in (("rl recorded raw", "Left in"), ("rl recorded corrected", "Divided out")):
+        if key in done:
+            g = {v: [x] for v, x in done[key]["per"].items()}
+            out.append(dict(who="RL agent, retrained", how="Trained and tested on recorded images only. Its training included same-day samples.", light=light, s=cut(g), starts=done[key]["starts"]))
+    return out
+
+
+def checked():
+    """Search alone against search + Sonnet under the fair rules, once that run is complete (local/sonnet_score.py)."""
+    f = ROOT / "outputs/claude_agents/sonnet_fair.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.is_file() else None
+
+
+def method_sds(methods) -> None:
+    """Add the spread between samples to each benchmark score that still has its per-sample results."""
+    z = zipfile.ZipFile(max([*ROOT.glob("fastgym_results_all*.zip"), *(Path.home() / "Downloads").glob("fastgym_results_all*.zip")], key=lambda p: p.stat().st_mtime))
+    have, sd = set(z.namelist()), lambda v: 100 * float(np.std(v, ddof=1))
+    first = json.loads((ROOT / "outputs/claude_agents/vs_afas.json").read_text(encoding="utf-8"))
+    for m in methods:
+        for cap in (50, 25):
+            values, d = None, "methods" if cap == 50 else "methods_b25"
+            files = [f"outputs/baselines/{d}/{m['key']}/fold{f}/budget_curve.json" for f in range(5)]
+            saved = {"rl": f"RL agent, {cap}", "learned": f"ours stop80, {cap}"}.get(m["key"])
+            if saved:
+                values = [r[0] for r in first[saved].values()]
+            elif m["key"] == "bo_plain":
+                values = [v for f in range(5) for v in json.loads((ROOT / files[f].replace("bo_plain", "guided_bo")).read_text(encoding="utf-8"))[str(cap)]["per_grid_success"].values()]
+            elif all(f in have for f in files):
+                values = [v for f in files for v in json.loads(z.read(f))[str(cap)]["per_grid_success"].values()]
+            if values and m[f"s{cap}"] is not None:
+                if abs(100 * np.mean(values) - m[f"s{cap}"]) > .11:
+                    print(f"SD left out, the mean differs: {m['key']} {cap}: {100 * np.mean(values):.2f} and {m[f's{cap}']}")
+                    continue
+                m[f"sd{cap}"] = sd(values)
+
+
 def page_only() -> None:
     """Rebuild the page from the data already in it, with fresh original-and-corrected scores."""
     old = (DEMO / "summary.html").read_text(encoding="utf-8")
     data, _ = json.JSONDecoder().raw_decode(old[old.index("const D=") + 8:].replace("<\\/", "</"))
-    data["rules"] = rules()
-    (DEMO / "summary.html").write_text(PAGE.replace("__DATA__", json.dumps(data).replace("</", "<\\/")), encoding="utf-8")
+    data["rules"], data["fixes"], data["two"] = rules(), fixes(), two()
+    data["versus"] = json.loads((ROOT / "outputs/claude_agents/final_table.json").read_text(encoding="utf-8"))
+    data["checked"] = checked()
+    method_sds(data["methods"])
+    (DEMO / "summary.html").write_text(PAGE.replace("__INPUTS__", demo_inputs.html()).replace("__DATA__", json.dumps(data).replace("</", "<\\/")), encoding="utf-8")
     print("rebuilt", DEMO / "summary.html")
 
 
@@ -331,6 +455,7 @@ def main() -> None:
             s50, s25 = (round(v, 1) for v in ours[key]) if key in ours else (None, None)
             methods.append({"key": key, "name": name, "kind": "Guided search (ours)", "how": how, "export": export,
                             "s50": s50, "s25": s25, "note": "", "agent": True})
+    method_sds(methods)
     table = json.loads((ROOT / "outputs/claude_agents/final_table.json").read_text(encoding="utf-8"))
     for r in rows:
         m = next(m for m in methods if m["name"] == r["method"])
@@ -339,8 +464,8 @@ def main() -> None:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
-    data = json.dumps({"rules": rules(), "versus": table, "full": full, "methods": methods, "samples": samples, "csv": (DEMO / "summary.csv").read_text(encoding="utf-8")})
-    (DEMO / "summary.html").write_text(PAGE.replace("__DATA__", data.replace("</", "<\\/")), encoding="utf-8")
+    data = json.dumps({"rules": rules(), "fixes": fixes(), "two": two(), "checked": checked(), "versus": table, "full": full, "methods": methods, "samples": samples, "csv": (DEMO / "summary.csv").read_text(encoding="utf-8")})
+    (DEMO / "summary.html").write_text(PAGE.replace("__INPUTS__", demo_inputs.html()).replace("__DATA__", data.replace("</", "<\\/")), encoding="utf-8")
     print("wrote", DEMO / "summary.html")
 
 
@@ -362,18 +487,33 @@ th{color:var(--dim);font-weight:500;white-space:normal}small{color:var(--dim);fo
 .card{break-inside:avoid}.card b{display:block}.card img,.none{width:100%;aspect-ratio:1;display:block;border-radius:4px;margin:6px 0}
 .none{border:1px dashed var(--line);display:grid;place-items:center;color:var(--dim);padding:12px;text-align:center}
 svg{width:100%;height:44px;display:block}.sample.off{display:none}
-@media print{:root{--bg:#fff;--fg:#1b1f23;--dim:#5c6670;--line:#d5dade;--mark:#1667b7;--good:#1a7f4b}.noprint{display:none}.sample.off{display:block}
+.view.off{display:none}.in td,.in th{white-space:normal;min-width:9ch}.in td:nth-child(1){font-weight:600}.in td:nth-child(2){min-width:26ch}
+.maps{display:flex;flex-wrap:wrap;gap:24px 40px;margin:12px 0 16px}figure{margin:0;max-width:100%;overflow-x:auto}.heat{width:auto;margin-top:6px;font-size:13px}
+.heat td,.heat th{width:38px;height:32px;padding:0;text-align:center;vertical-align:middle;border:2px solid var(--bg);white-space:nowrap}
+@media print{.view.off{display:block}#inputs{break-before:page}.heat td{print-color-adjust:exact;-webkit-print-color-adjust:exact}:root{--bg:#fff;--fg:#1b1f23;--dim:#5c6670;--line:#d5dade;--mark:#1667b7;--good:#1a7f4b}.noprint{display:none}.sample.off{display:block}
  .sample{break-before:page}body{padding:0;max-width:none;font-size:11px}th,td{padding-right:8px}.cards{grid-template-columns:repeat(4,1fr)}}
 </style>
 <h1>SEM autofocus: every method compared</h1>
+<div class="row noprint" id="views"><button data-v="results">Results</button><button data-v="inputs">What each model is given</button></div>
+<div id="results" class="view">
 <p>On the four demo samples, each method starts from the same blurry image and gets up to 50 images to find the best focus (25 for the Claude and trained-model searches). Four samples can't rank the methods; the benchmark columns can, because they cover every starting point on all 40 samples.</p>
 <div class="row noprint"><button id="pdf">Save as PDF</button><button id="csv">Download CSV</button></div>
+<p><b>The ± after a score is its standard deviation</b>: how much the average for each sample differs from sample to sample. A large one means a method does well on some samples and badly on others. It isn't the margin of error of the average.</p>
+<h2>Fair rules: Known and New settings</h2>
+<p>These are the scores to trust most. Recorded images only, no names, dates or grid sizes, and no guess about how far away the best setting is. Asking for a setting that wasn't recorded costs an image, and so does going back to the best one before stopping. The limit is 25 images, and our search stops once it is 80% sure.</p>
+<div class="wide"><table id="w"></table></div>
+<p style="margin-top:10px" id="wn"></p>
+<div id="sf"></div>
 <h2>Original and corrected scores</h2>
 <p>The benchmark's original rules let methods profit from two things a real microscope doesn't offer, so each score is shown twice.</p>
 <ul><li><b>Simulated images.</b> The benchmark adds two steps of simulated images around every real grid. Corrected scores use recorded images only, in training and in testing.</li>
 <li><b>Brightness drift.</b> Samples 14 to 40 were recorded from the best setting outward while the brightness drifted, so brightness gives away part of the answer. Corrected scores remove brightness from the sharpness score.</li></ul>
 <div class="wide"><table id="c"></table></div>
 <p style="margin-top:10px" id="cn"></p>
+<h2>Corrected scores so far</h2>
+<p>How each correction changes our search, with a limit of 25 images. It stops once it is 80% sure unless the row says otherwise. These are early results: 640 starts is 16 per sample, 160 is 4 per sample.</p>
+<div class="wide"><table id="f"></table></div>
+<p style="margin-top:10px"><b>Strict:</b> asking for a setting outside the recorded range costs an image and only tells the search that this one setting is unavailable. <b>Learns the limits:</b> it also rules out everything past that point. The best setting is always in the middle of the grid, so knowing where the grid ends can hint at the answer. The strict rows are the safer ones to quote. A row without ± kept only its averages.</p>
 <h2>New searches against the RL agent</h2>
 <p><b>Original rules.</b> Every method here starts from exactly the same blurry images as the RL agent and may take up to 25. The starts come from 20 samples that were set aside while the settings and prompts were chosen. They are spread evenly from the easiest to the hardest for the RL agent.</p>
 <div class="wide"><table id="r"></table></div>
@@ -389,31 +529,42 @@ svg{width:100%;height:44px;display:block}.sample.off{display:none}
 <h2>What each method ended with</h2>
 <p>The image where each method stopped. The line shows how far each image it took was from the best focus; lower is better.</p>
 <div class="row noprint" id="tabs"></div><div id="s"></div>
+</div>
+<div id="inputs" class="view">__INPUTS__</div>
 <script>
-const D=__DATA__,$=i=>document.getElementById(i),pct=v=>v==null?"<small>Not run yet</small>":v.toFixed(1)+"%";
+const pm=s=>s==null?"":` <small>\u00b1 ${s.toFixed(1)}</small>`;
+const D=__DATA__,$=i=>document.getElementById(i),pct=(v,s)=>v==null?"<small>Not run yet</small>":v.toFixed(1)+"%"+pm(s);
 const end=r=>r.outcome=="success"?'<span class="ok">Exact</span>':r.outcome=="left_area"?"Left the area":r.outcome=="truncated"?"Ran out of images":r.away+" off";
 $("t").innerHTML="<tr><th>Method</th><th>Benchmark success, 50 images</th><th>Benchmark success, 25 images</th>"+D.samples.map(s=>`<th>Sample ${s.volume.slice(4)}</th>`).join("")+"<th>Can be exported as</th></tr>"+
- D.methods.filter(m=>!m.agent).map(m=>`<tr><td>${m.name}<br><small>${m.kind}</small></td><td>${pct(m.s50)}</td><td>${pct(m.s25)}</td>`+D.samples.map(s=>{const r=s.runs[m.key];return r?`<td>${end(r)}<br><small>${r.images} image${r.images==1?"":"s"}</small></td>`:`<td><small>${m.s50==null?"Not finished":"Needs newer zip"}</small></td>`}).join("")+`<td>${m.export}</td></tr>`).join("");
+ D.methods.filter(m=>!m.agent).map(m=>`<tr><td>${m.name}<br><small>${m.kind}</small></td><td>${pct(m.s50,m.sd50)}</td><td>${pct(m.s25,m.sd25)}</td>`+D.samples.map(s=>{const r=s.runs[m.key];return r?`<td>${end(r)}<br><small>${r.images} image${r.images==1?"":"s"}</small></td>`:`<td><small>${m.s50==null?"Not finished":"Needs newer zip"}</small></td>`}).join("")+`<td>${m.export}</td></tr>`).join("");
 const A=D.methods.filter(m=>m.agent),P=v=>(100*v).toFixed(1)+"%",Q=v=>(v>0?"+":v<0?"\u2212":"")+Math.abs(100*v).toFixed(0);
 const about={"New search, stop at 80%":"Knows from other samples how sharpness falls off; stops once it is 80% sure. No Claude.","New search, stop at 90%":"The new search, but it waits until it is 90% sure.","New search, no early stop":"The new search, always using all 24 images.",
  "GP search + RL sharpness signal":"The simpler search from before, given the sharpness signal the RL agent uses. Stops after its answer stays the same 8 times.","GP search, old signal":"The search we had before today.",
  "New search + Haiku check":"Claude Haiku checks the evidence before each stop.","New search + Sonnet check":"Claude Sonnet checks the evidence before each stop.",
  "Haiku drives":"Claude Haiku picks every setting from a table of scores. 65 of 120 searches were ended at 22 images to stay in budget.","Sonnet drives":"Claude Sonnet picks every setting from a table of scores. 48 of 60 searches were ended at 23 images to stay in budget.","Opus drives":"Claude Opus picks every setting from a table of scores. 35 of 60 searches were ended at 19 images to stay in budget.","RL agent (PPO)":"The one to beat. Average of three trained agents that never saw these samples."};
-const C=v=>`${P(v[0])}<br><small>${v[1].toFixed(1)} images</small>`,wait="<small>Being re-scored</small>",none="<small>Not re-scored yet</small>";
+const C=v=>`${P(v[0])}${pm(100*v[2])}<br><small>${v[1].toFixed(1)} \u00b1 ${v[3].toFixed(1)} images</small>`,wait="<small>Being re-scored</small>",none="<small>Not re-scored yet</small>";
 $("c").innerHTML="<tr><th>Method, 25-image limit</th><th>Original: exact</th><th>Corrected: exact</th><th>Original, without samples 14, 16, 17</th><th>Corrected, without samples 14, 16, 17</th></tr>"+D.rules.map(r=>{const w=r.name.startsWith("SEM")?none:wait;return `<tr><td>${r.name}<br><small style="white-space:normal;display:block;max-width:36ch">${r.how}</small></td><td>${C(r.first.all)}</td><td>${r.fixed?C(r.fixed.all):w}</td><td>${C(r.first.rest)}</td><td>${r.fixed?C(r.fixed.rest):w}</td></tr>`}).join("");
-$("cn").innerHTML="Averages over the 40 samples. Original scores use every start (25,346). "+(D.rules.some(r=>r.fixed)?"Corrected scores use "+[...new Set(D.rules.filter(r=>r.fixed).map(r=>r.fixed.starts.toLocaleString()))].join(" or ")+" starts. ":"")+"Samples 14, 16 and 17 are also left out in the last two columns because sharpness and the expert's setting disagree there once brightness is removed, or a second peak scores almost the same. The SEM AFAS scores already leave brightness out of the sharpness score, but still use simulated images. They are replays from saved tables, not runs in the official simulator.";
+$("w").innerHTML="<tr><th>Method</th><th>Brightness</th><th>All 40 samples</th><th>Samples 1 to 13</th><th>Samples 14 to 40</th><th>Starts</th></tr>"+D.two.map(r=>`<tr><td>${r.who}<br><small style="white-space:normal;display:block;max-width:34ch">${r.how}</small></td><td>${r.light}</td>${r.s.map(v=>`<td>${v[0].toFixed(1)}%${pm(v[2])}<br><small>${v[1].toFixed(1)} \u00b1 ${v[3].toFixed(1)} images</small></td>`).join("")}<td>${r.starts.toLocaleString()}</td></tr>`).join("");
+$("wn").innerHTML=(D.two.some(r=>r.starts<4000)?"<b>Early numbers.</b> 400 starts is 10 per sample; all 100 per sample are running. ":"")+"<b>Brightness:</b> samples 14 to 40 were recorded from the best setting outward while the brightness drifted, so leaving it in can give away part of the answer there. Dividing it out may remove too much, so the fair score probably lies between the two. <br><b>RL scoring:</b> as in the benchmark, RL has to stop on the best setting itself. If searches that ran out of images while on the best setting also counted, retrained RL would score 58.0% with brightness left in and 46.0% with it divided out. <br><b>Two cautions:</b> our searches use more images than RL in every row, and New mostly runs to the limit of 25. Two settings inside our search were chosen in earlier work on 20 of these samples, so it isn't fully independent of them.";
+const sg=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(1),an={"alone 0.8":["Search alone, stop at 80%","No Claude. The version in the table above."],"alone 0.9":["Search alone, stop at 90%","No Claude."],sonnet:["Search + Sonnet check","Sonnet looks at the pictures and scores before each stop. The search stops once the two together are 75% sure."]};
+if(D.checked)$("sf").innerHTML=`<h2>Does a Sonnet check help?</h2><p>The Known setting under the same fair rules, from the same 1,200 starts (30 per sample) with and without Claude Sonnet. The run cost $${D.checked.usd.toFixed(2)}.</p><div class="wide"><table><tr><th>Method</th><th>Brightness</th><th>Exact</th><th>Images used</th><th>What Sonnet changes, in points (95% range)</th><th>Samples where Sonnet is better / worse</th></tr>`+D.checked.rows.map(r=>["alone 0.8","alone 0.9","sonnet"].map(k=>{const a=r.arms[k];return `<tr><td>${an[k][0]}<br><small style="white-space:normal;display:block;max-width:36ch">${an[k][1]}</small></td><td>${r.signal=="raw"?"Left in":"Divided out"}</td><td>${a.s[0].toFixed(1)}%${pm(a.s[2])}</td><td>${a.s[1].toFixed(1)}${pm(a.s[3])}</td><td>${k=="sonnet"?"":`${sg(a.gain[0])}${pm(a.gain_sd[0])}<br><small>${sg(a.range[0][0])} to ${sg(a.range[0][1])}</small>`}</td><td>${k=="sonnet"?"":a.better+" / "+a.worse}</td></tr>`}).join("")).join("")+"</table></div>";
+$("f").innerHTML="<tr><th>Method</th><th>Rules</th><th>All 40 samples</th><th>Samples 1 to 13</th><th>Samples 14 to 40</th><th>Starts</th></tr>"+D.fixes.map(r=>`<tr><td>${r.who}</td><td style="white-space:normal;max-width:36ch">${r.what}</td>${[0,1,2].map(i=>`<td>${r.s?`${r.s[i][0].toFixed(1)}%${pm(r.s[i][2])}<br><small>${r.s[i][1].toFixed(1)}${r.s[i].length>2?` \u00b1 ${r.s[i][3].toFixed(1)}`:""} images</small>`:"<small>Running</small>"}</td>`).join("")}<td>${r.starts?r.starts.toLocaleString():""}</td></tr>`).join("");
+$("cn").innerHTML="Averages over the 40 samples. Original scores use every start (25,346). "+(D.rules.some(r=>r.fixed)?"Corrected scores use "+[...new Set(D.rules.filter(r=>r.fixed).map(r=>r.fixed.starts.toLocaleString()))].join(" or ")+" starts. ":"")+"Samples 14, 16 and 17 are also left out in the last two columns because sharpness and the expert's setting disagree there once brightness is removed, or a second peak scores almost the same. The SEM AFAS scores already leave brightness out of the sharpness score, but still use simulated images. <br><br><b>How these were run.</b> Every benchmark score here, ours included, is a replay: the sharpness of every image was measured once and saved, and the searches read those saved numbers. To check that this is fair, our search (stop at 80%) was also run live in the project's official simulator from 400 starts, 10 per sample. It found the exact setting 354 times live and 352 times in the replay, and the result matched in 396 of 400. The live runs used 0.7 more images on average (14.9 against 14.1), because the simulator charges one image for going back to the best setting before stopping. The image counts for our searches leave that out; those for the RL agent and the SEM AFAS controller include it.";
 const ref=D.versus.find(r=>r.name=="New search, stop at 80%");
-$("r").innerHTML="<tr><th>Method</th><th>Exact</th><th>Images used</th><th>RL agent, same starts</th><th>Difference in points (95% range)</th><th>Starts</th><th>Claude cost per search</th></tr>"+[...D.versus,{name:"RL agent (PPO)",success:ref.rl,images:ref.rl_images,n:ref.n,rl:null}].sort((a,b)=>b.success-a.success).map(r=>`<tr><td>${r.name}<br><small style="white-space:normal;display:block;max-width:36ch">${about[r.name]||""}</small></td><td class="${r.lo>0?"ok":""}">${P(r.success)}</td><td>${r.images.toFixed(1)}</td><td>${r.rl==null?"":P(r.rl)+" in "+r.rl_images.toFixed(1)}</td><td>${r.rl==null?"":`${Q(r.gain)} <small>(${Q(r.lo)} to ${Q(r.hi)})</small>`}</td><td>${r.n}</td><td>${r.cost?"$"+r.cost.toFixed(r.cost<.01?4:3):"Free"}</td></tr>`).join("");
+$("r").innerHTML="<tr><th>Method</th><th>Exact</th><th>Images used</th><th>RL agent, same starts</th><th>Difference in points (95% range)</th><th>Starts</th><th>Claude cost per search</th></tr>"+[...D.versus,{name:"RL agent (PPO)",success:ref.rl,images:ref.rl_images,sd:ref.rl_sd,images_sd:ref.rl_images_sd,n:ref.n,rl:null}].sort((a,b)=>b.success-a.success).map(r=>`<tr><td>${r.name}<br><small style="white-space:normal;display:block;max-width:36ch">${about[r.name]||""}</small></td><td class="${r.lo>0?"ok":""}">${P(r.success)}${pm(100*r.sd)}</td><td>${r.images.toFixed(1)}${pm(r.images_sd)}</td><td>${r.rl==null?"":P(r.rl)+pm(100*r.rl_sd)+"<br><small>"+r.rl_images.toFixed(1)+" \u00b1 "+r.rl_images_sd.toFixed(1)+" images</small>"}</td><td>${r.rl==null?"":`${Q(r.gain)} <small>(${Q(r.lo)} to ${Q(r.hi)})</small>`}</td><td>${r.n}</td><td>${r.cost?"$"+r.cost.toFixed(r.cost<.01?4:3):"Free"}</td></tr>`).join("");
 const fu=D.full["new_80 cap25 all"],fn=D.full["new_80 cap25 never tuned on"],f5=D.full["new_80 cap50 all"];
 $("full").innerHTML=`<b>All 25,346 benchmark starts, original rules:</b> the new search (stop at 80%) finds the exact setting ${P(fu.success)} of the time in ${fu.images.toFixed(1)} images; the RL agent ${P(fu.rl)} in ${fu.rl_images.toFixed(1)}. With a limit of 50 images it is ${P(f5.success)} in ${f5.images.toFixed(1)} against ${P(f5.rl)} in ${f5.rl_images.toFixed(1)}. Half of those samples were used to adjust the new search. On the other half alone it is ${P(fn.success)} against ${P(fn.rl)} with 25 images.`;
 $("a").innerHTML="<tr><th>Method</th><th>Benchmark success, 50 images</th><th>Benchmark success, 25 images</th>"+D.samples.map(s=>`<th>Sample ${s.volume.slice(4)}</th>`).join("")+"<th>Exact</th><th>Can be exported as</th></tr>"+
- A.map(m=>{const r=D.samples.map(s=>s.runs[m.key]);return `<tr><td>${m.name}</td><td>${pct(m.s50)}</td><td>${pct(m.s25)}</td>`+r.map(v=>v?`<td>${end(v)}<br><small>${v.images} images</small></td>`:"<td><small>Not run</small></td>").join("")+`<td>${r.filter(v=>v&&v.outcome=="success").length} of ${r.filter(v=>v).length}</td><td>${m.export}</td></tr>`}).join("");
+ A.map(m=>{const r=D.samples.map(s=>s.runs[m.key]);return `<tr><td>${m.name}</td><td>${pct(m.s50,m.sd50)}</td><td>${pct(m.s25,m.sd25)}</td>`+r.map(v=>v?`<td>${end(v)}<br><small>${v.images} images</small></td>`:"<td><small>Not run</small></td>").join("")+`<td>${r.filter(v=>v&&v.outcome=="success").length} of ${r.filter(v=>v).length}</td><td>${m.export}</td></tr>`}).join("");
 $("notes").innerHTML=D.methods.filter(m=>m.note).map(m=>`<b>${m.name}:</b> ${m.note}`).join("<br>");
 const line=(t,m)=>{const x=i=>4+i*(192/Math.max(t.length-1,1)),y=v=>38-v*(32/m);return `<svg viewBox="0 0 200 44" preserveAspectRatio="none" role="img" aria-label="Distance from best focus per image"><line x1="0" x2="200" y1="38" y2="38" stroke="var(--line)"/><polyline fill="none" stroke="var(--mark)" stroke-width="2" vector-effect="non-scaling-stroke" points="${t.map((v,i)=>x(i)+","+y(v)).join(" ")}"/></svg>`};
 D.samples.forEach((s,i)=>{const m=Math.max(1,...Object.values(s.runs).flatMap(r=>r.trail)),d=document.createElement("section");d.className="sample"+(i?" off":"");
  d.innerHTML=`<h2>Sample ${s.volume.slice(4)}</h2><div class="cards"><div class="card"><b>Start</b><small>${s.away} steps from best focus</small><img src="${s.start}" alt="Starting image"></div><div class="card"><b>Best focus</b><small>The target, hidden from every method</small><img src="${s.best}" alt="Best focus"></div>`+
  D.methods.map(q=>{const r=s.runs[q.key];return `<div class="card"><b>${q.name}</b>`+(r?`<small>${end(r)}, ${r.images} image${r.images==1?"":"s"}</small>`+(r.image?`<img src="${r.image}" alt="Final image from ${q.name}">`:`<div class="none">Left the area, so there is no image</div>`)+line(r.trail,m):`<small>No result here yet</small><div class="none">${q.s50==null?"Still running or paused":"Finished, but needs a newer results zip"}</div>`)+`<small>${q.how}</small></div>`}).join("")+"</div>";$("s").append(d);
  const b=document.createElement("button");b.textContent="Sample "+s.volume.slice(4);b.setAttribute("aria-pressed",!i);b.onclick=()=>{[...$("s").children].forEach((e,j)=>e.classList.toggle("off",j!=i));[...$("tabs").children].forEach((e,j)=>e.setAttribute("aria-pressed",j==i))};$("tabs").append(b)});
+const show=v=>{document.querySelectorAll(".view").forEach(e=>e.classList.toggle("off",e.id!=v));document.querySelectorAll("#views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==v))};
+document.querySelectorAll("#views button").forEach(b=>b.onclick=()=>{history.replaceState(null,"","#"+b.dataset.v);show(b.dataset.v)});
+onhashchange=()=>show(location.hash=="#inputs"?"inputs":"results");onhashchange();
 $("pdf").onclick=()=>print();
 $("csv").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([D.csv],{type:"text/csv"}));a.download="sem-autofocus-summary.csv";a.click()};
 </script></html>

@@ -1,0 +1,17 @@
+vol_01 shift to best px: median 1.5, 90% 14.5 | next door 0.7 | match quality 0.04 | keypoints at best 451 | [((1, 0, 0), 72, 33, 2.4, 1.02), ((0, 1, 0), 84, 45, 0.8, 1.01), ((2, 0, 0), 14, 6, 5.4, 1.04), ((3, 0, 0), 2, 2, None, 1.1)]
+vol_08 shift to best px: median 2.1, 90% 17.1 | next door 1.4 | match quality -0.02 | keypoints at best 84 | [((1, 0, 0), 1, 0, 0, 0), ((0, 1, 0), 17, 8, 0.7, 1.04), ((2, 0, 0), 0, 0, 0, 0), ((3, 0, 0), 0, 0, 0, 0)]
+vol_11 shift to best px: median 0.9, 90% 5.2 | next door 0.2 | match quality 0.10 | keypoints at best 1973 | [((1, 0, 0), 629, 167, 0.9, 1.01), ((0, 1, 0), 1479, 319, 0.1, 1.01), ((2, 0, 0), 66, 16, 1.1, 1.04), ((3, 0, 0), 11, 4, 2.5, 1.16)]
+vol_14 shift to best px: median 12.4, 90% 63.4 | next door 2.1 | match quality -0.03 | keypoints at best 2448 | [((1, 0, 0), 1936, 741, 1.4, 1.0), ((0, 1, 0), 1377, 368, 7.4, 1.01), ((2, 0, 0), 2553, 606, 78.2, 1.0), ((5, 0, 0), 12, 0, None, 0.0)]
+vol_15 shift to best px: median 13.0, 90% 36.1 | next door 1.0 | match quality -0.03 | keypoints at best 1589 | [((1, 0, 0), 434, 197, 9.1, 1.02), ((0, 1, 0), 1124, 400, 5.2, 1.0), ((2, 0, 0), 66, 26, 58.1, 1.04), ((5, 0, 0), 14, 0, None, 0.0)]
+vol_16 shift to best px: median 14.1, 90% 36.0 | next door 1.0 | match quality 0.00 | keypoints at best 1349 | [((1, 0, 0), 1364, 58, 3.0, 0.98), ((0, 1, 0), 1253, 61, 1.8, 1.01), ((2, 0, 0), 810, 18, 13.7, 0.99), ((4, 0, 0), 267, 4, 35.5, 1.02)]
+vol_19 shift to best px: median 11.7, 90% 52.1 | next door 0.8 | match quality 0.01 | keypoints at best 1451 | [((1, 0, 0), 766, 338, 4.8, 1.01), ((0, 1, 0), 816, 430, 0.8, 1.01), ((2, 0, 0), 16, 3, None, 1.05), ((4, 0, 0), 1, 0, 0, 0)]
+vol_21 shift to best px: median 1.1, 90% 21.8 | next door 0.7 | match quality -0.01 | keypoints at best 36 | [((1, 0, 0), 3, 2, None, 1.17), ((0, 1, 0), 5, 3, None, 1.08), ((2, 0, 0), 0, 0, 0, 0), ((4, 0, 0), 2, 0, None, 0.0)]
+vol_25 shift to best px: median 9.5, 90% 22.9 | next door 1.2 | match quality -0.05 | keypoints at best 710 | [((1, 0, 0), 434, 69, 4.7, 1.0), ((0, 1, 0), 535, 61, 1.0, 1.0), ((2, 0, 0), 160, 7, 10.3, 0.98), ((4, 0, 0), 89, 0, None, 0.0)]
+vol_32 shift to best px: median 2.3, 90% 14.9 | next door 1.5 | match quality -0.03 | keypoints at best 3672 | [((1, 0, 0), 415, 29, 13.2, 1.04), ((0, 1, 0), 1056, 137, 6.8, 1.03), ((2, 0, 0), 111, 1, None, 0.94), ((4, 0, 0), 78, 0, None, 0.0)]
+vol_35 shift to best px: median 8.1, 90% 13.5 | next door 0.9 | match quality 0.05 | keypoints at best 673 | [((1, 0, 0), 352, 55, 3.9, 1.01), ((0, 1, 0), 570, 95, 0.4, 1.0), ((2, 0, 0), 72, 4, 8.8, 1.11), ((4, 0, 0), 11, 0, None, 0.0)]
+vol_37 shift to best px: median 6.7, 90% 15.1 | next door 0.5 | match quality 0.16 | keypoints at best 758 | [((1, 0, 0), 562, 237, 2.3, 1.02), ((0, 1, 0), 579, 268, 1.3, 1.0), ((2, 0, 0), 139, 49, 8.3, 1.03), ((4, 0, 0), 10, 2, None, 1.11)]
+vol_40 shift to best px: median 8.1, 90% 32.9 | next door 0.5 | match quality -0.03 | keypoints at best 890 | [((1, 0, 0), 138, 60, 4.5, 1.01), ((0, 1, 0), 420, 162, 2.2, 1.01), ((2, 0, 0), 23, 8, 22.3, 1.04), ((4, 0, 0), 3, 1, None, 1.08)]
+
+real	0m15.755s
+user	0m0.031s
+sys	0m0.031s

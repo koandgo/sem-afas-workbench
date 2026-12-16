@@ -9,10 +9,15 @@ Acquisition functions (``pick``):
   ei, ucb   expected improvement / upper confidence bound on the score itself
   thompson  a setting drawn from the odds;  toptwo  the favourite or its drawn challenger
 
-``real=True`` uses recorded images only. Training maps stop at the recorded range (flat beyond it, with
-``gap`` more uncertainty per position), and asking for a setting outside the range costs one image and
-returns nothing. A refusal is never used as a clue about the best setting: the recorded grids are centred
-on it, so their edges would give the answer away.
+``real=True`` uses recorded images only; its two halves can be switched on alone:
+  real_maps  training maps stop at the recorded range; past it they fall by ``fall`` per position (0 is
+             flat) with ``gap`` more uncertainty per position
+  refuse     asking for a setting outside the recorded range costs one image and returns no image, only
+             which knob is past its limit. Settings past that limit are not asked for again and cannot be
+             the answer. Nothing else is concluded: the recorded grids are centred on the best setting,
+             so treating their edges as a clue would give the answer away. ``limits=False`` is stricter
+             still: only the setting asked for is ruled out.
+``level`` and ``lift`` set what the search expects the best setting to score; see ``level``.
 """
 
 from __future__ import annotations
@@ -83,8 +88,9 @@ def level(measure, v, how, skip=()):
     """What to subtract from a scaled log measure, from the training samples' values at their best settings.
 
     The belief expects the best setting to score about 0 (give or take ``bias``). ``train`` makes that
-    true for any measure; ``lmin`` gives every measure the offset ``lmin`` has always had here; ``None``
-    leaves the values alone, which only suits ``lmin``.
+    true for any measure. ``lmin`` gives every measure the offset raw ``lmin`` has (about +6), which pulls
+    the guesses towards settings already imaged; ``lift`` sets that pull directly on top of ``train``.
+    ``None`` leaves the values alone, which only suits ``lmin``.
     """
     if not how:
         return 0.0
@@ -93,11 +99,13 @@ def level(measure, v, how, skip=()):
     return top(measure) * gain(measure, v, skip) - (top("lmin") if how == "lmin" else 0.0)
 
 
-def _padded(v, measure, scale, real=False):
+def _padded(v, measure, scale, real=False, fall=0.0):
     f, c = logs(v, measure) * scale, G.center(v) + 2
     if real:
         f, c = f[2:-2, 2:-2, 2:-2], c - 2
     f = np.pad(f, [(FAR - int(a), FAR - int(n - 1 - a)) for a, n in zip(c, f.shape)], mode="edge")
+    if real and fall:
+        f = f - fall * _beyond(v)
     return (f - f[FAR, FAR, FAR]).astype(np.float32)
 
 
@@ -117,12 +125,12 @@ def unknown(fold, n_scales, skip=()):
 
 
 @lru_cache(maxsize=3)
-def library(fold, measure, scales, skip=(), real=False):
+def library(fold, measure, scales, skip=(), real=False, fall=0.0):
     train = _train(fold, skip)
     val = next(f for f in bench.active().plan()["folds"] if f["fold"] == fold)["val"][0]
     out = []
     for u in train:
-        g = _padded(u, measure, gain(measure, val, skip), real)
+        g = _padded(u, measure, gain(measure, val, skip), real, fall)
         out += [g[::s[0], ::s[1], ::s[2]] * k for s in product((1, -1), repeat=3) for k in scales]
     return torch.tensor(np.stack(out)).reshape(len(out), -1).to(DEV)
 
@@ -159,11 +167,11 @@ def _cell(x):
 
 def _batch(fold, runs, p, seed, skip=()):
     ms, B = p["measures"], len(runs)
-    real, gap = bool(p.get("real")), float(p.get("gap", 0.0))
-    libs = [library(fold, m, tuple(p["scales"]), skip, real) for m in ms]
+    real, maps, gap = p.get("refuse", p.get("real", False)), p.get("real_maps", p.get("real", False)), float(p.get("gap", 0.0))
+    libs = [library(fold, m, tuple(p["scales"]), skip, maps, float(p.get("fall", 0.0))) for m in ms]
     T, H, R, where = len(libs[0]), N ** 3, _reach_risk(fold, real), FLAT
-    past, owner = unknown(fold, len(p["scales"]), skip) if real and gap else (None, None)
-    tabs = [[np.asarray(logs(v, m) * gain(m, v, skip) - level(m, v, p.get("level"), skip), np.float32) for m in ms] for v, _ in runs]
+    past, owner = unknown(fold, len(p["scales"]), skip) if maps and gap else (None, None)
+    tabs = [[np.asarray(logs(v, m) * gain(m, v, skip) - level(m, v, p.get("level"), skip) + p.get("lift", 0.0), np.float32) for m in ms] for v, _ in runs]
     ctr, start = np.array([G.center(v) for v, _ in runs]), np.array([a for _, a in runs])
     ax = np.abs(WHERE)
     prior1 = torch.tensor((-p["tail"] * np.maximum(ax - p["soft"], 0)).sum(1), dtype=torch.float32, device=DEV)
@@ -202,9 +210,16 @@ def _batch(fold, runs, p, seed, skip=()):
         here = _cell(xt)
         ok_img = torch.tensor(~shut, device=DEV)
         seen[torch.arange(b, device=DEV), here] = ok_img
-        closed[torch.arange(b, device=DEV), here] = ~ok_img
         for j in np.flatnonzero(shut):
             refused[alive[j]] += 1
+            if not p.get("limits", True):  # strict: only this one setting is ruled out
+                closed[j, here[j]] = True
+                continue
+            for axis in range(3):  # the knob past its limit, and everything further that way
+                if pos[j][axis] < 0:
+                    closed[j] |= where[:, axis] <= int(x[j][axis])
+                elif pos[j][axis] > 2 * ctr[alive[j]][axis]:
+                    closed[j] |= where[:, axis] >= int(x[j][axis])
         better = (y[0] > top) & ok_img
         top, topc = torch.where(better, y[0], top), torch.where(better, here, topc)
         d = FAR + xt[:, None] - where[None]
@@ -225,6 +240,8 @@ def _batch(fold, runs, p, seed, skip=()):
                 s[k, 0] += q; s[k, 1] += r * q; s[k, 2] += r * r * q; s[k, 3] += 0.5 * torch.log(q)
             free = s[k, 0] + p["bias"] ** -2
             logp += p["temper"] * (s[k, 3] - 0.5 * torch.log(free) - 0.5 * (s[k, 2] - s[k, 1] ** 2 / free))
+        if real:
+            logp = logp.masked_fill(closed.repeat(1, T) if t_i is None else closed.gather(1, c_i), -torch.inf)
         w = torch.exp(logp - logp.max(1, keepdim=True).values)
         keep = KEEP.get(n)
         if keep and keep < w.shape[1]:
@@ -237,8 +254,6 @@ def _batch(fold, runs, p, seed, skip=()):
             prior = prior.gather(1, i)
         w = w / w.sum(1, keepdim=True)
         pc = w.reshape(b, T, H).sum(1) if t_i is None else torch.zeros(b, H, device=DEV).scatter_add_(1, c_i, w)
-        if real:
-            pc = pc.masked_fill(closed, 0.0)  # cannot be imaged, so cannot be the answer; the rest keep their odds
         ans = _ranked(pc, jitter).argmax(1)
         P = pc.gather(1, ans[:, None])[:, 0]
         rows = torch.arange(b, device=DEV)
