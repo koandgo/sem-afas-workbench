@@ -9,6 +9,7 @@ This folder holds an overnight survey of the probe-jump method: what was tested,
 | [`QUIRKS.md`](QUIRKS.md) | Dataset quirks found. **None may be exploited.** |
 | [`PLAN.md`](PLAN.md) | The seven priorities and a split into four work tracks |
 | [`RESULTS_BY_VOLUME.md`](RESULTS_BY_VOLUME.md) | Per-volume results for the main controllers |
+| [`RESULTS_GUIDE.md`](RESULTS_GUIDE.md) | **How to use the saved results without rerunning anything** |
 | [`REPORT.md`](REPORT.md) | The full report (2,200 lines): every table from every job |
 
 ## Read these cautions first
@@ -81,22 +82,26 @@ No brightness-level features, no acquisition context, no inference of the lattic
 - The report presents the stencil's cross-protocol control as settling its leakage. It does not: a direct order test on the stencil has not been run.
 - The report lists "focus first" as a possible follow-up. We are dropping it: astigmatism makes a focus-only first step unreliable, and the measured gain was not distinguishable from zero.
 
-## How to rerun
+## Using the results
 
-Requirements: the `sem-fastgym` conda environment and the feature tables in `../tables/` (built by `../build_table.py`; see the top-level README).
+You do not need to rerun the overnight jobs. The episode results, the jump's output for every start and the ranker tables are saved in `out/` (about 185 MB in this repo). See [`RESULTS_GUIDE.md`](RESULTS_GUIDE.md), or run:
 
 ```
 cd probe-jump/night
-python -u nq.py cpu
+python example_load_results.py vol_10
 ```
 
-`nq.py` runs every job listed in `jobs/` in name order, with a time limit and a stall check per job, and rebuilds `REPORT.md` after each. The whole CPU queue takes about 4 hours on 16 threads. Single jobs can be run directly, for example `python -u j22_final.py`, once the jobs they depend on have run.
+## Rerunning (only if you change a model)
 
-| To reproduce | Run, in order |
+Requirements: the `sem-fastgym` conda environment and the feature tables in `../tables/` (built by `../build_table.py`; see the top-level README).
+
+`python -u nq.py cpu` runs every job listed in `jobs/` in name order, with a time limit and a stall check per job, and rebuilds `REPORT.md` after each. The whole CPU queue took about 4 hours on 16 threads. Single jobs can be run directly, for example `python -u j22_final.py`; a job reuses any saved table it finds in `out/` and trains only what is missing.
+
+| To reproduce | Run, in the order they ran overnight |
 |---|---|
 | Check of the replay against stored results | `j00_reference.py` |
-| The "new" controllers in the table above | `j01_clean.py`, `j06_ranker.py`, `j18_xproto.py`, `j19_order.py`, `j20_orderblind.py`, `j22_final.py` |
-| Per-volume table | `make_volume_table.py` (needs `out/j01_clean` and `out/j22_final`) |
+| The "new" controllers in the table above | `j01_clean.py`, `j06_ranker.py`, `j18_xproto.py`, `j20_orderblind.py`, `j22_final.py` |
+| Per-volume table | `make_volume_table.py` (seconds) |
 | Pixel network | `g00_dump.py`, then `g01_pixrank.py` (GPU), then `j13_cnnreplay.py` |
 
-Shared code is in `nlib.py` (episode replay, ring search, training helpers, bootstrap). Raw outputs (`out/`, about 170 MB) are not in git; `out/*/summary.json` files with per-volume numbers are.
+Shared code is in `nlib.py` (episode replay, ring search, training helpers, bootstrap).

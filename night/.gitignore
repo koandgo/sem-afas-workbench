@@ -1,13 +1,19 @@
-# raw outputs and caches (about 300 MB); summaries are kept
-out/**/*.npz
-out/**/*.npy
-out/**/*.pt
+# kept in git: episode results (R.npz), jump landings (out/s1), comparison tables (out/pairtables clean arms, crit_*.npz), summaries
+# left out: logs, tables for the old brightness/context feature sets, duplicate copies, caches
 out/logs/
-out/aux/
-out/s1/
+out/pairtables/*__cached__*
+out/pairtables/*__legacy__*
+out/pairtables/*__nobright__*
+out/pairtables/*__noctx__*
+out/j13_cnnreplay/crit_*.npz
+out/**/*.pt
+out/**/*.npy
+out/status_*.json
 cache/
 __pycache__/
 # machine-specific sync scripts (contain a private address)
 deploy.sh
 pull.sh
 waitq.sh
+out/*.DONE
+out/s1/*smoke*

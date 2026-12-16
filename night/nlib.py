@@ -23,7 +23,7 @@ import env  # noqa: E402
 
 OUT = HERE / "out"
 CACHE = HERE / "cache"
-for _d in (OUT, CACHE, OUT / "s1", OUT / "aux"):
+for _d in (OUT, CACHE, OUT / "s1", OUT / "pairtables"):
     _d.mkdir(parents=True, exist_ok=True)
 
 E = np.eye(3, dtype=int)
@@ -272,11 +272,11 @@ def pair_fit_task(task):
 
 
 def aux_file(scheme, arm, v):
-    return OUT / "aux" / f"{scheme}__{arm}__{v}.npz"
+    return OUT / "pairtables" / f"{scheme}__{arm}__{v}.npz"
 
 
 def pair_run(scheme, arms, workers=None):
-    """Tabulate pair/tri probabilities for every table row of every volume (held-out models). out/aux/<scheme>__<arm>__<vol>.npz
+    """Tabulate pair/tri probabilities for every table row of every volume (held-out models). out/pairtables/<scheme>__<arm>__<vol>.npz
     with pp (N, 3, 2) and tri (N, 3, 2, 3)."""
     arms = [a for a in arms if not all(aux_file(scheme, a, v).exists() for v in env.ALL_VOLS)]
     tasks = [(a, n, tr, va, ax) for a in arms for n, tr, va in splits(scheme) for ax in range(3)]
