@@ -1,0 +1,39 @@
+{
+ "table|cv5": {
+  "exact": 0.8522054762092638,
+  "steps": 17.850942949577842,
+  "episodes": 25346,
+  "differ_from_replay": 0,
+  "differ_by_volume": {}
+ },
+ "table|lso": {
+  "exact": 0.8301507141166259,
+  "steps": 18.74161603408822,
+  "episodes": 25346,
+  "differ_from_replay": 0,
+  "differ_by_volume": {}
+ },
+ "official|cv5": {
+  "exact": 0.8522054762092638,
+  "steps": 17.850942949577842,
+  "episodes": 25346,
+  "left_area": 0.0,
+  "truncated": 0.0,
+  "differ_from_table": 0,
+  "differ_by_volume": {}
+ },
+ "official|lso": {
+  "exact": 0.8301507141166259,
+  "steps": 18.74161603408822,
+  "episodes": 25346,
+  "left_area": 0.0,
+  "truncated": 0.0,
+  "differ_from_table": 0,
+  "differ_by_volume": {}
+ },
+ "timing": {
+  "official_seconds_per_episode": 0.44509664109932223,
+  "jump_call_ms": 12.489588057878445,
+  "ranker_call_ms": 4.295231818519334
+ }
+}

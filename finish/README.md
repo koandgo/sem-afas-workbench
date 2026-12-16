@@ -1,0 +1,112 @@
+# Cutting images in the final check (started 16 December 2026)
+
+**Question.** `v3_clean` spends about 10 of its 17.85 images confirming the jump: it images all six neighbours of its
+best position before stopping. Can a few checks tell us about the others, so fewer are needed?
+
+**Status.** Exploration only. Nothing here is in `v3_clean`, and every threshold below was read off the scoring
+volumes. Summary with the full threshold sweep and the margin-frame finding: [`../UPDATE.md`](../UPDATE.md). All numbers are exact success / mean images over all 40 volumes and every start (25,346
+episodes, 50-image budget, each volume scored by models that never saw it), from a table replay that reproduces
+`v3_clean` episode by episode.
+
+## Headline results
+
+| Method | vol 01-13 (raster) | vol 14-40 (outward) | All 40 |
+|---|---|---|---|
+| `v3_clean` | 98.3% / 16.07 | 82.4% / 18.23 | 85.2% / 17.85 |
+| Direction model, reorder only (threshold 0), trained on all | 98.4% / 15.66 | 84.8% / 16.74 | 87.2% / 16.55 |
+| Same, trained on raster volumes only | 98.2% / 15.68 | 84.9% / 17.01 | 87.2% / 16.78 |
+| Direction model, stop below 0.02, trained on all | 96.4% / 13.38 | 84.5% / 14.28 | 86.6% / 14.12 |
+| Same, trained on raster volumes only | 94.9% / 13.41 | 84.2% / 15.10 | 86.1% / 14.80 |
+| Direction model, stop below 0.05, trained on all | 95.5% / 12.67 | 83.9% / 13.27 | 85.9% / 13.16 |
+| Same, trained on raster volumes only | 93.6% / 12.67 | 81.3% / 14.11 | 83.5% / 13.86 |
+| Focus-pair rule alone, check predicted side | 94.6% / 14.47 | 79.2% / 15.45 | 81.9% / 15.28 |
+
+| Option 4: small model, 22 physics inputs, reorder only | 97.9% / 16.15 | 80.3% / 17.46 | 83.4% / 17.23 |
+| Option 4, stop below 0.02 | 95.6% / 14.51 | 80.2% / 15.90 | 82.9% / 15.66 |
+
+**Best so far:** the direction model. Reorder only (87.2% / 16.55 to 16.78) is the safe version; stop below 0.02
+(86.1% / 14.80 raster-trained, 86.6% / 14.12 trained on all) is the cheapest that does not lose overall success.
+
+## What we learned
+
+1. **Where the images go** (`fc01`). The jump lands exactly 31% of the time, one step off 35%, two off 19%, more 15%.
+   An exact landing still costs 15.3 images (7 of confirmation). The floor with perfect knowledge is 9.3.
+2. **Checks do transfer** (`fc01`). After imaging only the stig-x pair: if the landing is clearly sharper than both it
+   is exact 95% of the time (clearest 10% of cases) or 75% (next 16%); if level with them, another knob is wrong 93%.
+   Errors on different knobs are linked (one wrong makes another wrong 49% against 33%).
+3. **The order of checks matters by itself** (`fc02`, threshold 0). The search moves at the first neighbour that
+   passes and never returns to a position it left, so trying the right direction first avoids wrong turns and wasted
+   images: +2.0 points and 1.3 fewer images with nothing skipped.
+4. **That gain is not recording order.** A direction model trained only on raster-recorded volumes (`vol_01`-`13`),
+   which cannot learn "outward = later", gives the same 87.2% and 84.9% on the outward volumes.
+5. **Stopping early saves 3 to 4 images at about the same overall success**, but the raster volumes lose 2 to 3 points
+   and `vol_10` loses 26 (at 0.02). Training on all volumes is worth a further 0.7 images at 0.02; that part could be
+   recording order or simply three times more data, and is not separated.
+6. **The focus pair carries a real optical signal** (`fc05`). A linear map from the 16 ellipse differences between
+   focus+1 and focus-1 points to the correct side of an off stigmator 87% of the time (92% / 89% on raster volumes;
+   the jump's rounding remainder manages 73%). It is not sharp enough as a stop rule on its own: its size differs
+   between volumes (a one-step error reads about 1.4 on raster volumes, 0.6 on outward ones), so one cut-off fails.
+
+## The direction model (`fc02`)
+
+One gradient-boosted classifier per direction. Input: for each of the other five neighbours of the current best B, the
+neighbour-minus-B feature differences (columns 0..133) if imaged, else missing (about 670 numbers). Target: the optimum
+is on that side of B. Trained on positions within 2 steps of the optimum of the training volumes, with random subsets
+of neighbours imaged, weighted to the measured landing distribution. Policy: first check as `v3_clean`; then image the
+unchecked direction rated highest; stop when the highest is below the threshold. Moves use `v3_clean`'s rule (sharper
+AND ranker > 0.2).
+
+Concern: 670 inputs from 32 volumes is a lot of room to overfit, and the stop depends on a 2% probability being
+calibrated on a new specimen. `vol_10` shows it sometimes is not.
+
+## Option 4: small model on physics inputs (`fc06`): did not work as built
+
+22 inputs: the sharpness change from B to each imaged neighbour (6) and the ellipse difference of the focus pair (16).
+One small classifier per direction (100 trees of at most 8 leaves). The finish images the focus pair first, then
+follows the model. Rows are `training-variant` (variant `landing`: pair forced until focus settles once; `always`: at
+every new B).
+
+| Variant | Threshold | vol 01-13 | vol 14-40 | All 40 |
+|---|---|---|---|---|
+| `v3_clean` | | 98.3% / 16.07 | 82.4% / 18.23 | 85.2% / 17.85 |
+| all-landing | 0 | 97.9% / 16.15 | 80.3% / 17.46 | 83.4% / 17.23 |
+| all-landing | 0.02 | 95.6% / 14.51 | 80.2% / 15.90 | 82.9% / 15.66 |
+| all-landing | 0.05 | 95.0% / 13.54 | 79.4% / 14.89 | 82.1% / 14.66 |
+| all-always | 0 | 97.9% / 16.27 | 80.8% / 17.94 | 83.8% / 17.64 |
+| all-always | 0.02 | 95.0% / 14.39 | 80.7% / 16.06 | 83.2% / 15.77 |
+| raster-landing | 0 | 97.4% / 16.09 | 79.9% / 17.83 | 83.0% / 17.52 |
+| raster-landing | 0.02 | 93.8% / 14.21 | 79.2% / 15.78 | 81.8% / 15.50 |
+
+- It is below `v3_clean` even with nothing skipped (83.4% against 85.2%), and saves fewer images than the direction
+  model at every threshold. The loss at threshold 0 is in `vol_14` (-13), `vol_21` (-19 to -26), `vol_22`, `vol_24`
+  (-10).
+- Two changes were made at once and are not separated: forcing the focus pair first (instead of the jump's rounding
+  remainder), and the smaller input set. Either could be the cause. Untested: the 22-input model with fc02's policy
+  (no forced pair), and the direction model with the 16 pair numbers added.
+- Reading: the information that lets the direction model order checks well is in the full spectrum differences, not
+  only in sharpness and the focus-pair stretch.
+
+## Files
+
+| File | What it does | Time on Jess |
+|---|---|---|
+| `fc01_patterns.py` | Jump error patterns, transfer statistics; writes `dump/<vol>.npz` (jump prediction, ranker table) | 35 s |
+| `fc02_skip.py` | Direction model, lockstep simulator, threshold sweep, `all` and `raster` training | 13 min training once, then 2 min |
+| `fc03_verify.py` | Simulator with `v3_clean`'s order against the verified replay: 0 of 25,346 episodes differ | 1 min |
+| `fc04_split.py` | Table split by recording order | seconds |
+| `fc05_focuspair.py` | Focus-pair signal and the simple finish built on it | 1 min |
+| `fc06_small.py` | Option 4: small model on 22 physics inputs | see below |
+| `fc07_marginfree.py` | Jump trained without synthetic margin frames, replayed with each finish; output in `fc07.log` | 3-5 min |
+| `fc08_threshold_chart.py` | Draws `threshold_sweep.png` from the fc02 sweep | seconds |
+| `logs/` | Output of each run, copied from Jess | |
+
+Run order on a fresh machine: `fc01`, `fc02`, `fc04`, `fc05`, `fc06` (from the repo root, e.g.
+`python finish/fc01_patterns.py`). `dump/`, `out/` and `cache/` are regenerated; on Jess they are in
+`C:\dev\afas\probe-jump\finish\`. Training the direction models takes about 2 min per model (12 per fold).
+
+## Not done
+
+- Thresholds chosen on training volumes or held-out days instead of the scoring volumes.
+- Days-held-out scoring and the official simulator for any of these.
+- Why `vol_10` collapses under early stopping.
+- Separating "more data" from "recording order" in the gap between `all` and `raster` training.

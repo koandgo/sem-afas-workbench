@@ -1,0 +1,14 @@
+{
+ "model_file_mb": 8.237328,
+ "sanity_exact": 0.93,
+ "sanity_steps": 15.6725,
+ "feature_extraction_ms_per_image": 11.343275158777365,
+ "jump_ms_per_call": 29.86053500790149,
+ "ranker_ms_per_call": 8.23190666657562,
+ "ranker_calls_per_episode": 0.75,
+ "simulator_ms_per_image": 5.79543422787269,
+ "steps_per_episode": 15.9,
+ "episode_total_ms": 303.9750799915055,
+ "our_compute_ms_per_episode": 216.3925400323933,
+ "our_compute_ms_per_step": 13.609593712729138
+}

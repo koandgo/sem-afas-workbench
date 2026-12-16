@@ -7,6 +7,7 @@ This folder holds an overnight survey of the probe-jump method: what was tested,
 | `README.md` (this file) | Results in brief, cautions, how to rerun |
 | [`SCORING.md`](SCORING.md) | The scoring rules everyone should use from now on |
 | [`QUIRKS.md`](QUIRKS.md) | Dataset quirks found. **None may be exploited.** |
+| [`CHEATS.md`](CHEATS.md) | What each shortcut is worth, kept for the "everything allowed" comparison at the end |
 | [`PLAN.md`](PLAN.md) | The seven priorities and a split into four work tracks |
 | [`RESULTS_BY_VOLUME.md`](RESULTS_BY_VOLUME.md) | Per-volume results for the main controllers |
 | [`RESULTS_GUIDE.md`](RESULTS_GUIDE.md) | **How to use the saved results without rerunning anything** |
@@ -14,7 +15,7 @@ This folder holds an overnight survey of the probe-jump method: what was tested,
 
 ## Read these cautions first
 
-1. **Everything new here is a replay, not a real run.** The new models exist as lookup tables. Two simpler finishers were checked against the official simulator (320 episodes, identical). The recommended controller has not been built or run there yet.
+1. **Everything new here is a replay, not a real run.** The new models exist as lookup tables. Two simpler finishers were checked against the official simulator (320 episodes, identical). The no-stencil controller has since been built as live code and run there on every start: identical to the replay, episode for episode (J31, 16 December). The stencil version has not.
 2. **There is no untouched test set.** All 40 volumes were used for cross-validated scoring, and settings were chosen on those same episodes. The "days held out" numbers are the more honest ones.
 3. **Leakage is not fully ruled out.** See `QUIRKS.md`. The jump model has no acquisition-order control, the stencil has only a partial one, and the jump may benefit from synthetic margin frames.
 4. **`REPORT.md` was written during the night and has three statements we now consider too strong.** They are listed under "Corrections" below.

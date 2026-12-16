@@ -1,0 +1,153 @@
+[j31] 3200 episodes (5 arms x 640 starts) on 8 workers
+[j31] 40/3200 episodes, 0.4 min elapsed, about 30.2 min left
+[j31] 80/3200 episodes, 0.7 min elapsed, about 27.4 min left
+[j31] 120/3200 episodes, 1.0 min elapsed, about 25.0 min left
+[j31] 160/3200 episodes, 1.3 min elapsed, about 24.1 min left
+[j31] 200/3200 episodes, 1.6 min elapsed, about 24.3 min left
+[j31] 240/3200 episodes, 1.9 min elapsed, about 23.8 min left
+[j31] 280/3200 episodes, 2.3 min elapsed, about 24.1 min left
+[j31] 320/3200 episodes, 2.6 min elapsed, about 23.4 min left
+[j31] 360/3200 episodes, 3.1 min elapsed, about 24.1 min left
+[j31] 400/3200 episodes, 3.4 min elapsed, about 23.7 min left
+[j31] 440/3200 episodes, 3.7 min elapsed, about 23.1 min left
+[j31] 480/3200 episodes, 4.2 min elapsed, about 23.7 min left
+[j31] 520/3200 episodes, 4.6 min elapsed, about 23.5 min left
+[j31] 560/3200 episodes, 4.9 min elapsed, about 23.3 min left
+[j31] 600/3200 episodes, 5.3 min elapsed, about 23.0 min left
+[j31] 640/3200 episodes, 5.7 min elapsed, about 22.7 min left
+[j31] 680/3200 episodes, 6.0 min elapsed, about 22.2 min left
+[j31] 720/3200 episodes, 6.4 min elapsed, about 21.9 min left
+[j31] 760/3200 episodes, 6.7 min elapsed, about 21.6 min left
+[j31] 800/3200 episodes, 7.1 min elapsed, about 21.3 min left
+[j31] 840/3200 episodes, 7.5 min elapsed, about 21.2 min left
+[j31] 880/3200 episodes, 7.9 min elapsed, about 20.8 min left
+[j31] 920/3200 episodes, 8.3 min elapsed, about 20.6 min left
+[j31] 960/3200 episodes, 8.6 min elapsed, about 20.1 min left
+[j31] 1000/3200 episodes, 9.0 min elapsed, about 19.8 min left
+[j31] 1040/3200 episodes, 9.3 min elapsed, about 19.3 min left
+[j31] 1080/3200 episodes, 9.6 min elapsed, about 18.8 min left
+[j31] 1120/3200 episodes, 10.0 min elapsed, about 18.5 min left
+[j31] 1160/3200 episodes, 10.3 min elapsed, about 18.1 min left
+[j31] 1200/3200 episodes, 10.6 min elapsed, about 17.7 min left
+[j31] 1240/3200 episodes, 11.0 min elapsed, about 17.3 min left
+[j31] 1280/3200 episodes, 11.3 min elapsed, about 17.0 min left
+[j31] 1320/3200 episodes, 11.6 min elapsed, about 16.6 min left
+[j31] 1360/3200 episodes, 12.0 min elapsed, about 16.2 min left
+[j31] 1400/3200 episodes, 12.3 min elapsed, about 15.9 min left
+[j31] 1440/3200 episodes, 12.7 min elapsed, about 15.5 min left
+[j31] 1480/3200 episodes, 13.1 min elapsed, about 15.3 min left
+[j31] 1520/3200 episodes, 13.5 min elapsed, about 14.9 min left
+[j31] 1560/3200 episodes, 13.9 min elapsed, about 14.6 min left
+[j31] 1600/3200 episodes, 14.2 min elapsed, about 14.2 min left
+[j31] 1640/3200 episodes, 14.6 min elapsed, about 13.9 min left
+[j31] 1680/3200 episodes, 14.9 min elapsed, about 13.5 min left
+[j31] 1720/3200 episodes, 15.3 min elapsed, about 13.2 min left
+[j31] 1760/3200 episodes, 15.9 min elapsed, about 13.0 min left
+[j31] 1800/3200 episodes, 16.3 min elapsed, about 12.7 min left
+[j31] 1840/3200 episodes, 16.7 min elapsed, about 12.4 min left
+[j31] 1880/3200 episodes, 17.1 min elapsed, about 12.0 min left
+[j31] 1920/3200 episodes, 17.6 min elapsed, about 11.7 min left
+[j31] 1960/3200 episodes, 18.1 min elapsed, about 11.5 min left
+[j31] 2000/3200 episodes, 18.6 min elapsed, about 11.2 min left
+[j31] 2040/3200 episodes, 19.1 min elapsed, about 10.9 min left
+[j31] 2080/3200 episodes, 19.5 min elapsed, about 10.5 min left
+[j31] 2120/3200 episodes, 20.2 min elapsed, about 10.3 min left
+[j31] 2160/3200 episodes, 20.7 min elapsed, about 10.0 min left
+[j31] 2200/3200 episodes, 21.2 min elapsed, about 9.6 min left
+[j31] 2240/3200 episodes, 21.6 min elapsed, about 9.3 min left
+[j31] 2280/3200 episodes, 22.1 min elapsed, about 8.9 min left
+[j31] 2320/3200 episodes, 22.6 min elapsed, about 8.6 min left
+[j31] 2360/3200 episodes, 23.0 min elapsed, about 8.2 min left
+[j31] 2400/3200 episodes, 23.5 min elapsed, about 7.8 min left
+[j31] 2440/3200 episodes, 24.1 min elapsed, about 7.5 min left
+[j31] 2480/3200 episodes, 24.5 min elapsed, about 7.1 min left
+[j31] 2520/3200 episodes, 24.9 min elapsed, about 6.7 min left
+[j31] 2560/3200 episodes, 25.5 min elapsed, about 6.4 min left
+[j31] 2600/3200 episodes, 25.9 min elapsed, about 6.0 min left
+[j31] 2640/3200 episodes, 26.3 min elapsed, about 5.6 min left
+[j31] 2680/3200 episodes, 26.7 min elapsed, about 5.2 min left
+[j31] 2720/3200 episodes, 27.2 min elapsed, about 4.8 min left
+[j31] 2760/3200 episodes, 27.7 min elapsed, about 4.4 min left
+[j31] 2800/3200 episodes, 28.0 min elapsed, about 4.0 min left
+[j31] 2840/3200 episodes, 28.3 min elapsed, about 3.6 min left
+[j31] 2880/3200 episodes, 28.6 min elapsed, about 3.2 min left
+[j31] 2920/3200 episodes, 28.9 min elapsed, about 2.8 min left
+[j31] 2960/3200 episodes, 29.2 min elapsed, about 2.4 min left
+[j31] 3000/3200 episodes, 29.6 min elapsed, about 2.0 min left
+[j31] 3040/3200 episodes, 29.9 min elapsed, about 1.6 min left
+[j31] 3080/3200 episodes, 30.3 min elapsed, about 1.2 min left
+[j31] 3120/3200 episodes, 30.6 min elapsed, about 0.8 min left
+[j31] 3160/3200 episodes, 31.0 min elapsed, about 0.4 min left
+[j31] 3200/3200 episodes, 31.2 min elapsed, about 0.0 min left
+
+Limit 50 images. Exact success % / mean images, per sample (16 starts each). Last column: per start.
+                                                           all          1-13         14-40   no 14,16,17   per start
+probe-jump, no stencil                              89.5/ 17.1    98.1/ 16.0    85.4/ 17.7    96.3/ 16.5        89.5
+probe-jump + stencil                                91.4/ 17.8    99.0/ 16.3    87.7/ 18.5    98.3/ 16.9        91.4
+their search, lmin, stop 80 (published)             88.0/ 16.0    96.6/ 17.6    83.8/ 15.3    89.0/ 15.8        88.0
+their search, lmin, stop 90 (published)             88.6/ 18.8    97.1/ 20.7    84.5/ 17.8    90.5/ 18.3        88.6
+jump|lmin_over_mean2|tight|flat, stop 80            80.6/ 20.6    97.1/ 16.7    72.7/ 22.4    86.7/ 19.3        80.6
+jump|lmin_over_mean2|tight|flat, stop 90            80.5/ 22.9    97.1/ 18.4    72.5/ 25.1    86.5/ 21.7        80.5
+jump|lmin_over_mean2|tight|flat, stop 95            79.8/ 25.0    97.1/ 20.3    71.5/ 27.3    86.0/ 24.0        79.8
+jump|lmin_over_mean2|tight|centred, stop 80         80.2/ 20.5    97.6/ 16.9    71.8/ 22.3    86.3/ 19.3        80.2
+jump|lmin_over_mean2|tight|centred, stop 90         80.3/ 23.0    97.6/ 18.5    72.0/ 25.2    86.1/ 21.9        80.3
+jump|lmin_over_mean2|tight|centred, stop 95         79.5/ 25.1    97.6/ 20.4    70.8/ 27.3    85.5/ 24.0        79.5
+jump|lmin_over_mean2|wide|flat, stop 80             80.0/ 21.6    97.6/ 18.2    71.5/ 23.2    86.1/ 20.4        80.0
+jump|lmin_over_mean2|wide|flat, stop 90             79.7/ 23.9    97.6/ 19.9    71.1/ 25.9    85.8/ 22.9        79.7
+jump|lmin_over_mean2|wide|flat, stop 95             80.0/ 26.1    97.6/ 21.9    71.5/ 28.1    86.1/ 25.2        80.0
+plain|lmin_over_mean2|-|flat, stop 80               77.5/ 21.2    96.6/ 18.2    68.3/ 22.6    83.8/ 20.0        77.5
+plain|lmin_over_mean2|-|flat, stop 90               76.9/ 23.2    96.6/ 19.8    67.4/ 24.8    83.1/ 22.1        76.9
+plain|lmin_over_mean2|-|flat, stop 95               77.0/ 25.2    96.6/ 21.9    67.6/ 26.9    83.1/ 24.2        77.0
+jump|lmin|tight|as, stop 80                         90.9/ 17.4    96.6/ 18.1    88.2/ 17.1    93.9/ 17.1        90.9
+jump|lmin|tight|as, stop 90                         92.0/ 19.9    97.6/ 20.9    89.4/ 19.4    95.3/ 19.3        92.0
+jump|lmin|tight|as, stop 95                         92.5/ 22.1    97.6/ 23.1    90.0/ 21.5    95.8/ 21.4        92.5
+
+Limit 25 images. Exact success % / mean images, per sample (16 starts each). Last column: per start.
+                                                           all          1-13         14-40   no 14,16,17   per start
+probe-jump, no stencil                              89.2/ 16.8    98.1/ 16.0    85.0/ 17.2    96.1/ 16.4        89.2
+probe-jump + stencil                                91.1/ 17.2    99.0/ 16.3    87.3/ 17.7    98.1/ 16.8        91.1
+their search, lmin, stop 80 (published)             86.4/ 14.4    92.3/ 15.2    83.6/ 14.0    87.3/ 14.1        86.4
+their search, lmin, stop 90 (published)             87.2/ 15.9    92.8/ 16.8    84.5/ 15.5    88.5/ 15.7        87.2
+jump|lmin_over_mean2|tight|flat, stop 80            80.9/ 17.3    96.6/ 15.3    73.4/ 18.3    87.0/ 17.0        80.9
+jump|lmin_over_mean2|tight|flat, stop 90            81.1/ 18.6    96.6/ 16.7    73.6/ 19.5    87.2/ 18.3        81.1
+jump|lmin_over_mean2|tight|flat, stop 95            80.8/ 19.6    96.6/ 17.8    73.1/ 20.4    87.0/ 19.4        80.8
+jump|lmin_over_mean2|tight|centred, stop 80         80.9/ 17.3    96.6/ 15.3    73.4/ 18.2    87.2/ 17.0        80.9
+jump|lmin_over_mean2|tight|centred, stop 90         82.0/ 18.6    96.6/ 16.6    75.0/ 19.5    88.0/ 18.4        82.0
+jump|lmin_over_mean2|tight|centred, stop 95         81.6/ 19.5    96.6/ 17.8    74.3/ 20.4    87.7/ 19.4        81.6
+jump|lmin_over_mean2|wide|flat, stop 80             80.2/ 18.2    97.6/ 16.5    71.8/ 19.1    86.3/ 18.0        80.2
+jump|lmin_over_mean2|wide|flat, stop 90             80.5/ 19.4    97.6/ 17.9    72.2/ 20.1    86.7/ 19.2        80.5
+jump|lmin_over_mean2|wide|flat, stop 95             80.6/ 20.3    97.6/ 19.0    72.5/ 21.0    86.8/ 20.2        80.6
+plain|lmin_over_mean2|-|flat, stop 80               75.9/ 17.2    94.7/ 16.0    66.9/ 17.8    82.1/ 16.9        75.9
+plain|lmin_over_mean2|-|flat, stop 90               75.9/ 18.4    94.7/ 17.3    66.9/ 18.9    82.1/ 18.1        75.9
+plain|lmin_over_mean2|-|flat, stop 95               76.1/ 19.4    94.7/ 18.5    67.1/ 19.8    82.3/ 19.2        76.1
+jump|lmin|tight|as, stop 80                         90.6/ 15.9    94.7/ 16.2    88.7/ 15.7    92.9/ 15.7        90.6
+jump|lmin|tight|as, stop 90                         92.2/ 17.3    95.7/ 17.5    90.5/ 17.2    94.4/ 17.1        92.2
+jump|lmin|tight|as, stop 95                         92.8/ 18.5    96.2/ 18.5    91.2/ 18.5    95.1/ 18.3        92.8
+
+Per sample, limit 50, where any row is under 95%: probe-jump, no stencil | probe-jump + stencil | their search, lmin, stop 80 (published) | their search, lmin, stop 90 (published) | jump|lmin_over_mean2|tight|flat, stop 80 | jump|lmin_over_mean2|tight|flat, stop 90 | jump|lmin_over_mean2|tight|flat, stop 95 | jump|lmin_over_mean2|tight|centred, stop 80 | jump|lmin_over_mean2|tight|centred, stop 90 | jump|lmin_over_mean2|tight|centred, stop 95 | jump|lmin_over_mean2|wide|flat, stop 80 | jump|lmin_over_mean2|wide|flat, stop 90 | jump|lmin_over_mean2|wide|flat, stop 95 | plain|lmin_over_mean2|-|flat, stop 80 | plain|lmin_over_mean2|-|flat, stop 90 | plain|lmin_over_mean2|-|flat, stop 95 | jump|lmin|tight|as, stop 80 | jump|lmin|tight|as, stop 90 | jump|lmin|tight|as, stop 95
+vol_02    88   100    81   100   100   100   100   100   100   100   100   100   100    94    94    94    75    94   100
+vol_06   100   100    94    94   100   100   100   100   100   100   100   100   100   100   100   100   100   100   100
+vol_08   100   100   100   100   100   100   100   100   100   100    94    94    94   100   100   100   100   100   100
+vol_10    88    88    94    81    62    62    62    69    69    69    75    75    75    69    69    69    81    75    69
+vol_13   100   100    88    88   100   100   100   100   100   100   100   100   100    94    94    94   100   100   100
+vol_14    19    19    25    12    19    19    12    12    25    19    12    12    12     0     0     6     6     6     6
+vol_15   100   100    38    44   100   100   100   100   100   100   100   100   100    56    56    56   100   100   100
+vol_16     0     0   100    81     0     0     0     0     0     0     0     0     0     0     0     0    56    50    50
+vol_17     0     0   100   100     0     0     0     0     0     0     0     0     0     0     0     0   100   100   100
+vol_18   100   100    81    94   100   100   100    94   100   100    94   100   100   100   100    94    75    88   100
+vol_19   100   100    75    81   100   100   100   100   100   100   100   100   100   100   100   100    88    94   100
+vol_20   100   100   100   100   100   100   100   100   100   100   100   100   100   100   100   100    88   100   100
+vol_21    50    62    50    50    38    44    44    31    38    38    38    38    38    38    38    25    62    75    75
+vol_22    94   100    94    88     0     0     0     0     0     0     6     0     0    12    12    12   100   100   100
+vol_23   100   100   100   100    50    44    25    81    44    19    44    25    25    62    38    38   100   100   100
+vol_24    81    94    56    56     0     0     0     0     0     0     0     0     0    12    12    19   100   100   100
+vol_27    81   100   100   100   100   100   100   100   100   100   100   100   100   100   100   100   100   100   100
+vol_28   100   100    94    94    94    94    94    94    94    94   100   100   100    94    94    94   100   100   100
+vol_30    94    94   100   100    69    62    62    44    44    44    69    69    75    19    19    19   100   100   100
+vol_32   100   100    62    75    94    94    94    81   100   100    69    75    81    56    56    69    94    94    94
+vol_33   100   100    94    94   100   100   100   100   100   100   100   100   100   100   100   100   100   100   100
+vol_34   100   100    94   100   100   100   100   100   100   100   100   100   100   100   100   100   100   100   100
+vol_35   100   100    88   100   100   100   100   100   100   100   100   100   100   100   100   100   100   100   100
+vol_37   100   100    12    12     0     0     0     0     0     0     0     0     0     6     6     6    12     6     6
+vol_38    94   100   100   100   100   100   100   100   100   100   100   100   100    88    88    88   100   100   100
+vol_39    94   100   100   100   100   100   100   100   100   100   100   100   100   100   100   100   100   100   100

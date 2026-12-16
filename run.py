@@ -1,11 +1,12 @@
 """Train and score one controller.  Run from the repo root.
 
-    python run.py v2_stencil                      fold 0, 20 starts per held-out volume, fast table evaluator
-    python run.py v2_stencil --starts all         every start of every held-out volume
-    python run.py v2_stencil --folds 0 1 2 3 4    all 40 volumes, each scored by a model that never saw it
-    python run.py v2_stencil --official           same episodes through the real SEM-FASTGym simulator (needs the dataset)
+    python run.py                                 v3_clean, fold 0, 20 starts per held-out volume, fast table evaluator
+    python run.py v3_clean --starts all           every start of every held-out volume
+    python run.py v3_clean --folds 0 1 2 3 4      all 40 volumes, each scored by a model that never saw it
+    python run.py v3_clean --official             same episodes through the real SEM-FASTGym simulator (needs the dataset)
 
-Controllers: v2_stencil, v2_climb, v2_stage1 (the three that work), v2_local (kept as a negative result).
+Controllers: v3_clean (the main entry: no brightness, no acquisition context).  Older, kept for comparison:
+v2_stencil, v2_climb, v2_stage1 (use brightness and context features; see night/CHEATS.md), v2_local (a negative result).
 The first run of a fold trains its models (a few minutes) and caches them in <controller>/cache/; later runs reuse them.
 """
 import argparse
@@ -15,12 +16,12 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-NAMES = ["v2_stencil", "v2_climb", "v2_stage1", "v2_local"]
+NAMES = ["v3_clean", "v2_stencil", "v2_climb", "v2_stage1", "v2_local"]
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("controller", choices=NAMES)
+    ap.add_argument("controller", nargs="?", default="v3_clean", choices=NAMES)
     ap.add_argument("--folds", type=int, nargs="+", default=[0], help="cross-validation folds to score (0-4)")
     ap.add_argument("--starts", default="20", help="starts per held-out volume, or 'all'")
     ap.add_argument("--official", action="store_true", help="use the real simulator instead of the feature tables")

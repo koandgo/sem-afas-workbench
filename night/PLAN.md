@@ -7,7 +7,7 @@ Times are compute time on a 16-thread machine, based on how long similar jobs to
 ### 1. Foundations
 | Step | What | Done when | Compute |
 |---|---|---|---|
-| 1a | Lock the scoring protocol in [`SCORING.md`](SCORING.md): days held out as headline, choosing days and scoring days, steps not images | One script gives the headline number; nobody tunes on the scoring days | 5 min |
+| 1a (**done**: `score.py`) | Lock the scoring protocol in [`SCORING.md`](SCORING.md): days held out as headline, choosing days and scoring days, steps not images | One script gives the headline number; nobody tunes on the scoring days | 5 min |
 | 1b | Margin-frame audit: retrain the jump without probes that land on synthetic frames; score starts with and without such probes separately | We know how many points the jump gets from synthetic frames | 25 min |
 | 1c | Remove that benefit if it exists | The two groups of starts score in line | 25 min |
 
@@ -43,12 +43,17 @@ Cap blind corrections after the jump at one step and require a real image before
 |---|---|---|
 | 6a | Does drift speed change along the scan in the raster-ordered volumes? | 5 min |
 | 6b | Do jump, ranker and stencil errors depend on scan position at fixed true distance? | 15 min |
-| 6c | Stencil: direct order test at fixed distance; score a raster-only stencil end to end | 20 min |
+| 6c (**done**: `j26_stencilorder.py`, `j26b_byknob.py`; result in `QUIRKS.md` item 1) | Stencil: direct order test at fixed distance; score a raster-only stencil end to end | 20 min |
 | 6d | Remove time trends from the features, retrain, see what survives | 30 min |
 | 6e | Replace or repair the sharpness requirement in the ring, using 2a and 6d | 20 min |
 
 ### 7. Later: the real controller
+
+**Done 16 December (J31, J32):** the no-stencil controller as live code (`live.py`); every start on the official simulator, identical to the replay episode for episode (85.22% at 17.85 steps on 5 folds, 83.02% at 18.74 with days held out); the all-40 model (`out/j32_final_model/new_all40.joblib`); time per step (13.6 ms of our compute on Jess, one process). **Still to do:** the real-time simulation (noise on retaken images, drift), and the "everything allowed" controller.
+
 Build the chosen controller with live models (one model trained on all 40 volumes), confirm on the official simulator, then add a real-time simulation with noise on retaken images, drift during an episode and compute time per step. About 2 hours.
+
+Also build the "everything allowed" controller from [`CHEATS.md`](CHEATS.md) and report it next to the trustworthy one (decided 16 December 2026). Brightness and the other entries in that file stay out of the trustworthy controller. Time not estimated yet: the brightness, context and training parts reuse existing code; explicit use of synthetic frames and the lattice edge is new.
 
 ## Splitting the work
 
@@ -77,6 +82,5 @@ With three people, merge D into A. With two, one takes A and B, the other C and 
 
 ## Open decisions
 
-- Which days are for choosing settings and which for scoring (proposal in `SCORING.md`).
 - Whether the stencil stays in, after 6c.
 - How to treat `vol_16` and `vol_17` if 3b shows the labels disagree with the images.

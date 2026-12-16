@@ -4,20 +4,52 @@ Controllers for the [SEM-FASTGym](https://github.com/zzy-kevin/SEM-FASTGym) benc
 around the starting position, uses a trained model to jump straight to the predicted optimum, then checks the
 neighbours before stopping.
 
-**Status:** `v2_stencil` scores 82.6% exact success over all 40 volumes and every start, using 17.3 images per
-episode on average. The other two working controllers score 80–86% on fold 0 and have not been run on all 40.
+**Status:** the main entry is `v3_clean`. It gets **85.2% exact success** over all 40 volumes and every start, in
+17.9 images on average, without using brightness-level features, acquisition context or the lattice edge. With each
+acquisition day held out (no same-day sibling volumes in training) it gets 83.0%. Best baseline: RL agent, 78.9%.
 
-> **Latest work (16 December 2026):** an overnight survey of probes, jump and final search is in [`night/`](night/README.md). It has the results, the scoring plan for the team ([`night/SCORING.md`](night/SCORING.md)), the dataset quirks we must not exploit ([`night/QUIRKS.md`](night/QUIRKS.md)) and the plan for splitting the next steps ([`night/PLAN.md`](night/PLAN.md)). The numbers below predate it.
+**Latest status, best candidates and the threshold sweep: [`UPDATE.md`](UPDATE.md).**
+
+`v3_clean` came out of the overnight survey in [`night/`](night/README.md), which has the full results, the scoring plan
+([`night/SCORING.md`](night/SCORING.md)), the dataset quirks we must not exploit ([`night/QUIRKS.md`](night/QUIRKS.md))
+and the list of shortcuts with what each is worth ([`night/CHEATS.md`](night/CHEATS.md)). The older `v2_*` controllers
+predate it and use brightness and context features, so their numbers are not trustworthy.
 
 ## Results
 
 Exact success means stopping exactly on the expert optimum; one step off is a failure. Budget is 50 images.
 
-### All 40 volumes (`v2_stencil`)
+### All 40 volumes (`v3_clean`, the main entry)
 
 Every start of every volume, each volume scored by a model that never saw it (5-fold cross-validation, table
-evaluator, 25,346 episodes, 50-image budget). Reproduce with `python run.py v2_stencil --folds 0 1 2 3 4 --starts all`
-(16 minutes on 8 cores).
+evaluator, 25,346 episodes, 50-image budget). Reproduce with `python run.py v3_clean --folds 0 1 2 3 4 --starts all`.
+
+| Fold | Exact success | Mean images | Episodes |
+|---|---|---|---|
+| 0 | 80.6% | 17.5 | 4,288 |
+| 1 | 92.2% | 16.8 | 5,060 |
+| 2 | 91.8% | 16.1 | 5,060 |
+| 3 | 84.5% | 19.7 | 5,662 |
+| 4 | 76.8% | 18.7 | 5,276 |
+| **All 40** | **85.2%** | **17.9** | **25,346** |
+
+- Averaged per volume instead of per episode: 88.6%. Within one step of the optimum: 89.0%.
+- Wrong stop 14.8%, left the area 0.0%, ran out of images 0.0%.
+- 25 of the 40 volumes score 97% or higher. Weakest: `vol_16` 0%, `vol_17` 0%, `vol_14` 19%, `vol_21` 53%, `vol_24` 77%, `vol_22` 82%.
+- Per-volume numbers are in `results/v3_clean_all40.json`.
+
+- With each acquisition day held out instead of the official folds: 83.0% at 18.7 images (night/REPORT.md, J31).
+  The official folds put same-day sibling volumes in training, which is worth about 2 points.
+- Official simulator, 5 starts per volume (200 episodes): 87.0% at 17.2 images, with every episode matching the
+  table evaluator (J31).
+- The run reproduces the overnight live run (J31) volume by volume.
+
+### All 40 volumes (`v2_stencil`, older, not trustworthy)
+
+`v2_stencil` gives its jump and pair models the mean brightness and total power of the image (features 134 and 136)
+and the acquisition context. Brightness drifts with recording time in this dataset, so these leak where the optimum
+is (see [`night/CHEATS.md`](night/CHEATS.md), rows 1 to 3). Kept for comparison. Reproduce with
+`python run.py v2_stencil --folds 0 1 2 3 4 --starts all` (16 minutes on 8 cores).
 
 | Fold | Exact success | Mean images | Episodes |
 |---|---|---|---|
@@ -128,7 +160,15 @@ with a local check. What we learned building four finishers:
 
 All share stage 1: start image, 6 probes, jump (8 images).
 
-- **`v2_stencil`**: keeps a current best position, images its six one-step neighbours one at a time (most likely
+- **`v3_clean`** (main entry): the jump sees only the six probe-minus-start feature differences, nothing about the
+  start image on its own. The finish keeps a current best position and images its six one-step neighbours one at a
+  time (most likely direction first). It moves only if the neighbour is sharper (log normalised variance) *and* a
+  ranker gives the neighbour more than 0.2 probability of being closer to the optimum. The ranker sees only the
+  neighbour-minus-current feature differences and the move, and is trained "order-blind": in volumes recorded from
+  the optimum outward it only sees pairs from the same acquisition shell, so it cannot learn recording order. No
+  features 134 to 136, no magnification or DAC step. Stops when all six neighbours of the best have been rejected.
+  Single file: `ctrl.py`.
+- **`v2_stencil`** (uses brightness and context): keeps a current best position, images its six one-step neighbours one at a time (most likely
   direction first), and moves only if the neighbour is sharper *and* a small pair classifier agrees the step went
   toward the optimum. Stops when all six neighbours of the best have been rejected. Minimum 15 images.
   Core files: `common.py` (stage 1), `pair.py` (classifier), `ctrl.py`.
@@ -155,20 +195,23 @@ four. Nothing else is needed for the fast evaluator: the per-image features for 
 
 ### Score a controller
 
-    python run.py v2_stencil
+    python run.py              (same as: python run.py v3_clean)
 
 This trains on the 32 fold-0 training volumes, then runs 20 episodes on each of the 8 held-out volumes. Progress is
 printed per training stage and per volume, with an estimate of the time left. Times on 8 idle cores:
 
 | Command | Training (first run only) | Evaluation |
 |---|---|---|
-| `python run.py v2_stencil` | about 1.5 min | a few seconds |
-| `python run.py v2_stencil --starts all` | cached | about 1–2 min |
-| `python run.py v2_stencil --folds 0 1 2 3 4 --starts all` | about 8 min | about 5–10 min (estimate) |
-| `python run.py v2_stencil --official` | cached | about 1 min |
+| Command | Training (first run only) | Evaluation |
+|---|---|---|
+| `python run.py` | about 3–4 min (estimate) | a few seconds |
+| `python run.py --starts all` | cached | about 5 min |
+| `python run.py --folds 0 1 2 3 4 --starts all` | about 15–20 min (estimate) | about 25 min |
+| `python run.py --official` | cached | about 2 min |
 
-The other two controllers take about the same. The first three rows of timings were measured on this machine; the
-all-folds row is an estimate.
+Measured: the five folds run as five parallel processes with 2 threads each took 6.5 min to train and 5 to 6 min
+to evaluate per fold, about 12 min in all. The other rows are estimates from that. The older controllers train
+faster (about 1.5 min for fold 0).
 
 Trained models are cached in `<controller>/cache/`, keyed by the list of training volumes. The key does not include
 the code, so delete the cache after changing a model or its features.
@@ -196,7 +239,9 @@ Only needed if `feat.py` changes: `python build_table.py` (needs the dataset; ab
 ## Rules the controllers follow
 
 During an episode a controller may use only the image features, positions relative to its own start, the step
-count, and the acquisition context (magnification and DAC step sizes). It may not use the volume id, the absolute
+count, and the acquisition context (magnification and DAC step sizes). `v3_clean` uses less than this: no
+acquisition context and no brightness-level features (134 to 136), because both identify the session or the
+recording order in this dataset (see [`night/CHEATS.md`](night/CHEATS.md)). It may not use the volume id, the absolute
 lattice position, the lattice size, or simulator internals. Models are trained only on the training volumes of the
 fold being scored. `env.py` documents the episode interface and the step-counting rules (the start image is step
 1, every move costs one image, the minimum episode is 3 images).
@@ -211,16 +256,17 @@ fold being scored. `env.py` documents the episode interface and the step-countin
     base_gbm.py         first attempt (one probe, two learned jumps): 5.9% exact; kept for the shared feature list
     configs/            the 5-fold volume split, copied from SEM-FASTGym
     tables/             features for all 40 volumes (derived from the SEM-FASTGym dataset)
-    v2_*/               the controllers
+    v3_clean/           the main controller (one file)
+    v2_*/               older controllers (use brightness and context features)
+    night/              overnight survey: experiments, report, quirks and cheat ledger
     results/            seeded results from this repo, and the development logs
 
 ## Open questions
 
-1. Check `vol_16`, `vol_17`, `vol_14` and `vol_21`: is the labelled optimum really not the sharpest position there? If so, a finish that
-   does not rely on sharpness alone is the main route past about 90%.
-2. Run `v2_climb` and `v2_stage1` on all five folds (done for `v2_stencil` only).
-3. Cut images: `v2_stencil` checks all six neighbours even when the jump was already exact.
-4. Success at a 25-image budget has not been measured.
+1. The weak volumes (`vol_14`, `vol_16`, `vol_17`, `vol_21`): see night/REPORT.md for what is known so far.
+2. The stencil second opinion from the overnight survey adds about 3 points (88.1%), but part of its gain reads
+   recording order ([`night/CHEATS.md`](night/CHEATS.md), row 6). Not in `v3_clean` until that is controlled.
+3. Cut images: `v3_clean` checks all six neighbours even when the jump was already exact.
 
 ## Credits
 

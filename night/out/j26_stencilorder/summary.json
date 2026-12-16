@@ -1,0 +1,74 @@
+{
+ "order_test": {
+  "Shell-ordered (choosing days)|sten_all": {
+   "one_same_closer_earlier": 0.7382716049382716,
+   "one_same_closer_later": 0.6612200435729847,
+   "one_cross": 0.7736625514403292,
+   "zero_same": 0.7631172839506173,
+   "lean_to_earlier": -0.012470009902055218,
+   "stay_at_optimum": 0.6111111111111112,
+   "point_from_one_step": 0.5085470085470085,
+   "n_same_ce": 810,
+   "n_same_cl": 918
+  },
+  "Shell-ordered (choosing days)|sten_raster": {
+   "one_same_closer_earlier": 0.5740740740740741,
+   "one_same_closer_later": 0.6241830065359477,
+   "one_cross": 0.6646090534979424,
+   "zero_same": 0.6898148148148148,
+   "lean_to_earlier": -0.049692685878686964,
+   "stay_at_optimum": 0.8888888888888888,
+   "point_from_one_step": 0.41025641025641024,
+   "n_same_ce": 810,
+   "n_same_cl": 918
+  },
+  "Shell-ordered (choosing days)|sten_shell13": {
+   "one_same_closer_earlier": 0.6847736625514403,
+   "one_same_closer_later": 0.6092955700798838,
+   "one_cross": 0.727366255144033,
+   "zero_same": 0.7397119341563786,
+   "lean_to_earlier": 0.019311323505408377,
+   "stay_at_optimum": 0.6111111111111112,
+   "point_from_one_step": 0.43874643874643876,
+   "n_same_ce": 2430,
+   "n_same_cl": 2754
+  },
+  "Raster-ordered (choosing days)|sten_all": {
+   "one_same_closer_earlier": 0.6815476190476191,
+   "one_same_closer_later": 0.49404761904761907,
+   "one_cross": 0.6640211640211641,
+   "zero_same": 0.5873015873015873,
+   "lean_to_earlier": 0.02469855219706615,
+   "stay_at_optimum": 0.5714285714285714,
+   "point_from_one_step": 0.31868131868131866,
+   "n_same_ce": 336,
+   "n_same_cl": 336
+  },
+  "Raster-ordered (choosing days)|sten_raster": {
+   "one_same_closer_earlier": 0.47619047619047616,
+   "one_same_closer_later": 0.49404761904761907,
+   "one_cross": 0.4708994708994709,
+   "zero_same": 0.7876984126984127,
+   "lean_to_earlier": 0.013514199120519193,
+   "stay_at_optimum": 0.5714285714285714,
+   "point_from_one_step": 0.13736263736263737,
+   "n_same_ce": 336,
+   "n_same_cl": 336
+  },
+  "Raster-ordered (choosing days)|sten_shell13": {
+   "one_same_closer_earlier": 0.564484126984127,
+   "one_same_closer_later": 0.4166666666666667,
+   "one_cross": 0.6014109347442681,
+   "zero_same": 0.5185185185185185,
+   "lean_to_earlier": 0.03105119691112979,
+   "stay_at_optimum": 0.5714285714285714,
+   "point_from_one_step": 0.21245421245421245,
+   "n_same_ce": 1008,
+   "n_same_cl": 1008
+  }
+ },
+ "identical_to_saved": {
+  "ring": true,
+  "sten_all": true
+ }
+}

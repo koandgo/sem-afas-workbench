@@ -2,6 +2,19 @@
 
 One way of scoring, used by everyone, so numbers from different people can be compared. Items marked **to decide** are open and need a team decision before work starts.
 
+## The script
+
+`score.py` implements this page. No number is reported that was computed another way.
+
+    python score.py new                     # choosing days only: use while tuning (about 5 seconds)
+    python score.py new --vs v2_stencil     # compare two controllers on identical episodes
+    python score.py new --final             # adds the scoring days and all 40: once per candidate, at the end
+
+- It reads saved episode arrays (layout in `RESULTS_GUIDE.md`), stored under the key `<name>|<scheme>|<budget>__<vol>` with scheme `lso` or `cv5` and budget 50 and 25. Use `--file` for a controller that is not one of the saved names (`v2_stencil`, `new`, `new_stencil`).
+- Without `--final` it shows nothing from the scoring days.
+- Every run is appended to `out/score_log.jsonl`, which is the list of variants tried. A second `--final` run of the same name is flagged.
+- Checked against the overnight results: it reproduces `v2_stencil` (82.5535%, 17.3139 steps) and both new controllers exactly.
+
 ## The metric
 
 - **Exact success:** the controller stops exactly on the labelled optimum. This is the first judging criterion.
@@ -26,7 +39,8 @@ A model never scores a volume it trained on. There is one model per fold (or per
 
 All 40 volumes have already been used to choose thresholds and finishers, so no data is untouched. From now on:
 
-- **To decide:** split the seven days into "choosing" days and "scoring" days. Settings are tuned only on the choosing days; the scoring days are run once per candidate at the end. Proposed: choose on 03-29, 08-24, 10-08, 10-31; score on 04-03, 08-27, 10-29. Each side then has raster-ordered and shell-ordered volumes and at least one hard volume.
+- **Decided (16 December 2026):** the seven days are split into "choosing" days and "scoring" days. Settings are tuned only on the choosing days; the scoring days are run once per candidate at the end. Choose on 03-29, 08-24, 10-08, 10-31 (25 volumes, 16,727 episodes); score on 04-03, 08-27, 10-29 (15 volumes, 8,619 episodes). Each side has raster-ordered and shell-ordered volumes and at least one hard volume.
+- `vol_16` and `vol_17` are on the scoring side. Studying why they fail (PLAN step 3b) is allowed. A fix designed after looking at them must be a general rule that also holds on the choosing days, and its score on those two volumes is then reported as already studied.
 - A sweep's best row is biased upward. Report the sweep, then confirm the winner on the scoring days.
 - Keep a list of every variant tried. A result picked from 50 variants is weaker than one picked from 3.
 
@@ -49,6 +63,8 @@ Not allowed (see `QUIRKS.md` for why each matters):
 - Anything that depends on the order in which frames were recorded.
 
 If a learned model might be picking one of these up indirectly, that is a leak to report and test, not a result.
+
+Each of these is tracked with its measured value in [`CHEATS.md`](CHEATS.md). At the end we report two numbers: the trustworthy controller, which uses none of them, and an "everything allowed" controller that uses all of them, labelled as not trustworthy.
 
 ## Standard breakdowns to report
 
