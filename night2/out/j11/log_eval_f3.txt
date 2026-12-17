@@ -1,0 +1,214 @@
+fold 3: 8 volumes x 20 starts x 6 conditions = 960 official episodes, 8 workers; estimate ~5 min
+[vol_10] start 16: ref:ok16 noise2:ok17 noise5:ok16 off-10:ok16 down2:ok17 crop80:ok16  [1/20 starts, 5s elapsed, ~91s left]
+[vol_07] start 21: ref:ok15 noise2:ok16 noise5:ok16 off-10:ok16 down2:ok17 crop80:ok15  [1/20 starts, 5s elapsed, ~97s left]
+[vol_34] start 134: ref:ok16 noise2:ok17 noise5:ok18 off-10:ok16 down2:ok16 crop80:ok16  [1/20 starts, 6s elapsed, ~110s left]
+[vol_31] start 60: ref:ok18 noise2:ok18 noise5:ok20 off-10:x18 down2:x18 crop80:x17  [1/20 starts, 6s elapsed, ~116s left]
+[vol_32] start 4: ref:ok16 noise2:ok15 noise5:ok19 off-10:ok16 down2:ok19 crop80:ok15  [1/20 starts, 6s elapsed, ~115s left]
+[vol_15] start 4: ref:ok17 noise2:ok17 noise5:ok20 off-10:ok17 down2:ok19 crop80:ok18  [1/20 starts, 7s elapsed, ~137s left]
+[vol_40] start 64: ref:ok16 noise2:ok15 noise5:ok16 off-10:ok17 down2:ok16 crop80:ok16  [1/20 starts, 7s elapsed, ~136s left]
+[vol_34] start 176: ref:ok16 noise2:ok16 noise5:ok17 off-10:ok16 down2:ok17 crop80:ok16  [2/20 starts, 10s elapsed, ~87s left]
+[vol_31] start 83: ref:ok15 noise2:ok15 noise5:ok17 off-10:ok15 down2:ok15 crop80:ok15  [2/20 starts, 10s elapsed, ~88s left]
+[vol_17] start 91: ref:x22 noise2:x22 noise5:x24 off-10:x24 down2:x25 crop80:x22  [1/20 starts, 9s elapsed, ~180s left]
+[vol_07] start 47: ref:ok15 noise2:ok15 noise5:ok17 off-10:ok15 down2:ok17 crop80:ok15  [2/20 starts, 10s elapsed, ~91s left]
+[vol_10] start 35: ref:ok20 noise2:ok16 noise5:ok16 off-10:ok19 down2:ok18 crop80:ok15  [2/20 starts, 10s elapsed, ~89s left]
+[vol_15] start 27: ref:ok18 noise2:ok18 noise5:x17 off-10:ok18 down2:x16 crop80:ok20  [2/20 starts, 11s elapsed, ~103s left]
+[vol_32] start 82: ref:ok15 noise2:ok15 noise5:ok15 off-10:ok15 down2:ok17 crop80:ok15  [2/20 starts, 11s elapsed, ~103s left]
+[vol_40] start 66: ref:ok17 noise2:ok17 noise5:ok15 off-10:ok17 down2:ok17 crop80:ok17  [2/20 starts, 12s elapsed, ~110s left]
+[vol_34] start 227: ref:ok16 noise2:ok16 noise5:x26 off-10:ok16 down2:x15 crop80:ok15  [3/20 starts, 14s elapsed, ~79s left]
+[vol_31] start 93: ref:ok15 noise2:ok17 noise5:ok16 off-10:ok15 down2:ok15 crop80:ok16  [3/20 starts, 14s elapsed, ~80s left]
+[vol_07] start 71: ref:ok16 noise2:ok16 noise5:ok16 off-10:ok16 down2:ok16 crop80:ok17  [3/20 starts, 14s elapsed, ~82s left]
+[vol_10] start 47: ref:ok15 noise2:ok15 noise5:ok21 off-10:ok15 down2:ok19 crop80:ok17  [3/20 starts, 15s elapsed, ~85s left]
+[vol_17] start 113: ref:x22 noise2:x23 noise5:x24 off-10:x24 down2:x27 crop80:x20  [2/20 starts, 16s elapsed, ~142s left]
+[vol_15] start 62: ref:ok18 noise2:ok18 noise5:ok18 off-10:ok18 down2:ok18 crop80:ok18  [3/20 starts, 16s elapsed, ~91s left]
+[vol_40] start 110: ref:ok15 noise2:ok15 noise5:ok15 off-10:ok15 down2:ok15 crop80:ok16  [3/20 starts, 16s elapsed, ~89s left]
+[vol_32] start 86: ref:ok16 noise2:ok15 noise5:ok19 off-10:ok16 down2:ok16 crop80:ok17  [3/20 starts, 17s elapsed, ~94s left]
+[vol_31] start 213: ref:ok16 noise2:ok17 noise5:ok17 off-10:ok17 down2:ok18 crop80:ok18  [4/20 starts, 18s elapsed, ~71s left]
+[vol_34] start 271: ref:ok15 noise2:ok15 noise5:ok18 off-10:ok15 down2:ok17 crop80:ok15  [4/20 starts, 18s elapsed, ~71s left]
+[vol_07] start 75: ref:ok16 noise2:ok16 noise5:ok17 off-10:ok16 down2:ok15 crop80:ok16  [4/20 starts, 19s elapsed, ~75s left]
+[vol_10] start 83: ref:ok15 noise2:ok15 noise5:ok17 off-10:ok15 down2:ok18 crop80:ok15  [4/20 starts, 19s elapsed, ~78s left]
+[vol_15] start 393: ref:ok18 noise2:ok19 noise5:ok19 off-10:ok18 down2:ok24 crop80:ok17  [4/20 starts, 20s elapsed, ~81s left]
+[vol_34] start 282: ref:ok16 noise2:ok15 noise5:ok17 off-10:ok16 down2:ok15 crop80:ok15  [5/20 starts, 21s elapsed, ~63s left]
+[vol_40] start 133: ref:ok15 noise2:ok15 noise5:ok15 off-10:ok15 down2:ok15 crop80:ok17  [4/20 starts, 20s elapsed, ~79s left]
+[vol_32] start 94: ref:ok17 noise2:ok15 noise5:ok15 off-10:ok17 down2:ok15 crop80:ok16  [4/20 starts, 21s elapsed, ~84s left]
+[vol_31] start 225: ref:ok15 noise2:ok15 noise5:ok15 off-10:ok15 down2:ok16 crop80:ok18  [5/20 starts, 22s elapsed, ~67s left]
+[vol_07] start 82: ref:ok15 noise2:ok15 noise5:ok16 off-10:ok15 down2:ok15 crop80:ok17  [5/20 starts, 23s elapsed, ~69s left]
+[vol_15] start 409: ref:ok17 noise2:ok16 noise5:ok16 off-10:ok16 down2:ok19 crop80:ok17  [5/20 starts, 24s elapsed, ~72s left]
+[vol_10] start 88: ref:ok19 noise2:ok18 noise5:ok18 off-10:ok19 down2:ok19 crop80:ok18  [5/20 starts, 24s elapsed, ~73s left]
+[vol_34] start 298: ref:ok16 noise2:ok16 noise5:ok18 off-10:ok16 down2:ok18 crop80:ok15  [6/20 starts, 25s elapsed, ~58s left]
+[vol_40] start 143: ref:ok15 noise2:ok16 noise5:ok15 off-10:ok15 down2:ok15 crop80:ok16  [5/20 starts, 24s elapsed, ~72s left]
+[vol_31] start 232: ref:ok15 noise2:ok16 noise5:ok16 off-10:ok15 down2:ok17 crop80:ok19  [6/20 starts, 26s elapsed, ~62s left]
+[vol_17] start 137: ref:x48 noise2:x29 noise5:x34 off-10:x34 down2:x27 crop80:x32  [3/20 starts, 26s elapsed, ~149s left]
+[vol_07] start 86: ref:ok16 noise2:ok16 noise5:ok15 off-10:ok16 down2:ok15 crop80:ok15  [6/20 starts, 27s elapsed, ~64s left]
+[vol_32] start 99: ref:ok16 noise2:ok18 noise5:ok17 off-10:ok16 down2:ok18 crop80:ok16  [5/20 starts, 27s elapsed, ~80s left]
+[vol_15] start 513: ref:ok17 noise2:ok16 noise5:ok17 off-10:ok17 down2:ok17 crop80:ok16  [6/20 starts, 27s elapsed, ~64s left]
+[vol_10] start 172: ref:ok16 noise2:ok15 noise5:ok15 off-10:ok16 down2:ok18 crop80:ok14  [6/20 starts, 28s elapsed, ~64s left]
+[vol_34] start 320: ref:ok17 noise2:ok18 noise5:ok19 off-10:x18 down2:ok17 crop80:x18  [7/20 starts, 29s elapsed, ~54s left]
+[vol_40] start 171: ref:ok15 noise2:ok15 noise5:ok16 off-10:ok15 down2:ok16 crop80:ok15  [6/20 starts, 28s elapsed, ~66s left]
+[vol_31] start 334: ref:ok15 noise2:ok15 noise5:ok16 off-10:ok15 down2:ok15 crop80:ok15  [7/20 starts, 31s elapsed, ~58s left]
+[vol_07] start 87: ref:ok16 noise2:ok15 noise5:ok16 off-10:ok16 down2:ok15 crop80:ok15  [7/20 starts, 31s elapsed, ~58s left]
+[vol_10] start 186: ref:ok18 noise2:ok16 noise5:ok17 off-10:ok18 down2:ok14 crop80:ok16  [7/20 starts, 31s elapsed, ~58s left]
+[vol_15] start 549: ref:ok17 noise2:ok17 noise5:ok16 off-10:ok17 down2:x20 crop80:ok17  [7/20 starts, 32s elapsed, ~59s left]
+[vol_32] start 131: ref:ok18 noise2:ok18 noise5:ok15 off-10:ok18 down2:ok16 crop80:ok17  [6/20 starts, 31s elapsed, ~73s left]
+[vol_40] start 181: ref:ok15 noise2:ok15 noise5:ok16 off-10:ok15 down2:ok16 crop80:ok16  [7/20 starts, 32s elapsed, ~59s left]
+[vol_34] start 343: ref:ok15 noise2:ok17 noise5:ok17 off-10:ok15 down2:ok16 crop80:ok15  [8/20 starts, 33s elapsed, ~50s left]
+[vol_17] start 145: ref:x22 noise2:x21 noise5:x41 off-10:x25 down2:x15 crop80:x22  [4/20 starts, 34s elapsed, ~135s left]
+[vol_32] start 273: ref:ok15 noise2:ok15 noise5:ok15 off-10:ok15 down2:ok15 crop80:ok15  [7/20 starts, 34s elapsed, ~63s left]
+[vol_31] start 341: ref:ok15 noise2:ok15 noise5:ok15 off-10:ok15 down2:ok15 crop80:ok15  [8/20 starts, 36s elapsed, ~54s left]
+[vol_10] start 189: ref:ok18 noise2:ok15 noise5:ok19 off-10:ok18 down2:ok24 crop80:ok16  [8/20 starts, 36s elapsed, ~54s left]
+[vol_07] start 92: ref:ok16 noise2:ok16 noise5:ok16 off-10:ok16 down2:ok16 crop80:ok16  [8/20 starts, 36s elapsed, ~55s left]
+[vol_34] start 357: ref:ok15 noise2:ok16 noise5:ok15 off-10:x16 down2:ok17 crop80:ok15  [9/20 starts, 36s elapsed, ~45s left]
+[vol_40] start 208: ref:ok15 noise2:ok15 noise5:ok15 off-10:ok15 down2:ok17 crop80:ok16  [8/20 starts, 35s elapsed, ~53s left]
+[vol_15] start 560: ref:ok16 noise2:ok17 noise5:x24 off-10:ok16 down2:x20 crop80:ok17  [8/20 starts, 37s elapsed, ~55s left]
+[vol_32] start 277: ref:ok15 noise2:ok15 noise5:ok15 off-10:ok15 down2:ok16 crop80:ok16  [8/20 starts, 38s elapsed, ~57s left]
+[vol_31] start 353: ref:ok15 noise2:ok16 noise5:ok16 off-10:ok16 down2:ok15 crop80:ok15  [9/20 starts, 39s elapsed, ~48s left]
+[vol_15] start 667: ref:ok14 noise2:ok14 noise5:ok14 off-10:ok15 down2:ok14 crop80:ok14  [9/20 starts, 39s elapsed, ~48s left]
+[vol_40] start 228: ref:ok15 noise2:ok15 noise5:ok15 off-10:ok15 down2:ok17 crop80:ok15  [9/20 starts, 39s elapsed, ~47s left]
+[vol_07] start 113: ref:ok15 noise2:ok15 noise5:ok15 off-10:ok15 down2:ok15 crop80:ok15  [9/20 starts, 40s elapsed, ~49s left]
+[vol_34] start 392: ref:ok15 noise2:x17 noise5:x21 off-10:ok15 down2:x19 crop80:ok15  [10/20 starts, 41s elapsed, ~41s left]
+[vol_10] start 209: ref:ok15 noise2:ok21 noise5:ok16 off-10:ok15 down2:ok21 crop80:ok15  [9/20 starts, 41s elapsed, ~50s left]
+[vol_17] start 201: ref:x47 noise2:x15 noise5:x25 off-10:x31 down2:x27 crop80:x23  [5/20 starts, 41s elapsed, ~124s left]
+[vol_32] start 299: ref:ok15 noise2:ok15 noise5:ok16 off-10:ok15 down2:ok18 crop80:ok19  [9/20 starts, 41s elapsed, ~50s left]
+[vol_31] start 419: ref:ok16 noise2:ok16 noise5:ok16 off-10:ok16 down2:ok16 crop80:ok19  [10/20 starts, 43s elapsed, ~43s left]
+[vol_15] start 668: ref:ok16 noise2:ok16 noise5:ok15 off-10:x20 down2:ok15 crop80:ok14  [10/20 starts, 43s elapsed, ~43s left]
+[vol_40] start 354: ref:ok16 noise2:ok15 noise5:ok15 off-10:ok16 down2:ok17 crop80:ok16  [10/20 starts, 42s elapsed, ~42s left]
+[vol_07] start 143: ref:ok16 noise2:ok16 noise5:ok16 off-10:ok16 down2:ok15 crop80:ok15  [10/20 starts, 44s elapsed, ~44s left]
+[vol_34] start 412: ref:ok15 noise2:ok15 noise5:ok15 off-10:ok15 down2:ok15 crop80:ok15  [11/20 starts, 45s elapsed, ~37s left]
+[vol_32] start 303: ref:ok17 noise2:ok17 noise5:ok15 off-10:ok17 down2:ok18 crop80:ok15  [10/20 starts, 44s elapsed, ~44s left]
+[vol_10] start 217: ref:ok17 noise2:ok17 noise5:ok18 off-10:ok17 down2:ok17 crop80:ok17  [10/20 starts, 45s elapsed, ~45s left]
+[vol_15] start 677: ref:ok16 noise2:ok16 noise5:ok15 off-10:ok16 down2:ok16 crop80:ok15  [11/20 starts, 46s elapsed, ~37s left]
+[vol_17] start 228: ref:x18 noise2:x17 noise5:x20 off-10:x21 down2:x27 crop80:x20  [6/20 starts, 47s elapsed, ~109s left]
+[vol_40] start 419: ref:ok16 noise2:ok17 noise5:ok16 off-10:ok16 down2:ok17 crop80:ok16  [11/20 starts, 46s elapsed, ~37s left]
+[vol_31] start 449: ref:ok17 noise2:ok16 noise5:ok16 off-10:ok16 down2:ok16 crop80:x17  [11/20 starts, 47s elapsed, ~39s left]
+[vol_07] start 161: ref:ok15 noise2:ok15 noise5:ok15 off-10:ok15 down2:ok15 crop80:ok15  [11/20 starts, 47s elapsed, ~39s left]
+[vol_34] start 429: ref:ok15 noise2:ok16 noise5:x22 off-10:ok15 down2:ok15 crop80:ok15  [12/20 starts, 49s elapsed, ~32s left]
+[vol_32] start 310: ref:ok15 noise2:ok15 noise5:ok15 off-10:ok15 down2:ok17 crop80:ok17  [11/20 starts, 49s elapsed, ~40s left]
+[vol_10] start 227: ref:ok18 noise2:ok16 noise5:ok15 off-10:ok18 down2:ok20 crop80:ok16  [11/20 starts, 49s elapsed, ~40s left]
+[vol_31] start 466: ref:ok15 noise2:ok15 noise5:ok17 off-10:ok15 down2:ok16 crop80:ok15  [12/20 starts, 52s elapsed, ~34s left]
+[vol_07] start 189: ref:ok15 noise2:ok15 noise5:ok15 off-10:ok15 down2:ok16 crop80:ok16  [12/20 starts, 52s elapsed, ~35s left]
+[vol_40] start 442: ref:ok16 noise2:ok16 noise5:ok16 off-10:ok16 down2:ok18 crop80:ok16  [12/20 starts, 51s elapsed, ~34s left]
+[vol_15] start 867: ref:ok17 noise2:ok18 noise5:x26 off-10:ok18 down2:ok21 crop80:ok19  [12/20 starts, 52s elapsed, ~35s left]
+[vol_32] start 417: ref:ok17 noise2:ok19 noise5:ok16 off-10:ok17 down2:ok16 crop80:ok16  [12/20 starts, 53s elapsed, ~35s left]
+[vol_34] start 496: ref:ok15 noise2:ok15 noise5:x20 off-10:ok15 down2:ok17 crop80:ok15  [13/20 starts, 54s elapsed, ~29s left]
+[vol_10] start 244: ref:ok15 noise2:ok15 noise5:ok18 off-10:ok15 down2:ok20 crop80:ok15  [12/20 starts, 54s elapsed, ~36s left]
+[vol_17] start 235: ref:x24 noise2:x19 noise5:x25 off-10:x39 down2:x17 crop80:x23  [7/20 starts, 54s elapsed, ~101s left]
+[vol_31] start 532: ref:ok17 noise2:ok17 noise5:ok16 off-10:ok17 down2:ok16 crop80:ok16  [13/20 starts, 55s elapsed, ~30s left]
+[vol_40] start 498: ref:ok15 noise2:ok15 noise5:ok16 off-10:ok15 down2:ok16 crop80:ok15  [13/20 starts, 54s elapsed, ~29s left]
+[vol_07] start 204: ref:ok15 noise2:ok15 noise5:ok15 off-10:ok15 down2:ok15 crop80:ok15  [13/20 starts, 57s elapsed, ~31s left]
+[vol_15] start 924: ref:ok17 noise2:ok17 noise5:ok17 off-10:ok17 down2:x18 crop80:ok19  [13/20 starts, 57s elapsed, ~30s left]
+[vol_32] start 425: ref:ok16 noise2:ok16 noise5:ok16 off-10:ok16 down2:ok15 crop80:ok18  [13/20 starts, 56s elapsed, ~30s left]
+[vol_34] start 565: ref:ok17 noise2:ok15 noise5:x19 off-10:ok17 down2:ok18 crop80:ok16  [14/20 starts, 59s elapsed, ~25s left]
+[vol_40] start 509: ref:ok15 noise2:ok15 noise5:ok16 off-10:ok15 down2:ok15 crop80:ok15  [14/20 starts, 57s elapsed, ~25s left]
+[vol_31] start 550: ref:ok15 noise2:ok15 noise5:ok15 off-10:ok15 down2:ok15 crop80:ok16  [14/20 starts, 59s elapsed, ~25s left]
+[vol_07] start 214: ref:ok15 noise2:ok15 noise5:ok15 off-10:ok15 down2:ok15 crop80:ok15  [14/20 starts, 60s elapsed, ~26s left]
+[vol_10] start 248: ref:ok18 noise2:ok19 noise5:ok20 off-10:ok15 down2:ok21 crop80:ok18  [13/20 starts, 60s elapsed, ~32s left]
+[vol_15] start 1001: ref:ok17 noise2:ok17 noise5:ok18 off-10:ok19 down2:ok18 crop80:ok17  [14/20 starts, 61s elapsed, ~26s left]
+[vol_32] start 479: ref:ok17 noise2:ok17 noise5:ok18 off-10:ok17 down2:ok20 crop80:ok16  [14/20 starts, 61s elapsed, ~26s left]
+[vol_17] start 313: ref:x22 noise2:x15 noise5:x15 off-10:x39 down2:x24 crop80:x21  [8/20 starts, 62s elapsed, ~93s left]
+[vol_34] start 598: ref:ok17 noise2:ok15 noise5:ok16 off-10:ok17 down2:ok17 crop80:ok15  [15/20 starts, 62s elapsed, ~21s left]
+[vol_40] start 562: ref:ok16 noise2:ok16 noise5:ok16 off-10:ok16 down2:ok17 crop80:ok16  [15/20 starts, 61s elapsed, ~20s left]
+[vol_31] start 556: ref:ok15 noise2:ok15 noise5:ok16 off-10:ok15 down2:ok16 crop80:ok16  [15/20 starts, 64s elapsed, ~21s left]
+[vol_10] start 263: ref:ok17 noise2:ok17 noise5:ok17 off-10:ok17 down2:ok18 crop80:ok16  [14/20 starts, 64s elapsed, ~27s left]
+[vol_07] start 257: ref:ok15 noise2:ok15 noise5:ok15 off-10:ok15 down2:ok15 crop80:ok15  [15/20 starts, 65s elapsed, ~22s left]
+[vol_32] start 488: ref:x16 noise2:x15 noise5:x15 off-10:x16 down2:x16 crop80:x15  [15/20 starts, 65s elapsed, ~22s left]
+[vol_15] start 1079: ref:ok18 noise2:ok17 noise5:ok17 off-10:ok18 down2:ok18 crop80:ok18  [15/20 starts, 66s elapsed, ~22s left]
+[vol_40] start 586: ref:ok15 noise2:ok15 noise5:ok16 off-10:ok15 down2:ok15 crop80:ok15  [16/20 starts, 66s elapsed, ~16s left]
+[vol_34] start 609: ref:ok17 noise2:ok17 noise5:x19 off-10:x18 down2:x21 crop80:ok17  [16/20 starts, 67s elapsed, ~17s left]
+[vol_17] start 353: ref:x16 noise2:x18 noise5:x17 off-10:x20 down2:x26 crop80:x29  [9/20 starts, 67s elapsed, ~82s left]
+[vol_31] start 565: ref:ok15 noise2:ok16 noise5:ok16 off-10:ok15 down2:ok16 crop80:ok17  [16/20 starts, 68s elapsed, ~17s left]
+[vol_07] start 275: ref:ok15 noise2:ok15 noise5:ok15 off-10:ok15 down2:ok15 crop80:ok15  [16/20 starts, 68s elapsed, ~17s left]
+[vol_10] start 281: ref:ok20 noise2:ok19 noise5:ok18 off-10:ok19 down2:ok18 crop80:ok17  [15/20 starts, 69s elapsed, ~23s left]
+[vol_32] start 602: ref:ok18 noise2:ok17 noise5:ok18 off-10:ok17 down2:ok18 crop80:ok17  [16/20 starts, 70s elapsed, ~18s left]
+[vol_15] start 1112: ref:ok18 noise2:ok19 noise5:ok19 off-10:ok19 down2:ok20 crop80:ok17  [16/20 starts, 72s elapsed, ~18s left]
+[vol_34] start 624: ref:ok17 noise2:ok16 noise5:ok18 off-10:ok16 down2:ok19 crop80:ok18  [17/20 starts, 72s elapsed, ~13s left]
+[vol_40] start 639: ref:ok17 noise2:ok15 noise5:ok17 off-10:ok17 down2:ok17 crop80:ok15  [17/20 starts, 71s elapsed, ~12s left]
+[vol_07] start 291: ref:ok15 noise2:ok15 noise5:ok15 off-10:ok15 down2:ok16 crop80:ok15  [17/20 starts, 73s elapsed, ~13s left]
+[vol_31] start 611: ref:ok17 noise2:ok18 noise5:ok18 off-10:ok17 down2:ok17 crop80:ok15  [17/20 starts, 74s elapsed, ~13s left]
+[vol_17] start 410: ref:x22 noise2:x22 noise5:x23 off-10:x24 down2:x24 crop80:x24  [10/20 starts, 74s elapsed, ~74s left]
+[vol_10] start 287: ref:ok18 noise2:ok17 noise5:ok16 off-10:ok18 down2:ok22 crop80:ok18  [16/20 starts, 75s elapsed, ~19s left]
+[vol_32] start 653: ref:ok16 noise2:ok17 noise5:ok17 off-10:ok16 down2:ok20 crop80:ok20  [17/20 starts, 76s elapsed, ~13s left]
+[vol_34] start 642: ref:ok18 noise2:ok17 noise5:ok15 off-10:ok16 down2:ok18 crop80:ok17  [18/20 starts, 77s elapsed, ~9s left]
+[vol_07] start 304: ref:ok15 noise2:ok15 noise5:ok16 off-10:ok15 down2:ok16 crop80:ok17  [18/20 starts, 78s elapsed, ~9s left]
+[vol_31] start 618: ref:ok17 noise2:ok19 noise5:ok15 off-10:ok17 down2:ok17 crop80:ok15  [18/20 starts, 78s elapsed, ~9s left]
+[vol_40] start 658: ref:ok15 noise2:ok15 noise5:ok16 off-10:ok15 down2:ok16 crop80:ok15  [18/20 starts, 77s elapsed, ~9s left]
+[vol_15] start 1216: ref:ok18 noise2:ok18 noise5:ok18 off-10:ok18 down2:x19 crop80:ok21  [17/20 starts, 78s elapsed, ~14s left]
+[vol_10] start 305: ref:ok18 noise2:ok19 noise5:ok17 off-10:ok18 down2:ok19 crop80:ok17  [17/20 starts, 81s elapsed, ~14s left]
+[vol_17] start 420: ref:x20 noise2:x20 noise5:x20 off-10:x21 down2:x26 crop80:x23  [11/20 starts, 81s elapsed, ~66s left]
+[vol_34] start 683: ref:ok15 noise2:ok15 noise5:ok18 off-10:ok15 down2:ok17 crop80:ok16  [19/20 starts, 82s elapsed, ~4s left]
+[vol_32] start 676: ref:ok16 noise2:ok16 noise5:ok16 off-10:ok16 down2:x17 crop80:ok16  [18/20 starts, 81s elapsed, ~9s left]
+[vol_07] start 323: ref:ok16 noise2:ok15 noise5:ok16 off-10:ok16 down2:ok15 crop80:ok15  [19/20 starts, 83s elapsed, ~4s left]
+[vol_31] start 649: ref:ok17 noise2:ok15 noise5:ok16 off-10:ok17 down2:x15 crop80:x15  [19/20 starts, 84s elapsed, ~4s left]
+[vol_40] start 660: ref:ok16 noise2:ok16 noise5:ok17 off-10:ok16 down2:ok16 crop80:ok17  [19/20 starts, 83s elapsed, ~4s left]
+[vol_15] start 1290: ref:ok22 noise2:ok20 noise5:ok22 off-10:ok23 down2:ok22 crop80:ok22  [18/20 starts, 84s elapsed, ~9s left]
+[vol_10] start 314: ref:ok15 noise2:ok18 noise5:ok16 off-10:ok16 down2:ok20 crop80:ok16  [18/20 starts, 86s elapsed, ~10s left]
+[vol_07] start 328: ref:ok15 noise2:ok15 noise5:ok15 off-10:ok15 down2:ok16 crop80:ok15  [20/20 starts, 87s elapsed, ~0s left]
+[vol_34] start 703: ref:ok17 noise2:ok17 noise5:ok16 off-10:ok17 down2:ok17 crop80:x19  [20/20 starts, 88s elapsed, ~0s left]
+[vol_31] start 668: ref:x15 noise2:ok17 noise5:ok16 off-10:ok16 down2:ok16 crop80:x16  [20/20 starts, 88s elapsed, ~0s left]
+[vol_32] start 703: ref:ok17 noise2:ok17 noise5:ok17 off-10:ok17 down2:ok20 crop80:ok20  [19/20 starts, 88s elapsed, ~5s left]
+[vol_17] start 439: ref:x18 noise2:x20 noise5:x25 off-10:x29 down2:x26 crop80:x17  [12/20 starts, 88s elapsed, ~59s left]
+[vol_40] start 708: ref:ok16 noise2:ok15 noise5:ok16 off-10:ok16 down2:ok15 crop80:ok18  [20/20 starts, 87s elapsed, ~0s left]
+[vol_10] start 318: ref:ok14 noise2:ok14 noise5:ok14 off-10:ok14 down2:ok14 crop80:x15  [19/20 starts, 89s elapsed, ~5s left]
+[vol_15] start 1293: ref:ok20 noise2:ok20 noise5:ok23 off-10:ok20 down2:ok20 crop80:ok20  [19/20 starts, 90s elapsed, ~5s left]
+[vol_32] start 722: ref:ok17 noise2:ok19 noise5:ok19 off-10:ok19 down2:ok21 crop80:x16  [20/20 starts, 92s elapsed, ~0s left]
+[vol_10] start 333: ref:ok19 noise2:ok17 noise5:ok17 off-10:ok17 down2:ok16 crop80:ok17  [20/20 starts, 93s elapsed, ~0s left]
+[vol_15] start 1296: ref:ok20 noise2:ok20 noise5:ok23 off-10:ok20 down2:ok22 crop80:ok23  [20/20 starts, 94s elapsed, ~0s left]
+[vol_17] start 515: ref:x42 noise2:x43 noise5:x31 off-10:x28 down2:x24 crop80:x27  [13/20 starts, 94s elapsed, ~51s left]
+[vol_17] start 522: ref:x22 noise2:x15 noise5:x27 off-10:x24 down2:x23 crop80:x23  [14/20 starts, 96s elapsed, ~41s left]
+[vol_17] start 535: ref:x24 noise2:x21 noise5:x28 off-10:x25 down2:x22 crop80:x23  [15/20 starts, 99s elapsed, ~33s left]
+[vol_17] start 552: ref:x45 noise2:x41 noise5:x35 off-10:x32 down2:x23 crop80:x21  [16/20 starts, 103s elapsed, ~26s left]
+[vol_17] start 561: ref:x23 noise2:x36 noise5:x33 off-10:x34 down2:x15 crop80:x32  [17/20 starts, 106s elapsed, ~19s left]
+[vol_17] start 625: ref:x20 noise2:x22 noise5:x24 off-10:x23 down2:x23 crop80:x22  [18/20 starts, 108s elapsed, ~12s left]
+[vol_17] start 706: ref:x21 noise2:x21 noise5:x18 off-10:x25 down2:x15 crop80:x24  [19/20 starts, 111s elapsed, ~6s left]
+[vol_17] start 722: ref:x48 noise2:x42 noise5:x28 off-10:x35 down2:x28 crop80:x32  [20/20 starts, 115s elapsed, ~0s left]
+Folds done: [0, 1, 2, 3] (32 volumes, 640 episodes per row; J9 seeds, 20 starts per volume)
+
+| test images | baseline exact | augmented exact | change, points (95% CI over volumes) | baseline images | augmented images | change in images |
+|---|---|---|---|---|---|---|
+| unperturbed | 89.5% | 88.3% | -1.2 (-3.9 to +1.1) | 16.32 | 16.53 | +0.21 (+0.05 to +0.42) |
+| noise sd 2% | 82.3% | 84.4% | +2.0 (-1.4 to +5.6) | 16.98 | 16.72 | -0.26 (-0.56 to +0.02) |
+| noise sd 5% | 72.0% | 78.0% | +5.9 (+1.9 to +11.1) | 18.48 | 18.00 | -0.47 (-1.00 to +0.29) |
+| offset -10% | 84.1% | 82.7% | -1.4 (-3.6 to +0.5) | 16.94 | 17.09 | +0.15 (-0.03 to +0.35) |
+| 2x down + up | 70.0% | 75.3% | +5.3 (+1.1 to +10.3) | 18.30 | 17.21 | -1.08 (-1.41 to -0.73) |
+| centre 80% crop + resize | 85.5% | 85.5% | +0.0 (-1.7 to +1.7) | 16.70 | 16.66 | -0.03 (-0.21 to +0.15) |
+
+Share of each perturbed loss recovered (loss = clean baseline minus perturbed baseline, on these episodes):
+
+- noise sd 2%: baseline loss 7.2 points, augmented gains +2.0 points = 28% of the loss; augmented vs clean baseline -5.2 points
+- noise sd 5%: baseline loss 17.5 points, augmented gains +5.9 points = 34% of the loss; augmented vs clean baseline -11.6 points
+- offset -10%: baseline loss 5.5 points, augmented gains -1.4 points = -26% of the loss; augmented vs clean baseline -6.9 points
+- 2x down + up: baseline loss 19.5 points, augmented gains +5.3 points = 27% of the loss; augmented vs clean baseline -14.2 points
+- centre 80% crop + resize: baseline loss 4.1 points, augmented gains +0.0 points = 0% of the loss; augmented vs clean baseline -4.1 points
+
+Per volume, change in exact (augmented - baseline, points), clean | noise 2% | noise 5% | offset -10% | 2x down-up | crop:
+- vol_01: +0 | +0 | +0 | +0 | +0 | +0
+- vol_02: -20 | -15 | +0 | -20 | -10 | +5
+- vol_04: +0 | +0 | +0 | +0 | +0 | +0
+- vol_05: +0 | +0 | +0 | +0 | +0 | +0
+- vol_06: +0 | +0 | +0 | +0 | +0 | +0
+- vol_07: +0 | +0 | +0 | +0 | +0 | +0
+- vol_09: +0 | +0 | +15 | +0 | +0 | +0
+- vol_10: +15 | +10 | +0 | +5 | +0 | +15
+- vol_11: +0 | +0 | +0 | +0 | +0 | +0
+- vol_12: +5 | +0 | +5 | +5 | +5 | -5
+- vol_15: +0 | +5 | +30 | +5 | +20 | +0
+- vol_16: +0 | +0 | -10 | +0 | +0 | +0
+- vol_17: +0 | +0 | +0 | +0 | +0 | +0
+- vol_18: +0 | +0 | +0 | +0 | +0 | +0
+- vol_19: +0 | +0 | +0 | +0 | +0 | +0
+- vol_20: +0 | +30 | +40 | -5 | +10 | +0
+- vol_21: -20 | -10 | +0 | -15 | +15 | +5
+- vol_22: +5 | +30 | -5 | -5 | +50 | +10
+- vol_24: -20 | +15 | +0 | +0 | +0 | -5
+- vol_25: +0 | +5 | +20 | +5 | +15 | +0
+- vol_26: +0 | +0 | +0 | +0 | +0 | +0
+- vol_27: -10 | -15 | +5 | -10 | -10 | -10
+- vol_28: +0 | +0 | +0 | +0 | +0 | +0
+- vol_29: +0 | +0 | +0 | +0 | +0 | +0
+- vol_31: -5 | +5 | +5 | -5 | +5 | -15
+- vol_32: +10 | +5 | +5 | +10 | +20 | +0
+- vol_33: +0 | +0 | +0 | +0 | +0 | +0
+- vol_34: +0 | +20 | +55 | -10 | +50 | +0
+- vol_35: +5 | +0 | +0 | +0 | +0 | +0
+- vol_37: +0 | -20 | +0 | +0 | +0 | +0
+- vol_39: -5 | +0 | +25 | -5 | +0 | +0
+- vol_40: +0 | +0 | +0 | +0 | +0 | +0
+done in 127s

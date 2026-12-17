@@ -1,0 +1,151 @@
+[1/9] loading headline arrays  (elapsed 0.0s, about 0s left)
+[2/9] headline table  (elapsed 1.5s, about 5s left)
+
+## 1. Headline (all 40 volumes, 25,346 starts each)
+| controller | cv5 exact / images | lso exact / images (p90) | r2o exact / images |
+|---|---|---|---|
+| DEFAULT: reorder + walk limit 3 (entry) | 87.53% / 16.50 | 85.63% / 16.89 (20) | 76.24% / 18.72 |
+| FAST: policy C + reorder + walk limit 3 | 85.80% / 14.71 | 84.27% / 15.18 (18) | 67.64% / 16.92 |
+| v3_clean (committed) | 85.22% / 17.85 | 83.02% / 18.74 (25) | 70.91% / 22.38 |
+| reorder, no walk limit | 87.19% / 16.55 | 84.87% / 16.98 (20) | 75.78% / 19.08 |
+
+lso: success within a budget (true reruns) and closeness
+| controller | @10 | @12 | @15 | @20 | @25 | within 1 step | within 2 steps |
+|---|---|---|---|---|---|---|---|
+| DEFAULT | 31.0% | 66.5% | 83.3% | 85.6% | 85.6% | 89.6% | 93.3% |
+| FAST | 58.3% | 76.8% | 83.1% | 84.2% | 84.3% | 88.0% | 91.8% |
+| v3_clean | 30.6% | 50.9% | 69.4% | 80.3% | 82.7% | 87.2% | 92.6% |
+| reorder | 31.0% | 66.5% | 83.3% | 84.9% | 84.9% | 88.8% | 93.2% |
+check lso v3_clean: 83.015% / 18.742 vs required 83.0 / 18.74: OK
+check lso reorder: 84.873% / 16.984 vs required 84.87 / 16.98: OK
+check lso DEFAULT: 85.627% / 16.892 vs required 85.63 / 16.89: OK
+
+Paired differences, all 40 (95% interval from resampling volumes):
+  cv5 DEFAULT - v3_clean: +2.31 points (+0.75 to +4.62), -1.35 images (-2.11 to -0.69); worst volumes 02 -1.2, 31* -0.3, 01 +0.0
+  cv5 DEFAULT - reorder: +0.35 points (-0.02 to +1.05), -0.05 images (-0.13 to +0.03); worst volumes 25* -0.1, 35 -0.1, 01 +0.0
+  cv5 FAST - DEFAULT: -1.73 points (-3.94 to +0.03), -1.80 images (-2.05 to -1.58); worst volumes 14 -18.1, 21 -14.5, 27* -7.4
+  lso DEFAULT - v3_clean: +2.61 points (+0.97 to +4.84), -1.85 images (-2.70 to -1.14); worst volumes 02 -1.2, 03 -0.6, 13* -0.6
+  lso DEFAULT - reorder: +0.75 points (-0.02 to +2.25), -0.09 images (-0.18 to -0.02); worst volumes 29* -0.1, 35 -0.1, 01 +0.0
+  lso FAST - DEFAULT: -1.35 points (-3.35 to +0.71), -1.71 images (-1.91 to -1.51); worst volumes 21 -17.3, 34 -13.0, 14 -11.3
+  r2o DEFAULT - v3_clean: +5.33 points (+2.61 to +8.47), -3.66 images (-4.63 to -2.78); worst volumes 31* -3.3, 02 -1.2, 36 -1.1
+  r2o DEFAULT - reorder: +0.46 points (-0.02 to +1.36), -0.36 images (-0.69 to -0.13); worst volumes 15 -0.2, 01 +0.0, 02 +0.0
+  r2o FAST - DEFAULT: -8.60 points (-12.47 to -4.86), -1.80 images (-2.10 to -1.51); worst volumes 34 -41.8, 23 -37.7, 24 -33.5
+[3/9] scoring days (opened once)  (elapsed 2.1s, about 4s left)
+
+## 2. lso, choosing days (25 volumes) vs scoring days (15 volumes)
+| controller | choosing days | scoring days | 04-03 | 08-27 | 10-29 | 03-29 | 08-24 | 10-08 | 10-31 |
+|---|---|---|---|---|---|---|---|---|---|
+| DEFAULT | 89.48% / 16.55 | 78.14% / 17.56 | 90.7% / 17.06 | 0.0% / 21.83 | 95.4% / 16.55 | 96.8% / 16.51 | 69.3% / 18.63 | 87.6% / 16.20 | 96.5% / 15.98 |
+| FAST | 87.76% / 14.84 | 77.51% / 15.85 | 87.0% / 15.80 | 0.0% / 19.25 | 95.8% / 14.89 | 98.0% / 14.31 | 63.3% / 16.33 | 84.3% / 15.06 | 96.6% / 14.26 |
+| v3_clean | 86.08% / 18.36 | 77.07% / 19.48 | 90.8% / 18.80 | 0.0% / 27.09 | 93.6% / 17.58 | 97.1% / 17.88 | 58.2% / 25.03 | 82.7% / 17.35 | 96.0% / 16.62 |
+| reorder | 88.34% / 16.61 | 78.15% / 17.70 | 90.7% / 17.06 | 0.0% / 22.58 | 95.4% / 16.57 | 96.8% / 16.51 | 62.1% / 18.98 | 87.6% / 16.23 | 96.5% / 15.99 |
+
+Paired differences under lso (95% interval from resampling volumes of that group):
+  choosing DEFAULT - v3_clean: +3.41 points (+1.02 to +6.56), -1.82 images (-2.96 to -0.84)
+  scoring  DEFAULT - v3_clean: +1.07 points (+0.00 to +2.37), -1.91 images (-3.04 to -1.15)
+  choosing DEFAULT - reorder: +1.15 points (-0.02 to +3.34), -0.07 images (-0.17 to -0.00)
+  scoring  DEFAULT - reorder: -0.01 points (-0.04 to +0.00), -0.14 images (-0.32 to -0.01)
+  choosing FAST - DEFAULT: -1.73 points (-4.66 to +1.18), -1.70 images (-1.94 to -1.46)
+  scoring  FAST - DEFAULT: -0.63 points (-2.21 to +1.00), -1.72 images (-2.06 to -1.38)
+  choosing reorder - v3_clean: +2.26 points (+0.96 to +3.71), -1.75 images (-2.80 to -0.83)
+  scoring  reorder - v3_clean: +1.08 points (+0.02 to +2.38), -1.77 images (-2.74 to -1.13)
+Per scoring-day volume, lso exact (DEFAULT / reorder / v3_clean / FAST):
+  vol_08 99.4 / 99.4 / 99.4 / 94.8
+  vol_09 100.0 / 100.0 / 100.0 / 99.7
+  vol_10 48.1 / 48.1 / 48.4 / 44.9
+  vol_11 100.0 / 100.0 / 100.0 / 100.0
+  vol_12 98.8 / 98.8 / 98.5 / 92.1
+  vol_13 98.0 / 98.0 / 98.5 / 90.4
+  vol_16 0.0 / 0.0 / 0.0 / 0.0
+  vol_17 0.0 / 0.0 / 0.0 / 0.0
+  vol_25 96.7 / 96.7 / 94.8 / 97.4
+  vol_26 100.0 / 100.0 / 100.0 / 100.0
+  vol_27 94.4 / 94.4 / 88.1 / 90.8
+  vol_28 100.0 / 100.0 / 100.0 / 99.6
+  vol_29 99.9 / 100.0 / 100.0 / 100.0
+  vol_30 83.3 / 83.3 / 78.7 / 90.1
+  vol_31 93.6 / 93.6 / 93.3 / 93.0
+[4/9] per-volume table  (elapsed 2.2s, about 3s left)
+
+## 3. DEFAULT under lso, per volume, sorted by exact success
+  vol_16 08-27 scoring  outward   0.0% 20.60 images (n=729)
+  vol_17 08-27 scoring  outward   0.0% 23.07 images (n=729)
+  vol_14 08-24 choosing outward  38.8% 19.69 images (n=1331)
+  vol_10 04-03 scoring  raster   48.1% 16.42 images (n=343)
+  vol_21 10-08 choosing outward  52.1% 18.23 images (n=729)
+  vol_39 10-31 choosing outward  76.0% 16.53 images (n=729)
+  vol_22 10-08 choosing outward  81.1% 16.00 images (n=729)
+  vol_30 10-29 scoring  outward  83.3% 17.45 images (n=729)
+  vol_02 03-29 choosing raster   84.3% 16.71 images (n=343)
+  vol_24 10-08 choosing outward  86.8% 15.86 images (n=729)
+  vol_23 10-08 choosing outward  93.1% 15.56 images (n=729)
+  vol_31 10-29 scoring  outward  93.6% 16.29 images (n=729)
+  vol_03 03-29 choosing raster   93.6% 16.48 images (n=343)
+  vol_27 10-29 scoring  outward  94.4% 16.42 images (n=729)
+  vol_25 10-29 scoring  outward  96.7% 16.44 images (n=729)
+  vol_32 10-31 choosing outward  97.0% 16.14 images (n=729)
+  vol_34 10-31 choosing outward  97.4% 16.09 images (n=729)
+  vol_13 04-03 scoring  raster   98.0% 17.92 images (n=343)
+  vol_38 10-31 choosing outward  98.1% 16.03 images (n=729)
+  vol_12 04-03 scoring  raster   98.8% 17.86 images (n=343)
+  vol_08 04-03 scoring  raster   99.4% 17.10 images (n=343)
+  vol_20 10-08 choosing outward  99.7% 16.28 images (n=729)
+  vol_15 08-24 choosing outward  99.8% 17.56 images (n=1331)
+  vol_29 10-29 scoring  outward  99.9% 16.18 images (n=729)
+  vol_35 10-31 choosing outward  99.9% 16.21 images (n=729)
+  vol_40 10-31 choosing outward 100.0% 15.53 images (n=729)
+  vol_33 10-31 choosing outward 100.0% 15.62 images (n=729)
+  vol_18 10-08 choosing outward 100.0% 15.70 images (n=729)
+  vol_37 10-31 choosing outward 100.0% 15.72 images (n=729)
+  vol_11 04-03 scoring  raster  100.0% 15.74 images (n=343)
+  vol_19 10-08 choosing outward 100.0% 15.77 images (n=729)
+  vol_36 10-31 choosing outward 100.0% 15.98 images (n=729)
+  vol_05 03-29 choosing raster  100.0% 16.13 images (n=343)
+  vol_26 10-29 scoring  outward 100.0% 16.15 images (n=729)
+  vol_06 03-29 choosing raster  100.0% 16.34 images (n=343)
+  vol_07 03-29 choosing raster  100.0% 16.49 images (n=343)
+  vol_04 03-29 choosing raster  100.0% 16.67 images (n=343)
+  vol_01 03-29 choosing raster  100.0% 16.72 images (n=343)
+  vol_28 10-29 scoring  outward 100.0% 16.91 images (n=729)
+  vol_09 04-03 scoring  raster  100.0% 17.32 images (n=343)
+[5/9] candidates not entered (lso, vs DEFAULT and vs reorder)  (elapsed 2.2s, about 2s left)
+
+## 4. Candidates (lso all 40; differences paired, 95% interval over volumes)
+  S OR column 132 gate, no walk limit (J7): lso 86.03% / 17.03; vs DEFAULT +0.40 (-1.55 to +2.20) points, +0.14 images; vs reorder +1.16 (+0.09 to +2.42), +0.05 images; worst vs reorder 10* -14.3, 25* -6.0, 01 +0.0; r2o 78.36% / 19.02 (+2.58 points vs reorder)
+  adaptive probing E T1_3 + walk limit 3 (J8): lso 85.04% / 16.45; vs DEFAULT -0.59 (-1.67 to +0.18) points, -0.44 images; vs reorder +0.16 (-0.38 to +0.80), -0.53 images; worst vs reorder 21 -3.0, 34 -2.7, 38 -1.5
+  early stop fp_rel20, no walk limit (J3/J4): lso 84.83% / 16.70; vs DEFAULT -0.79 (-2.31 to +0.03) points, -0.20 images; vs reorder -0.04 (-0.16 to +0.03), -0.29 images; worst vs reorder 10* -3.5, 21 -0.1, 01 +0.0; r2o 75.74% / 18.64 (-0.04 points vs reorder)
+  early stop fp_rel20 + walk limit 3 (J4): lso 85.58% / 16.61; vs DEFAULT -0.05 (-0.17 to +0.02) points, -0.28 images; vs reorder +0.70 (-0.14 to +2.16), -0.37 images; worst vs reorder 10* -3.5, 21 -0.1, 29* -0.1; r2o 76.17% / 18.30 (+0.39 points vs reorder)
+  fast early stop abs05m2, no walk limit (J3): lso 83.57% / 13.96; vs DEFAULT -2.06 (-3.71 to -0.67) points, -2.93 images; vs reorder -1.31 (-2.25 to -0.46), -3.02 images; worst vs reorder 10* -14.3, 20 -11.0, 21 -7.8; r2o 69.84% / 15.88 (-5.95 points vs reorder)
+  second jump nb_m6, no walk limit (J5): lso 85.12% / 17.00; vs DEFAULT -0.51 (-2.07 to +0.45) points, +0.11 images; vs reorder +0.25 (+0.07 to +0.49), +0.02 images; worst vs reorder 01 +0.0, 04 +0.0, 05 +0.0; r2o 75.87% / 19.08 (+0.08 points vs reorder)
+  second jump nb_m6 + walk limit 3 (J5): lso 85.88% / 16.91; vs DEFAULT +0.25 (+0.07 to +0.49) points, +0.02 images; vs reorder +1.00 (+0.09 to +2.54), -0.07 images; worst vs reorder 29* -0.1, 35 -0.1, 01 +0.0; r2o 76.32% / 18.73 (+0.54 points vs reorder)
+  near-weighted ranker b (J2): lso 83.77% / 16.97; vs DEFAULT -1.85 (-5.00 to +0.57) points, +0.08 images; vs reorder -1.10 (-4.01 to +0.78), -0.01 images; worst vs reorder 37 -40.1, 10* -33.5, 13* -0.9; r2o 72.11% / 19.01 (-3.67 points vs reorder)
+  0.97 ranker override c (J2): lso 85.03% / 17.01; vs DEFAULT -0.60 (-2.69 to +1.04) points, +0.12 images; vs reorder +0.16 (-1.59 to +1.33), +0.03 images; worst vs reorder 10* -48.1, 01 +0.0, 04 +0.0; r2o 76.79% / 19.10 (+1.01 points vs reorder)
+  both add-backs d (J2): lso 84.38% / 16.96; vs DEFAULT -1.25 (-4.35 to +1.11) points, +0.07 images; vs reorder -0.49 (-3.55 to +1.56), -0.02 images; worst vs reorder 37 -40.1, 10* -33.5, 13* -0.9; r2o 72.75% / 19.03 (-3.03 points vs reorder)
+  policy C, no walk limit (P3): lso 84.07% / 15.36; vs DEFAULT -1.55 (-3.89 to +0.77) points, -1.53 images; vs reorder -0.80 (-2.53 to +0.96), -1.62 images; worst vs reorder 21 -17.3, 34 -13.0, 22 -9.2; r2o 67.94% / 17.38 (-7.85 points vs reorder)
+  policy D + walk limit 3 (P3): lso 81.97% / 14.72; vs DEFAULT -3.66 (-6.43 to -0.95) points, -2.17 images; vs reorder -2.90 (-5.14 to -0.70), -2.26 images; worst vs reorder 21 -22.4, 22 -20.2, 34 -16.0; r2o 66.33% / 16.28 (-9.45 points vs reorder)
+  pixel ranker, raster-only net on outward (G3 B, post hoc): lso 86.46% / 16.61; vs DEFAULT +0.83 (-1.47 to +3.56) points, -0.28 images; vs reorder +1.59 (-0.15 to +3.80), -0.38 images; worst vs reorder 10* -14.0, 22 -3.8, 27* -3.8
+[6/9] consistency checks between job arrays  (elapsed 5.6s, about 3s left)
+
+## 5. Cross-checks (success and images equal on every episode)
+  J4 ref == J1 B (lso): identical
+  J4 ref == J1 B (r2o): identical
+  J4 ref == J1 B (cv5): identical
+  P3 ref_R3 == J4 ref_R3 (lso): identical
+  P3 ref_R3 == J4 ref_R3 (r2o): identical
+  P3 ref_R3 == J4 ref_R3 (cv5): identical
+  J5 ref_R3 == J4 ref_R3 (lso): identical
+  J3 default == J4 fp_rel20 (lso): identical
+  J7 S == J1 B (lso): identical
+  J2 a == J1 B (lso): identical
+  G3 hybrid feat == J1 B (lso): identical
+[7/9] real code and official simulator files (J6a)  (elapsed 7.3s, about 2s left)
+  real_table_cv5_wl3.npz keys: ['vol_01', 'vol_02', 'vol_05', 'vol_09', 'vol_16', 'vol_20'] ...
+  real code walk limit 3 vs J4 ref_R3 cv5, success and images equal on 25346 of 25346 episodes
+  real code FAST vs P3 C_R3 cv5, success and images equal on 25346 of 25346 episodes
+  official_wl3.npz: 200 episodes, official = table = replay on 200; official 92.0% / 16.02 images
+  official_fast_wl3.npz: 200 episodes, official = table = replay on 200; official 88.0% / 14.54 images
+[8/9] FAST vs DEFAULT by group (lso)  (elapsed 7.3s, about 1s left)
+  raster: FAST 92.94% / 15.00, DEFAULT 94.01% / 16.76
+  outward: FAST 82.42% / 15.22, DEFAULT 83.84% / 16.92
+  choosing: FAST 87.76% / 14.84, DEFAULT 89.48% / 16.55
+[9/9] done  (elapsed 7.3s, about 0s left)

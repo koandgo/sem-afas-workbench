@@ -1,0 +1,57 @@
+[fit] 14 ranker fits (lso), 7 at a time x 2 threads. Estimate ~3-5 min per fit -> ~8 min
+[fit] 1/14: R3 key fccd0a03fa trained in 24s; 0.5 min elapsed, ~6.0 min left in fitting
+[fit] 2/14: R3 key 98d0fd40f2 trained in 25s; 0.5 min elapsed, ~2.8 min left in fitting
+[fit] 3/14: R3 key 70fa10c10a trained in 29s; 0.5 min elapsed, ~2.0 min left in fitting
+[fit] 4/14: R3 key 2898b740f6 trained in 27s; 0.9 min elapsed, ~2.3 min left in fitting
+[fit] 5/14: R3 key b266328e97 trained in 25s; 1.0 min elapsed, ~1.7 min left in fitting
+[fit] 6/14: R2 key fccd0a03fa trained in 59s; 1.0 min elapsed, ~1.4 min left in fitting
+[fit] 7/14: R2 key 98d0fd40f2 trained in 61s; 1.1 min elapsed, ~1.1 min left in fitting
+[fit] 8/14: R2 key 2898b740f6 trained in 69s; 1.2 min elapsed, ~0.9 min left in fitting
+[fit] 9/14: R2 key 70fa10c10a trained in 70s; 1.2 min elapsed, ~0.7 min left in fitting
+[fit] 10/14: R3 key c24c6b5d95 trained in 24s; 1.4 min elapsed, ~0.5 min left in fitting
+[fit] 11/14: R3 key 7b88b33559 trained in 23s; 1.5 min elapsed, ~0.4 min left in fitting
+[fit] 12/14: R2 key b266328e97 trained in 62s; 1.5 min elapsed, ~0.3 min left in fitting
+[fit] 13/14: R2 key c24c6b5d95 trained in 58s; 1.9 min elapsed, ~0.1 min left in fitting
+[fit] 14/14: R2 key 7b88b33559 trained in 55s; 2.0 min elapsed, ~0.0 min left in fitting
+[replay] 40 units x 3 rankers x 6 budgets, 14 processes
+[replay] lso vol_19 in 34s: R0 100.0%/15.77, R2 100.0%/15.77, R3 100.0%/15.77; 3% of episodes; 0.6 min, ~19.5 min left
+[replay] lso vol_18 in 34s: R0 100.0%/15.70, R2 100.0%/15.70, R3 100.0%/15.71; 6% of episodes; 0.6 min, ~9.5 min left
+[replay] lso vol_23 in 34s: R0 93.1%/15.56, R2 93.4%/15.58, R3 93.0%/15.59; 9% of episodes; 0.6 min, ~6.2 min left
+[replay] lso vol_26 in 36s: R0 100.0%/16.15, R2 100.0%/16.15, R3 100.0%/16.15; 12% of episodes; 0.6 min, ~4.7 min left
+[replay] lso vol_24 in 36s: R0 86.8%/15.86, R2 87.5%/15.89, R3 84.6%/15.90; 14% of episodes; 0.6 min, ~3.7 min left
+[replay] lso vol_20 in 36s: R0 99.7%/16.28, R2 99.6%/16.29, R3 99.6%/16.28; 17% of episodes; 0.6 min, ~3.0 min left
+[replay] lso vol_22 in 36s: R0 81.1%/16.00, R2 81.1%/16.00, R3 81.3%/16.09; 20% of episodes; 0.6 min, ~2.5 min left
+[replay] lso vol_25 in 37s: R0 96.7%/16.44, R2 94.9%/16.49, R3 94.4%/16.50; 23% of episodes; 0.6 min, ~2.1 min left
+[replay] lso vol_27 in 37s: R0 94.4%/16.42, R2 91.1%/16.37, R3 90.9%/16.38; 26% of episodes; 0.6 min, ~1.8 min left
+[replay] lso vol_21 in 43s: R0 52.1%/18.23, R2 51.7%/18.29, R3 51.2%/18.33; 29% of episodes; 0.7 min, ~1.8 min left
+[replay] lso vol_16 in 49s: R0 0.0%/20.60, R2 0.0%/20.43, R3 4.7%/20.16; 32% of episodes; 0.8 min, ~1.8 min left
+[replay] lso vol_17 in 54s: R0 0.0%/23.07, R2 0.0%/23.63, R3 0.0%/23.64; 35% of episodes; 0.9 min, ~1.7 min left
+[replay] lso vol_29 in 32s: R0 99.9%/16.18, R2 99.9%/16.18, R3 99.9%/16.18; 37% of episodes; 1.1 min, ~1.9 min left
+[replay] lso vol_33 in 30s: R0 100.0%/15.62, R2 100.0%/15.62, R3 100.0%/15.62; 40% of episodes; 1.1 min, ~1.7 min left
+[replay] lso vol_15 in 67s: R0 99.8%/17.56, R2 99.8%/17.56, R3 99.8%/17.56; 46% of episodes; 1.1 min, ~1.4 min left
+[replay] lso vol_28 in 35s: R0 100.0%/16.91, R2 100.0%/16.91, R3 100.0%/16.93; 48% of episodes; 1.2 min, ~1.2 min left
+[replay] lso vol_31 in 32s: R0 93.6%/16.29, R2 93.7%/16.28, R3 92.5%/16.31; 51% of episodes; 1.2 min, ~1.1 min left
+[replay] lso vol_32 in 33s: R0 97.0%/16.14, R2 97.0%/16.14, R3 96.7%/16.16; 54% of episodes; 1.2 min, ~1.0 min left
+[replay] lso vol_36 in 32s: R0 100.0%/15.98, R2 100.0%/15.98, R3 100.0%/15.99; 57% of episodes; 1.2 min, ~0.9 min left
+[replay] lso vol_35 in 33s: R0 99.9%/16.21, R2 99.9%/16.21, R3 99.2%/16.19; 60% of episodes; 1.2 min, ~0.8 min left
+[replay] lso vol_34 in 33s: R0 97.4%/16.09, R2 97.4%/16.07, R3 97.3%/16.09; 63% of episodes; 1.2 min, ~0.7 min left
+[replay] lso vol_30 in 36s: R0 83.3%/17.45, R2 83.0%/16.20, R3 80.9%/16.68; 66% of episodes; 1.2 min, ~0.6 min left
+[replay] lso vol_37 in 31s: R0 100.0%/15.72, R2 95.2%/15.69, R3 98.6%/15.71; 69% of episodes; 1.2 min, ~0.6 min left
+[replay] lso vol_14 in 80s: R0 38.8%/19.69, R2 38.9%/19.41, R3 38.8%/19.72; 74% of episodes; 1.4 min, ~0.5 min left
+[replay] lso vol_38 in 32s: R0 98.1%/16.03, R2 97.0%/16.02, R3 72.8%/15.80; 77% of episodes; 1.4 min, ~0.4 min left
+[replay] lso vol_01 in 17s: R0 100.0%/16.72, R2 100.0%/16.72, R3 100.0%/16.72; 78% of episodes; 1.4 min, ~0.4 min left
+[replay] lso vol_02 in 17s: R0 84.3%/16.71, R2 88.6%/16.75, R3 79.0%/16.67; 79% of episodes; 1.4 min, ~0.4 min left
+[replay] lso vol_03 in 17s: R0 93.6%/16.48, R2 93.6%/16.48, R3 93.3%/16.47; 81% of episodes; 1.4 min, ~0.3 min left
+[replay] lso vol_05 in 16s: R0 100.0%/16.13, R2 100.0%/16.13, R3 100.0%/16.13; 82% of episodes; 1.4 min, ~0.3 min left
+[replay] lso vol_04 in 17s: R0 100.0%/16.67, R2 100.0%/16.67, R3 100.0%/16.70; 83% of episodes; 1.4 min, ~0.3 min left
+[replay] lso vol_06 in 16s: R0 100.0%/16.34, R2 100.0%/16.34, R3 100.0%/16.35; 85% of episodes; 1.4 min, ~0.3 min left
+[replay] lso vol_07 in 17s: R0 100.0%/16.49, R2 100.0%/16.49, R3 100.0%/16.55; 86% of episodes; 1.5 min, ~0.2 min left
+[replay] lso vol_39 in 34s: R0 76.0%/16.53, R2 84.0%/16.11, R3 78.7%/16.58; 89% of episodes; 1.5 min, ~0.2 min left
+[replay] lso vol_08 in 18s: R0 99.4%/17.10, R2 99.4%/17.11, R3 99.4%/17.11; 90% of episodes; 1.5 min, ~0.2 min left
+[replay] lso vol_09 in 19s: R0 100.0%/17.32, R2 100.0%/17.31, R3 99.1%/17.29; 92% of episodes; 1.5 min, ~0.1 min left
+[replay] lso vol_10 in 17s: R0 48.1%/16.42, R2 62.1%/16.57, R3 9.0%/15.83; 93% of episodes; 1.5 min, ~0.1 min left
+[replay] lso vol_40 in 29s: R0 100.0%/15.53, R2 100.0%/15.53, R3 100.0%/15.53; 96% of episodes; 1.6 min, ~0.1 min left
+[replay] lso vol_11 in 15s: R0 100.0%/15.74, R2 100.0%/15.74, R3 100.0%/15.75; 97% of episodes; 1.6 min, ~0.0 min left
+[replay] lso vol_12 in 17s: R0 98.8%/17.86, R2 98.8%/17.86, R3 98.8%/17.96; 99% of episodes; 1.6 min, ~0.0 min left
+[replay] lso vol_13 in 16s: R0 98.0%/17.92, R2 98.0%/17.90, R3 98.3%/17.97; 100% of episodes; 1.7 min, ~0.0 min left
+[go lso] all done in 3.6 min

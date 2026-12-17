@@ -1,0 +1,11 @@
+# kept in git: plan, final results, every job's script, write-up (section*.md), tables, logs and figures
+# left out: episode arrays and feature dumps (about 200 MB), model files and caches (about 450 MB)
+*.npz
+*.npy
+*.joblib
+cache/
+fast_models/
+final_model/
+__pycache__/
+# job brief for the overnight workers (contains a private machine address)
+BRIEF.md

@@ -1,0 +1,13 @@
+training on all 40 volumes: 3 jump models, ranker, 6 direction models (about 15-20 min; progress below)
+[v3_clean] training on 40 volumes: 3 jump models then the ranker (about 1-2 min each on 8 cores; 4 parts)  (0s)
+[v3_clean] part 1/4: jump model for knob 1 ready (25346 starts)  (13s)
+[v3_clean] part 2/4: jump model for knob 2 ready (25346 starts)  (26s)
+[v3_clean] part 3/4: jump model for knob 3 ready (25346 starts)  (39s)
+[v3_clean] part 4/4: ranker ready (133044 pairs)  (46s)
+[v4] direction model 'all' 1/6 trained on 59817 states from 40 volumes; 185s elapsed
+[v4] direction model 'all' 2/6 trained on 59716 states from 40 volumes; 321s elapsed
+[v4] direction model 'all' 3/6 trained on 59739 states from 40 volumes; 456s elapsed
+[v4] direction model 'all' 4/6 trained on 59739 states from 40 volumes; 591s elapsed
+[v4] direction model 'all' 5/6 trained on 59794 states from 40 volumes; 726s elapsed
+[v4] direction model 'all' 6/6 trained on 59771 states from 40 volumes; 860s elapsed
+saved C:\dev\afas\probe-jump\night2\out\j2\final_model\v4_all40.joblib (19 MB) in 861s

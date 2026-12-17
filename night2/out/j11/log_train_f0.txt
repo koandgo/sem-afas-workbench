@@ -1,0 +1,14 @@
+[j11] fold 0: training on 32 volumes x 3 (clean, A, B), 14 threads. Clean training takes ~15 min on 8 cores; expect ~2-3x that.
+[v3_clean] training on 96 volumes: 3 jump models then the ranker (about 1-2 min each on 8 cores; 4 parts)  (0s)
+[v3_clean] part 1/4: jump model for knob 1 ready (63174 starts)  (18s)
+[v3_clean] part 2/4: jump model for knob 2 ready (63174 starts)  (35s)
+[v3_clean] part 3/4: jump model for knob 3 ready (63174 starts)  (52s)
+[v3_clean] part 4/4: ranker ready (250000 pairs)  (62s)
+[j11] jump + ranker done (65s); now 6 direction models
+[j11] direction model 'all' 1/6 trained on 144118 states from 96 volumes; 251s elapsed, ~930s left for direction models
+[j11] direction model 'all' 2/6 trained on 143743 states from 96 volumes; 433s elapsed, ~735s left for direction models
+[j11] direction model 'all' 3/6 trained on 143688 states from 96 volumes; 600s elapsed, ~535s left for direction models
+[j11] direction model 'all' 4/6 trained on 143756 states from 96 volumes; 766s elapsed, ~351s left for direction models
+[j11] direction model 'all' 5/6 trained on 144056 states from 96 volumes; 935s elapsed, ~174s left for direction models
+[j11] direction model 'all' 6/6 trained on 144032 states from 96 volumes; 1104s elapsed, ~0s left for direction models
+[j11] fold 0 trained in 1105s

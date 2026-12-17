@@ -1,0 +1,89 @@
+﻿[j8    0.9s, ~9s left] assembled trigger T1_2
+[j8    1.0s, ~4s left] assembled trigger T1_3
+[j8    1.1s, ~2s left] assembled trigger T1_4
+[j8    1.1s, ~2s left] assembled trigger T2_2
+[j8    1.2s, ~1s left] assembled trigger T2_3
+[j8    1.2s, ~1s left] reference: reorder 87.19% / 16.553; C + reorder 85.77% / 14.838
+
+## cv5: trigger choice on choosing days (03-29, 08-24, 10-08, 10-31), reorder there 90.72% / 16.15 images
+
+| trigger | exact (choosing) | vs reorder | images (choosing) | eligible (>= -0.5) |
+|---|---|---|---|---|
+| T1_2 | 90.52% | -0.20 | 16.10 | yes |
+| T1_3 | 89.62% | -1.10 | 15.86 | no |
+| T1_4 | 89.17% | -1.55 | 15.04 | no |
+| T2_2 | 90.24% | -0.48 | 15.96 | yes |
+| T2_3 | 89.44% | -1.29 | 15.58 | no |
+
+Chosen trigger: T2_2
+[j8    1.2s, ~1s left] choice done
+
+## cv5: all 40 volumes, 25346 starts (budgets: P3's true reruns)
+
+| controller | exact | images mean / p90 | within 1 | within 2 | @10 | @12 | @15 | @20 | @25 | fired | exact vs reorder (95%) | images vs reorder (95%) | vols < -5 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| reorder (J1 B) | 87.19% | 16.55 / 19 | 90.4% | 93.7% | 46.0% | 75.6% | 85.9% | 87.1% | 87.2% | 100% | | 0 |
+[j8    1.3s, ~1s left] row ref
+| C + reorder | 85.77% | 14.84 / 18 | 88.6% | 92.7% | 67.9% | 81.4% | 85.1% | 85.7% | 85.8% | 0% | -1.42 (-3.11 to +0.07) | -1.71 (-1.97 to -1.49) | 3 |
+[j8    1.4s, ~1s left] row C
+| E T1_2 | 87.05% | 16.47 / 19 | 90.2% | 93.5% | 46.6% | 75.7% | 85.8% | 87.0% | 87.0% | 94.2% | -0.14 (-0.32 to -0.01) | -0.09 (-0.14 to -0.05) | 0 |
+[j8    1.4s, ~0s left] row ET1_2
+| E T1_3 | 86.40% | 16.16 / 19 | 89.4% | 93.2% | 50.1% | 76.4% | 85.3% | 86.3% | 86.4% | 73.5% | -0.79 (-1.86 to -0.08) | -0.39 (-0.53 to -0.28) | 1 |
+[j8    1.4s, ~0s left] row ET1_3
+| E T1_4 | 85.98% | 15.34 / 18 | 88.9% | 92.9% | 61.0% | 79.4% | 85.2% | 85.9% | 86.0% | 26.0% | -1.21 (-2.69 to -0.07) | -1.21 (-1.41 to -1.03) | 3 |
+[j8    1.4s, ~0s left] row ET1_4
+| E T2_2 | 86.86% | 16.26 / 19 | 89.8% | 93.5% | 48.8% | 76.6% | 85.7% | 86.8% | 86.8% | 81.8% | -0.33 (-0.78 to +0.00) | -0.29 (-0.40 to -0.20) | 0 |
+[j8    1.4s, ~0s left] row ET2_2
+| E T2_3 | 86.26% | 15.77 / 19 | 89.0% | 93.1% | 55.2% | 78.4% | 85.3% | 86.2% | 86.3% | 52.2% | -0.93 (-2.05 to -0.08) | -0.78 (-1.00 to -0.60) | 1 |
+[j8    1.4s, ~0s left] row ET2_3
+| reorder, walk limit 3 | 87.53% | 16.50 / 19 | 90.9% | 93.7% | 46.0% | 75.6% | 86.0% | 87.5% | 87.5% | 100% | +0.35 (-0.02 to +1.05) | -0.05 (-0.13 to +0.03) | 0 |
+[j8    1.4s, ~0s left] row ref_R3
+| C + reorder, walk limit 3 | 85.80% | 14.71 / 18 | 88.9% | 92.6% | 67.9% | 81.4% | 85.1% | 85.8% | 85.8% | 0% | -1.38 (-2.96 to +0.03) | -1.85 (-2.08 to -1.64) | 3 |
+[j8    1.4s, ~0s left] row C_R3
+| E T2_2, walk limit 3 | 87.04% | 16.19 / 19 | 90.2% | 93.5% | 48.8% | 76.6% | 85.8% | 87.0% | 87.0% | 81.8% | -0.15 (-0.35 to +0.03) | -0.37 (-0.50 to -0.26) | 0 |
+[j8    1.4s, ~0s left] row ET2_2_R3
+
+All differences against reorder (J1 B, no walk limit), paired on identical starts, 95% interval from resampling volumes.
+
+Groups (exact / mean images):
+
+| controller | raster 01-13 | outward 14-40 | choosing days |
+|---|---|---|---|
+| reorder (J1 B) | 98.4% / 15.66 | 84.8% / 16.74 | 90.7% / 16.15 |
+| C + reorder | 97.7% / 13.92 | 83.2% / 15.03 | 88.6% / 14.62 |
+| E T1_2 | 98.3% / 15.60 | 84.6% / 16.65 | 90.5% / 16.10 |
+| E T1_3 | 98.4% / 15.25 | 83.8% / 16.35 | 89.6% / 15.86 |
+| E T1_4 | 97.8% / 14.11 | 83.4% / 15.61 | 89.2% / 15.04 |
+| E T2_2 | 98.3% / 15.44 | 84.4% / 16.44 | 90.2% / 15.96 |
+| E T2_3 | 97.8% / 14.93 | 83.8% / 15.95 | 89.4% / 15.58 |
+| reorder, walk limit 3 | 98.4% / 15.66 | 85.2% / 16.68 | 91.3% / 16.10 |
+| C + reorder, walk limit 3 | 97.7% / 13.91 | 83.3% / 14.88 | 88.7% / 14.47 |
+| E T2_2, walk limit 3 | 98.2% / 15.44 | 84.7% / 16.35 | 90.5% / 15.87 |
+
+Per volume, exact change against reorder (|change| > 2 points; * = scoring day, number withheld):
+
+- C + reorder: 21 -14.5, 14 -12.8, 27*, 34 -4.1, 10*, 15 -3.7, 02 -3.5, 22 -3.4, 35 +2.3, 25*, 39 +5.3, 30*; volumes losing > 5: 3
+- E T1_2: none; volumes losing > 5: 0
+- E T1_3: 14 -10.1, 21 -3.4, 27*; volumes losing > 5: 1
+- E T1_4: 14 -12.6, 27*, 21 -5.8, 10*, 15 -3.2, 34 -2.5, 02 -2.0, 30*, 39 +3.7; volumes losing > 5: 3
+- E T2_2: 14 -3.8, 24 -2.1; volumes losing > 5: 0
+- E T2_3: 14 -9.7, 10*, 21 -4.7, 24 -3.3, 27*, 22 -2.1, 25*, 39 +2.3; volumes losing > 5: 1
+- reorder, walk limit 3: 14 +6.8; volumes losing > 5: 0
+- C + reorder, walk limit 3: 21 -14.5, 14 -11.3, 27*, 34 -4.1, 10*, 15 -3.9, 02 -3.5, 22 -3.4, 35 +2.3, 25*, 39 +5.3, 30*; volumes losing > 5: 3
+- E T2_2, walk limit 3: 24 -2.1; volumes losing > 5: 0
+
+By start distance (exact / mean images; fired share for E):
+
+| start distance | n | reorder (J1 B) | C + reorder | E T2_2 | fired |
+|---|---|---|---|---|---|
+| 0 | 40 | 90.0% / 14.62 | 87.5% / 12.15 | 90.0% / 12.45 | 15% |
+| 1 | 1040 | 91.5% / 15.61 | 90.1% / 13.87 | 90.2% / 14.79 | 53% |
+| 2 | 3920 | 89.8% / 16.00 | 89.2% / 14.25 | 89.5% / 15.55 | 74% |
+| 3 | 8720 | 90.1% / 16.22 | 89.7% / 14.35 | 89.8% / 15.93 | 84% |
+| 4 | 10422 | 86.1% / 16.75 | 84.5% / 15.11 | 86.0% / 16.55 | 87% |
+| 5 | 1204 | 63.4% / 19.92 | 53.2% / 18.83 | 61.7% / 19.96 | 67% |
+
+Rule for cv5 (loses at most 0.5 points, fewer images, no volume losing > 5): PASS: 0.29 images saved, +0.33 points lost, 0 volumes losing > 5.
+[j8    1.9s, ~0s left] report written
+[j8    1.9s] check: re-simulating vol_15 with E T2_2's mixed start (about 1 min)
+[j8   16.2s] check vol_15: identical success True, identical images True, fired 0.79

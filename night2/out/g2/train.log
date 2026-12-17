@@ -1,0 +1,78 @@
+[g 22:57:21      5s] frames loaded 5/40 volumes (1715 frames)
+[g 22:57:21      5s] frames loaded 10/40 volumes (3430 frames)
+[g 22:57:21      5s] frames loaded 15/40 volumes (7121 frames)
+[g 22:57:21      5s] frames loaded 20/40 volumes (10766 frames)
+[g 22:57:21      5s] frames loaded 25/40 volumes (14411 frames)
+[g 22:57:21      5s] frames loaded 30/40 volumes (18056 frames)
+[g 22:57:21      5s] frames loaded 35/40 volumes (21701 frames)
+[g 22:57:21      5s] frames loaded 40/40 volumes (25346 frames)
+[g 22:57:27     12s] pairs: {"pairs": 22932, "pos_share": 0.5, "share_with_opt_unweighted": 0.006802721088435374, "share_anchor_l1_le1_unweighted": 0.023809523809523808, "sampling_mass_anchor_l1": {"0": 0.0782891271314629, "1": 0.11743369069719435, "2": 0.15657825426292582, "3": 0.181043606491508, "4": 0.17536764477447686, "5": 0.13918067045593407, "6": 0.08947328815024332, "7": 0.04403763401144789, "8": 0.015464518939548224, "9": 0.0031315650852585157}}
+[g 22:57:32     16s] r2o: training on 22932 distinct pairs, 7812 steps of 128 (1000000 samples), cap 40 min, device cuda
+[g 22:58:02     46s] r2o: step 185/7812 loss 0.3880 train acc 0.805 786 pairs/s elapsed 0.5 min, ~20.7 min left in training
+[g 22:58:32     76s] r2o: step 376/7812 loss 0.2390 train acc 0.894 799 pairs/s elapsed 1.0 min, ~19.9 min left in training
+[g 22:59:02    106s] r2o: step 565/7812 loss 0.1934 train acc 0.910 801 pairs/s elapsed 1.5 min, ~19.3 min left in training
+[g 22:59:32    136s] r2o: step 757/7812 loss 0.1749 train acc 0.928 805 pairs/s elapsed 2.0 min, ~18.7 min left in training
+[g 23:00:02    166s] r2o: step 949/7812 loss 0.1501 train acc 0.928 807 pairs/s elapsed 2.5 min, ~18.1 min left in training
+[g 23:00:32    196s] r2o: step 1140/7812 loss 0.1509 train acc 0.930 808 pairs/s elapsed 3.0 min, ~17.6 min left in training
+[g 23:01:02    227s] r2o: step 1333/7812 loss 0.1154 train acc 0.949 810 pairs/s elapsed 3.5 min, ~17.1 min left in training
+[g 23:01:32    257s] r2o: step 1523/7812 loss 0.1193 train acc 0.945 810 pairs/s elapsed 4.0 min, ~16.6 min left in training
+[g 23:02:03    287s] r2o: step 1713/7812 loss 0.1145 train acc 0.950 809 pairs/s elapsed 4.5 min, ~16.1 min left in training
+[g 23:02:33    317s] r2o: step 1905/7812 loss 0.0972 train acc 0.959 810 pairs/s elapsed 5.0 min, ~15.6 min left in training
+[g 23:03:03    347s] r2o: step 2096/7812 loss 0.0919 train acc 0.952 810 pairs/s elapsed 5.5 min, ~15.1 min left in training
+[g 23:03:33    377s] r2o: step 2288/7812 loss 0.1061 train acc 0.952 811 pairs/s elapsed 6.0 min, ~14.5 min left in training
+[g 23:04:03    407s] r2o: step 2480/7812 loss 0.0964 train acc 0.955 811 pairs/s elapsed 6.5 min, ~14.0 min left in training
+[g 23:04:33    437s] r2o: step 2670/7812 loss 0.0890 train acc 0.960 811 pairs/s elapsed 7.0 min, ~13.5 min left in training
+[g 23:05:03    467s] r2o: step 2861/7812 loss 0.0769 train acc 0.968 811 pairs/s elapsed 7.5 min, ~13.0 min left in training
+[g 23:05:33    497s] r2o: step 3053/7812 loss 0.0771 train acc 0.970 812 pairs/s elapsed 8.0 min, ~12.5 min left in training
+[g 23:06:03    527s] r2o: step 3244/7812 loss 0.0743 train acc 0.966 812 pairs/s elapsed 8.5 min, ~12.0 min left in training
+[g 23:06:33    557s] r2o: step 3436/7812 loss 0.0782 train acc 0.968 812 pairs/s elapsed 9.0 min, ~11.5 min left in training
+[g 23:07:03    587s] r2o: step 3628/7812 loss 0.0676 train acc 0.974 812 pairs/s elapsed 9.5 min, ~11.0 min left in training
+[g 23:07:33    618s] r2o: step 3818/7812 loss 0.0579 train acc 0.977 812 pairs/s elapsed 10.0 min, ~10.5 min left in training
+[g 23:08:03    648s] r2o: step 4010/7812 loss 0.0555 train acc 0.975 812 pairs/s elapsed 10.5 min, ~10.0 min left in training
+[g 23:08:34    678s] r2o: step 4202/7812 loss 0.0618 train acc 0.972 812 pairs/s elapsed 11.0 min, ~9.5 min left in training
+[g 23:09:04    708s] r2o: step 4393/7812 loss 0.0471 train acc 0.982 812 pairs/s elapsed 11.5 min, ~9.0 min left in training
+[g 23:09:34    738s] r2o: step 4585/7812 loss 0.0469 train acc 0.981 813 pairs/s elapsed 12.0 min, ~8.5 min left in training
+[g 23:10:04    768s] r2o: step 4776/7812 loss 0.0496 train acc 0.979 813 pairs/s elapsed 12.5 min, ~8.0 min left in training
+[g 23:10:34    798s] r2o: step 4966/7812 loss 0.0478 train acc 0.980 813 pairs/s elapsed 13.0 min, ~7.5 min left in training
+[g 23:11:04    828s] r2o: step 5158/7812 loss 0.0513 train acc 0.978 813 pairs/s elapsed 13.5 min, ~7.0 min left in training
+[g 23:11:34    858s] r2o: step 5349/7812 loss 0.0365 train acc 0.988 813 pairs/s elapsed 14.0 min, ~6.5 min left in training
+[g 23:12:04    888s] r2o: step 5541/7812 loss 0.0347 train acc 0.986 813 pairs/s elapsed 14.5 min, ~6.0 min left in training
+[g 23:12:34    918s] r2o: step 5733/7812 loss 0.0329 train acc 0.985 813 pairs/s elapsed 15.0 min, ~5.5 min left in training
+[g 23:13:04    948s] r2o: step 5924/7812 loss 0.0327 train acc 0.989 813 pairs/s elapsed 15.5 min, ~5.0 min left in training
+[g 23:13:34    978s] r2o: step 6116/7812 loss 0.0263 train acc 0.990 813 pairs/s elapsed 16.0 min, ~4.4 min left in training
+[g 23:14:04   1009s] r2o: step 6310/7812 loss 0.0286 train acc 0.990 814 pairs/s elapsed 16.5 min, ~3.9 min left in training
+[g 23:14:34   1039s] r2o: step 6504/7812 loss 0.0298 train acc 0.990 814 pairs/s elapsed 17.0 min, ~3.4 min left in training
+[g 23:15:04   1069s] r2o: step 6698/7812 loss 0.0219 train acc 0.992 814 pairs/s elapsed 17.5 min, ~2.9 min left in training
+[g 23:15:34   1099s] r2o: step 6893/7812 loss 0.0271 train acc 0.991 815 pairs/s elapsed 18.0 min, ~2.4 min left in training
+[g 23:16:04   1129s] r2o: step 7088/7812 loss 0.0314 train acc 0.986 815 pairs/s elapsed 18.5 min, ~1.9 min left in training
+[g 23:16:35   1159s] r2o: step 7284/7812 loss 0.0264 train acc 0.989 816 pairs/s elapsed 19.0 min, ~1.4 min left in training
+[g 23:17:05   1189s] r2o: step 7480/7812 loss 0.0244 train acc 0.992 816 pairs/s elapsed 19.6 min, ~0.9 min left in training
+[g 23:17:35   1219s] r2o: step 7676/7812 loss 0.0272 train acc 0.987 817 pairs/s elapsed 20.1 min, ~0.4 min left in training
+[g 23:17:57   1241s] r2o: table vol_14 written (1/27), ~33s left
+[g 23:17:58   1242s] r2o: table vol_15 written (2/27), ~31s left
+[g 23:17:59   1243s] r2o: table vol_16 written (3/27), ~25s left
+[g 23:18:00   1244s] r2o: table vol_17 written (4/27), ~22s left
+[g 23:18:00   1245s] r2o: table vol_18 written (5/27), ~20s left
+[g 23:18:01   1245s] r2o: table vol_19 written (6/27), ~18s left
+[g 23:18:02   1246s] r2o: table vol_20 written (7/27), ~17s left
+[g 23:18:02   1247s] r2o: table vol_21 written (8/27), ~16s left
+[g 23:18:03   1247s] r2o: table vol_22 written (9/27), ~15s left
+[g 23:18:04   1248s] r2o: table vol_23 written (10/27), ~13s left
+[g 23:18:04   1249s] r2o: table vol_24 written (11/27), ~13s left
+[g 23:18:05   1249s] r2o: table vol_25 written (12/27), ~12s left
+[g 23:18:06   1250s] r2o: table vol_26 written (13/27), ~11s left
+[g 23:18:06   1251s] r2o: table vol_27 written (14/27), ~10s left
+[g 23:18:07   1251s] r2o: table vol_28 written (15/27), ~9s left
+[g 23:18:08   1252s] r2o: table vol_29 written (16/27), ~8s left
+[g 23:18:08   1253s] r2o: table vol_30 written (17/27), ~7s left
+[g 23:18:09   1253s] r2o: table vol_31 written (18/27), ~7s left
+[g 23:18:10   1254s] r2o: table vol_32 written (19/27), ~6s left
+[g 23:18:10   1255s] r2o: table vol_33 written (20/27), ~5s left
+[g 23:18:11   1255s] r2o: table vol_34 written (21/27), ~4s left
+[g 23:18:12   1256s] r2o: table vol_35 written (22/27), ~4s left
+[g 23:18:12   1257s] r2o: table vol_36 written (23/27), ~3s left
+[g 23:18:13   1257s] r2o: table vol_37 written (24/27), ~2s left
+[g 23:18:14   1258s] r2o: table vol_38 written (25/27), ~1s left
+[g 23:18:15   1259s] r2o: table vol_39 written (26/27), ~1s left
+[g 23:18:15   1259s] r2o: table vol_40 written (27/27), ~0s left
+[g 23:18:15   1260s] training done: {"steps": 7812, "seconds": 1224.1176109313965, "stop": "sample limit", "pairs": 22932, "pos_share": 0.5, "share_with_opt_unweighted": 0.006802721088435374, "share_anchor_l1_le1_unweighted": 0.023809523809523808, "sampling_mass_anchor_l1": {"0": 0.0782891271314629, "1": 0.11743369069719435, "2": 0.15657825426292582, "3": 0.181043606491508, "4": 0.17536764477447686, "5": 0.13918067045593407, "6": 0.08947328815024332, "7": 0.04403763401144789, "8": 0.015464518939548224, "9": 0.0031315650852585157}}

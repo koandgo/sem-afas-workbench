@@ -1,0 +1,9 @@
+[f1 k1] variant moved0:1: 19968 training rows; held-out max |pred - P2| = 4.18e+00, rounded differs in 2270/5056; 38s
+[f1 k1] variant moved0:2: 19726 training rows; held-out max |pred - P2| = 3.37e+00, rounded differs in 2251/5056; 75s
+[f1 k1] variant moved0:3: 19612 training rows; held-out max |pred - P2| = 4.10e+00, rounded differs in 2409/5056; 111s
+[f1 k1] variant moved0:4: 19262 training rows; held-out max |pred - P2| = 3.02e+00, rounded differs in 2304/5056; 147s
+[f1 k1] variant moved0:5: 18777 training rows; held-out max |pred - P2| = 2.48e+00, rounded differs in 2309/5056; 183s
+[f1 k1] variant moved0:6: 18439 training rows; held-out max |pred - P2| = 3.41e+00, rounded differs in 2301/5056; 218s
+[f1 k1] variant moved0:7: 18178 training rows; held-out max |pred - P2| = 3.86e+00, rounded differs in 2294/5056; 253s
+[f1 k1] kept the saved model (variant moved0:99,1:2, max diff 0.00e+00)
+(1, 1, 'moved0:5', (2.4835468478237255, 2309, 5056, 18777), 252.9258143901825)

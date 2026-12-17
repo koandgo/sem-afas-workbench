@@ -1,0 +1,108 @@
+[g 02:52:25      3s] seed 0: 2 networks to train ['03-29', '04-03'], about 42 min
+[g 02:52:25      3s] frames loaded 5/40 volumes (1715 frames)
+[g 02:52:25      3s] frames loaded 10/40 volumes (3430 frames)
+[g 02:52:25      3s] frames loaded 15/40 volumes (7121 frames)
+[g 02:52:25      3s] frames loaded 20/40 volumes (10766 frames)
+[g 02:52:25      3s] frames loaded 25/40 volumes (14411 frames)
+[g 02:52:25      3s] frames loaded 30/40 volumes (18056 frames)
+[g 02:52:25      3s] frames loaded 35/40 volumes (21701 frames)
+[g 02:52:25      3s] frames loaded 40/40 volumes (25346 frames)
+[g 02:52:42     20s] network 1/2 '03-29': train vol_08..vol_13 (10584 pairs), tables for 7 volumes
+[g 02:52:45     24s] g4 03-29 s0: training on 10584 distinct pairs, 7812 steps of 128 (1000000 samples), cap 40 min, device cuda
+[g 02:53:15     54s] g4 03-29 s0: step 192/7812 loss 0.4142 train acc 0.777 819 pairs/s elapsed 0.5 min, ~19.9 min left in training
+[g 02:53:45     84s] g4 03-29 s0: step 389/7812 loss 0.3231 train acc 0.839 829 pairs/s elapsed 1.0 min, ~19.1 min left in training
+[g 02:54:16    114s] g4 03-29 s0: step 585/7812 loss 0.2939 train acc 0.857 830 pairs/s elapsed 1.5 min, ~18.6 min left in training
+[g 02:54:46    144s] g4 03-29 s0: step 783/7812 loss 0.2469 train acc 0.880 833 pairs/s elapsed 2.0 min, ~18.0 min left in training
+[g 02:55:16    174s] g4 03-29 s0: step 980/7812 loss 0.1878 train acc 0.906 834 pairs/s elapsed 2.5 min, ~17.5 min left in training
+[g 02:55:46    204s] g4 03-29 s0: step 1176/7812 loss 0.1954 train acc 0.913 835 pairs/s elapsed 3.0 min, ~17.0 min left in training
+[g 02:56:16    234s] g4 03-29 s0: step 1373/7812 loss 0.1651 train acc 0.928 835 pairs/s elapsed 3.5 min, ~16.5 min left in training
+[g 02:56:46    264s] g4 03-29 s0: step 1571/7812 loss 0.1551 train acc 0.930 836 pairs/s elapsed 4.0 min, ~15.9 min left in training
+[g 02:57:16    294s] g4 03-29 s0: step 1768/7812 loss 0.1683 train acc 0.918 836 pairs/s elapsed 4.5 min, ~15.4 min left in training
+[g 02:57:46    324s] g4 03-29 s0: step 1964/7812 loss 0.1219 train acc 0.945 836 pairs/s elapsed 5.0 min, ~14.9 min left in training
+[g 02:58:16    355s] g4 03-29 s0: step 2160/7812 loss 0.0920 train acc 0.959 835 pairs/s elapsed 5.5 min, ~14.4 min left in training
+[g 02:58:46    385s] g4 03-29 s0: step 2357/7812 loss 0.1127 train acc 0.951 836 pairs/s elapsed 6.0 min, ~13.9 min left in training
+[g 02:59:16    415s] g4 03-29 s0: step 2553/7812 loss 0.0844 train acc 0.961 836 pairs/s elapsed 6.5 min, ~13.4 min left in training
+[g 02:59:47    445s] g4 03-29 s0: step 2750/7812 loss 0.0813 train acc 0.965 836 pairs/s elapsed 7.0 min, ~12.9 min left in training
+[g 03:00:17    475s] g4 03-29 s0: step 2947/7812 loss 0.0841 train acc 0.963 836 pairs/s elapsed 7.5 min, ~12.4 min left in training
+[g 03:00:47    505s] g4 03-29 s0: step 3141/7812 loss 0.0740 train acc 0.970 835 pairs/s elapsed 8.0 min, ~11.9 min left in training
+[g 03:01:17    535s] g4 03-29 s0: step 3334/7812 loss 0.0758 train acc 0.973 834 pairs/s elapsed 8.5 min, ~11.4 min left in training
+[g 03:01:47    565s] g4 03-29 s0: step 3526/7812 loss 0.0642 train acc 0.974 834 pairs/s elapsed 9.0 min, ~11.0 min left in training
+[g 03:02:17    595s] g4 03-29 s0: step 3718/7812 loss 0.0748 train acc 0.972 833 pairs/s elapsed 9.5 min, ~10.5 min left in training
+[g 03:02:47    625s] g4 03-29 s0: step 3911/7812 loss 0.0476 train acc 0.982 832 pairs/s elapsed 10.0 min, ~10.0 min left in training
+[g 03:03:17    655s] g4 03-29 s0: step 4104/7812 loss 0.0491 train acc 0.981 831 pairs/s elapsed 10.5 min, ~9.5 min left in training
+[g 03:03:47    686s] g4 03-29 s0: step 4297/7812 loss 0.0455 train acc 0.984 831 pairs/s elapsed 11.0 min, ~9.0 min left in training
+[g 03:04:17    716s] g4 03-29 s0: step 4488/7812 loss 0.0527 train acc 0.981 830 pairs/s elapsed 11.5 min, ~8.5 min left in training
+[g 03:04:47    746s] g4 03-29 s0: step 4680/7812 loss 0.0352 train acc 0.989 830 pairs/s elapsed 12.0 min, ~8.1 min left in training
+[g 03:05:17    776s] g4 03-29 s0: step 4872/7812 loss 0.0418 train acc 0.984 829 pairs/s elapsed 12.5 min, ~7.6 min left in training
+[g 03:05:48    806s] g4 03-29 s0: step 5065/7812 loss 0.0310 train acc 0.987 829 pairs/s elapsed 13.0 min, ~7.1 min left in training
+[g 03:06:18    836s] g4 03-29 s0: step 5258/7812 loss 0.0419 train acc 0.984 829 pairs/s elapsed 13.5 min, ~6.6 min left in training
+[g 03:06:48    866s] g4 03-29 s0: step 5450/7812 loss 0.0275 train acc 0.991 828 pairs/s elapsed 14.0 min, ~6.1 min left in training
+[g 03:07:18    896s] g4 03-29 s0: step 5642/7812 loss 0.0306 train acc 0.988 828 pairs/s elapsed 14.5 min, ~5.6 min left in training
+[g 03:07:48    926s] g4 03-29 s0: step 5834/7812 loss 0.0284 train acc 0.987 827 pairs/s elapsed 15.0 min, ~5.1 min left in training
+[g 03:08:18    956s] g4 03-29 s0: step 6027/7812 loss 0.0231 train acc 0.990 827 pairs/s elapsed 15.5 min, ~4.6 min left in training
+[g 03:08:48    986s] g4 03-29 s0: step 6219/7812 loss 0.0186 train acc 0.993 827 pairs/s elapsed 16.0 min, ~4.1 min left in training
+[g 03:09:18   1016s] g4 03-29 s0: step 6412/7812 loss 0.0163 train acc 0.996 827 pairs/s elapsed 16.5 min, ~3.6 min left in training
+[g 03:09:48   1047s] g4 03-29 s0: step 6607/7812 loss 0.0230 train acc 0.993 827 pairs/s elapsed 17.0 min, ~3.1 min left in training
+[g 03:10:18   1077s] g4 03-29 s0: step 6804/7812 loss 0.0122 train acc 0.996 827 pairs/s elapsed 17.5 min, ~2.6 min left in training
+[g 03:10:48   1107s] g4 03-29 s0: step 7002/7812 loss 0.0127 train acc 0.996 828 pairs/s elapsed 18.1 min, ~2.1 min left in training
+[g 03:11:19   1137s] g4 03-29 s0: step 7198/7812 loss 0.0182 train acc 0.992 828 pairs/s elapsed 18.6 min, ~1.6 min left in training
+[g 03:11:49   1167s] g4 03-29 s0: step 7393/7812 loss 0.0158 train acc 0.993 828 pairs/s elapsed 19.1 min, ~1.1 min left in training
+[g 03:12:19   1197s] g4 03-29 s0: step 7583/7812 loss 0.0178 train acc 0.995 827 pairs/s elapsed 19.6 min, ~0.6 min left in training
+[g 03:12:49   1227s] g4 03-29 s0: step 7773/7812 loss 0.0132 train acc 0.996 827 pairs/s elapsed 20.1 min, ~0.1 min left in training
+[g 03:12:55   1234s] g4_03-29_s0: table vol_01 written (1/7), ~3s left
+[g 03:12:56   1234s] g4_03-29_s0: table vol_02 written (2/7), ~2s left
+[g 03:12:56   1234s] g4_03-29_s0: table vol_03 written (3/7), ~2s left
+[g 03:12:57   1235s] g4_03-29_s0: table vol_04 written (4/7), ~1s left
+[g 03:12:57   1235s] g4_03-29_s0: table vol_05 written (5/7), ~1s left
+[g 03:12:57   1235s] g4_03-29_s0: table vol_06 written (6/7), ~0s left
+[g 03:12:58   1236s] g4_03-29_s0: table vol_07 written (7/7), ~0s left
+[g 03:12:58   1236s] network '03-29' done; ~20 min left
+[g 03:12:58   1236s] network 2/2 '04-03': train vol_01..vol_07 (12348 pairs), tables for 6 volumes
+[g 03:12:58   1236s] g4 04-03 s0: training on 12348 distinct pairs, 7812 steps of 128 (1000000 samples), cap 40 min, device cuda
+[g 03:13:28   1266s] g4 04-03 s0: step 190/7812 loss 0.2984 train acc 0.842 808 pairs/s elapsed 0.5 min, ~20.1 min left in training
+[g 03:13:58   1296s] g4 04-03 s0: step 381/7812 loss 0.1097 train acc 0.956 810 pairs/s elapsed 1.0 min, ~19.6 min left in training
+[g 03:14:28   1326s] g4 04-03 s0: step 572/7812 loss 0.0786 train acc 0.966 811 pairs/s elapsed 1.5 min, ~19.0 min left in training
+[g 03:14:58   1356s] g4 04-03 s0: step 763/7812 loss 0.0576 train acc 0.975 811 pairs/s elapsed 2.0 min, ~18.5 min left in training
+[g 03:15:28   1387s] g4 04-03 s0: step 954/7812 loss 0.0611 train acc 0.981 812 pairs/s elapsed 2.5 min, ~18.0 min left in training
+[g 03:15:58   1417s] g4 04-03 s0: step 1145/7812 loss 0.0405 train acc 0.985 812 pairs/s elapsed 3.0 min, ~17.5 min left in training
+[g 03:16:29   1447s] g4 04-03 s0: step 1335/7812 loss 0.0490 train acc 0.982 811 pairs/s elapsed 3.5 min, ~17.0 min left in training
+[g 03:16:59   1477s] g4 04-03 s0: step 1526/7812 loss 0.0337 train acc 0.988 812 pairs/s elapsed 4.0 min, ~16.5 min left in training
+[g 03:17:29   1507s] g4 04-03 s0: step 1721/7812 loss 0.0369 train acc 0.984 813 pairs/s elapsed 4.5 min, ~16.0 min left in training
+[g 03:17:59   1537s] g4 04-03 s0: step 1917/7812 loss 0.0302 train acc 0.988 815 pairs/s elapsed 5.0 min, ~15.4 min left in training
+[g 03:18:29   1567s] g4 04-03 s0: step 2112/7812 loss 0.0338 train acc 0.986 817 pairs/s elapsed 5.5 min, ~14.9 min left in training
+[g 03:18:59   1597s] g4 04-03 s0: step 2305/7812 loss 0.0208 train acc 0.991 817 pairs/s elapsed 6.0 min, ~14.4 min left in training
+[g 03:19:29   1627s] g4 04-03 s0: step 2497/7812 loss 0.0245 train acc 0.990 817 pairs/s elapsed 6.5 min, ~13.9 min left in training
+[g 03:19:59   1657s] g4 04-03 s0: step 2690/7812 loss 0.0234 train acc 0.993 817 pairs/s elapsed 7.0 min, ~13.4 min left in training
+[g 03:20:29   1687s] g4 04-03 s0: step 2883/7812 loss 0.0176 train acc 0.993 818 pairs/s elapsed 7.5 min, ~12.9 min left in training
+[g 03:20:59   1718s] g4 04-03 s0: step 3076/7812 loss 0.0163 train acc 0.994 818 pairs/s elapsed 8.0 min, ~12.4 min left in training
+[g 03:21:29   1748s] g4 04-03 s0: step 3269/7812 loss 0.0205 train acc 0.991 818 pairs/s elapsed 8.5 min, ~11.8 min left in training
+[g 03:22:00   1778s] g4 04-03 s0: step 3466/7812 loss 0.0100 train acc 0.996 819 pairs/s elapsed 9.0 min, ~11.3 min left in training
+[g 03:22:30   1808s] g4 04-03 s0: step 3664/7812 loss 0.0156 train acc 0.993 820 pairs/s elapsed 9.5 min, ~10.8 min left in training
+[g 03:23:00   1838s] g4 04-03 s0: step 3862/7812 loss 0.0128 train acc 0.995 821 pairs/s elapsed 10.0 min, ~10.3 min left in training
+[g 03:23:30   1868s] g4 04-03 s0: step 4060/7812 loss 0.0128 train acc 0.997 822 pairs/s elapsed 10.5 min, ~9.7 min left in training
+[g 03:24:00   1898s] g4 04-03 s0: step 4257/7812 loss 0.0118 train acc 0.996 823 pairs/s elapsed 11.0 min, ~9.2 min left in training
+[g 03:24:30   1928s] g4 04-03 s0: step 4454/7812 loss 0.0077 train acc 0.998 824 pairs/s elapsed 11.5 min, ~8.7 min left in training
+[g 03:25:00   1958s] g4 04-03 s0: step 4649/7812 loss 0.0098 train acc 0.997 824 pairs/s elapsed 12.0 min, ~8.2 min left in training
+[g 03:25:30   1988s] g4 04-03 s0: step 4845/7812 loss 0.0092 train acc 0.996 824 pairs/s elapsed 12.5 min, ~7.7 min left in training
+[g 03:26:00   2019s] g4 04-03 s0: step 5041/7812 loss 0.0029 train acc 0.999 825 pairs/s elapsed 13.0 min, ~7.2 min left in training
+[g 03:26:30   2049s] g4 04-03 s0: step 5237/7812 loss 0.0022 train acc 1.000 825 pairs/s elapsed 13.5 min, ~6.7 min left in training
+[g 03:27:01   2079s] g4 04-03 s0: step 5433/7812 loss 0.0054 train acc 0.998 825 pairs/s elapsed 14.0 min, ~6.1 min left in training
+[g 03:27:31   2109s] g4 04-03 s0: step 5631/7812 loss 0.0041 train acc 0.999 826 pairs/s elapsed 14.5 min, ~5.6 min left in training
+[g 03:28:01   2139s] g4 04-03 s0: step 5827/7812 loss 0.0034 train acc 0.999 826 pairs/s elapsed 15.0 min, ~5.1 min left in training
+[g 03:28:31   2169s] g4 04-03 s0: step 6025/7812 loss 0.0045 train acc 0.999 827 pairs/s elapsed 15.5 min, ~4.6 min left in training
+[g 03:29:01   2199s] g4 04-03 s0: step 6222/7812 loss 0.0031 train acc 0.998 827 pairs/s elapsed 16.0 min, ~4.1 min left in training
+[g 03:29:31   2229s] g4 04-03 s0: step 6420/7812 loss 0.0015 train acc 1.000 828 pairs/s elapsed 16.6 min, ~3.6 min left in training
+[g 03:30:01   2259s] g4 04-03 s0: step 6618/7812 loss 0.0006 train acc 1.000 828 pairs/s elapsed 17.1 min, ~3.1 min left in training
+[g 03:30:31   2289s] g4 04-03 s0: step 6816/7812 loss 0.0007 train acc 1.000 828 pairs/s elapsed 17.6 min, ~2.6 min left in training
+[g 03:31:01   2319s] g4 04-03 s0: step 7013/7812 loss 0.0019 train acc 0.999 829 pairs/s elapsed 18.1 min, ~2.1 min left in training
+[g 03:31:31   2350s] g4 04-03 s0: step 7210/7812 loss 0.0010 train acc 1.000 829 pairs/s elapsed 18.6 min, ~1.5 min left in training
+[g 03:32:01   2380s] g4 04-03 s0: step 7407/7812 loss 0.0007 train acc 1.000 829 pairs/s elapsed 19.1 min, ~1.0 min left in training
+[g 03:32:31   2410s] g4 04-03 s0: step 7604/7812 loss 0.0002 train acc 1.000 829 pairs/s elapsed 19.6 min, ~0.5 min left in training
+[g 03:33:02   2440s] g4 04-03 s0: step 7802/7812 loss 0.0017 train acc 1.000 830 pairs/s elapsed 20.1 min, ~0.0 min left in training
+[g 03:33:03   2442s] g4_04-03_s0: table vol_08 written (1/6), ~2s left
+[g 03:33:04   2442s] g4_04-03_s0: table vol_09 written (2/6), ~1s left
+[g 03:33:04   2442s] g4_04-03_s0: table vol_10 written (3/6), ~1s left
+[g 03:33:04   2443s] g4_04-03_s0: table vol_11 written (4/6), ~1s left
+[g 03:33:05   2443s] g4_04-03_s0: table vol_12 written (5/6), ~0s left
+[g 03:33:05   2443s] g4_04-03_s0: table vol_13 written (6/6), ~0s left
+[g 03:33:05   2443s] network '04-03' done; ~0 min left

@@ -1,0 +1,187 @@
+[g 03:39:32      4s] seed 1: 1 networks to train ['r2o'], about 21 min
+[g 03:39:32      4s] frames loaded 5/40 volumes (1715 frames)
+[g 03:39:32      4s] frames loaded 10/40 volumes (3430 frames)
+[g 03:39:32      4s] frames loaded 15/40 volumes (7121 frames)
+[g 03:39:32      4s] frames loaded 20/40 volumes (10766 frames)
+[g 03:39:32      4s] frames loaded 25/40 volumes (14411 frames)
+[g 03:39:32      4s] frames loaded 30/40 volumes (18056 frames)
+[g 03:39:32      4s] frames loaded 35/40 volumes (21701 frames)
+[g 03:39:32      4s] frames loaded 40/40 volumes (25346 frames)
+[g 03:39:37      9s] network 1/1 'r2o': train vol_01..vol_13 (22932 pairs), tables for 27 volumes
+[g 03:39:41     13s] g4 r2o s1: training on 22932 distinct pairs, 7812 steps of 128 (1000000 samples), cap 40 min, device cuda
+[g 03:40:11     43s] g4 r2o s1: step 188/7812 loss 0.3932 train acc 0.788 801 pairs/s elapsed 0.5 min, ~20.3 min left in training
+[g 03:40:41     73s] g4 r2o s1: step 381/7812 loss 0.2508 train acc 0.886 812 pairs/s elapsed 1.0 min, ~19.5 min left in training
+[g 03:41:11    103s] g4 r2o s1: step 575/7812 loss 0.2073 train acc 0.900 817 pairs/s elapsed 1.5 min, ~18.9 min left in training
+[g 03:41:41    133s] g4 r2o s1: step 769/7812 loss 0.1734 train acc 0.914 819 pairs/s elapsed 2.0 min, ~18.3 min left in training
+[g 03:42:11    163s] g4 r2o s1: step 963/7812 loss 0.1672 train acc 0.916 821 pairs/s elapsed 2.5 min, ~17.8 min left in training
+[g 03:42:41    193s] g4 r2o s1: step 1158/7812 loss 0.1614 train acc 0.927 822 pairs/s elapsed 3.0 min, ~17.3 min left in training
+[g 03:43:11    223s] g4 r2o s1: step 1354/7812 loss 0.1241 train acc 0.939 824 pairs/s elapsed 3.5 min, ~16.7 min left in training
+[g 03:43:41    253s] g4 r2o s1: step 1550/7812 loss 0.1191 train acc 0.947 825 pairs/s elapsed 4.0 min, ~16.2 min left in training
+[g 03:44:11    283s] g4 r2o s1: step 1747/7812 loss 0.1156 train acc 0.952 827 pairs/s elapsed 4.5 min, ~15.6 min left in training
+[g 03:44:41    313s] g4 r2o s1: step 1944/7812 loss 0.1134 train acc 0.943 828 pairs/s elapsed 5.0 min, ~15.1 min left in training
+[g 03:45:11    344s] g4 r2o s1: step 2140/7812 loss 0.0987 train acc 0.954 828 pairs/s elapsed 5.5 min, ~14.6 min left in training
+[g 03:45:41    374s] g4 r2o s1: step 2328/7812 loss 0.0864 train acc 0.961 826 pairs/s elapsed 6.0 min, ~14.2 min left in training
+[g 03:46:11    404s] g4 r2o s1: step 2512/7812 loss 0.0961 train acc 0.958 823 pairs/s elapsed 6.5 min, ~13.7 min left in training
+[g 03:46:41    434s] g4 r2o s1: step 2696/7812 loss 0.0828 train acc 0.961 820 pairs/s elapsed 7.0 min, ~13.3 min left in training
+[g 03:47:12    464s] g4 r2o s1: step 2879/7812 loss 0.0814 train acc 0.961 817 pairs/s elapsed 7.5 min, ~12.9 min left in training
+[g 03:47:42    494s] g4 r2o s1: step 3063/7812 loss 0.0780 train acc 0.965 815 pairs/s elapsed 8.0 min, ~12.4 min left in training
+[g 03:48:12    524s] g4 r2o s1: step 3250/7812 loss 0.0776 train acc 0.970 814 pairs/s elapsed 8.5 min, ~12.0 min left in training
+[g 03:48:42    554s] g4 r2o s1: step 3437/7812 loss 0.0808 train acc 0.964 813 pairs/s elapsed 9.0 min, ~11.5 min left in training
+[g 03:49:12    584s] g4 r2o s1: step 3624/7812 loss 0.0623 train acc 0.972 812 pairs/s elapsed 9.5 min, ~11.0 min left in training
+[g 03:49:42    614s] g4 r2o s1: step 3814/7812 loss 0.0571 train acc 0.973 812 pairs/s elapsed 10.0 min, ~10.5 min left in training
+[g 03:50:12    644s] g4 r2o s1: step 4008/7812 loss 0.0640 train acc 0.977 813 pairs/s elapsed 10.5 min, ~10.0 min left in training
+[g 03:50:42    674s] g4 r2o s1: step 4203/7812 loss 0.0620 train acc 0.974 814 pairs/s elapsed 11.0 min, ~9.5 min left in training
+[g 03:51:12    704s] g4 r2o s1: step 4400/7812 loss 0.0700 train acc 0.973 815 pairs/s elapsed 11.5 min, ~8.9 min left in training
+[g 03:51:42    734s] g4 r2o s1: step 4597/7812 loss 0.0535 train acc 0.978 816 pairs/s elapsed 12.0 min, ~8.4 min left in training
+[g 03:52:12    764s] g4 r2o s1: step 4793/7812 loss 0.0563 train acc 0.973 817 pairs/s elapsed 12.5 min, ~7.9 min left in training
+[g 03:52:42    794s] g4 r2o s1: step 4991/7812 loss 0.0438 train acc 0.982 818 pairs/s elapsed 13.0 min, ~7.4 min left in training
+[g 03:53:12    824s] g4 r2o s1: step 5187/7812 loss 0.0509 train acc 0.978 818 pairs/s elapsed 13.5 min, ~6.8 min left in training
+[g 03:53:42    854s] g4 r2o s1: step 5381/7812 loss 0.0401 train acc 0.982 819 pairs/s elapsed 14.0 min, ~6.3 min left in training
+[g 03:54:12    885s] g4 r2o s1: step 5574/7812 loss 0.0367 train acc 0.984 819 pairs/s elapsed 14.5 min, ~5.8 min left in training
+[g 03:54:42    915s] g4 r2o s1: step 5766/7812 loss 0.0338 train acc 0.986 819 pairs/s elapsed 15.0 min, ~5.3 min left in training
+[g 03:55:12    945s] g4 r2o s1: step 5960/7812 loss 0.0410 train acc 0.984 819 pairs/s elapsed 15.5 min, ~4.8 min left in training
+[g 03:55:42    975s] g4 r2o s1: step 6154/7812 loss 0.0367 train acc 0.986 819 pairs/s elapsed 16.0 min, ~4.3 min left in training
+[g 03:56:12   1005s] g4 r2o s1: step 6348/7812 loss 0.0320 train acc 0.987 819 pairs/s elapsed 16.5 min, ~3.8 min left in training
+[g 03:56:42   1035s] g4 r2o s1: step 6543/7812 loss 0.0276 train acc 0.988 820 pairs/s elapsed 17.0 min, ~3.3 min left in training
+[g 03:57:13   1065s] g4 r2o s1: step 6738/7812 loss 0.0350 train acc 0.984 820 pairs/s elapsed 17.5 min, ~2.8 min left in training
+[g 03:57:43   1095s] g4 r2o s1: step 6931/7812 loss 0.0263 train acc 0.989 820 pairs/s elapsed 18.0 min, ~2.3 min left in training
+[g 03:58:13   1125s] g4 r2o s1: step 7124/7812 loss 0.0217 train acc 0.992 820 pairs/s elapsed 18.5 min, ~1.8 min left in training
+[g 03:58:43   1155s] g4 r2o s1: step 7317/7812 loss 0.0257 train acc 0.989 820 pairs/s elapsed 19.0 min, ~1.3 min left in training
+[g 03:59:13   1185s] g4 r2o s1: step 7511/7812 loss 0.0310 train acc 0.986 820 pairs/s elapsed 19.5 min, ~0.8 min left in training
+[g 03:59:43   1215s] g4 r2o s1: step 7706/7812 loss 0.0240 train acc 0.992 820 pairs/s elapsed 20.0 min, ~0.3 min left in training
+[g 04:00:01   1233s] g4_r2o_s1: table vol_14 written (1/27), ~34s left
+[g 04:00:02   1234s] g4_r2o_s1: table vol_15 written (2/27), ~32s left
+[g 04:00:03   1235s] g4_r2o_s1: table vol_16 written (3/27), ~26s left
+[g 04:00:03   1236s] g4_r2o_s1: table vol_17 written (4/27), ~22s left
+[g 04:00:04   1236s] g4_r2o_s1: table vol_18 written (5/27), ~20s left
+[g 04:00:05   1237s] g4_r2o_s1: table vol_19 written (6/27), ~18s left
+[g 04:00:05   1238s] g4_r2o_s1: table vol_20 written (7/27), ~17s left
+[g 04:00:06   1238s] g4_r2o_s1: table vol_21 written (8/27), ~16s left
+[g 04:00:07   1239s] g4_r2o_s1: table vol_22 written (9/27), ~15s left
+[g 04:00:07   1240s] g4_r2o_s1: table vol_23 written (10/27), ~14s left
+[g 04:00:08   1240s] g4_r2o_s1: table vol_24 written (11/27), ~13s left
+[g 04:00:09   1241s] g4_r2o_s1: table vol_25 written (12/27), ~12s left
+[g 04:00:09   1242s] g4_r2o_s1: table vol_26 written (13/27), ~11s left
+[g 04:00:10   1242s] g4_r2o_s1: table vol_27 written (14/27), ~10s left
+[g 04:00:11   1243s] g4_r2o_s1: table vol_28 written (15/27), ~9s left
+[g 04:00:11   1244s] g4_r2o_s1: table vol_29 written (16/27), ~8s left
+[g 04:00:12   1245s] g4_r2o_s1: table vol_30 written (17/27), ~8s left
+[g 04:00:13   1245s] g4_r2o_s1: table vol_31 written (18/27), ~7s left
+[g 04:00:14   1246s] g4_r2o_s1: table vol_32 written (19/27), ~6s left
+[g 04:00:14   1247s] g4_r2o_s1: table vol_33 written (20/27), ~5s left
+[g 04:00:15   1247s] g4_r2o_s1: table vol_34 written (21/27), ~4s left
+[g 04:00:16   1248s] g4_r2o_s1: table vol_35 written (22/27), ~4s left
+[g 04:00:16   1249s] g4_r2o_s1: table vol_36 written (23/27), ~3s left
+[g 04:00:17   1249s] g4_r2o_s1: table vol_37 written (24/27), ~2s left
+[g 04:00:18   1250s] g4_r2o_s1: table vol_38 written (25/27), ~1s left
+[g 04:00:18   1251s] g4_r2o_s1: table vol_39 written (26/27), ~1s left
+[g 04:00:19   1251s] g4_r2o_s1: table vol_40 written (27/27), ~0s left
+[g 04:00:19   1251s] network 'r2o' done; ~0 min left
+[g 04:00:23   1255s] eval r2o: 27 volumes, direction models dir_all_6031f02047.joblib, dumps C:\dev\afas\probe-jump\night2\out\j1\dump\r2o
+[g 04:00:28   1260s] vol_14 feat budget 50:  36.5% / 21.06 (pixel value missing in 99 of 7257 lookups); 1/486 replays, ~39.5 min left
+[g 04:00:46   1278s] vol_14 mean budget 50:  36.4% / 21.07 (pixel value missing in 111 of 7248 lookups); 7/486 replays, ~26.3 min left
+[g 04:01:04   1296s] vol_14 pix  budget 50:  36.0% / 20.92 (pixel value missing in 82 of 6968 lookups); 13/486 replays, ~24.7 min left
+[g 04:01:21   1313s] vol_15 feat budget 50:  94.8% / 20.29 (pixel value missing in 0 of 6380 lookups); 19/486 replays, ~23.8 min left
+[g 04:01:39   1331s] vol_15 mean budget 50:  95.3% / 20.34 (pixel value missing in 0 of 6372 lookups); 25/486 replays, ~23.2 min left
+[g 04:01:55   1347s] vol_15 pix  budget 50:  99.0% / 20.20 (pixel value missing in 0 of 6351 lookups); 31/486 replays, ~22.5 min left
+[g 04:02:10   1363s] vol_16 feat budget 50:   0.0% / 21.59 (pixel value missing in 32 of 3420 lookups); 37/486 replays, ~21.7 min left
+[g 04:02:21   1374s] vol_16 mean budget 50:   0.0% / 22.02 (pixel value missing in 23 of 3507 lookups); 43/486 replays, ~20.3 min left
+[g 04:02:31   1384s] vol_16 pix  budget 50:   0.0% / 20.03 (pixel value missing in 0 of 3284 lookups); 49/486 replays, ~19.1 min left
+[g 04:02:44   1396s] vol_17 feat budget 50:   0.0% / 29.59 (pixel value missing in 229 of 6378 lookups); 55/486 replays, ~18.4 min left
+[g 04:02:55   1408s] vol_17 mean budget 50:   0.0% / 23.21 (pixel value missing in 128 of 4690 lookups); 61/486 replays, ~17.7 min left
+[g 04:03:06   1418s] vol_17 pix  budget 50:   8.0% / 19.36 (pixel value missing in 5 of 4010 lookups); 67/486 replays, ~16.9 min left
+[g 04:03:15   1427s] vol_18 feat budget 50: 100.0% / 18.05 (pixel value missing in 0 of 2097 lookups); 73/486 replays, ~16.2 min left
+[g 04:03:23   1436s] vol_18 mean budget 50: 100.0% / 18.05 (pixel value missing in 0 of 2094 lookups); 79/486 replays, ~15.5 min left
+[g 04:03:32   1444s] vol_18 pix  budget 50: 100.0% / 18.05 (pixel value missing in 0 of 2094 lookups); 85/486 replays, ~14.8 min left
+[g 04:03:40   1453s] vol_19 feat budget 50: 100.0% / 18.35 (pixel value missing in 0 of 1939 lookups); 91/486 replays, ~14.3 min left
+[g 04:03:49   1461s] vol_19 mean budget 50: 100.0% / 18.37 (pixel value missing in 0 of 1948 lookups); 97/486 replays, ~13.8 min left
+[g 04:03:57   1469s] vol_19 pix  budget 50: 100.0% / 18.37 (pixel value missing in 0 of 1944 lookups); 103/486 replays, ~13.3 min left
+[g 04:04:05   1478s] vol_20 feat budget 50:  97.0% / 18.99 (pixel value missing in 0 of 2227 lookups); 109/486 replays, ~12.8 min left
+[g 04:04:14   1486s] vol_20 mean budget 50:  97.1% / 19.03 (pixel value missing in 0 of 2218 lookups); 115/486 replays, ~12.4 min left
+[g 04:04:22   1495s] vol_20 pix  budget 50:  99.5% / 18.97 (pixel value missing in 0 of 2237 lookups); 121/486 replays, ~12.0 min left
+[g 04:04:32   1504s] vol_21 feat budget 50:  26.7% / 20.18 (pixel value missing in 123 of 2830 lookups); 127/486 replays, ~11.7 min left
+[g 04:04:41   1514s] vol_21 mean budget 50:  30.6% / 20.17 (pixel value missing in 122 of 2833 lookups); 133/486 replays, ~11.4 min left
+[g 04:04:50   1523s] vol_21 pix  budget 50:  34.0% / 19.19 (pixel value missing in 20 of 2730 lookups); 139/486 replays, ~11.1 min left
+[g 04:05:00   1532s] vol_22 feat budget 50:  32.4% / 21.50 (pixel value missing in 0 of 3175 lookups); 145/486 replays, ~10.9 min left
+[g 04:05:10   1542s] vol_22 mean budget 50:  34.0% / 20.52 (pixel value missing in 0 of 2968 lookups); 151/486 replays, ~10.6 min left
+[g 04:05:19   1551s] vol_22 pix  budget 50:  34.7% / 17.52 (pixel value missing in 0 of 2555 lookups); 157/486 replays, ~10.3 min left
+[g 04:05:27   1559s] vol_23 feat budget 50:  58.7% / 19.47 (pixel value missing in 0 of 2747 lookups); 163/486 replays, ~10.0 min left
+[g 04:05:35   1568s] vol_23 mean budget 50:  58.7% / 19.24 (pixel value missing in 0 of 2641 lookups); 169/486 replays, ~9.8 min left
+[g 04:05:43   1576s] vol_23 pix  budget 50:  71.2% / 18.03 (pixel value missing in 0 of 2278 lookups); 175/486 replays, ~9.5 min left
+[g 04:05:52   1584s] vol_24 feat budget 50:  53.1% / 21.20 (pixel value missing in 0 of 3042 lookups); 181/486 replays, ~9.2 min left
+[g 04:06:01   1593s] vol_24 mean budget 50:  53.1% / 19.70 (pixel value missing in 0 of 2703 lookups); 187/486 replays, ~9.0 min left
+[g 04:06:10   1602s] vol_24 pix  budget 50:  64.9% / 18.12 (pixel value missing in 0 of 2397 lookups); 193/486 replays, ~8.8 min left
+[g 04:06:18   1610s] vol_25 feat budget 50:  83.4% / 18.46 (pixel value missing in 0 of 2200 lookups); 199/486 replays, ~8.5 min left
+[g 04:06:25   1618s] vol_25 mean budget 50:  83.5% / 18.45 (pixel value missing in 0 of 2203 lookups); 205/486 replays, ~8.3 min left
+[g 04:06:33   1626s] vol_25 pix  budget 50:  85.5% / 18.39 (pixel value missing in 0 of 2254 lookups); 211/486 replays, ~8.0 min left
+[g 04:06:41   1634s] vol_26 feat budget 50: 100.0% / 18.55 (pixel value missing in 0 of 2168 lookups); 217/486 replays, ~7.8 min left
+[g 04:06:50   1642s] vol_26 mean budget 50: 100.0% / 18.71 (pixel value missing in 0 of 2370 lookups); 223/486 replays, ~7.6 min left
+[g 04:06:59   1651s] vol_26 pix  budget 50:  98.1% / 18.55 (pixel value missing in 0 of 2353 lookups); 229/486 replays, ~7.4 min left
+[g 04:07:07   1660s] vol_27 feat budget 50:  70.6% / 17.75 (pixel value missing in 0 of 1888 lookups); 235/486 replays, ~7.2 min left
+[g 04:07:16   1668s] vol_27 mean budget 50:  70.6% / 17.75 (pixel value missing in 0 of 1883 lookups); 241/486 replays, ~7.0 min left
+[g 04:07:24   1676s] vol_27 pix  budget 50:  72.7% / 17.67 (pixel value missing in 0 of 1851 lookups); 247/486 replays, ~6.8 min left
+[g 04:07:33   1685s] vol_28 feat budget 50: 100.0% / 19.73 (pixel value missing in 0 of 2422 lookups); 253/486 replays, ~6.6 min left
+[g 04:07:42   1695s] vol_28 mean budget 50: 100.0% / 19.59 (pixel value missing in 0 of 2330 lookups); 259/486 replays, ~6.4 min left
+[g 04:07:51   1703s] vol_28 pix  budget 50:  97.5% / 19.51 (pixel value missing in 0 of 2416 lookups); 265/486 replays, ~6.2 min left
+[g 04:08:00   1712s] vol_29 feat budget 50:  99.9% / 19.13 (pixel value missing in 0 of 2203 lookups); 271/486 replays, ~6.0 min left
+[g 04:08:08   1720s] vol_29 mean budget 50:  99.7% / 19.11 (pixel value missing in 0 of 2197 lookups); 277/486 replays, ~5.8 min left
+[g 04:08:16   1729s] vol_29 pix  budget 50:  99.7% / 19.11 (pixel value missing in 0 of 2247 lookups); 283/486 replays, ~5.7 min left
+[g 04:08:26   1739s] vol_30 feat budget 50:  28.3% / 25.63 (pixel value missing in 1760 of 5461 lookups); 289/486 replays, ~5.5 min left
+[g 04:08:36   1748s] vol_30 mean budget 50:  32.0% / 23.02 (pixel value missing in 1148 of 4425 lookups); 295/486 replays, ~5.3 min left
+[g 04:08:44   1756s] vol_30 pix  budget 50:  38.8% / 16.81 (pixel value missing in 0 of 2341 lookups); 301/486 replays, ~5.1 min left
+[g 04:08:51   1764s] vol_31 feat budget 50:  74.1% / 17.48 (pixel value missing in 0 of 1776 lookups); 307/486 replays, ~4.9 min left
+[g 04:08:59   1771s] vol_31 mean budget 50:  76.1% / 17.56 (pixel value missing in 0 of 1828 lookups); 313/486 replays, ~4.7 min left
+[g 04:09:06   1778s] vol_31 pix  budget 50:  81.9% / 17.66 (pixel value missing in 0 of 1912 lookups); 319/486 replays, ~4.6 min left
+[g 04:09:13   1786s] vol_32 feat budget 50:  88.6% / 17.50 (pixel value missing in 0 of 1840 lookups); 325/486 replays, ~4.4 min left
+[g 04:09:21   1793s] vol_32 mean budget 50:  89.4% / 17.58 (pixel value missing in 0 of 1879 lookups); 331/486 replays, ~4.2 min left
+[g 04:09:28   1800s] vol_32 pix  budget 50:  89.4% / 17.58 (pixel value missing in 0 of 1881 lookups); 337/486 replays, ~4.0 min left
+[g 04:09:35   1808s] vol_33 feat budget 50: 100.0% / 17.63 (pixel value missing in 0 of 1757 lookups); 343/486 replays, ~3.8 min left
+[g 04:09:42   1815s] vol_33 mean budget 50: 100.0% / 17.63 (pixel value missing in 0 of 1748 lookups); 349/486 replays, ~3.7 min left
+[g 04:09:49   1822s] vol_33 pix  budget 50: 100.0% / 17.62 (pixel value missing in 0 of 1744 lookups); 355/486 replays, ~3.5 min left
+[g 04:09:57   1829s] vol_34 feat budget 50:  84.6% / 18.77 (pixel value missing in 3 of 2446 lookups); 361/486 replays, ~3.3 min left
+[g 04:10:05   1838s] vol_34 mean budget 50:  85.6% / 18.84 (pixel value missing in 3 of 2409 lookups); 367/486 replays, ~3.1 min left
+[g 04:10:13   1845s] vol_34 pix  budget 50:  98.4% / 18.87 (pixel value missing in 0 of 2439 lookups); 373/486 replays, ~3.0 min left
+[g 04:10:21   1853s] vol_35 feat budget 50:  94.0% / 17.59 (pixel value missing in 0 of 1699 lookups); 379/486 replays, ~2.8 min left
+[g 04:10:28   1860s] vol_35 mean budget 50:  96.4% / 17.62 (pixel value missing in 0 of 1717 lookups); 385/486 replays, ~2.6 min left
+[g 04:10:35   1868s] vol_35 pix  budget 50:  96.4% / 17.62 (pixel value missing in 0 of 1724 lookups); 391/486 replays, ~2.5 min left
+[g 04:10:43   1875s] vol_36 feat budget 50:  95.9% / 19.05 (pixel value missing in 0 of 2267 lookups); 397/486 replays, ~2.3 min left
+[g 04:10:51   1883s] vol_36 mean budget 50:  95.9% / 18.84 (pixel value missing in 0 of 2198 lookups); 403/486 replays, ~2.2 min left
+[g 04:10:58   1891s] vol_36 pix  budget 50:  97.0% / 18.82 (pixel value missing in 0 of 2199 lookups); 409/486 replays, ~2.0 min left
+[g 04:11:06   1898s] vol_37 feat budget 50: 100.0% / 17.87 (pixel value missing in 0 of 2085 lookups); 415/486 replays, ~1.8 min left
+[g 04:11:13   1905s] vol_37 mean budget 50: 100.0% / 17.80 (pixel value missing in 0 of 1962 lookups); 421/486 replays, ~1.7 min left
+[g 04:11:20   1912s] vol_37 pix  budget 50: 100.0% / 17.80 (pixel value missing in 0 of 1961 lookups); 427/486 replays, ~1.5 min left
+[g 04:11:27   1919s] vol_38 feat budget 50:  87.4% / 19.52 (pixel value missing in 20 of 2503 lookups); 433/486 replays, ~1.4 min left
+[g 04:11:36   1928s] vol_38 mean budget 50:  87.9% / 19.51 (pixel value missing in 27 of 2508 lookups); 439/486 replays, ~1.2 min left
+[g 04:11:44   1936s] vol_38 pix  budget 50:  88.9% / 18.56 (pixel value missing in 22 of 2387 lookups); 445/486 replays, ~1.0 min left
+[g 04:11:53   1945s] vol_39 feat budget 50:  21.0% / 21.10 (pixel value missing in 0 of 3701 lookups); 451/486 replays, ~0.9 min left
+[g 04:12:02   1954s] vol_39 mean budget 50:  23.3% / 22.58 (pixel value missing in 0 of 4166 lookups); 457/486 replays, ~0.7 min left
+[g 04:12:11   1963s] vol_39 pix  budget 50:  49.7% / 17.64 (pixel value missing in 0 of 2833 lookups); 463/486 replays, ~0.6 min left
+[g 04:12:19   1971s] vol_40 feat budget 50:  97.7% / 17.29 (pixel value missing in 0 of 1702 lookups); 469/486 replays, ~0.4 min left
+[g 04:12:26   1979s] vol_40 mean budget 50:  97.9% / 17.30 (pixel value missing in 0 of 1701 lookups); 475/486 replays, ~0.3 min left
+[g 04:12:33   1986s] vol_40 pix  budget 50:  97.9% / 17.29 (pixel value missing in 0 of 1693 lookups); 481/486 replays, ~0.1 min left
+[g 04:12:39   1991s] vol_40 pix  budget 10:  10.3% /  9.64 (pixel value missing in 0 of 339 lookups); 486/486 replays, ~0.0 min left
+| rule | exact | images mean / p90 | within 1 | within 2 | @10 | @12 | @15 | @20 | @25 | choosing days (exact / images) | vs reference: points (95%) | images (95%) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| sharper AND feature ranker > 0.2 (reference) | 71.0% | 19.81 / 24 | 77.3% | 85.0% | 4.7% | 23.0% | 56.2% | 70.0% | 70.9% | 75.2% / 19.31 | reference | |
+| sharper AND mean(pixel, feature) > 0.2 | 71.6% | 19.47 / 24 | 78.1% | 85.6% | 4.7% | 23.3% | 57.0% | 70.7% | 71.6% | 75.9% / 19.25 | +0.68 (+0.31 to +1.12) | -0.34 (-0.90 to +0.04) |
+| sharper AND pixel ranker > 0.2 | 75.1% | 18.58 / 22 | 83.8% | 98.0% | 4.8% | 24.1% | 59.6% | 74.4% | 75.1% | 79.8% / 18.58 | +4.10 (+1.99 to +6.75) | -1.23 (-2.21 to -0.45) |
+
+Pairs within 2 steps of the optimum (single-knob neighbour, both recorded), % right; at the optimum: volumes whose optimum is rated worse than a neighbour, refused moves onto the optimum (of 6 per volume):
+
+| rating | all pairs | same shell | cross shell | anchor 0-1 steps | bad optima | refused moves onto optimum |
+|---|---|---|---|---|---|---|
+| pix | 90.0% | 86.8% | 95.8% | 94.4% | 1 of 27 | 1 of 162 |
+| feat | 82.0% | 84.5% | 77.5% | 88.4% | 5 of 27 | 4 of 162 |
+| mean | 90.4% | 87.4% | 95.5% | 93.8% | 2 of 27 | 1 of 162 |
+| sharp | 70.7% | 70.4% | 71.2% | 86.9% | - | - |
+
+Per volume, exact success (feature / mean / pixel), volumes that change by 2 points or more:
+
+15: 95 / 95 / 99; 17: 0 / 0 / 8; 20: 97 / 97 / 99; 21: 27 / 31 / 34; 22: 32 / 34 / 35; 23: 59 / 59 / 71; 24: 53 / 53 / 65; 25: 83 / 84 / 85; 27: 71 / 71 / 73; 28: 100 / 100 / 98; 30: 28 / 32 / 39; 31: 74 / 76 / 82; 34: 85 / 86 / 98; 35: 94 / 96 / 96; 39: 21 / 23 / 50
+
+mean: largest loss vol_29 -0.1 points; volumes losing > 10 points: 0
+
+pix: largest loss vol_28 -2.5 points; volumes losing > 10 points: 0
+
+Pixel value missing (synthetic margin frame) in 129 of 71083 rating lookups (pixel rule); the feature ranker's value was used there.
+GATE {"mean": {"diff": 0.6846363766936372, "lo": 0.31481325898842816, "hi": 1.1203761272218669, "worst_vol": -0.1371742112482921, "pass": true}, "pix": {"diff": 4.103030593191938, "lo": 1.9913999784709944, "hi": 6.751153707214972, "worst_vol": -2.4691358024691357, "pass": true}}

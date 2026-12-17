@@ -1,0 +1,112 @@
+[fit] 12 ranker fits (r2o, cv5), 7 at a time x 2 threads. Estimate ~3-5 min per fit -> ~8 min
+[fit] 1/12: R3 key 0dab2dcb8a trained in 24s; 0.5 min elapsed, ~5.0 min left in fitting
+[fit] 2/12: R3 key 7a8234a131 trained in 24s; 0.5 min elapsed, ~2.3 min left in fitting
+[fit] 3/12: R3 key 22dfeea61b trained in 25s; 0.5 min elapsed, ~1.4 min left in fitting
+[fit] 4/12: R3 key b40519fcb3 trained in 23s; 0.8 min elapsed, ~1.7 min left in fitting
+[fit] 5/12: R3 key 91e048611a trained in 23s; 0.9 min elapsed, ~1.2 min left in fitting
+[fit] 6/12: R2 key 0dab2dcb8a trained in 59s; 1.0 min elapsed, ~1.0 min left in fitting
+[fit] 7/12: R2 key 7a8234a131 trained in 60s; 1.1 min elapsed, ~0.8 min left in fitting
+[fit] 8/12: R2 key b40519fcb3 trained in 60s; 1.1 min elapsed, ~0.5 min left in fitting
+[fit] 9/12: R2 key 22dfeea61b trained in 61s; 1.1 min elapsed, ~0.4 min left in fitting
+[fit] 10/12: R3 key 6031f02047 trained in 15s; 1.1 min elapsed, ~0.2 min left in fitting
+[fit] 11/12: R2 key 91e048611a trained in 57s; 1.4 min elapsed, ~0.1 min left in fitting
+[fit] 12/12: R2 key 6031f02047 trained in 36s; 1.4 min elapsed, ~0.0 min left in fitting
+[replay] 67 units x 3 rankers x 6 budgets, 14 processes
+[replay] cv5 vol_33 in 32s: R0 100.0%/15.24, R2 100.0%/15.24, R3 100.0%/15.24; 2% of episodes; 0.6 min, ~34.4 min left
+[replay] cv5 vol_37 in 33s: R0 100.0%/15.42, R2 89.6%/15.34, R3 99.6%/15.42; 3% of episodes; 0.6 min, ~17.3 min left
+[replay] cv5 vol_29 in 34s: R0 100.0%/15.73, R2 100.0%/15.73, R3 100.0%/15.74; 5% of episodes; 0.6 min, ~11.7 min left
+[replay] cv5 vol_26 in 34s: R0 100.0%/15.82, R2 100.0%/15.82, R3 100.0%/15.82; 6% of episodes; 0.6 min, ~8.8 min left
+[replay] cv5 vol_39 in 34s: R0 94.0%/15.64, R2 94.4%/15.63, R3 86.6%/15.70; 8% of episodes; 0.6 min, ~6.9 min left
+[replay] cv5 vol_20 in 35s: R0 99.7%/15.98, R2 99.7%/15.98, R3 99.7%/15.98; 9% of episodes; 0.6 min, ~5.7 min left
+[replay] cv5 vol_25 in 35s: R0 95.5%/16.10, R2 95.3%/16.11, R3 94.1%/16.13; 11% of episodes; 0.6 min, ~4.9 min left
+[replay] cv5 vol_28 in 36s: R0 100.0%/16.26, R2 100.0%/16.26, R3 100.0%/16.26; 13% of episodes; 0.6 min, ~4.3 min left
+[replay] cv5 vol_21 in 40s: R0 60.6%/17.47, R2 60.6%/17.45, R3 59.8%/17.44; 14% of episodes; 0.7 min, ~4.1 min left
+[replay] cv5 vol_16 in 49s: R0 0.0%/20.74, R2 0.0%/20.81, R3 2.7%/20.64; 16% of episodes; 0.8 min, ~4.5 min left
+[replay] cv5 vol_18 in 30s: R0 100.0%/15.65, R2 100.0%/15.66, R3 100.0%/15.66; 17% of episodes; 1.1 min, ~5.0 min left
+[replay] cv5 vol_19 in 31s: R0 100.0%/15.60, R2 100.0%/15.60, R3 100.0%/15.60; 19% of episodes; 1.1 min, ~4.6 min left
+[replay] cv5 vol_35 in 30s: R0 97.3%/15.49, R2 99.9%/15.50, R3 99.7%/15.49; 20% of episodes; 1.1 min, ~4.3 min left
+[replay] cv5 vol_22 in 31s: R0 86.8%/15.45, R2 86.8%/15.44, R3 88.1%/15.47; 22% of episodes; 1.1 min, ~3.9 min left
+[replay] cv5 vol_27 in 31s: R0 91.2%/15.76, R2 91.2%/15.76, R3 91.6%/15.77; 24% of episodes; 1.1 min, ~3.6 min left
+[replay] cv5 vol_31 in 31s: R0 97.4%/15.88, R2 97.5%/15.88, R3 97.4%/15.87; 25% of episodes; 1.1 min, ~3.4 min left
+[replay] cv5 vol_15 in 68s: R0 99.3%/17.81, R2 99.4%/17.79, R3 99.6%/17.78; 28% of episodes; 1.1 min, ~2.9 min left
+[replay] cv5 vol_24 in 34s: R0 82.7%/16.19, R2 83.5%/16.39, R3 82.7%/16.39; 30% of episodes; 1.2 min, ~2.7 min left
+[replay] cv5 vol_32 in 33s: R0 95.3%/16.42, R2 95.6%/16.47, R3 94.9%/16.47; 31% of episodes; 1.2 min, ~2.7 min left
+[replay] cv5 vol_14 in 77s: R0 41.5%/19.13, R2 41.5%/18.98, R3 41.3%/19.29; 34% of episodes; 1.3 min, ~2.5 min left
+[replay] r2o vol_15 in 79s: R0 94.7%/19.95, R2 95.0%/19.98, R3 94.7%/19.95; 37% of episodes; 1.3 min, ~2.3 min left
+[replay] cv5 vol_34 in 32s: R0 97.5%/15.73, R2 97.5%/15.73, R3 94.7%/15.73; 39% of episodes; 1.4 min, ~2.2 min left
+[replay] r2o vol_14 in 82s: R0 45.2%/20.40, R2 45.2%/20.45, R3 45.2%/20.51; 41% of episodes; 1.4 min, ~2.0 min left
+[replay] cv5 vol_17 in 52s: R0 0.0%/25.32, R2 0.0%/25.43, R3 0.0%/25.19; 43% of episodes; 1.5 min, ~1.9 min left
+[replay] cv5 vol_40 in 29s: R0 99.9%/15.28, R2 99.9%/15.28, R3 99.9%/15.28; 45% of episodes; 1.5 min, ~1.9 min left
+[replay] cv5 vol_23 in 30s: R0 99.2%/15.20, R2 99.2%/15.19, R3 99.2%/15.20; 46% of episodes; 1.6 min, ~1.8 min left
+[replay] cv5 vol_36 in 30s: R0 99.9%/15.55, R2 99.9%/15.55, R3 99.9%/15.55; 48% of episodes; 1.6 min, ~1.7 min left
+[replay] cv5 vol_38 in 32s: R0 97.4%/15.74, R2 97.1%/15.73, R3 60.9%/15.42; 49% of episodes; 1.6 min, ~1.7 min left
+[replay] cv5 vol_30 in 33s: R0 90.1%/16.93, R2 90.4%/15.85, R3 89.3%/15.76; 51% of episodes; 1.7 min, ~1.6 min left
+[replay] r2o vol_18 in 38s: R0 100.0%/18.04, R2 100.0%/18.04, R3 100.0%/18.06; 53% of episodes; 1.8 min, ~1.6 min left
+[replay] r2o vol_19 in 38s: R0 100.0%/18.34, R2 100.0%/18.36, R3 100.0%/18.36; 54% of episodes; 1.9 min, ~1.6 min left
+[replay] r2o vol_16 in 49s: R0 0.0%/21.04, R2 0.0%/22.12, R3 0.0%/21.35; 56% of episodes; 2.0 min, ~1.6 min left
+[replay] r2o vol_20 in 43s: R0 97.0%/18.99, R2 97.0%/18.94, R3 97.3%/18.96; 57% of episodes; 2.0 min, ~1.5 min left
+[replay] r2o vol_17 in 53s: R0 0.0%/24.04, R2 0.0%/23.78, R3 0.0%/23.26; 59% of episodes; 2.0 min, ~1.4 min left
+[replay] r2o vol_21 in 44s: R0 27.0%/19.46, R2 26.9%/19.72, R3 28.0%/19.46; 60% of episodes; 2.1 min, ~1.4 min left
+[replay] r2o vol_23 in 43s: R0 58.7%/19.34, R2 58.2%/19.37, R3 56.7%/19.44; 62% of episodes; 2.1 min, ~1.3 min left
+[replay] r2o vol_22 in 47s: R0 32.4%/20.71, R2 33.2%/21.20, R3 31.7%/21.58; 64% of episodes; 2.1 min, ~1.2 min left
+[replay] r2o vol_25 in 40s: R0 83.4%/18.44, R2 83.4%/18.45, R3 83.4%/18.44; 65% of episodes; 2.2 min, ~1.2 min left
+[replay] r2o vol_27 in 38s: R0 70.6%/17.75, R2 70.6%/17.75, R3 73.7%/17.79; 67% of episodes; 2.2 min, ~1.1 min left
+[replay] r2o vol_24 in 45s: R0 53.1%/20.52, R2 52.5%/19.73, R3 50.8%/19.77; 68% of episodes; 2.2 min, ~1.0 min left
+[replay] r2o vol_26 in 41s: R0 100.0%/18.54, R2 100.0%/18.55, R3 100.0%/18.77; 70% of episodes; 2.3 min, ~1.0 min left
+[replay] r2o vol_29 in 41s: R0 99.9%/19.09, R2 99.6%/19.07, R3 99.0%/19.05; 71% of episodes; 2.3 min, ~0.9 min left
+[replay] r2o vol_28 in 43s: R0 100.0%/19.71, R2 100.0%/19.64, R3 100.0%/19.72; 73% of episodes; 2.4 min, ~0.9 min left
+[replay] r2o vol_31 in 38s: R0 74.1%/17.48, R2 73.9%/17.57, R3 72.8%/17.86; 75% of episodes; 2.5 min, ~0.8 min left
+[replay] cv5 vol_01 in 15s: R0 100.0%/15.22, R2 100.0%/15.22, R3 100.0%/15.22; 75% of episodes; 2.5 min, ~0.8 min left
+[replay] r2o vol_32 in 36s: R0 88.6%/17.50, R2 88.8%/17.52, R3 86.8%/17.60; 77% of episodes; 2.6 min, ~0.8 min left
+[replay] cv5 vol_02 in 16s: R0 93.9%/15.43, R2 97.1%/15.46, R3 93.0%/15.43; 78% of episodes; 2.6 min, ~0.7 min left
+[replay] cv5 vol_05 in 14s: R0 100.0%/15.01, R2 100.0%/15.01, R3 100.0%/15.01; 78% of episodes; 2.6 min, ~0.7 min left
+[replay] r2o vol_33 in 36s: R0 100.0%/17.62, R2 100.0%/17.62, R3 100.0%/17.62; 80% of episodes; 2.6 min, ~0.7 min left
+[replay] r2o vol_30 in 51s: R0 28.3%/24.46, R2 31.3%/24.08, R3 25.7%/25.05; 82% of episodes; 2.6 min, ~0.6 min left
+[replay] r2o vol_35 in 37s: R0 94.0%/17.59, R2 94.4%/17.58, R3 93.7%/17.57; 83% of episodes; 2.7 min, ~0.5 min left
+[replay] r2o vol_34 in 42s: R0 84.6%/18.67, R2 84.6%/18.71, R3 83.4%/18.67; 85% of episodes; 2.7 min, ~0.5 min left
+[replay] cv5 vol_11 in 16s: R0 100.0%/15.57, R2 100.0%/15.57, R3 100.0%/15.58; 85% of episodes; 2.8 min, ~0.5 min left
+[replay] r2o vol_37 in 38s: R0 100.0%/17.86, R2 99.9%/17.85, R3 81.9%/17.59; 87% of episodes; 2.8 min, ~0.4 min left
+[replay] cv5 vol_09 in 18s: R0 100.0%/16.32, R2 100.0%/16.32, R3 100.0%/16.32; 88% of episodes; 2.8 min, ~0.4 min left
+[replay] r2o vol_36 in 41s: R0 95.9%/19.04, R2 96.0%/19.04, R3 96.2%/19.02; 89% of episodes; 2.8 min, ~0.3 min left
+[replay] r2o vol_40 in 36s: R0 97.7%/17.29, R2 97.9%/17.30, R3 97.5%/17.30; 91% of episodes; 2.8 min, ~0.3 min left
+[replay] cv5 vol_04 in 15s: R0 100.0%/15.20, R2 100.0%/15.20, R3 100.0%/15.20; 92% of episodes; 2.8 min, ~0.3 min left
+[replay] cv5 vol_06 in 14s: R0 100.0%/15.01, R2 100.0%/15.01, R3 100.0%/15.02; 92% of episodes; 2.8 min, ~0.2 min left
+[replay] cv5 vol_12 in 18s: R0 98.8%/16.41, R2 98.5%/16.40, R3 98.8%/16.42; 93% of episodes; 2.9 min, ~0.2 min left
+[replay] cv5 vol_07 in 15s: R0 100.0%/15.05, R2 100.0%/15.04, R3 100.0%/15.05; 94% of episodes; 2.9 min, ~0.2 min left
+[replay] cv5 vol_03 in 14s: R0 100.0%/14.95, R2 100.0%/14.95, R3 100.0%/14.95; 95% of episodes; 2.9 min, ~0.2 min left
+[replay] r2o vol_38 in 43s: R0 87.4%/19.43, R2 81.5%/19.33, R3 73.5%/18.99; 96% of episodes; 2.9 min, ~0.1 min left
+[replay] cv5 vol_10 in 17s: R0 86.6%/16.85, R2 61.5%/16.45, R3 9.6%/15.35; 97% of episodes; 2.9 min, ~0.1 min left
+[replay] cv5 vol_08 in 15s: R0 100.0%/16.08, R2 100.0%/16.08, R3 100.0%/16.08; 98% of episodes; 3.0 min, ~0.1 min left
+[replay] r2o vol_39 in 47s: R0 21.0%/20.43, R2 21.3%/20.95, R3 22.4%/23.02; 99% of episodes; 3.0 min, ~0.0 min left
+[replay] cv5 vol_13 in 15s: R0 99.7%/16.43, R2 99.7%/16.43, R3 99.7%/16.45; 100% of episodes; 3.0 min, ~0.0 min left
+[go r2o cv5] all done in 4.5 min
+R0 vs J4 ref_R3 (cv5): 40/40 volumes identical on every column and budget
+R0 vs J4 ref_R3 (lso): 40/40 volumes identical on every column and budget
+R0 vs J4 ref_R3 (r2o): 40/40 volumes identical on every column and budget
+
+| split | ranker | exact | images mean / p90 | within 1 | within 2 | @10 | @12 | @15 | @20 | @25 | raster 01-13 | outward 14-40 | choosing days | scoring days* |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| lso | R0 | 85.63% | 16.89 / 20 | 89.6% | 93.3% | 31.0% | 66.5% | 83.3% | 85.6% | 85.6% | 94.0% / 16.76 | 83.8% / 16.92 | 89.5% / 16.55 | 78.1% / 17.56 |
+| lso | R2 | 85.80% | 16.84 / 20 | 90.1% | 94.1% | 30.9% | 66.7% | 83.5% | 85.8% | 85.8% | 95.4% / 16.78 | 83.8% / 16.86 | 89.7% / 16.51 | 78.3% / 17.50 |
+| lso | R3 | 84.08% | 16.87 / 20 | 89.6% | 93.8% | 30.8% | 65.2% | 81.8% | 84.0% | 84.1% | 90.5% / 16.73 | 82.7% / 16.90 | 88.2% / 16.55 | 76.2% / 17.50 |
+| r2o | R0 | 76.24% | 18.72 / 23 | 81.7% | 87.8% | 14.5% | 34.1% | 63.6% | 75.4% | 76.2% | 98.4% / 15.66 | 71.5% / 19.37 | 79.3% / 18.49 | 70.3% / 19.16 |
+| r2o | R2 | 75.89% | 18.74 / 23 | 81.8% | 88.1% | 14.4% | 33.9% | 63.4% | 75.1% | 75.9% | 96.7% / 15.63 | 71.4% / 19.41 | 79.2% / 18.52 | 69.5% / 19.18 |
+| r2o | R3 | 74.06% | 18.79 / 23 | 81.1% | 87.3% | 14.3% | 33.3% | 61.5% | 73.3% | 74.0% | 92.4% / 15.54 | 70.1% / 19.48 | 77.6% / 18.60 | 67.1% / 19.16 |
+| cv5 | R0 | 87.53% | 16.50 / 19 | 90.9% | 93.7% | 46.0% | 75.6% | 86.0% | 87.5% | 87.5% | 98.4% / 15.66 | 85.2% / 16.68 | 91.3% / 16.10 | 80.3% / 17.30 |
+| cv5 | R2 | 87.06% | 16.47 / 19 | 91.1% | 94.0% | 45.9% | 75.3% | 85.5% | 87.0% | 87.1% | 96.7% / 15.63 | 85.0% / 16.65 | 91.0% / 16.09 | 79.3% / 17.20 |
+| cv5 | R3 | 85.23% | 16.45 / 19 | 90.8% | 94.1% | 45.7% | 74.1% | 83.7% | 85.1% | 85.2% | 92.4% / 15.54 | 83.7% / 16.64 | 89.3% / 16.11 | 77.3% / 17.12 |
+
+| split | ranker | vs R0 points (95%) | images (95%) | choosing days: points (95%) | scoring days*: points | volumes losing > 5 points | rule |
+|---|---|---|---|---|---|---|---|
+| lso | R2 | +0.18 (-0.47 to +0.96) | -0.05 (-0.14 to +0.03) | +0.21 (-0.55 to +1.13) | +0.12 | none | gain |
+| lso | R3 | -1.55 (-3.62 to -0.07) | -0.02 (-0.09 to +0.04) | -1.33 (-3.79 to +0.07) | -1.96 | 10* -39.1, 38 -25.2, 02 -5.2 | no |
+| r2o | R2 | -0.36 (-1.33 to +0.26) | +0.02 (-0.06 to +0.12) | -0.13 (-0.76 to +0.27) | -0.79 | 10* -25.1, 38 -5.9 | no |
+| r2o | R3 | -2.18 (-5.09 to -0.23) | +0.07 (-0.08 to +0.27) | -1.66 (-3.81 to -0.14) | -3.20 | 10* -77.0, 37 -18.1, 38 -13.9 | no |
+| cv5 | R2 | -0.48 (-1.57 to +0.25) | -0.04 (-0.11 to +0.01) | -0.22 (-1.33 to +0.45) | -0.99 | 10* -25.1, 37 -10.4 |  |
+| cv5 | R3 | -2.30 (-5.64 to +0.03) | -0.05 (-0.15 to +0.02) | -1.95 (-5.54 to +0.11) | -2.98 | 10* -77.0, 38 -36.5, 39 -7.4 |  |
+
+- R2: lso gain, no volume < -5, r2o NO -> FAIL
+- R3: lso NO, r2o NO -> FAIL
+
+Per volume, lso, exact % (R0 / R2 / R3); * = scoring day:
+01 100/100/100 · 02 84/89/79 · 03 94/94/93 · 04 100/100/100 · 05 100/100/100 · 06 100/100/100 · 07 100/100/100 · 08* 99/99/99 · 09* 100/100/99 · 10* 48/62/9 · 11* 100/100/100 · 12* 99/99/99 · 13* 98/98/98 · 14 39/39/39 · 15 100/100/100 · 16* 0/0/5 · 17* 0/0/0 · 18 100/100/100 · 19 100/100/100 · 20 100/100/100 · 21 52/52/51 · 22 81/81/81 · 23 93/93/93 · 24 87/88/85 · 25* 97/95/94 · 26* 100/100/100 · 27* 94/91/91 · 28* 100/100/100 · 29* 100/100/100 · 30* 83/83/81 · 31* 94/94/92 · 32 97/97/97 · 33 100/100/100 · 34 97/97/97 · 35 100/100/99 · 36 100/100/100 · 37 100/95/99 · 38 98/97/73 · 39 76/84/79 · 40 100/100/100

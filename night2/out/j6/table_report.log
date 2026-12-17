@@ -1,0 +1,2 @@
+﻿REAL CODE walk_limit=None (v4/ctrl.py, env.TableEp, cv5, all 40): 87.19% / 16.553 images, n=25346; replay B: 87.19% / 16.553; identical episodes: 25346/25346
+REAL CODE walk_limit=3 (v4/ctrl.py, env.TableEp, cv5, all 40): 87.53% / 16.504 images, n=25346; replay ref_R3: 87.53% / 16.504; identical episodes: 25346/25346

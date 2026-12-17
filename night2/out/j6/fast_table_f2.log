@@ -1,0 +1,9 @@
+[fold 2 wl 3] vol_04: real 100.0% / 13.15; replay C_R3 100.0% / 13.15; 343/343 identical [343/5060, 39s elapsed, ~530s left]
+[fold 2 wl 3] vol_06: real 100.0% / 13.26; replay C_R3 100.0% / 13.26; 343/343 identical [686/5060, 70s elapsed, ~445s left]
+[fold 2 wl 3] vol_18: real 100.0% / 14.12; replay C_R3 100.0% / 14.12; 729/729 identical [1415/5060, 140s elapsed, ~360s left]
+[fold 2 wl 3] vol_19: real 100.0% / 13.95; replay C_R3 100.0% / 13.95; 729/729 identical [2144/5060, 209s elapsed, ~284s left]
+[fold 2 wl 3] vol_22: real  83.4% / 13.95; replay C_R3  83.4% / 13.95; 729/729 identical [2873/5060, 282s elapsed, ~215s left]
+[fold 2 wl 3] vol_24: real  81.8% / 14.91; replay C_R3  81.8% / 14.91; 729/729 identical [3602/5060, 362s elapsed, ~146s left]
+[fold 2 wl 3] vol_27: real  83.8% / 14.11; replay C_R3  83.8% / 14.11; 729/729 identical [4331/5060, 435s elapsed, ~73s left]
+[fold 2 wl 3] vol_35: real  99.7% / 13.48; replay C_R3  99.7% / 13.48; 729/729 identical [5060/5060, 500s elapsed, ~0s left]
+[fold 2 wl 3] done: 5060/5060 identical; 500s

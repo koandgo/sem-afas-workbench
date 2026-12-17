@@ -1,0 +1,120 @@
+[g 02:32:17      0s] lso 03-29: raster day, G3 result copied
+[g 02:32:17      0s] lso 04-03: raster day, G3 result copied
+[g 02:32:17      0s] split 3/7 lso 08-24
+[g 02:32:22      4s] eval lso_08-24: 2 volumes, direction models dir_all_70fa10c10a.joblib, dumps C:\dev\afas\probe-jump\night2\out\j1\dump\lso
+[g 02:32:28     10s] vol_14 feat budget 50:  24.3% / 20.35 (pixel value missing in 668 of 7158 lookups); 1/36 replays, ~3.4 min left
+[g 02:32:49     31s] vol_14 mean budget 50:  24.8% / 19.92 (pixel value missing in 440 of 6787 lookups); 7/36 replays, ~1.9 min left
+[g 02:33:11     54s] vol_14 pix  budget 50:  24.7% / 19.85 (pixel value missing in 414 of 6719 lookups); 13/36 replays, ~1.5 min left
+[g 02:33:32     74s] vol_15 feat budget 50:  99.8% / 17.60 (pixel value missing in 0 of 3643 lookups); 19/36 replays, ~1.0 min left
+[g 02:33:49     92s] vol_15 mean budget 50:  99.8% / 17.60 (pixel value missing in 0 of 3640 lookups); 25/36 replays, ~0.6 min left
+[g 02:34:10    112s] vol_15 pix  budget 50:  99.9% / 17.59 (pixel value missing in 0 of 3638 lookups); 31/36 replays, ~0.3 min left
+[g 02:34:24    126s] vol_15 pix  budget 10:   8.1% /  9.61 (pixel value missing in 0 of 552 lookups); 36/36 replays, ~0.0 min left
+[g 02:34:24    126s] split 4/7 lso 08-27
+[g 02:34:24    127s] eval lso_08-27: 2 volumes, direction models dir_all_2898b740f6.joblib, dumps C:\dev\afas\probe-jump\night2\out\j1\dump\lso
+[g 02:34:28    130s] vol_16 feat budget 50:   0.0% / 21.06 (pixel value missing in 0 of 3105 lookups); 1/36 replays, ~2.0 min left
+[g 02:34:40    143s] vol_16 mean budget 50:   0.0% / 20.50 (pixel value missing in 0 of 2923 lookups); 7/36 replays, ~1.1 min left
+[g 02:34:54    157s] vol_16 pix  budget 50:   0.0% / 18.13 (pixel value missing in 0 of 2768 lookups); 13/36 replays, ~0.9 min left
+[g 02:35:08    171s] vol_17 feat budget 50:   0.0% / 24.09 (pixel value missing in 27 of 4292 lookups); 19/36 replays, ~0.7 min left
+[g 02:35:24    186s] vol_17 mean budget 50:   0.0% / 27.00 (pixel value missing in 0 of 5766 lookups); 25/36 replays, ~0.4 min left
+[g 02:35:35    198s] vol_17 pix  budget 50:  30.3% / 17.87 (pixel value missing in 0 of 3368 lookups); 31/36 replays, ~0.2 min left
+[g 02:35:42    204s] vol_17 pix  budget 10:  12.9% /  9.67 (pixel value missing in 0 of 432 lookups); 36/36 replays, ~0.0 min left
+[g 02:35:42    204s] split 5/7 lso 10-08
+[g 02:35:42    205s] eval lso_10-08: 7 volumes, direction models dir_all_b266328e97.joblib, dumps C:\dev\afas\probe-jump\night2\out\j1\dump\lso
+[g 02:35:44    206s] vol_18 feat budget 50: 100.0% / 15.70 (pixel value missing in 0 of 779 lookups); 1/126 replays, ~3.1 min left
+[g 02:35:50    213s] vol_18 mean budget 50: 100.0% / 15.70 (pixel value missing in 0 of 816 lookups); 7/126 replays, ~2.3 min left
+[g 02:35:57    219s] vol_18 pix  budget 50: 100.0% / 15.70 (pixel value missing in 0 of 815 lookups); 13/126 replays, ~2.1 min left
+[g 02:36:03    226s] vol_19 feat budget 50: 100.0% / 15.77 (pixel value missing in 0 of 845 lookups); 19/126 replays, ~2.0 min left
+[g 02:36:10    232s] vol_19 mean budget 50: 100.0% / 15.78 (pixel value missing in 0 of 847 lookups); 25/126 replays, ~1.8 min left
+[g 02:36:16    239s] vol_19 pix  budget 50: 100.0% / 15.78 (pixel value missing in 0 of 847 lookups); 31/126 replays, ~1.7 min left
+[g 02:36:23    245s] vol_20 feat budget 50:  99.7% / 16.28 (pixel value missing in 0 of 1023 lookups); 37/126 replays, ~1.6 min left
+[g 02:36:29    252s] vol_20 mean budget 50:  99.7% / 16.28 (pixel value missing in 0 of 1030 lookups); 43/126 replays, ~1.5 min left
+[g 02:36:36    259s] vol_20 pix  budget 50: 100.0% / 16.29 (pixel value missing in 0 of 1089 lookups); 49/126 replays, ~1.4 min left
+[g 02:36:44    267s] vol_21 feat budget 50:  52.1% / 18.40 (pixel value missing in 12 of 1961 lookups); 55/126 replays, ~1.3 min left
+[g 02:36:54    277s] vol_21 mean budget 50:  53.5% / 18.46 (pixel value missing in 8 of 1965 lookups); 61/126 replays, ~1.3 min left
+[g 02:37:05    288s] vol_21 pix  budget 50:  63.0% / 17.77 (pixel value missing in 5 of 1915 lookups); 67/126 replays, ~1.2 min left
+[g 02:37:18    301s] vol_22 feat budget 50:  81.1% / 16.01 (pixel value missing in 0 of 1128 lookups); 73/126 replays, ~1.2 min left
+[g 02:37:34    316s] vol_22 mean budget 50:  81.1% / 15.97 (pixel value missing in 0 of 1104 lookups); 79/126 replays, ~1.1 min left
+[g 02:37:44    326s] vol_22 pix  budget 50:  77.2% / 16.00 (pixel value missing in 0 of 1136 lookups); 85/126 replays, ~1.0 min left
+[g 02:37:53    336s] vol_23 feat budget 50:  93.1% / 15.56 (pixel value missing in 0 of 760 lookups); 91/126 replays, ~0.8 min left
+[g 02:38:02    345s] vol_23 mean budget 50:  94.9% / 15.57 (pixel value missing in 0 of 757 lookups); 97/126 replays, ~0.7 min left
+[g 02:38:11    354s] vol_23 pix  budget 50:  95.6% / 15.58 (pixel value missing in 0 of 759 lookups); 103/126 replays, ~0.6 min left
+[g 02:38:21    363s] vol_24 feat budget 50:  86.8% / 15.88 (pixel value missing in 0 of 1016 lookups); 109/126 replays, ~0.4 min left
+[g 02:38:32    375s] vol_24 mean budget 50:  89.7% / 15.81 (pixel value missing in 0 of 970 lookups); 115/126 replays, ~0.3 min left
+[g 02:38:45    387s] vol_24 pix  budget 50:  90.8% / 15.76 (pixel value missing in 0 of 967 lookups); 121/126 replays, ~0.1 min left
+[g 02:38:52    395s] vol_24 pix  budget 10:  42.4% /  9.70 (pixel value missing in 0 of 301 lookups); 126/126 replays, ~0.0 min left
+[g 02:38:52    395s] split 6/7 lso 10-29
+[g 02:38:53    395s] eval lso_10-29: 7 volumes, direction models dir_all_c24c6b5d95.joblib, dumps C:\dev\afas\probe-jump\night2\out\j1\dump\lso
+[g 02:38:56    398s] vol_25 feat budget 50:  96.7% / 16.47 (pixel value missing in 0 of 1295 lookups); 1/126 replays, ~6.3 min left
+[g 02:39:05    408s] vol_25 mean budget 50:  96.4% / 16.48 (pixel value missing in 0 of 1294 lookups); 7/126 replays, ~3.6 min left
+[g 02:39:15    417s] vol_25 pix  budget 50:  96.4% / 16.44 (pixel value missing in 0 of 1246 lookups); 13/126 replays, ~3.2 min left
+[g 02:39:26    429s] vol_26 feat budget 50: 100.0% / 16.18 (pixel value missing in 0 of 987 lookups); 19/126 replays, ~3.1 min left
+[g 02:39:35    438s] vol_26 mean budget 50: 100.0% / 16.20 (pixel value missing in 0 of 996 lookups); 25/126 replays, ~2.9 min left
+[g 02:39:45    447s] vol_26 pix  budget 50: 100.0% / 16.21 (pixel value missing in 0 of 998 lookups); 31/126 replays, ~2.7 min left
+[g 02:39:55    458s] vol_27 feat budget 50:  94.4% / 16.42 (pixel value missing in 0 of 1221 lookups); 37/126 replays, ~2.5 min left
+[g 02:40:05    467s] vol_27 mean budget 50:  90.5% / 16.37 (pixel value missing in 0 of 1190 lookups); 43/126 replays, ~2.3 min left
+[g 02:40:14    477s] vol_27 pix  budget 50:  90.5% / 16.36 (pixel value missing in 0 of 1183 lookups); 49/126 replays, ~2.1 min left
+[g 02:40:25    488s] vol_28 feat budget 50: 100.0% / 16.95 (pixel value missing in 0 of 1173 lookups); 55/126 replays, ~2.0 min left
+[g 02:40:35    498s] vol_28 mean budget 50: 100.0% / 16.94 (pixel value missing in 0 of 1166 lookups); 61/126 replays, ~1.8 min left
+[g 02:40:46    508s] vol_28 pix  budget 50: 100.0% / 16.97 (pixel value missing in 0 of 1176 lookups); 67/126 replays, ~1.7 min left
+[g 02:40:55    518s] vol_29 feat budget 50: 100.0% / 16.19 (pixel value missing in 0 of 985 lookups); 73/126 replays, ~1.5 min left
+[g 02:41:05    527s] vol_29 mean budget 50: 100.0% / 16.19 (pixel value missing in 0 of 984 lookups); 79/126 replays, ~1.3 min left
+[g 02:41:14    537s] vol_29 pix  budget 50: 100.0% / 16.19 (pixel value missing in 0 of 984 lookups); 85/126 replays, ~1.1 min left
+[g 02:41:24    547s] vol_30 feat budget 50:  83.3% / 17.49 (pixel value missing in 22 of 1691 lookups); 91/126 replays, ~1.0 min left
+[g 02:41:35    557s] vol_30 mean budget 50:  83.8% / 16.06 (pixel value missing in 0 of 1109 lookups); 97/126 replays, ~0.8 min left
+[g 02:41:44    567s] vol_30 pix  budget 50:  85.3% / 15.92 (pixel value missing in 0 of 1082 lookups); 103/126 replays, ~0.6 min left
+[g 02:41:54    577s] vol_31 feat budget 50:  93.6% / 16.29 (pixel value missing in 0 of 1045 lookups); 109/126 replays, ~0.5 min left
+[g 02:42:04    586s] vol_31 mean budget 50:  94.0% / 16.29 (pixel value missing in 0 of 1049 lookups); 115/126 replays, ~0.3 min left
+[g 02:42:14    596s] vol_31 pix  budget 50:  94.0% / 16.34 (pixel value missing in 0 of 1066 lookups); 121/126 replays, ~0.1 min left
+[g 02:42:24    607s] vol_31 pix  budget 10:  35.0% /  9.63 (pixel value missing in 0 of 323 lookups); 126/126 replays, ~0.0 min left
+[g 02:42:24    607s] split 7/7 lso 10-31
+[g 02:42:25    607s] eval lso_10-31: 9 volumes, direction models dir_all_7b88b33559.joblib, dumps C:\dev\afas\probe-jump\night2\out\j1\dump\lso
+[g 02:42:31    614s] vol_32 feat budget 50:  97.0% / 16.15 (pixel value missing in 0 of 1109 lookups); 1/162 replays, ~16.7 min left
+[g 02:42:42    625s] vol_32 mean budget 50:  97.4% / 16.19 (pixel value missing in 0 of 1128 lookups); 7/162 replays, ~6.3 min left
+[g 02:42:52    634s] vol_32 pix  budget 50:  97.3% / 16.17 (pixel value missing in 0 of 1124 lookups); 13/162 replays, ~5.1 min left
+[g 02:43:01    644s] vol_33 feat budget 50: 100.0% / 15.62 (pixel value missing in 0 of 663 lookups); 19/162 replays, ~4.6 min left
+[g 02:43:10    652s] vol_33 mean budget 50: 100.0% / 15.62 (pixel value missing in 0 of 660 lookups); 25/162 replays, ~4.1 min left
+[g 02:43:21    663s] vol_33 pix  budget 50: 100.0% / 15.62 (pixel value missing in 0 of 660 lookups); 31/162 replays, ~3.9 min left
+[g 02:43:29    672s] vol_34 feat budget 50:  97.4% / 16.11 (pixel value missing in 0 of 921 lookups); 37/162 replays, ~3.6 min left
+[g 02:43:37    680s] vol_34 mean budget 50:  97.4% / 16.06 (pixel value missing in 0 of 902 lookups); 43/162 replays, ~3.3 min left
+[g 02:43:44    687s] vol_34 pix  budget 50:  99.3% / 16.04 (pixel value missing in 0 of 891 lookups); 49/162 replays, ~3.1 min left
+[g 02:43:51    694s] vol_35 feat budget 50: 100.0% / 16.22 (pixel value missing in 0 of 881 lookups); 55/162 replays, ~2.8 min left
+[g 02:43:58    701s] vol_35 mean budget 50:  99.6% / 16.20 (pixel value missing in 0 of 882 lookups); 61/162 replays, ~2.6 min left
+[g 02:44:04    707s] vol_35 pix  budget 50:  99.6% / 16.20 (pixel value missing in 0 of 882 lookups); 67/162 replays, ~2.3 min left
+[g 02:44:10    713s] vol_36 feat budget 50: 100.0% / 15.98 (pixel value missing in 0 of 920 lookups); 73/162 replays, ~2.1 min left
+[g 02:44:17    719s] vol_36 mean budget 50: 100.0% / 15.98 (pixel value missing in 0 of 918 lookups); 79/162 replays, ~2.0 min left
+[g 02:44:24    726s] vol_36 pix  budget 50: 100.0% / 15.98 (pixel value missing in 0 of 916 lookups); 85/162 replays, ~1.8 min left
+[g 02:44:30    733s] vol_37 feat budget 50: 100.0% / 15.72 (pixel value missing in 0 of 799 lookups); 91/162 replays, ~1.6 min left
+[g 02:44:37    740s] vol_37 mean budget 50: 100.0% / 15.72 (pixel value missing in 0 of 799 lookups); 97/162 replays, ~1.5 min left
+[g 02:44:43    746s] vol_37 pix  budget 50: 100.0% / 15.72 (pixel value missing in 0 of 799 lookups); 103/162 replays, ~1.3 min left
+[g 02:44:50    753s] vol_38 feat budget 50:  98.1% / 16.03 (pixel value missing in 7 of 986 lookups); 109/162 replays, ~1.2 min left
+[g 02:44:57    760s] vol_38 mean budget 50:  98.2% / 16.03 (pixel value missing in 7 of 990 lookups); 115/162 replays, ~1.0 min left
+[g 02:45:04    766s] vol_38 pix  budget 50:  98.4% / 16.02 (pixel value missing in 4 of 977 lookups); 121/162 replays, ~0.9 min left
+[g 02:45:10    773s] vol_39 feat budget 50:  76.0% / 16.54 (pixel value missing in 0 of 1474 lookups); 127/162 replays, ~0.8 min left
+[g 02:45:17    780s] vol_39 mean budget 50:  86.3% / 16.07 (pixel value missing in 0 of 1149 lookups); 133/162 replays, ~0.6 min left
+[g 02:45:23    786s] vol_39 pix  budget 50:  90.0% / 15.96 (pixel value missing in 0 of 1069 lookups); 139/162 replays, ~0.5 min left
+[g 02:45:29    792s] vol_40 feat budget 50: 100.0% / 15.53 (pixel value missing in 0 of 544 lookups); 145/162 replays, ~0.4 min left
+[g 02:45:35    798s] vol_40 mean budget 50: 100.0% / 15.53 (pixel value missing in 0 of 543 lookups); 151/162 replays, ~0.2 min left
+[g 02:45:40    803s] vol_40 pix  budget 50: 100.0% / 15.53 (pixel value missing in 0 of 543 lookups); 157/162 replays, ~0.1 min left
+[g 02:45:45    807s] vol_40 pix  budget 10:  64.1% /  9.71 (pixel value missing in 0 of 220 lookups); 162/162 replays, ~0.0 min left
+| rule | exact | images mean / p90 | within 1 | within 2 | @10 | @12 | @15 | @20 | @25 | raster 01-13 | outward 14-40 | choosing days | vs reference, all 40: points (95%) | images (95%) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| sharper AND feature ranker > 0.2 (reference) | 84.9% | 16.98 / 20 | 88.8% | 93.2% | 31.0% | 66.5% | 83.3% | 84.9% | 84.9% | 94.0% / 16.76 | 82.9% / 17.03 | 88.3% / 16.61 | reference | |
+| sharper AND mean(pixel, feature) > 0.2 | 85.2% | 16.97 / 20 | 89.5% | 94.3% | 31.0% | 66.7% | 83.5% | 85.2% | 85.2% | 93.4% / 16.76 | 83.4% / 17.02 | 89.2% / 16.56 | +0.30 (-0.44 to +1.12) | -0.01 (-0.18 to +0.20) |
+| sharper AND pixel ranker > 0.2 | 86.5% | 16.61 / 19 | 92.5% | 98.1% | 31.1% | 67.4% | 84.6% | 86.5% | 86.5% | 93.3% / 16.76 | 85.0% / 16.58 | 89.8% / 16.51 | +1.59 (-0.15 to +3.80) | -0.38 (-0.79 to -0.07) |
+
+Choosing days, mean minus reference: +0.88 points (+0.17 to +1.92), -0.06 images (-0.13 to +0.00)
+Choosing days, pix minus reference: +1.46 points (+0.13 to +3.08), -0.10 images (-0.19 to -0.01)
+
+| rating (all 40, lso) | pairs within 2: all | same shell | cross shell | anchor 0-1 steps | bad optima | refused moves onto optimum |
+|---|---|---|---|---|---|---|
+| pix | 91.1% | 87.9% | 96.8% | 94.2% | 2 of 40 | 4 of 240 |
+| feat | 90.5% | 90.4% | 90.5% | 93.2% | 6 of 40 | 4 of 240 |
+| mean | 92.3% | 89.7% | 97.0% | 95.0% | 3 of 40 | 3 of 240 |
+| sharp | 74.7% | 72.4% | 78.6% | 89.1% | - | - |
+
+mean: volumes losing > 10 points: 1; losing > 5: 1; gaining > 5: 2
+  choosing-day volumes changing by 2 points or more: 24 +3; 02 +6; 39 +10
+pix: volumes losing > 10 points: 1; losing > 5: 1; gaining > 5: 4
+  choosing-day volumes changing by 2 points or more: 22 -4; 23 +2; 24 +4; 02 +6; 21 +11; 39 +14
+
+Pixel value missing (synthetic margin frame) in 425 of 47557 rating lookups (pixel rule); feature ranker used there.

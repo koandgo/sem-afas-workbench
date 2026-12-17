@@ -1,0 +1,48 @@
+5 folds in parallel, 2 threads each; every start of the 8 held-out volumes per fold. Estimate 10-15 min.
+[fold 4] vol_03: real code 100.0% / 14.95; J1 B 100.0% / 14.95; 343/343 episodes identical (success, images, final position); [343/5276 episodes, 28s elapsed, ~402s left]
+[fold 3] vol_07: real code 100.0% / 15.05; J1 B 100.0% / 15.05; 343/343 episodes identical (success, images, final position); [343/5662 episodes, 29s elapsed, ~448s left]
+[fold 2] vol_04: real code 100.0% / 15.20; J1 B 100.0% / 15.20; 343/343 episodes identical (success, images, final position); [343/5060 episodes, 29s elapsed, ~404s left]
+[fold 0] vol_01: real code 100.0% / 15.22; J1 B 100.0% / 15.22; 343/343 episodes identical (success, images, final position); [343/4288 episodes, 30s elapsed, ~342s left]
+[fold 1] vol_11: real code 100.0% / 15.57; J1 B 100.0% / 15.57; 343/343 episodes identical (success, images, final position); [343/5060 episodes, 31s elapsed, ~432s left]
+[fold 2] vol_06: real code 100.0% / 15.01; J1 B 100.0% / 15.01; 343/343 episodes identical (success, images, final position); [686/5060 episodes, 55s elapsed, ~349s left]
+[fold 0] vol_02: real code  93.9% / 15.43; J1 B  93.9% / 15.43; 343/343 episodes identical (success, images, final position); [686/4288 episodes, 58s elapsed, ~304s left]
+[fold 4] vol_08: real code 100.0% / 16.08; J1 B 100.0% / 16.08; 343/343 episodes identical (success, images, final position); [686/5276 episodes, 60s elapsed, ~399s left]
+[fold 3] vol_10: real code  86.6% / 16.85; J1 B  86.6% / 16.85; 343/343 episodes identical (success, images, final position); [686/5662 episodes, 65s elapsed, ~468s left]
+[fold 1] vol_12: real code  98.8% / 16.41; J1 B  98.8% / 16.41; 343/343 episodes identical (success, images, final position); [686/5060 episodes, 65s elapsed, ~412s left]
+[fold 0] vol_05: real code 100.0% / 15.01; J1 B 100.0% / 15.01; 343/343 episodes identical (success, images, final position); [1029/4288 episodes, 84s elapsed, ~265s left]
+[fold 4] vol_13: real code  99.7% / 16.43; J1 B  99.7% / 16.43; 343/343 episodes identical (success, images, final position); [1029/5276 episodes, 93s elapsed, ~383s left]
+[fold 0] vol_09: real code 100.0% / 16.32; J1 B 100.0% / 16.32; 343/343 episodes identical (success, images, final position); [1372/4288 episodes, 116s elapsed, ~247s left]
+[fold 2] vol_18: real code 100.0% / 15.65; J1 B 100.0% / 15.65; 729/729 episodes identical (success, images, final position); [1415/5060 episodes, 116s elapsed, ~299s left]
+[fold 1] vol_21: real code  60.6% / 17.58; J1 B  60.6% / 17.58; 729/729 episodes identical (success, images, final position); [1415/5060 episodes, 146s elapsed, ~375s left]
+[fold 2] vol_19: real code 100.0% / 15.60; J1 B 100.0% / 15.60; 729/729 episodes identical (success, images, final position); [2144/5060 episodes, 176s elapsed, ~239s left]
+[fold 1] vol_25: real code  95.6% / 16.10; J1 B  95.6% / 16.10; 729/729 episodes identical (success, images, final position); [2144/5060 episodes, 211s elapsed, ~287s left]
+[fold 3] vol_15: real code  99.3% / 17.87; J1 B  99.3% / 17.87; 1331/1331 episodes identical (success, images, final position); [2017/5662 episodes, 224s elapsed, ~404s left]
+[fold 2] vol_22: real code  86.8% / 15.45; J1 B  86.8% / 15.45; 729/729 episodes identical (success, images, final position); [2873/5060 episodes, 232s elapsed, ~177s left]
+[fold 0] vol_16: real code   0.0% / 21.39; J1 B   0.0% / 21.39; 729/729 episodes identical (success, images, final position); [2101/4288 episodes, 234s elapsed, ~244s left]
+[fold 1] vol_26: real code 100.0% / 15.83; J1 B 100.0% / 15.83; 729/729 episodes identical (success, images, final position); [2873/5060 episodes, 271s elapsed, ~206s left]
+[fold 4] vol_14: real code  34.7% / 19.66; J1 B  34.7% / 19.66; 1331/1331 episodes identical (success, images, final position); [2360/5276 episodes, 283s elapsed, ~349s left]
+[fold 2] vol_24: real code  82.7% / 16.23; J1 B  82.7% / 16.23; 729/729 episodes identical (success, images, final position); [3602/5060 episodes, 297s elapsed, ~120s left]
+[fold 0] vol_20: real code  99.7% / 15.98; J1 B  99.7% / 15.98; 729/729 episodes identical (success, images, final position); [2830/4288 episodes, 297s elapsed, ~153s left]
+[fold 1] vol_29: real code 100.0% / 15.73; J1 B 100.0% / 15.73; 729/729 episodes identical (success, images, final position); [3602/5060 episodes, 331s elapsed, ~134s left]
+[fold 4] vol_23: real code  99.2% / 15.20; J1 B  99.2% / 15.20; 729/729 episodes identical (success, images, final position); [3089/5276 episodes, 336s elapsed, ~238s left]
+[fold 2] vol_27: real code  91.2% / 15.77; J1 B  91.2% / 15.77; 729/729 episodes identical (success, images, final position); [4331/5060 episodes, 356s elapsed, ~60s left]
+[fold 0] vol_28: real code 100.0% / 16.26; J1 B 100.0% / 16.26; 729/729 episodes identical (success, images, final position); [3559/4288 episodes, 362s elapsed, ~74s left]
+[fold 3] vol_17: real code   0.0% / 24.59; J1 B   0.0% / 24.59; 729/729 episodes identical (success, images, final position); [2746/5662 episodes, 378s elapsed, ~402s left]
+[fold 1] vol_33: real code 100.0% / 15.24; J1 B 100.0% / 15.24; 729/729 episodes identical (success, images, final position); [4331/5060 episodes, 384s elapsed, ~65s left]
+[fold 4] vol_30: real code  90.1% / 17.45; J1 B  90.1% / 17.45; 729/729 episodes identical (success, images, final position); [3818/5276 episodes, 410s elapsed, ~156s left]
+[fold 2] vol_35: real code  97.4% / 15.49; J1 B  97.4% / 15.49; 729/729 episodes identical (success, images, final position); [5060/5060 episodes, 412s elapsed, ~0s left]
+[fold 2] done: 5060/5060 identical to J1 B; 412s
+[fold 0] vol_39: real code  94.0% / 15.64; J1 B  94.0% / 15.64; 729/729 episodes identical (success, images, final position); [4288/4288 episodes, 420s elapsed, ~0s left]
+[fold 0] done: 4288/4288 identical to J1 B; 420s
+[fold 1] vol_37: real code 100.0% / 15.42; J1 B 100.0% / 15.42; 729/729 episodes identical (success, images, final position); [5060/5060 episodes, 438s elapsed, ~0s left]
+[fold 1] done: 5060/5060 identical to J1 B; 438s
+[fold 3] vol_31: real code  97.4% / 15.88; J1 B  97.4% / 15.88; 729/729 episodes identical (success, images, final position); [3475/5662 episodes, 438s elapsed, ~276s left]
+[fold 4] vol_36: real code  99.9% / 15.55; J1 B  99.9% / 15.55; 729/729 episodes identical (success, images, final position); [4547/5276 episodes, 462s elapsed, ~74s left]
+[fold 3] vol_32: real code  95.3% / 16.43; J1 B  95.3% / 16.43; 729/729 episodes identical (success, images, final position); [4204/5662 episodes, 498s elapsed, ~173s left]
+[fold 4] vol_38: real code  97.4% / 15.74; J1 B  97.4% / 15.74; 729/729 episodes identical (success, images, final position); [5276/5276 episodes, 516s elapsed, ~0s left]
+[fold 4] done: 5276/5276 identical to J1 B; 516s
+[fold 3] vol_34: real code  97.5% / 15.73; J1 B  97.5% / 15.73; 729/729 episodes identical (success, images, final position); [4933/5662 episodes, 550s elapsed, ~81s left]
+[fold 3] vol_40: real code  99.9% / 15.28; J1 B  99.9% / 15.28; 729/729 episodes identical (success, images, final position); [5662/5662 episodes, 596s elapsed, ~0s left]
+[fold 3] done: 5662/5662 identical to J1 B; 596s
+REAL CODE (v4/ctrl.py, env.TableEp, cv5, all 40 volumes): 87.19% / 16.553 images, n=25346; J1 B: 87.19% / 16.553; identical episodes (success, images, final position): 25346/25346
+done in 597s

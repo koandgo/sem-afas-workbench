@@ -1,0 +1,1415 @@
+12 parts to run (1 already saved), 7 at a time, 2 threads each. Estimate: cv5 ~3 min (cached models), lso ~20-25 min (trains), r2o ~10 min.
+[cv5:1] train 32 volumes (key 22dfeea61b), score 8: 11,12,21,25,26,29,33,37
+[cv5:3] train 32 volumes (key b40519fcb3), score 8: 07,10,15,17,31,32,34,40
+[cv5:2] train 32 volumes (key 7a8234a131), score 8: 04,06,18,19,22,24,27,35
+[cv5:4] train 32 volumes (key 91e048611a), score 8: 03,08,13,14,23,30,36,38
+[lso:03-29] train 33 volumes (key fccd0a03fa), score 7: 01,02,03,04,05,06,07
+[lso:04-03] train 34 volumes (key 98d0fd40f2), score 6: 08,09,10,11,12,13
+[lso:08-24] train 38 volumes (key 70fa10c10a), score 2: 14,15
+[v3_clean] training on 33 volumes: 3 jump models then the ranker (about 1-2 min each on 8 cores; 4 parts)  (0s)
+[v3_clean] training on 34 volumes: 3 jump models then the ranker (about 1-2 min each on 8 cores; 4 parts)  (0s)
+[v3_clean] training on 38 volumes: 3 jump models then the ranker (about 1-2 min each on 8 cores; 4 parts)  (0s)
+[cv5:2] step 1/104: jump + ranker loaded from v3_clean/cache/models_7a8234a131.joblib; 3s elapsed, ~311s left
+[cv5:1] step 1/104: jump + ranker loaded from v3_clean/cache/models_22dfeea61b.joblib; 3s elapsed, ~311s left
+[cv5:3] step 1/104: jump + ranker loaded from v3_clean/cache/models_b40519fcb3.joblib; 3s elapsed, ~315s left
+[cv5:4] step 1/104: jump + ranker loaded from v3_clean/cache/models_91e048611a.joblib; 3s elapsed, ~317s left
+[cv5:2] step 2/104: dumps written (equal to finish/dump); 6s elapsed, ~295s left
+[cv5:2] step 3/104: direction models loaded from finish/cache/dir_all_7a8234a131.joblib; 6s elapsed, ~195s left
+[cv5:1] step 2/104: dumps written (equal to finish/dump); 6s elapsed, ~296s left
+[cv5:1] step 3/104: direction models loaded from finish/cache/dir_all_22dfeea61b.joblib; 6s elapsed, ~196s left
+[cv5:4] step 2/104: dumps written (equal to finish/dump); 6s elapsed, ~317s left
+[cv5:4] step 3/104: direction models loaded from finish/cache/dir_all_91e048611a.joblib; 6s elapsed, ~209s left
+[cv5:3] step 2/104: dumps written (equal to finish/dump); 6s elapsed, ~326s left
+[cv5:3] step 3/104: direction models loaded from finish/cache/dir_all_b40519fcb3.joblib; 6s elapsed, ~215s left
+[cv5:2] step 9/104: vol_04 A budget 50: 100.0% / 15.30; 7s elapsed, ~72s left
+[cv5:1] step 9/104: vol_11 A budget 50: 100.0% / 16.30; 7s elapsed, ~73s left
+[cv5:4] step 9/104: vol_03 A budget 50: 100.0% / 15.01; 7s elapsed, ~76s left
+[cv5:3] step 9/104: vol_07 A budget 50: 100.0% / 15.12; 7s elapsed, ~79s left
+[cv5:2] step 10/104: vol_04 A budget 25: 100.0% / 15.30; 7s elapsed, ~70s left
+[cv5:1] step 10/104: vol_11 A budget 25: 100.0% / 16.30; 8s elapsed, ~72s left
+[cv5:4] step 10/104: vol_03 A budget 25: 100.0% / 15.01; 8s elapsed, ~74s left
+[cv5:2] step 11/104: vol_04 A budget 20: 100.0% / 15.30; 8s elapsed, ~68s left
+[cv5:3] step 10/104: vol_07 A budget 25: 100.0% / 15.12; 8s elapsed, ~76s left
+[cv5:1] step 11/104: vol_11 A budget 20: 100.0% / 16.21; 8s elapsed, ~71s left
+[cv5:4] step 11/104: vol_03 A budget 20: 100.0% / 15.01; 8s elapsed, ~72s left
+[cv5:2] step 12/104: vol_04 A budget 15: 100.0% / 14.86; 9s elapsed, ~66s left
+[cv5:3] step 11/104: vol_07 A budget 20: 100.0% / 15.11; 9s elapsed, ~74s left
+[cv5:1] step 12/104: vol_11 A budget 15:  95.6% / 14.86; 9s elapsed, ~68s left
+[cv5:2] step 13/104: vol_04 A budget 12:  94.2% / 11.94; 9s elapsed, ~62s left
+[cv5:4] step 12/104: vol_03 A budget 15:  99.7% / 14.86; 9s elapsed, ~69s left
+[cv5:2] step 14/104: vol_04 A budget 10:  75.8% /  9.77; 9s elapsed, ~58s left
+[cv5:1] step 13/104: vol_11 A budget 12:  74.6% / 11.90; 9s elapsed, ~64s left
+[cv5:1] step 14/104: vol_11 A budget 10:  52.8% /  9.74; 9s elapsed, ~60s left
+[cv5:4] step 13/104: vol_03 A budget 12:  98.5% / 11.99; 9s elapsed, ~65s left
+[cv5:3] step 12/104: vol_07 A budget 15:  99.7% / 14.90; 9s elapsed, ~72s left
+[cv5:4] step 14/104: vol_03 A budget 10:  91.8% /  9.83; 9s elapsed, ~60s left
+[cv5:3] step 13/104: vol_07 A budget 12:  98.3% / 11.95; 10s elapsed, ~67s left
+[cv5:3] step 14/104: vol_07 A budget 10:  84.0% /  9.72; 10s elapsed, ~63s left
+[cv5:2] step 15/104: vol_04 B budget 50: 100.0% / 15.20; 10s elapsed, ~59s left
+[cv5:1] step 15/104: vol_11 B budget 50: 100.0% / 15.57; 10s elapsed, ~61s left
+[cv5:4] step 15/104: vol_03 B budget 50: 100.0% / 14.95; 10s elapsed, ~61s left
+[cv5:3] step 15/104: vol_07 B budget 50: 100.0% / 15.05; 11s elapsed, ~63s left
+[cv5:2] step 16/104: vol_04 B budget 25: 100.0% / 15.20; 11s elapsed, ~60s left
+[cv5:4] step 16/104: vol_03 B budget 25: 100.0% / 14.95; 11s elapsed, ~61s left
+[cv5:1] step 16/104: vol_11 B budget 25: 100.0% / 15.57; 11s elapsed, ~62s left
+[cv5:3] step 16/104: vol_07 B budget 25: 100.0% / 15.05; 11s elapsed, ~63s left
+[cv5:2] step 17/104: vol_04 B budget 20: 100.0% / 15.20; 12s elapsed, ~60s left
+[cv5:4] step 17/104: vol_03 B budget 20: 100.0% / 14.95; 12s elapsed, ~61s left
+[cv5:1] step 17/104: vol_11 B budget 20: 100.0% / 15.57; 12s elapsed, ~62s left
+[cv5:3] step 17/104: vol_07 B budget 20: 100.0% / 15.05; 12s elapsed, ~63s left
+[cv5:2] step 18/104: vol_04 B budget 15: 100.0% / 14.87; 13s elapsed, ~61s left
+[cv5:4] step 18/104: vol_03 B budget 15: 100.0% / 14.86; 13s elapsed, ~61s left
+[cv5:1] step 18/104: vol_11 B budget 15: 100.0% / 14.92; 13s elapsed, ~63s left
+[cv5:2] step 19/104: vol_04 B budget 12:  98.0% / 11.93; 13s elapsed, ~59s left
+[cv5:4] step 19/104: vol_03 B budget 12: 100.0% / 11.99; 13s elapsed, ~59s left
+[cv5:3] step 18/104: vol_07 B budget 15: 100.0% / 14.90; 13s elapsed, ~64s left
+[cv5:2] step 20/104: vol_04 B budget 10:  75.8% /  9.77; 13s elapsed, ~56s left
+[cv5:4] step 20/104: vol_03 B budget 10:  92.4% /  9.83; 14s elapsed, ~57s left
+[cv5:1] step 19/104: vol_11 B budget 12:  94.5% / 11.85; 14s elapsed, ~61s left
+[cv5:1] step 20/104: vol_11 B budget 10:  54.2% /  9.74; 14s elapsed, ~58s left
+[cv5:3] step 19/104: vol_07 B budget 12:  98.8% / 11.98; 14s elapsed, ~62s left
+[cv5:2] step 21/104: vol_06 A budget 50: 100.0% / 15.14; 14s elapsed, ~55s left
+[cv5:3] step 20/104: vol_07 B budget 10:  84.8% /  9.72; 14s elapsed, ~59s left
+[cv5:4] step 21/104: vol_08 A budget 50: 100.0% / 16.68; 14s elapsed, ~56s left
+[cv5:1] step 21/104: vol_12 A budget 50:  98.8% / 17.13; 15s elapsed, ~57s left
+[cv5:2] step 22/104: vol_06 A budget 25: 100.0% / 15.14; 15s elapsed, ~54s left
+[cv5:3] step 21/104: vol_10 A budget 50:  84.3% / 18.18; 15s elapsed, ~59s left
+[cv5:4] step 22/104: vol_08 A budget 25: 100.0% / 16.67; 15s elapsed, ~56s left
+[cv5:2] step 23/104: vol_06 A budget 20: 100.0% / 15.14; 15s elapsed, ~53s left
+[cv5:1] step 22/104: vol_12 A budget 25:  98.8% / 17.12; 15s elapsed, ~57s left
+[cv5:3] step 22/104: vol_10 A budget 25:  84.3% / 18.15; 16s elapsed, ~59s left
+[cv5:2] step 24/104: vol_06 A budget 15:  99.7% / 14.86; 16s elapsed, ~52s left
+[cv5:4] step 23/104: vol_08 A budget 20:  98.8% / 16.47; 16s elapsed, ~55s left
+[cv5:2] step 25/104: vol_06 A budget 12:  97.7% / 11.95; 16s elapsed, ~51s left
+[cv5:1] step 23/104: vol_12 A budget 20:  98.3% / 16.87; 16s elapsed, ~57s left
+[cv5:2] step 26/104: vol_06 A budget 10:  85.1% /  9.78; 16s elapsed, ~48s left
+[cv5:4] step 24/104: vol_08 A budget 15:  92.7% / 14.83; 16s elapsed, ~54s left
+[cv5:3] step 23/104: vol_10 A budget 20:  82.2% / 17.50; 16s elapsed, ~58s left
+[cv5:4] step 25/104: vol_08 A budget 12:  72.6% / 11.81; 17s elapsed, ~52s left
+[cv5:1] step 24/104: vol_12 A budget 15:  87.5% / 14.86; 17s elapsed, ~55s left
+[cv5:4] step 26/104: vol_08 A budget 10:  39.7% /  9.62; 17s elapsed, ~50s left
+[cv5:1] step 25/104: vol_12 A budget 12:  61.8% / 11.82; 17s elapsed, ~53s left
+[cv5:1] step 26/104: vol_12 A budget 10:  31.2% /  9.63; 17s elapsed, ~51s left
+[cv5:2] step 27/104: vol_06 B budget 50: 100.0% / 15.01; 17s elapsed, ~48s left
+[cv5:3] step 24/104: vol_10 A budget 15:  60.6% / 14.84; 17s elapsed, ~57s left
+[cv5:3] step 25/104: vol_10 A budget 12:  34.7% / 11.82; 17s elapsed, ~55s left
+[cv5:3] step 26/104: vol_10 A budget 10:  17.5% /  9.63; 17s elapsed, ~52s left
+[cv5:4] step 27/104: vol_08 B budget 50: 100.0% / 16.08; 18s elapsed, ~51s left
+[cv5:2] step 28/104: vol_06 B budget 25: 100.0% / 15.01; 18s elapsed, ~48s left
+[cv5:1] step 27/104: vol_12 B budget 50:  98.8% / 16.41; 18s elapsed, ~51s left
+[cv5:3] step 27/104: vol_10 B budget 50:  86.6% / 16.85; 19s elapsed, ~53s left
+[cv5:2] step 29/104: vol_06 B budget 20: 100.0% / 15.01; 19s elapsed, ~48s left
+[cv5:4] step 28/104: vol_08 B budget 25: 100.0% / 16.08; 19s elapsed, ~51s left
+[cv5:1] step 28/104: vol_12 B budget 25:  98.8% / 16.41; 19s elapsed, ~52s left
+[cv5:2] step 30/104: vol_06 B budget 15: 100.0% / 14.87; 20s elapsed, ~48s left
+[cv5:3] step 28/104: vol_10 B budget 25:  86.6% / 16.85; 20s elapsed, ~53s left
+[cv5:4] step 29/104: vol_08 B budget 20: 100.0% / 16.08; 20s elapsed, ~51s left
+[cv5:2] step 31/104: vol_06 B budget 12: 100.0% / 11.99; 20s elapsed, ~47s left
+[cv5:2] step 32/104: vol_06 B budget 10:  85.7% /  9.78; 20s elapsed, ~45s left
+[cv5:1] step 29/104: vol_12 B budget 20:  98.8% / 16.40; 20s elapsed, ~52s left
+[cv5:4] step 30/104: vol_08 B budget 15:  99.7% / 14.92; 21s elapsed, ~51s left
+[cv5:3] step 29/104: vol_10 B budget 20:  86.6% / 16.80; 21s elapsed, ~54s left
+[cv5:1] step 30/104: vol_12 B budget 15:  98.3% / 14.94; 21s elapsed, ~52s left
+[cv5:4] step 31/104: vol_08 B budget 12:  82.8% / 11.71; 21s elapsed, ~50s left
+[cv5:4] step 32/104: vol_08 B budget 10:  40.8% /  9.61; 21s elapsed, ~48s left
+[cv5:1] step 31/104: vol_12 B budget 12:  72.6% / 11.71; 22s elapsed, ~51s left
+[cv5:1] step 32/104: vol_12 B budget 10:  31.2% /  9.64; 22s elapsed, ~49s left
+[cv5:2] step 33/104: vol_18 A budget 50: 100.0% / 16.47; 22s elapsed, ~47s left
+[cv5:3] step 30/104: vol_10 B budget 15:  82.5% / 14.89; 22s elapsed, ~54s left
+[cv5:4] step 33/104: vol_13 A budget 50:  99.7% / 16.94; 22s elapsed, ~48s left
+[cv5:3] step 31/104: vol_10 B budget 12:  46.6% / 11.68; 22s elapsed, ~52s left
+[cv5:3] step 32/104: vol_10 B budget 10:  19.0% /  9.62; 22s elapsed, ~51s left
+[cv5:4] step 34/104: vol_13 A budget 25:  99.7% / 16.94; 23s elapsed, ~47s left
+[cv5:2] step 34/104: vol_18 A budget 25: 100.0% / 16.45; 23s elapsed, ~48s left
+[cv5:4] step 35/104: vol_13 A budget 20:  99.1% / 16.73; 24s elapsed, ~47s left
+[cv5:1] step 33/104: vol_21 A budget 50:  52.8% / 19.75; 24s elapsed, ~51s left
+[cv5:4] step 36/104: vol_13 A budget 15:  90.1% / 14.83; 24s elapsed, ~46s left
+[cv5:4] step 37/104: vol_13 A budget 12:  65.6% / 11.83; 24s elapsed, ~44s left
+[cv5:4] step 38/104: vol_13 A budget 10:  36.4% /  9.61; 25s elapsed, ~43s left
+[cv5:2] step 35/104: vol_18 A budget 20:  99.5% / 16.31; 25s elapsed, ~49s left
+[cv5:4] step 39/104: vol_13 B budget 50:  99.7% / 16.43; 26s elapsed, ~43s left
+[cv5:1] step 34/104: vol_21 A budget 25:  52.8% / 18.90; 26s elapsed, ~53s left
+[cv5:2] step 36/104: vol_18 A budget 15:  94.0% / 14.90; 26s elapsed, ~49s left
+[cv5:2] step 37/104: vol_18 A budget 12:  74.9% / 11.89; 26s elapsed, ~48s left
+[cv5:4] step 40/104: vol_13 B budget 25:  99.7% / 16.43; 27s elapsed, ~43s left
+[cv5:2] step 38/104: vol_18 A budget 10:  49.7% /  9.66; 27s elapsed, ~46s left
+[cv5:3] step 33/104: vol_15 A budget 50:  98.3% / 23.00; 27s elapsed, ~58s left
+[cv5:1] step 35/104: vol_21 A budget 20:  52.4% / 17.68; 27s elapsed, ~54s left
+[cv5:4] step 41/104: vol_13 B budget 20:  99.7% / 16.43; 28s elapsed, ~43s left
+[cv5:4] step 42/104: vol_13 B budget 15:  99.4% / 14.92; 29s elapsed, ~42s left
+[cv5:2] step 39/104: vol_18 B budget 50: 100.0% / 15.65; 29s elapsed, ~48s left
+[cv5:1] step 36/104: vol_21 A budget 15:  44.3% / 14.85; 29s elapsed, ~54s left
+[cv5:4] step 43/104: vol_13 B budget 12:  64.4% / 11.83; 29s elapsed, ~41s left
+[cv5:4] step 44/104: vol_13 B budget 10:  37.0% /  9.61; 29s elapsed, ~40s left
+[cv5:1] step 37/104: vol_21 A budget 12:  31.0% / 11.78; 29s elapsed, ~53s left
+[cv5:1] step 38/104: vol_21 A budget 10:  20.6% /  9.63; 29s elapsed, ~51s left
+[cv5:2] step 40/104: vol_18 B budget 25: 100.0% / 15.65; 30s elapsed, ~49s left
+[cv5:3] step 34/104: vol_15 A budget 25:  92.3% / 21.88; 32s elapsed, ~65s left
+[cv5:1] step 39/104: vol_21 B budget 50:  60.6% / 17.58; 32s elapsed, ~53s left
+[cv5:2] step 41/104: vol_18 B budget 20: 100.0% / 15.65; 32s elapsed, ~49s left
+[cv5:2] step 42/104: vol_18 B budget 15: 100.0% / 14.97; 34s elapsed, ~50s left
+[cv5:1] step 40/104: vol_21 B budget 25:  60.6% / 17.55; 34s elapsed, ~55s left
+[cv5:2] step 43/104: vol_18 B budget 12:  95.6% / 11.84; 35s elapsed, ~49s left
+[cv5:2] step 44/104: vol_18 B budget 10:  50.3% /  9.65; 35s elapsed, ~48s left
+[cv5:4] step 45/104: vol_14 A budget 50:  19.5% / 25.82; 35s elapsed, ~46s left
+[cv5:3] step 35/104: vol_15 A budget 20:  67.9% / 19.14; 35s elapsed, ~69s left
+[cv5:2] step 45/104: vol_19 A budget 50: 100.0% / 16.28; 36s elapsed, ~47s left
+[cv5:1] step 41/104: vol_21 B budget 20:  60.6% / 17.25; 37s elapsed, ~56s left
+[cv5:3] step 36/104: vol_15 A budget 15:  31.2% / 14.79; 37s elapsed, ~69s left
+[cv5:2] step 46/104: vol_19 A budget 25: 100.0% / 16.28; 38s elapsed, ~47s left
+[cv5:3] step 37/104: vol_15 A budget 12:  12.8% / 11.75; 38s elapsed, ~69s left
+[v3_clean] part 1/4: jump model for knob 1 ready (23288 starts)  (35s)
+[v3_clean] part 1/4: jump model for knob 1 ready (22945 starts)  (35s)
+[v3_clean] part 1/4: jump model for knob 1 ready (22684 starts)  (35s)
+[cv5:1] step 42/104: vol_21 B budget 15:  59.3% / 14.84; 38s elapsed, ~56s left
+[cv5:3] step 38/104: vol_15 A budget 10:   6.5% /  9.59; 38s elapsed, ~66s left
+[cv5:4] step 46/104: vol_14 A budget 25:  18.0% / 21.31; 39s elapsed, ~49s left
+[cv5:1] step 43/104: vol_21 B budget 12:  44.0% / 11.62; 39s elapsed, ~55s left
+[cv5:2] step 47/104: vol_19 A budget 20: 100.0% / 16.19; 39s elapsed, ~47s left
+[cv5:1] step 44/104: vol_21 B budget 10:  21.0% /  9.63; 39s elapsed, ~54s left
+[cv5:2] step 48/104: vol_19 A budget 15:  94.9% / 14.89; 40s elapsed, ~47s left
+[cv5:2] step 49/104: vol_19 A budget 12:  79.4% / 11.88; 41s elapsed, ~46s left
+[cv5:1] step 45/104: vol_25 A budget 50:  93.6% / 16.97; 41s elapsed, ~54s left
+[cv5:2] step 50/104: vol_19 A budget 10:  51.2% /  9.63; 41s elapsed, ~44s left
+[cv5:4] step 47/104: vol_14 A budget 20:  14.2% / 18.54; 42s elapsed, ~51s left
+[cv5:3] step 39/104: vol_15 B budget 50:  99.3% / 17.87; 42s elapsed, ~71s left
+[cv5:1] step 46/104: vol_25 A budget 25:  93.6% / 16.91; 43s elapsed, ~54s left
+[cv5:2] step 51/104: vol_19 B budget 50: 100.0% / 15.60; 43s elapsed, ~45s left
+[cv5:1] step 47/104: vol_25 A budget 20:  92.0% / 16.53; 44s elapsed, ~54s left
+[cv5:4] step 48/104: vol_14 A budget 15:   8.0% / 14.73; 44s elapsed, ~52s left
+[cv5:2] step 52/104: vol_19 B budget 25: 100.0% / 15.60; 45s elapsed, ~45s left
+[cv5:1] step 48/104: vol_25 A budget 15:  82.3% / 14.87; 45s elapsed, ~53s left
+[cv5:4] step 49/104: vol_14 A budget 12:   4.6% / 11.76; 45s elapsed, ~51s left
+[cv5:4] step 50/104: vol_14 A budget 10:   2.6% /  9.64; 46s elapsed, ~50s left
+[cv5:1] step 49/104: vol_25 A budget 12:  67.6% / 11.84; 46s elapsed, ~52s left
+[cv5:1] step 50/104: vol_25 A budget 10:  43.6% /  9.66; 46s elapsed, ~50s left
+[cv5:3] step 40/104: vol_15 B budget 25:  99.3% / 17.87; 47s elapsed, ~75s left
+[cv5:2] step 53/104: vol_19 B budget 20: 100.0% / 15.60; 47s elapsed, ~45s left
+[cv5:1] step 51/104: vol_25 B budget 50:  95.6% / 16.10; 48s elapsed, ~50s left
+[cv5:2] step 54/104: vol_19 B budget 15: 100.0% / 14.95; 48s elapsed, ~45s left
+[cv5:2] step 55/104: vol_19 B budget 12:  97.9% / 11.85; 49s elapsed, ~44s left
+[cv5:2] step 56/104: vol_19 B budget 10:  51.4% /  9.63; 50s elapsed, ~43s left
+[cv5:1] step 52/104: vol_25 B budget 25:  95.6% / 16.10; 51s elapsed, ~51s left
+[cv5:3] step 41/104: vol_15 B budget 20:  99.2% / 17.72; 51s elapsed, ~79s left
+[cv5:2] step 57/104: vol_22 A budget 50:  82.2% / 15.87; 51s elapsed, ~42s left
+[cv5:4] step 51/104: vol_14 B budget 50:  34.7% / 19.66; 52s elapsed, ~54s left
+[cv5:1] step 53/104: vol_25 B budget 20:  95.6% / 16.09; 53s elapsed, ~51s left
+[cv5:2] step 58/104: vol_22 A budget 25:  82.2% / 15.77; 53s elapsed, ~42s left
+[cv5:3] step 42/104: vol_15 B budget 15:  91.7% / 14.85; 54s elapsed, ~80s left
+[cv5:2] step 59/104: vol_22 A budget 20:  82.2% / 15.70; 54s elapsed, ~41s left
+[cv5:1] step 54/104: vol_25 B budget 15:  95.1% / 14.94; 54s elapsed, ~50s left
+[cv5:1] step 55/104: vol_25 B budget 12:  79.3% / 11.67; 55s elapsed, ~49s left
+[cv5:3] step 43/104: vol_15 B budget 12:  44.4% / 11.31; 55s elapsed, ~79s left
+[cv5:2] step 60/104: vol_22 A budget 15:  81.8% / 14.93; 56s elapsed, ~41s left
+[cv5:1] step 56/104: vol_25 B budget 10:  43.3% /  9.66; 56s elapsed, ~48s left
+[cv5:2] step 61/104: vol_22 A budget 12:  75.0% / 11.90; 56s elapsed, ~40s left
+[cv5:3] step 44/104: vol_15 B budget 10:   6.8% /  9.58; 56s elapsed, ~77s left
+[cv5:2] step 62/104: vol_22 A budget 10:  55.6% /  9.62; 56s elapsed, ~38s left
+[cv5:4] step 52/104: vol_14 B budget 25:  34.7% / 19.34; 57s elapsed, ~57s left
+[cv5:1] step 57/104: vol_26 A budget 50: 100.0% / 16.53; 57s elapsed, ~47s left
+[cv5:2] step 63/104: vol_22 B budget 50:  86.8% / 15.45; 58s elapsed, ~38s left
+[cv5:1] step 58/104: vol_26 A budget 25: 100.0% / 16.52; 59s elapsed, ~47s left
+[cv5:3] step 45/104: vol_17 A budget 50:   0.0% / 29.63; 60s elapsed, ~79s left
+[cv5:2] step 64/104: vol_22 B budget 25:  86.8% / 15.45; 61s elapsed, ~38s left
+[cv5:1] step 59/104: vol_26 A budget 20:  99.7% / 16.37; 61s elapsed, ~46s left
+[cv5:4] step 53/104: vol_14 B budget 20:  33.4% / 18.14; 62s elapsed, ~59s left
+[cv5:1] step 60/104: vol_26 A budget 15:  94.0% / 14.89; 62s elapsed, ~45s left
+[cv5:1] step 61/104: vol_26 A budget 12:  74.3% / 11.86; 62s elapsed, ~44s left
+[cv5:2] step 65/104: vol_22 B budget 20:  86.8% / 15.44; 62s elapsed, ~37s left
+[cv5:1] step 62/104: vol_26 A budget 10:  46.5% /  9.63; 62s elapsed, ~42s left
+[cv5:3] step 46/104: vol_17 A budget 25:   0.0% / 23.99; 63s elapsed, ~79s left
+[cv5:2] step 66/104: vol_22 B budget 15:  86.8% / 14.95; 64s elapsed, ~37s left
+[cv5:1] step 63/104: vol_26 B budget 50: 100.0% / 15.83; 64s elapsed, ~42s left
+[cv5:4] step 54/104: vol_14 B budget 15:  21.3% / 14.60; 65s elapsed, ~60s left
+[cv5:2] step 67/104: vol_22 B budget 12:  83.7% / 11.89; 65s elapsed, ~36s left
+[cv5:3] step 47/104: vol_17 A budget 20:   0.0% / 19.68; 65s elapsed, ~79s left
+[cv5:2] step 68/104: vol_22 B budget 10:  56.1% /  9.62; 65s elapsed, ~35s left
+[cv5:3] step 48/104: vol_17 A budget 15:   1.8% / 14.63; 66s elapsed, ~77s left
+[cv5:4] step 55/104: vol_14 B budget 12:   9.7% / 11.45; 66s elapsed, ~59s left
+[cv5:1] step 64/104: vol_26 B budget 25: 100.0% / 15.83; 66s elapsed, ~41s left
+[cv5:3] step 49/104: vol_17 A budget 12:   5.3% / 11.66; 66s elapsed, ~75s left
+[cv5:4] step 56/104: vol_14 B budget 10:   2.7% /  9.64; 67s elapsed, ~57s left
+[cv5:3] step 50/104: vol_17 A budget 10:  15.2% /  9.54; 67s elapsed, ~72s left
+[cv5:2] step 69/104: vol_24 A budget 50:  77.2% / 16.96; 67s elapsed, ~34s left
+[cv5:1] step 65/104: vol_26 B budget 20: 100.0% / 15.83; 68s elapsed, ~41s left
+[cv5:4] step 57/104: vol_23 A budget 50:  96.3% / 15.30; 68s elapsed, ~56s left
+[cv5:2] step 70/104: vol_24 A budget 25:  77.2% / 16.75; 68s elapsed, ~33s left
+[cv5:4] step 58/104: vol_23 A budget 25:  96.3% / 15.30; 69s elapsed, ~55s left
+[cv5:1] step 66/104: vol_26 B budget 15: 100.0% / 14.96; 70s elapsed, ~40s left
+[cv5:2] step 71/104: vol_24 A budget 20:  77.2% / 16.41; 70s elapsed, ~32s left
+[cv5:1] step 67/104: vol_26 B budget 12:  91.1% / 11.76; 71s elapsed, ~39s left
+[cv5:4] step 59/104: vol_23 A budget 20:  96.3% / 15.29; 71s elapsed, ~54s left
+[cv5:1] step 68/104: vol_26 B budget 10:  46.4% /  9.63; 71s elapsed, ~38s left
+[cv5:3] step 51/104: vol_17 B budget 50:   0.0% / 24.59; 71s elapsed, ~74s left
+[cv5:2] step 72/104: vol_24 A budget 15:  75.7% / 14.88; 71s elapsed, ~32s left
+[cv5:2] step 73/104: vol_24 A budget 12:  61.2% / 11.80; 71s elapsed, ~30s left
+[cv5:2] step 74/104: vol_24 A budget 10:  36.1% /  9.61; 72s elapsed, ~29s left
+[cv5:4] step 60/104: vol_23 A budget 15:  96.2% / 14.95; 72s elapsed, ~53s left
+[cv5:1] step 69/104: vol_29 A budget 50: 100.0% / 16.41; 72s elapsed, ~37s left
+[cv5:4] step 61/104: vol_23 A budget 12:  93.6% / 11.95; 72s elapsed, ~51s left
+[cv5:4] step 62/104: vol_23 A budget 10:  78.5% /  9.71; 72s elapsed, ~49s left
+[v3_clean] part 2/4: jump model for knob 2 ready (23288 starts)  (71s)
+[cv5:1] step 70/104: vol_29 A budget 25: 100.0% / 16.40; 74s elapsed, ~36s left
+[v3_clean] part 2/4: jump model for knob 2 ready (22684 starts)  (71s)
+[cv5:2] step 75/104: vol_24 B budget 50:  82.7% / 16.23; 74s elapsed, ~29s left
+[v3_clean] part 2/4: jump model for knob 2 ready (22945 starts)  (71s)
+[cv5:4] step 63/104: vol_23 B budget 50:  99.2% / 15.20; 74s elapsed, ~48s left
+[cv5:3] step 52/104: vol_17 B budget 25:   0.0% / 23.53; 75s elapsed, ~75s left
+[cv5:1] step 71/104: vol_29 A budget 20:  99.6% / 16.28; 75s elapsed, ~35s left
+[cv5:2] step 76/104: vol_24 B budget 25:  82.7% / 16.21; 76s elapsed, ~28s left
+[cv5:4] step 64/104: vol_23 B budget 25:  99.2% / 15.20; 76s elapsed, ~48s left
+[cv5:1] step 72/104: vol_29 A budget 15:  94.7% / 14.89; 76s elapsed, ~34s left
+[cv5:1] step 73/104: vol_29 A budget 12:  75.3% / 11.89; 77s elapsed, ~33s left
+[cv5:1] step 74/104: vol_29 A budget 10:  52.5% /  9.66; 77s elapsed, ~31s left
+[cv5:3] step 53/104: vol_17 B budget 20:   0.0% / 19.53; 77s elapsed, ~75s left
+[cv5:4] step 65/104: vol_23 B budget 20:  99.2% / 15.19; 78s elapsed, ~47s left
+[cv5:2] step 77/104: vol_24 B budget 20:  82.7% / 16.04; 78s elapsed, ~27s left
+[cv5:1] step 75/104: vol_29 B budget 50: 100.0% / 15.73; 79s elapsed, ~31s left
+[cv5:3] step 54/104: vol_17 B budget 15:   1.5% / 14.50; 79s elapsed, ~73s left
+[cv5:4] step 66/104: vol_23 B budget 15:  99.2% / 14.95; 80s elapsed, ~46s left
+[cv5:2] step 78/104: vol_24 B budget 15:  82.7% / 14.94; 80s elapsed, ~27s left
+[cv5:3] step 55/104: vol_17 B budget 12:   2.6% / 11.44; 80s elapsed, ~71s left
+[cv5:3] step 56/104: vol_17 B budget 10:  14.7% /  9.54; 80s elapsed, ~69s left
+[cv5:4] step 67/104: vol_23 B budget 12:  98.2% / 11.97; 80s elapsed, ~44s left
+[cv5:2] step 79/104: vol_24 B budget 12:  69.8% / 11.78; 81s elapsed, ~25s left
+[cv5:1] step 76/104: vol_29 B budget 25: 100.0% / 15.73; 81s elapsed, ~30s left
+[cv5:4] step 68/104: vol_23 B budget 10:  78.7% /  9.72; 81s elapsed, ~43s left
+[cv5:2] step 80/104: vol_24 B budget 10:  36.2% /  9.62; 81s elapsed, ~24s left
+[cv5:3] step 57/104: vol_31 A budget 50:  97.7% / 16.32; 82s elapsed, ~67s left
+[cv5:2] step 81/104: vol_27 A budget 50:  86.3% / 16.24; 82s elapsed, ~23s left
+[cv5:4] step 69/104: vol_30 A budget 50:  87.8% / 18.06; 82s elapsed, ~42s left
+[cv5:1] step 77/104: vol_29 B budget 20: 100.0% / 15.73; 83s elapsed, ~29s left
+[cv5:3] step 58/104: vol_31 A budget 25:  97.7% / 16.32; 83s elapsed, ~66s left
+[cv5:2] step 82/104: vol_27 A budget 25:  86.0% / 16.21; 84s elapsed, ~22s left
+[cv5:4] step 70/104: vol_30 A budget 25:  87.8% / 16.89; 84s elapsed, ~41s left
+[cv5:1] step 78/104: vol_29 B budget 15: 100.0% / 14.95; 84s elapsed, ~28s left
+[cv5:3] step 59/104: vol_31 A budget 20:  97.4% / 16.23; 85s elapsed, ~65s left
+[cv5:1] step 79/104: vol_29 B budget 12:  93.3% / 11.79; 85s elapsed, ~27s left
+[cv5:2] step 83/104: vol_27 A budget 20:  85.2% / 16.02; 85s elapsed, ~22s left
+[cv5:1] step 80/104: vol_29 B budget 10:  53.1% /  9.66; 85s elapsed, ~26s left
+[cv5:4] step 71/104: vol_30 A budget 20:  87.8% / 16.34; 86s elapsed, ~40s left
+[cv5:3] step 60/104: vol_31 A budget 15:  92.3% / 14.89; 86s elapsed, ~63s left
+[cv5:2] step 84/104: vol_27 A budget 15:  80.9% / 14.93; 86s elapsed, ~21s left
+[cv5:3] step 61/104: vol_31 A budget 12:  77.0% / 11.86; 86s elapsed, ~61s left
+[cv5:3] step 62/104: vol_31 A budget 10:  49.1% /  9.69; 87s elapsed, ~59s left
+[cv5:1] step 81/104: vol_33 A budget 50: 100.0% / 15.39; 87s elapsed, ~25s left
+[cv5:4] step 72/104: vol_30 A budget 15:  86.7% / 14.89; 87s elapsed, ~39s left
+[cv5:2] step 85/104: vol_27 A budget 12:  71.7% / 11.87; 87s elapsed, ~19s left
+[cv5:2] step 86/104: vol_27 A budget 10:  53.2% /  9.60; 87s elapsed, ~18s left
+[cv5:4] step 73/104: vol_30 A budget 12:  74.5% / 11.88; 87s elapsed, ~37s left
+[cv5:4] step 74/104: vol_30 A budget 10:  50.3% /  9.66; 87s elapsed, ~35s left
+[cv5:1] step 82/104: vol_33 A budget 25: 100.0% / 15.39; 88s elapsed, ~24s left
+[cv5:3] step 63/104: vol_31 B budget 50:  97.4% / 15.88; 89s elapsed, ~58s left
+[cv5:2] step 87/104: vol_27 B budget 50:  91.2% / 15.77; 89s elapsed, ~17s left
+[cv5:1] step 83/104: vol_33 A budget 20: 100.0% / 15.39; 89s elapsed, ~23s left
+[cv5:4] step 75/104: vol_30 B budget 50:  90.1% / 17.45; 90s elapsed, ~35s left
+[cv5:1] step 84/104: vol_33 A budget 15:  99.6% / 14.92; 90s elapsed, ~22s left
+[cv5:3] step 64/104: vol_31 B budget 25:  97.4% / 15.88; 90s elapsed, ~57s left
+[cv5:2] step 88/104: vol_27 B budget 25:  91.2% / 15.77; 91s elapsed, ~17s left
+[cv5:1] step 85/104: vol_33 A budget 12:  94.1% / 11.95; 91s elapsed, ~20s left
+[cv5:1] step 86/104: vol_33 A budget 10:  77.5% /  9.78; 91s elapsed, ~19s left
+[cv5:3] step 65/104: vol_31 B budget 20:  97.4% / 15.88; 92s elapsed, ~55s left
+[cv5:4] step 76/104: vol_30 B budget 25:  90.1% / 16.48; 92s elapsed, ~34s left
+[cv5:2] step 89/104: vol_27 B budget 20:  91.2% / 15.77; 93s elapsed, ~16s left
+[cv5:1] step 87/104: vol_33 B budget 50: 100.0% / 15.24; 93s elapsed, ~18s left
+[cv5:3] step 66/104: vol_31 B budget 15:  97.4% / 14.96; 94s elapsed, ~54s left
+[cv5:4] step 77/104: vol_30 B budget 20:  90.1% / 15.98; 95s elapsed, ~33s left
+[cv5:2] step 90/104: vol_27 B budget 15:  91.1% / 14.94; 95s elapsed, ~15s left
+[cv5:1] step 88/104: vol_33 B budget 25: 100.0% / 15.24; 95s elapsed, ~17s left
+[cv5:3] step 67/104: vol_31 B budget 12:  84.5% / 11.81; 95s elapsed, ~53s left
+[cv5:3] step 68/104: vol_31 B budget 10:  49.2% /  9.69; 96s elapsed, ~51s left
+[cv5:2] step 91/104: vol_27 B budget 12:  78.1% / 11.81; 96s elapsed, ~14s left
+[cv5:2] step 92/104: vol_27 B budget 10:  53.5% /  9.60; 96s elapsed, ~13s left
+[cv5:4] step 78/104: vol_30 B budget 15:  90.1% / 14.91; 96s elapsed, ~32s left
+[cv5:1] step 89/104: vol_33 B budget 20: 100.0% / 15.24; 97s elapsed, ~16s left
+[cv5:4] step 79/104: vol_30 B budget 12:  86.0% / 11.81; 97s elapsed, ~31s left
+[cv5:3] step 69/104: vol_32 A budget 50:  95.2% / 17.80; 97s elapsed, ~49s left
+[cv5:2] step 93/104: vol_35 A budget 50:  97.3% / 15.90; 97s elapsed, ~12s left
+[cv5:4] step 80/104: vol_30 B budget 10:  50.3% /  9.66; 98s elapsed, ~29s left
+[cv5:1] step 90/104: vol_33 B budget 15: 100.0% / 14.94; 98s elapsed, ~15s left
+[cv5:2] step 94/104: vol_35 A budget 25:  97.1% / 15.89; 99s elapsed, ~11s left
+[cv5:4] step 81/104: vol_36 A budget 50:  99.9% / 15.86; 99s elapsed, ~28s left
+[cv5:3] step 70/104: vol_32 A budget 25:  94.8% / 17.73; 99s elapsed, ~48s left
+[cv5:1] step 91/104: vol_33 B budget 12:  99.3% / 11.93; 99s elapsed, ~14s left
+[cv5:1] step 92/104: vol_33 B budget 10:  77.6% /  9.78; 100s elapsed, ~13s left
+[cv5:2] step 95/104: vol_35 A budget 20:  97.1% / 15.87; 100s elapsed, ~10s left
+[cv5:4] step 82/104: vol_36 A budget 25:  99.9% / 15.86; 100s elapsed, ~27s left
+[cv5:3] step 71/104: vol_32 A budget 20:  93.8% / 17.21; 101s elapsed, ~47s left
+[cv5:1] step 93/104: vol_37 A budget 50: 100.0% / 15.65; 101s elapsed, ~12s left
+[cv5:2] step 96/104: vol_35 A budget 15:  95.9% / 14.91; 102s elapsed, ~8s left
+[cv5:3] step 72/104: vol_32 A budget 15:  74.6% / 14.80; 102s elapsed, ~45s left
+[cv5:4] step 83/104: vol_36 A budget 20:  99.9% / 15.80; 102s elapsed, ~26s left
+[cv5:2] step 97/104: vol_35 A budget 12:  82.9% / 11.90; 102s elapsed, ~7s left
+[cv5:1] step 94/104: vol_37 A budget 25: 100.0% / 15.65; 102s elapsed, ~11s left
+[cv5:2] step 98/104: vol_35 A budget 10:  58.4% /  9.69; 102s elapsed, ~6s left
+[cv5:3] step 73/104: vol_32 A budget 12:  49.4% / 11.81; 102s elapsed, ~44s left
+[cv5:3] step 74/104: vol_32 A budget 10:  27.4% /  9.74; 103s elapsed, ~42s left
+[cv5:4] step 84/104: vol_36 A budget 15:  97.1% / 14.93; 103s elapsed, ~25s left
+[cv5:1] step 95/104: vol_37 A budget 20: 100.0% / 15.63; 104s elapsed, ~10s left
+[cv5:4] step 85/104: vol_36 A budget 12:  87.9% / 11.87; 104s elapsed, ~23s left
+[cv5:4] step 86/104: vol_36 A budget 10:  61.5% /  9.66; 104s elapsed, ~22s left
+[cv5:2] step 99/104: vol_35 B budget 50:  97.4% / 15.49; 104s elapsed, ~5s left
+[cv5:3] step 75/104: vol_32 B budget 50:  95.3% / 16.43; 105s elapsed, ~40s left
+[cv5:1] step 96/104: vol_37 A budget 15:  99.2% / 14.94; 105s elapsed, ~9s left
+[cv5:1] step 97/104: vol_37 A budget 12:  90.3% / 11.90; 105s elapsed, ~8s left
+[cv5:4] step 87/104: vol_36 B budget 50:  99.9% / 15.55; 106s elapsed, ~21s left
+[cv5:1] step 98/104: vol_37 A budget 10:  65.2% /  9.68; 106s elapsed, ~6s left
+[cv5:2] step 100/104: vol_35 B budget 25:  97.4% / 15.49; 106s elapsed, ~4s left
+[cv5:3] step 76/104: vol_32 B budget 25:  95.3% / 16.43; 107s elapsed, ~39s left
+[cv5:1] step 99/104: vol_37 B budget 50: 100.0% / 15.42; 107s elapsed, ~5s left
+[cv5:4] step 88/104: vol_36 B budget 25:  99.9% / 15.55; 107s elapsed, ~20s left
+[cv5:2] step 101/104: vol_35 B budget 20:  97.4% / 15.49; 108s elapsed, ~3s left
+[v3_clean] part 3/4: jump model for knob 3 ready (23288 starts)  (106s)
+[cv5:3] step 77/104: vol_32 B budget 20:  95.3% / 16.42; 109s elapsed, ~38s left
+[v3_clean] part 3/4: jump model for knob 3 ready (22684 starts)  (106s)
+[cv5:1] step 100/104: vol_37 B budget 25: 100.0% / 15.42; 109s elapsed, ~4s left
+[v3_clean] part 3/4: jump model for knob 3 ready (22945 starts)  (106s)
+[cv5:4] step 89/104: vol_36 B budget 20:  99.9% / 15.55; 109s elapsed, ~18s left
+[cv5:2] step 102/104: vol_35 B budget 15:  97.3% / 14.95; 109s elapsed, ~2s left
+[cv5:3] step 78/104: vol_32 B budget 15:  94.4% / 14.92; 110s elapsed, ~37s left
+[cv5:2] step 103/104: vol_35 B budget 12:  95.7% / 11.88; 110s elapsed, ~1s left
+[cv5:2] step 104/104: vol_35 B budget 10:  58.7% /  9.69; 110s elapsed, ~0s left
+[cv5:2] done in 110s
+[cv5:1] step 101/104: vol_37 B budget 20: 100.0% / 15.42; 111s elapsed, ~3s left
+[cv5:3] step 79/104: vol_32 B budget 12:  69.7% / 11.67; 111s elapsed, ~35s left
+=== part cv5:2 finished (rc 0); 1/12 parts done, 1.9 min elapsed
+[cv5:4] step 90/104: vol_36 B budget 15:  99.9% / 14.95; 111s elapsed, ~17s left
+[cv5:3] step 80/104: vol_32 B budget 10:  28.1% /  9.74; 111s elapsed, ~33s left
+[cv5:4] step 91/104: vol_36 B budget 12:  95.5% / 11.84; 112s elapsed, ~16s left
+[cv5:4] step 92/104: vol_36 B budget 10:  61.7% /  9.66; 112s elapsed, ~15s left
+[lso:08-27] train 38 volumes (key 2898b740f6), score 2: 16,17
+[cv5:1] step 102/104: vol_37 B budget 15: 100.0% / 14.97; 112s elapsed, ~2s left
+[cv5:3] step 81/104: vol_34 A budget 50:  97.1% / 16.48; 113s elapsed, ~32s left
+[cv5:1] step 103/104: vol_37 B budget 12:  96.7% / 11.89; 113s elapsed, ~1s left
+[cv5:4] step 93/104: vol_38 A budget 50:  95.3% / 16.35; 113s elapsed, ~13s left
+[cv5:1] step 104/104: vol_37 B budget 10:  66.0% /  9.68; 114s elapsed, ~0s left
+[cv5:1] done in 114s
+=== part cv5:1 finished (rc 0); 2/12 parts done, 1.9 min elapsed
+[cv5:3] step 82/104: vol_34 A budget 25:  97.1% / 16.47; 114s elapsed, ~31s left
+[cv5:4] step 94/104: vol_38 A budget 25:  95.3% / 16.34; 115s elapsed, ~12s left
+[v3_clean] training on 38 volumes: 3 jump models then the ranker (about 1-2 min each on 8 cores; 4 parts)  (0s)
+[cv5:3] step 83/104: vol_34 A budget 20:  96.7% / 16.36; 116s elapsed, ~29s left
+[lso:10-08] train 33 volumes (key b266328e97), score 7: 18,19,20,21,22,23,24
+[cv5:4] step 95/104: vol_38 A budget 20:  94.8% / 16.25; 116s elapsed, ~11s left
+[cv5:3] step 84/104: vol_34 A budget 15:  93.0% / 14.89; 117s elapsed, ~28s left
+[cv5:3] step 85/104: vol_34 A budget 12:  72.2% / 11.87; 117s elapsed, ~26s left
+[cv5:4] step 96/104: vol_38 A budget 15:  91.2% / 14.90; 118s elapsed, ~10s left
+[cv5:3] step 86/104: vol_34 A budget 10:  51.0% /  9.65; 118s elapsed, ~25s left
+[cv5:4] step 97/104: vol_38 A budget 12:  73.0% / 11.86; 118s elapsed, ~9s left
+[cv5:4] step 98/104: vol_38 A budget 10:  48.1% /  9.65; 118s elapsed, ~7s left
+[cv5:3] step 87/104: vol_34 B budget 50:  97.5% / 15.73; 120s elapsed, ~23s left
+[v3_clean] training on 33 volumes: 3 jump models then the ranker (about 1-2 min each on 8 cores; 4 parts)  (0s)
+[cv5:4] step 99/104: vol_38 B budget 50:  97.4% / 15.74; 120s elapsed, ~6s left
+[cv5:3] step 88/104: vol_34 B budget 25:  97.5% / 15.73; 122s elapsed, ~22s left
+[cv5:4] step 100/104: vol_38 B budget 25:  97.4% / 15.74; 122s elapsed, ~5s left
+[cv5:3] step 89/104: vol_34 B budget 20:  97.5% / 15.73; 124s elapsed, ~21s left
+[cv5:4] step 101/104: vol_38 B budget 20:  97.4% / 15.73; 125s elapsed, ~4s left
+[cv5:3] step 90/104: vol_34 B budget 15:  97.5% / 14.97; 125s elapsed, ~20s left
+[cv5:3] step 91/104: vol_34 B budget 12:  91.2% / 11.85; 126s elapsed, ~18s left
+[cv5:4] step 102/104: vol_38 B budget 15:  97.4% / 14.96; 126s elapsed, ~2s left
+[cv5:3] step 92/104: vol_34 B budget 10:  51.2% /  9.64; 127s elapsed, ~17s left
+[cv5:4] step 103/104: vol_38 B budget 12:  88.9% / 11.83; 127s elapsed, ~1s left
+[cv5:4] step 104/104: vol_38 B budget 10:  48.3% /  9.65; 128s elapsed, ~0s left
+[cv5:4] done in 128s
+=== part cv5:4 finished (rc 0); 3/12 parts done, 2.1 min elapsed
+[cv5:3] step 93/104: vol_40 A budget 50:  99.9% / 15.50; 128s elapsed, ~15s left
+[cv5:3] step 94/104: vol_40 A budget 25:  99.9% / 15.50; 129s elapsed, ~14s left
+[v3_clean] part 4/4: ranker ready (101880 pairs)  (127s)
+[v3_clean] part 4/4: ranker ready (106332 pairs)  (127s)
+[lso:03-29] step 1/92: jump + ranker trained; 130s elapsed, ~11836s left
+[lso:04-03] step 1/80: jump + ranker trained; 130s elapsed, ~10277s left
+[lso:10-29] train 33 volumes (key c24c6b5d95), score 7: 25,26,27,28,29,30,31
+[cv5:3] step 95/104: vol_40 A budget 20:  99.9% / 15.49; 131s elapsed, ~12s left
+[lso:04-03] step 2/80: dumps written (new); 131s elapsed, ~5124s left
+[lso:03-29] step 2/92: dumps written (new); 132s elapsed, ~5922s left
+[cv5:3] step 96/104: vol_40 A budget 15:  99.3% / 14.90; 132s elapsed, ~11s left
+[cv5:3] step 97/104: vol_40 A budget 12:  91.1% / 11.94; 133s elapsed, ~10s left
+[cv5:3] step 98/104: vol_40 A budget 10:  77.8% /  9.73; 133s elapsed, ~8s left
+[v3_clean] part 4/4: ranker ready (127476 pairs)  (130s)
+[lso:08-24] step 1/32: jump + ranker trained; 133s elapsed, ~4134s left
+[v3_clean] training on 33 volumes: 3 jump models then the ranker (about 1-2 min each on 8 cores; 4 parts)  (0s)
+[cv5:3] step 99/104: vol_40 B budget 50:  99.9% / 15.28; 135s elapsed, ~7s left
+[lso:08-24] step 2/32: dumps written (new); 135s elapsed, ~2029s left
+[cv5:3] step 100/104: vol_40 B budget 25:  99.9% / 15.28; 136s elapsed, ~5s left
+[cv5:3] step 101/104: vol_40 B budget 20:  99.9% / 15.28; 138s elapsed, ~4s left
+[cv5:3] step 102/104: vol_40 B budget 15:  99.9% / 14.93; 140s elapsed, ~3s left
+[cv5:3] step 103/104: vol_40 B budget 12:  97.4% / 11.93; 141s elapsed, ~1s left
+[cv5:3] step 104/104: vol_40 B budget 10:  77.9% /  9.73; 141s elapsed, ~0s left
+[cv5:3] done in 141s
+=== part cv5:3 finished (rc 0); 4/12 parts done, 2.4 min elapsed
+[lso:10-31] train 31 volumes (key 7b88b33559), score 9: 32,33,34,35,36,37,38,39,40
+[v3_clean] training on 31 volumes: 3 jump models then the ranker (about 1-2 min each on 8 cores; 4 parts)  (0s)
+[v3_clean] part 1/4: jump model for knob 1 ready (23888 starts)  (36s)
+[v3_clean] part 1/4: jump model for knob 1 ready (20243 starts)  (35s)
+[v3_clean] part 1/4: jump model for knob 1 ready (20243 starts)  (35s)
+[v3_clean] part 1/4: jump model for knob 1 ready (18785 starts)  (35s)
+[v3_clean] part 2/4: jump model for knob 2 ready (23888 starts)  (72s)
+[v3_clean] part 2/4: jump model for knob 2 ready (20243 starts)  (69s)
+[v3_clean] part 2/4: jump model for knob 2 ready (20243 starts)  (69s)
+[v3_clean] part 2/4: jump model for knob 2 ready (18785 starts)  (69s)
+[v3_clean] part 3/4: jump model for knob 3 ready (20243 starts)  (104s)
+[v3_clean] part 3/4: jump model for knob 3 ready (23888 starts)  (109s)
+[v3_clean] part 3/4: jump model for knob 3 ready (20243 starts)  (103s)
+[v3_clean] part 4/4: ranker ready (113556 pairs)  (126s)
+[lso:10-08] step 1/92: jump + ranker trained; 130s elapsed, ~11858s left
+[v3_clean] part 4/4: ranker ready (127476 pairs)  (133s)
+[lso:08-27] step 1/32: jump + ranker trained; 137s elapsed, ~4253s left
+[lso:10-08] step 2/92: dumps written (new); 133s elapsed, ~5995s left
+[lso:08-27] step 2/32: dumps written (new); 138s elapsed, ~2071s left
+[v3_clean] part 3/4: jump model for knob 3 ready (18785 starts)  (102s)
+[v3_clean] part 4/4: ranker ready (113556 pairs)  (125s)
+[lso:10-29] step 1/92: jump + ranker trained; 129s elapsed, ~11764s left
+[lso:10-29] step 2/92: dumps written (new); 132s elapsed, ~5932s left
+[v3_clean] part 4/4: ranker ready (107988 pairs)  (122s)
+[lso:10-31] step 1/116: jump + ranker trained; 127s elapsed, ~14578s left
+[lso:10-31] step 2/116: dumps written (new); 130s elapsed, ~7396s left
+[lso:03-29] step 3/92: direction model 'all' 1/6 trained on 49381 states from 33 volumes; 322s elapsed, ~9560s left
+[lso:04-03] step 3/80: direction model 'all' 1/6 trained on 50863 states from 34 volumes; 322s elapsed, ~8275s left
+[lso:08-24] step 3/32: direction model 'all' 1/6 trained on 56879 states from 38 volumes; 331s elapsed, ~3200s left
+[lso:10-08] step 3/92: direction model 'all' 1/6 trained on 49381 states from 33 volumes; 303s elapsed, ~8991s left
+[lso:08-27] step 3/32: direction model 'all' 1/6 trained on 56879 states from 38 volumes; 316s elapsed, ~3059s left
+[lso:10-29] step 3/92: direction model 'all' 1/6 trained on 49381 states from 33 volumes; 303s elapsed, ~8989s left
+[lso:10-31] step 3/116: direction model 'all' 1/6 trained on 46432 states from 31 volumes; 297s elapsed, ~11179s left
+[lso:03-29] step 4/92: direction model 'all' 2/6 trained on 49195 states from 33 volumes; 494s elapsed, ~10869s left
+[lso:04-03] step 4/80: direction model 'all' 2/6 trained on 50668 states from 34 volumes; 495s elapsed, ~9402s left
+[lso:08-24] step 4/32: direction model 'all' 2/6 trained on 56697 states from 38 volumes; 509s elapsed, ~3561s left
+[lso:10-08] step 4/92: direction model 'all' 2/6 trained on 49195 states from 33 volumes; 472s elapsed, ~10395s left
+[lso:10-29] step 4/92: direction model 'all' 2/6 trained on 49195 states from 33 volumes; 472s elapsed, ~10381s left
+[lso:08-27] step 4/32: direction model 'all' 2/6 trained on 56697 states from 38 volumes; 493s elapsed, ~3452s left
+[lso:10-31] step 4/116: direction model 'all' 2/6 trained on 46231 states from 31 volumes; 463s elapsed, ~12962s left
+[lso:03-29] step 5/92: direction model 'all' 3/6 trained on 49244 states from 33 volumes; 667s elapsed, ~11598s left
+[lso:04-03] step 5/80: direction model 'all' 3/6 trained on 50715 states from 34 volumes; 669s elapsed, ~10032s left
+[lso:08-24] step 5/32: direction model 'all' 3/6 trained on 56743 states from 38 volumes; 689s elapsed, ~3718s left
+[lso:10-08] step 5/92: direction model 'all' 3/6 trained on 49244 states from 33 volumes; 643s elapsed, ~11184s left
+[lso:10-29] step 5/92: direction model 'all' 3/6 trained on 49244 states from 33 volumes; 642s elapsed, ~11175s left
+[lso:10-31] step 5/116: direction model 'all' 3/6 trained on 46238 states from 31 volumes; 630s elapsed, ~13982s left
+[lso:08-27] step 5/32: direction model 'all' 3/6 trained on 56743 states from 38 volumes; 672s elapsed, ~3630s left
+[lso:03-29] step 6/92: direction model 'all' 4/6 trained on 49219 states from 33 volumes; 838s elapsed, ~12017s left
+[lso:04-03] step 6/80: direction model 'all' 4/6 trained on 50707 states from 34 volumes; 841s elapsed, ~10373s left
+[lso:08-24] step 6/32: direction model 'all' 4/6 trained on 56749 states from 38 volumes; 868s elapsed, ~3763s left
+[lso:10-08] step 6/92: direction model 'all' 4/6 trained on 49219 states from 33 volumes; 813s elapsed, ~11649s left
+[lso:10-31] step 6/116: direction model 'all' 4/6 trained on 46251 states from 31 volumes; 796s elapsed, ~14588s left
+[lso:10-29] step 6/92: direction model 'all' 4/6 trained on 49219 states from 33 volumes; 811s elapsed, ~11631s left
+[lso:08-27] step 6/32: direction model 'all' 4/6 trained on 56749 states from 38 volumes; 851s elapsed, ~3688s left
+[lso:03-29] step 7/92: direction model 'all' 5/6 trained on 49171 states from 33 volumes; 1011s elapsed, ~12271s left
+[lso:04-03] step 7/80: direction model 'all' 5/6 trained on 50661 states from 34 volumes; 1013s elapsed, ~10568s left
+[lso:08-24] step 7/32: direction model 'all' 5/6 trained on 56768 states from 38 volumes; 1047s elapsed, ~3740s left
+[lso:10-08] step 7/92: direction model 'all' 5/6 trained on 49171 states from 33 volumes; 982s elapsed, ~11924s left
+[lso:10-31] step 7/116: direction model 'all' 5/6 trained on 46235 states from 31 volumes; 961s elapsed, ~14964s left
+[lso:10-29] step 7/92: direction model 'all' 5/6 trained on 49171 states from 33 volumes; 980s elapsed, ~11905s left
+[lso:08-27] step 7/32: direction model 'all' 5/6 trained on 56768 states from 38 volumes; 1031s elapsed, ~3682s left
+[lso:03-29] step 8/92: direction model 'all' 6/6 trained on 49236 states from 33 volumes; 1183s elapsed, ~12419s left
+[lso:03-29] step 9/92: vol_01 A budget 50: 100.0% / 18.38; 1184s elapsed, ~10921s left
+[lso:03-29] step 10/92: vol_01 A budget 25: 100.0% / 18.36; 1185s elapsed, ~9718s left
+[lso:03-29] step 11/92: vol_01 A budget 20:  98.5% / 17.71; 1186s elapsed, ~8733s left
+[lso:04-03] step 8/80: direction model 'all' 6/6 trained on 50735 states from 34 volumes; 1186s elapsed, ~10675s left
+[lso:03-29] step 12/92: vol_01 A budget 15:  72.6% / 14.82; 1186s elapsed, ~7910s left
+[lso:03-29] step 13/92: vol_01 A budget 12:  44.0% / 11.81; 1187s elapsed, ~7212s left
+[lso:03-29] step 14/92: vol_01 A budget 10:  20.1% /  9.60; 1187s elapsed, ~6612s left
+[lso:04-03] step 9/80: vol_08 A budget 50:  99.4% / 19.43; 1188s elapsed, ~9368s left
+[lso:03-29] step 15/92: vol_01 B budget 50: 100.0% / 16.72; 1188s elapsed, ~6098s left
+[lso:04-03] step 10/80: vol_08 A budget 25:  99.1% / 19.25; 1189s elapsed, ~8320s left
+[lso:03-29] step 16/92: vol_01 B budget 25: 100.0% / 16.72; 1189s elapsed, ~5647s left
+[lso:04-03] step 11/80: vol_08 A budget 20:  90.7% / 18.03; 1189s elapsed, ~7460s left
+[lso:04-03] step 12/80: vol_08 A budget 15:  59.2% / 14.77; 1190s elapsed, ~6743s left
+[lso:03-29] step 17/92: vol_01 B budget 20: 100.0% / 16.72; 1190s elapsed, ~5250s left
+[lso:04-03] step 13/80: vol_08 A budget 12:  35.3% / 11.77; 1190s elapsed, ~6134s left
+[lso:04-03] step 14/80: vol_08 A budget 10:  19.0% /  9.59; 1190s elapsed, ~5611s left
+[lso:03-29] step 18/92: vol_01 B budget 15:  99.7% / 14.92; 1191s elapsed, ~4895s left
+[lso:03-29] step 19/92: vol_01 B budget 12:  64.4% / 11.69; 1191s elapsed, ~4576s left
+[lso:04-03] step 15/80: vol_08 B budget 50:  99.4% / 17.11; 1191s elapsed, ~5162s left
+[lso:03-29] step 20/92: vol_01 B budget 10:  21.3% /  9.60; 1191s elapsed, ~4289s left
+[lso:03-29] step 21/92: vol_02 A budget 50:  85.4% / 18.06; 1192s elapsed, ~4031s left
+[lso:04-03] step 16/80: vol_08 B budget 25:  99.4% / 17.11; 1192s elapsed, ~4769s left
+[lso:03-29] step 22/92: vol_02 A budget 25:  85.4% / 18.05; 1193s elapsed, ~3796s left
+[lso:04-03] step 17/80: vol_08 B budget 20:  99.4% / 17.08; 1193s elapsed, ~4423s left
+[lso:03-29] step 23/92: vol_02 A budget 20:  84.8% / 17.53; 1194s elapsed, ~3581s left
+[lso:03-29] step 24/92: vol_02 A budget 15:  65.6% / 14.81; 1194s elapsed, ~3383s left
+[lso:04-03] step 18/80: vol_08 B budget 15:  96.8% / 14.87; 1194s elapsed, ~4113s left
+[lso:03-29] step 25/92: vol_02 A budget 12:  37.6% / 11.85; 1194s elapsed, ~3201s left
+[lso:03-29] step 26/92: vol_02 A budget 10:  14.6% /  9.64; 1195s elapsed, ~3032s left
+[lso:04-03] step 19/80: vol_08 B budget 12:  53.4% / 11.55; 1195s elapsed, ~3835s left
+[lso:04-03] step 20/80: vol_08 B budget 10:  20.1% /  9.59; 1195s elapsed, ~3584s left
+[lso:03-29] step 27/92: vol_02 B budget 50:  84.3% / 16.71; 1196s elapsed, ~2878s left
+[lso:04-03] step 21/80: vol_09 A budget 50: 100.0% / 19.55; 1196s elapsed, ~3359s left
+[lso:03-29] step 28/92: vol_02 B budget 25:  84.3% / 16.71; 1197s elapsed, ~2735s left
+[lso:04-03] step 22/80: vol_09 A budget 25:  99.7% / 19.37; 1197s elapsed, ~3155s left
+[lso:04-03] step 23/80: vol_09 A budget 20:  92.7% / 18.15; 1197s elapsed, ~2968s left
+[lso:03-29] step 29/92: vol_02 B budget 20:  84.3% / 16.71; 1198s elapsed, ~2602s left
+[lso:04-03] step 24/80: vol_09 A budget 15:  59.2% / 14.79; 1198s elapsed, ~2795s left
+[lso:04-03] step 25/80: vol_09 A budget 12:  35.6% / 11.75; 1198s elapsed, ~2636s left
+[lso:04-03] step 26/80: vol_09 A budget 10:  13.4% /  9.64; 1198s elapsed, ~2489s left
+[lso:03-29] step 30/92: vol_02 B budget 15:  83.4% / 14.97; 1198s elapsed, ~2477s left
+[lso:03-29] step 31/92: vol_02 B budget 12:  55.1% / 11.64; 1199s elapsed, ~2359s left
+[lso:03-29] step 32/92: vol_02 B budget 10:  14.6% /  9.64; 1199s elapsed, ~2248s left
+[lso:04-03] step 27/80: vol_09 B budget 50: 100.0% / 17.32; 1199s elapsed, ~2354s left
+[lso:03-29] step 33/92: vol_03 A budget 50:  94.2% / 17.78; 1200s elapsed, ~2145s left
+[lso:03-29] step 34/92: vol_03 A budget 25:  94.2% / 17.77; 1201s elapsed, ~2048s left
+[lso:04-03] step 28/80: vol_09 B budget 25: 100.0% / 17.32; 1201s elapsed, ~2230s left
+[lso:03-29] step 35/92: vol_03 A budget 20:  93.0% / 17.37; 1201s elapsed, ~1956s left
+[lso:04-03] step 29/80: vol_09 B budget 20: 100.0% / 17.24; 1202s elapsed, ~2113s left
+[lso:03-29] step 36/92: vol_03 A budget 15:  75.5% / 14.80; 1202s elapsed, ~1869s left
+[lso:03-29] step 37/92: vol_03 A budget 12:  45.5% / 11.84; 1202s elapsed, ~1787s left
+[lso:03-29] step 38/92: vol_03 A budget 10:  24.2% /  9.64; 1202s elapsed, ~1708s left
+[lso:04-03] step 30/80: vol_09 B budget 15:  94.5% / 14.85; 1202s elapsed, ~2004s left
+[lso:04-03] step 31/80: vol_09 B budget 12:  52.5% / 11.59; 1203s elapsed, ~1901s left
+[lso:04-03] step 32/80: vol_09 B budget 10:  14.0% /  9.63; 1203s elapsed, ~1805s left
+[lso:03-29] step 39/92: vol_03 B budget 50:  93.6% / 16.48; 1203s elapsed, ~1635s left
+[lso:04-03] step 33/80: vol_10 A budget 50:  48.4% / 17.64; 1204s elapsed, ~1715s left
+[lso:03-29] step 40/92: vol_03 B budget 25:  93.6% / 16.48; 1204s elapsed, ~1565s left
+[lso:04-03] step 34/80: vol_10 A budget 25:  48.1% / 17.57; 1205s elapsed, ~1630s left
+[lso:03-29] step 41/92: vol_03 B budget 20:  93.6% / 16.48; 1205s elapsed, ~1499s left
+[lso:04-03] step 35/80: vol_10 A budget 20:  44.0% / 17.07; 1205s elapsed, ~1550s left
+[lso:03-29] step 42/92: vol_03 B budget 15:  93.6% / 14.93; 1206s elapsed, ~1435s left
+[lso:04-03] step 36/80: vol_10 A budget 15:  32.1% / 14.83; 1206s elapsed, ~1474s left
+[lso:04-03] step 37/80: vol_10 A budget 12:  19.0% / 11.82; 1206s elapsed, ~1402s left
+[lso:03-29] step 43/92: vol_03 B budget 12:  59.2% / 11.78; 1206s elapsed, ~1375s left
+[lso:04-03] step 38/80: vol_10 A budget 10:   8.7% /  9.68; 1206s elapsed, ~1333s left
+[lso:03-29] step 44/92: vol_03 B budget 10:  25.4% /  9.64; 1206s elapsed, ~1316s left
+[lso:03-29] step 45/92: vol_04 A budget 50: 100.0% / 18.33; 1207s elapsed, ~1261s left
+[lso:04-03] step 39/80: vol_10 B budget 50:  48.1% / 16.43; 1207s elapsed, ~1269s left
+[lso:03-29] step 46/92: vol_04 A budget 25: 100.0% / 18.31; 1208s elapsed, ~1208s left
+[lso:04-03] step 40/80: vol_10 B budget 25:  48.1% / 16.43; 1208s elapsed, ~1208s left
+[lso:03-29] step 47/92: vol_04 A budget 20:  98.3% / 17.67; 1209s elapsed, ~1157s left
+[lso:03-29] step 48/92: vol_04 A budget 15:  73.5% / 14.82; 1209s elapsed, ~1109s left
+[lso:04-03] step 41/80: vol_10 B budget 20:  48.1% / 16.41; 1209s elapsed, ~1150s left
+[lso:03-29] step 49/92: vol_04 A budget 12:  43.1% / 11.79; 1210s elapsed, ~1061s left
+[lso:03-29] step 50/92: vol_04 A budget 10:  20.7% /  9.62; 1210s elapsed, ~1016s left
+[lso:04-03] step 42/80: vol_10 B budget 15:  47.2% / 14.88; 1210s elapsed, ~1095s left
+[lso:04-03] step 43/80: vol_10 B budget 12:  29.2% / 11.66; 1211s elapsed, ~1042s left
+[lso:03-29] step 51/92: vol_04 B budget 50: 100.0% / 16.67; 1211s elapsed, ~973s left
+[lso:04-03] step 44/80: vol_10 B budget 10:   9.6% /  9.68; 1211s elapsed, ~991s left
+[lso:04-03] step 45/80: vol_11 A budget 50: 100.0% / 16.70; 1211s elapsed, ~942s left
+[lso:03-29] step 52/92: vol_04 B budget 25: 100.0% / 16.67; 1212s elapsed, ~932s left
+[lso:04-03] step 46/80: vol_11 A budget 25: 100.0% / 16.70; 1212s elapsed, ~896s left
+[lso:03-29] step 53/92: vol_04 B budget 20: 100.0% / 16.67; 1213s elapsed, ~892s left
+[lso:04-03] step 47/80: vol_11 A budget 20: 100.0% / 16.49; 1213s elapsed, ~852s left
+[lso:04-03] step 48/80: vol_11 A budget 15:  91.8% / 14.85; 1213s elapsed, ~809s left
+[lso:03-29] step 54/92: vol_04 B budget 15: 100.0% / 14.92; 1213s elapsed, ~854s left
+[lso:04-03] step 49/80: vol_11 A budget 12:  65.9% / 11.90; 1214s elapsed, ~768s left
+[lso:04-03] step 50/80: vol_11 A budget 10:  46.9% /  9.67; 1214s elapsed, ~728s left
+[lso:03-29] step 55/92: vol_04 B budget 12:  65.9% / 11.61; 1214s elapsed, ~817s left
+[lso:03-29] step 56/92: vol_04 B budget 10:  21.9% /  9.62; 1214s elapsed, ~780s left
+[lso:04-03] step 51/80: vol_11 B budget 50: 100.0% / 15.74; 1215s elapsed, ~691s left
+[lso:03-29] step 57/92: vol_05 A budget 50: 100.0% / 17.25; 1215s elapsed, ~746s left
+[lso:04-03] step 52/80: vol_11 B budget 25: 100.0% / 15.74; 1215s elapsed, ~654s left
+[lso:03-29] step 58/92: vol_05 A budget 25: 100.0% / 17.25; 1215s elapsed, ~713s left
+[lso:03-29] step 59/92: vol_05 A budget 20:  99.7% / 17.05; 1216s elapsed, ~680s left
+[lso:04-03] step 53/80: vol_11 B budget 20: 100.0% / 15.74; 1216s elapsed, ~620s left
+[lso:03-29] step 60/92: vol_05 A budget 15:  90.4% / 14.80; 1217s elapsed, ~649s left
+[lso:03-29] step 61/92: vol_05 A budget 12:  60.1% / 11.81; 1217s elapsed, ~619s left
+[lso:03-29] step 62/92: vol_05 A budget 10:  30.3% /  9.67; 1217s elapsed, ~589s left
+[lso:04-03] step 54/80: vol_11 B budget 15: 100.0% / 14.93; 1217s elapsed, ~586s left
+[lso:04-03] step 55/80: vol_11 B budget 12:  93.3% / 11.73; 1218s elapsed, ~553s left
+[lso:04-03] step 56/80: vol_11 B budget 10:  47.5% /  9.67; 1218s elapsed, ~522s left
+[lso:03-29] step 63/92: vol_05 B budget 50: 100.0% / 16.13; 1218s elapsed, ~561s left
+[lso:04-03] step 57/80: vol_12 A budget 50:  98.5% / 19.89; 1219s elapsed, ~492s left
+[lso:03-29] step 64/92: vol_05 B budget 25: 100.0% / 16.13; 1219s elapsed, ~533s left
+[lso:04-03] step 58/80: vol_12 A budget 25:  98.5% / 19.70; 1220s elapsed, ~463s left
+[lso:03-29] step 65/92: vol_05 B budget 20: 100.0% / 16.13; 1220s elapsed, ~507s left
+[lso:04-03] step 59/80: vol_12 A budget 20:  88.0% / 18.35; 1220s elapsed, ~434s left
+[lso:03-29] step 66/92: vol_05 B budget 15: 100.0% / 14.92; 1221s elapsed, ~481s left
+[lso:04-03] step 60/80: vol_12 A budget 15:  57.1% / 14.80; 1221s elapsed, ~407s left
+[lso:04-03] step 61/80: vol_12 A budget 12:  26.5% / 11.79; 1221s elapsed, ~380s left
+[lso:03-29] step 67/92: vol_05 B budget 12:  82.2% / 11.78; 1221s elapsed, ~456s left
+[lso:04-03] step 62/80: vol_12 A budget 10:  11.1% /  9.60; 1221s elapsed, ~355s left
+[lso:03-29] step 68/92: vol_05 B budget 10:  32.4% /  9.67; 1221s elapsed, ~431s left
+[lso:03-29] step 69/92: vol_06 A budget 50: 100.0% / 17.38; 1222s elapsed, ~407s left
+[lso:04-03] step 63/80: vol_12 B budget 50:  98.8% / 17.86; 1222s elapsed, ~330s left
+[lso:03-29] step 70/92: vol_06 A budget 25: 100.0% / 17.38; 1223s elapsed, ~384s left
+[lso:03-29] step 71/92: vol_06 A budget 20: 100.0% / 17.14; 1224s elapsed, ~362s left
+[lso:04-03] step 64/80: vol_12 B budget 25:  98.8% / 17.86; 1224s elapsed, ~306s left
+[lso:03-29] step 72/92: vol_06 A budget 15:  86.6% / 14.84; 1224s elapsed, ~340s left
+[lso:03-29] step 73/92: vol_06 A budget 12:  58.6% / 11.78; 1224s elapsed, ~319s left
+[lso:03-29] step 74/92: vol_06 A budget 10:  25.9% /  9.62; 1225s elapsed, ~298s left
+[lso:04-03] step 65/80: vol_12 B budget 20:  98.8% / 17.77; 1225s elapsed, ~283s left
+[lso:03-29] step 75/92: vol_06 B budget 50: 100.0% / 16.34; 1226s elapsed, ~278s left
+[lso:04-03] step 66/80: vol_12 B budget 15:  92.1% / 14.86; 1226s elapsed, ~260s left
+[lso:04-03] step 67/80: vol_12 B budget 12:  31.5% / 11.71; 1226s elapsed, ~238s left
+[lso:04-03] step 68/80: vol_12 B budget 10:  12.0% /  9.60; 1226s elapsed, ~216s left
+[lso:03-29] step 76/92: vol_06 B budget 25: 100.0% / 16.34; 1227s elapsed, ~258s left
+[lso:04-03] step 69/80: vol_13 A budget 50:  98.5% / 19.59; 1227s elapsed, ~196s left
+[lso:03-29] step 77/92: vol_06 B budget 20: 100.0% / 16.34; 1228s elapsed, ~239s left
+[lso:08-24] step 8/32: direction model 'all' 6/6 trained on 56779 states from 38 volumes; 1228s elapsed, ~3683s left
+[lso:04-03] step 70/80: vol_13 A budget 25:  98.0% / 19.45; 1228s elapsed, ~175s left
+[lso:03-29] step 78/92: vol_06 B budget 15: 100.0% / 14.94; 1228s elapsed, ~220s left
+[lso:03-29] step 79/92: vol_06 B budget 12:  74.9% / 11.70; 1229s elapsed, ~202s left
+[lso:03-29] step 80/92: vol_06 B budget 10:  27.7% /  9.62; 1229s elapsed, ~184s left
+[lso:04-03] step 71/80: vol_13 A budget 20:  92.4% / 18.36; 1229s elapsed, ~156s left
+[lso:04-03] step 72/80: vol_13 A budget 15:  60.1% / 14.80; 1230s elapsed, ~137s left
+[lso:03-29] step 81/92: vol_07 A budget 50: 100.0% / 18.00; 1230s elapsed, ~167s left
+[lso:04-03] step 73/80: vol_13 A budget 12:  27.4% / 11.73; 1230s elapsed, ~118s left
+[lso:04-03] step 74/80: vol_13 A budget 10:  10.5% /  9.59; 1230s elapsed, ~100s left
+[lso:03-29] step 82/92: vol_07 A budget 25: 100.0% / 17.99; 1231s elapsed, ~150s left
+[lso:04-03] step 75/80: vol_13 B budget 50:  98.0% / 17.92; 1231s elapsed, ~82s left
+[lso:03-29] step 83/92: vol_07 A budget 20:  99.4% / 17.58; 1231s elapsed, ~134s left
+[lso:03-29] step 84/92: vol_07 A budget 15:  80.5% / 14.81; 1232s elapsed, ~117s left
+[lso:03-29] step 85/92: vol_07 A budget 12:  47.5% / 11.78; 1232s elapsed, ~101s left
+[lso:03-29] step 86/92: vol_07 A budget 10:  19.0% /  9.62; 1232s elapsed, ~86s left
+[lso:04-03] step 76/80: vol_13 B budget 25:  98.0% / 17.91; 1232s elapsed, ~65s left
+[lso:03-29] step 87/92: vol_07 B budget 50: 100.0% / 16.49; 1233s elapsed, ~71s left
+[lso:04-03] step 77/80: vol_13 B budget 20:  97.4% / 17.73; 1234s elapsed, ~48s left
+[lso:03-29] step 88/92: vol_07 B budget 25: 100.0% / 16.49; 1234s elapsed, ~56s left
+[lso:08-24] step 9/32: vol_14 A budget 50:  18.3% / 27.62; 1234s elapsed, ~3154s left
+[lso:04-03] step 78/80: vol_13 B budget 15:  91.0% / 14.84; 1234s elapsed, ~32s left
+[lso:04-03] step 79/80: vol_13 B budget 12:  33.2% / 11.64; 1235s elapsed, ~16s left
+[lso:04-03] step 80/80: vol_13 B budget 10:  11.1% /  9.59; 1235s elapsed, ~0s left
+[lso:04-03] done in 1235s
+[lso:03-29] step 89/92: vol_07 B budget 20: 100.0% / 16.49; 1235s elapsed, ~42s left
+=== part lso:04-03 finished (rc 0); 5/12 parts done, 20.6 min elapsed
+[lso:03-29] step 90/92: vol_07 B budget 15: 100.0% / 14.95; 1236s elapsed, ~27s left
+[r2o:0] train 13 volumes (key 6031f02047), score 27: 14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40
+[lso:03-29] step 91/92: vol_07 B budget 12:  76.1% / 11.59; 1237s elapsed, ~14s left
+[lso:03-29] step 92/92: vol_07 B budget 10:  19.8% /  9.62; 1237s elapsed, ~0s left
+[lso:03-29] done in 1237s
+=== part lso:03-29 finished (rc 0); 6/12 parts done, 20.6 min elapsed
+[lso:08-24] step 10/32: vol_14 A budget 25:  16.1% / 22.16; 1239s elapsed, ~2726s left
+[v3_clean] training on 13 volumes: 3 jump models then the ranker (about 1-2 min each on 8 cores; 4 parts)  (0s)
+[lso:08-24] step 11/32: vol_14 A budget 20:  12.4% / 18.89; 1242s elapsed, ~2372s left
+[lso:08-24] step 12/32: vol_14 A budget 15:   7.8% / 14.70; 1245s elapsed, ~2074s left
+[lso:08-24] step 13/32: vol_14 A budget 12:   4.3% / 11.73; 1246s elapsed, ~1820s left
+[lso:08-24] step 14/32: vol_14 A budget 10:   2.3% /  9.62; 1246s elapsed, ~1602s left
+[lso:08-24] step 15/32: vol_14 B budget 50:  24.3% / 20.35; 1252s elapsed, ~1419s left
+[lso:08-24] step 16/32: vol_14 B budget 25:  24.3% / 19.90; 1257s elapsed, ~1257s left
+[v3_clean] part 1/4: jump model for knob 1 ready (4459 starts)  (21s)
+[lso:08-24] step 17/32: vol_14 B budget 20:  24.3% / 18.41; 1262s elapsed, ~1113s left
+[lso:08-24] step 18/32: vol_14 B budget 15:  17.1% / 14.55; 1265s elapsed, ~984s left
+[lso:08-24] step 19/32: vol_14 B budget 12:   8.3% / 11.43; 1266s elapsed, ~866s left
+[lso:08-24] step 20/32: vol_14 B budget 10:   2.6% /  9.62; 1267s elapsed, ~760s left
+[lso:10-08] step 8/92: direction model 'all' 6/6 trained on 49236 states from 33 volumes; 1152s elapsed, ~12093s left
+[lso:10-08] step 9/92: vol_18 A budget 50: 100.0% / 16.64; 1154s elapsed, ~10641s left
+[lso:10-08] step 10/92: vol_18 A budget 25:  99.9% / 16.62; 1155s elapsed, ~9474s left
+[lso:10-31] step 8/116: direction model 'all' 6/6 trained on 46237 states from 31 volumes; 1127s elapsed, ~15217s left
+[lso:08-24] step 21/32: vol_15 A budget 50:  98.0% / 22.44; 1272s elapsed, ~666s left
+[lso:10-08] step 11/92: vol_18 A budget 20:  99.3% / 16.47; 1157s elapsed, ~8519s left
+[lso:10-31] step 9/116: vol_32 A budget 50:  97.0% / 17.30; 1129s elapsed, ~13428s left
+[lso:10-08] step 12/92: vol_18 A budget 15:  93.3% / 14.86; 1158s elapsed, ~7720s left
+[lso:10-08] step 13/92: vol_18 A budget 12:  71.7% / 11.86; 1158s elapsed, ~7040s left
+[lso:10-08] step 14/92: vol_18 A budget 10:  47.5% /  9.69; 1159s elapsed, ~6456s left
+[lso:10-31] step 10/116: vol_32 A budget 25:  96.6% / 17.22; 1131s elapsed, ~11988s left
+[lso:08-24] step 22/32: vol_15 A budget 25:  95.1% / 21.59; 1276s elapsed, ~580s left
+[lso:10-08] step 15/92: vol_18 B budget 50: 100.0% / 15.70; 1161s elapsed, ~5958s left
+[lso:10-31] step 11/116: vol_32 A budget 20:  95.5% / 16.88; 1133s elapsed, ~10810s left
+[lso:10-31] step 12/116: vol_32 A budget 15:  82.2% / 14.81; 1134s elapsed, ~9825s left
+[lso:10-31] step 13/116: vol_32 A budget 12:  59.0% / 11.79; 1134s elapsed, ~8986s left
+[lso:10-08] step 16/92: vol_18 B budget 25: 100.0% / 15.70; 1162s elapsed, ~5521s left
+[lso:10-31] step 14/116: vol_32 A budget 10:  35.8% /  9.71; 1134s elapsed, ~8264s left
+[lso:08-24] step 23/32: vol_15 A budget 20:  72.4% / 19.10; 1279s elapsed, ~501s left
+[lso:10-08] step 17/92: vol_18 B budget 20: 100.0% / 15.70; 1164s elapsed, ~5136s left
+[lso:10-31] step 15/116: vol_32 B budget 50:  97.0% / 16.15; 1136s elapsed, ~7650s left
+[lso:10-29] step 8/92: direction model 'all' 6/6 trained on 49236 states from 33 volumes; 1151s elapsed, ~12082s left
+[lso:08-24] step 24/32: vol_15 A budget 15:  34.0% / 14.80; 1281s elapsed, ~427s left
+[lso:10-08] step 18/92: vol_18 B budget 15:  99.9% / 14.95; 1166s elapsed, ~4792s left
+[lso:08-24] step 25/32: vol_15 A budget 12:  13.0% / 11.78; 1282s elapsed, ~359s left
+[lso:08-24] step 26/32: vol_15 A budget 10:   7.7% /  9.61; 1282s elapsed, ~296s left
+[lso:10-31] step 16/116: vol_32 B budget 25:  97.0% / 16.15; 1138s elapsed, ~7113s left
+[lso:10-08] step 19/92: vol_18 B budget 12:  94.1% / 11.83; 1166s elapsed, ~4481s left
+[v3_clean] part 2/4: jump model for knob 2 ready (4459 starts)  (43s)
+[lso:10-08] step 20/92: vol_18 B budget 10:  47.9% /  9.68; 1167s elapsed, ~4200s left
+[lso:10-29] step 9/92: vol_25 A budget 50:  94.8% / 17.47; 1153s elapsed, ~10632s left
+[lso:10-31] step 17/116: vol_32 B budget 20:  97.0% / 16.13; 1140s elapsed, ~6638s left
+[lso:10-08] step 21/92: vol_19 A budget 50: 100.0% / 16.71; 1168s elapsed, ~3949s left
+[lso:10-29] step 10/92: vol_25 A budget 25:  94.4% / 17.39; 1154s elapsed, ~9466s left
+[lso:10-31] step 18/116: vol_32 B budget 15:  95.7% / 14.93; 1141s elapsed, ~6214s left
+[lso:10-08] step 22/92: vol_19 A budget 25:  99.9% / 16.70; 1170s elapsed, ~3722s left
+[lso:08-24] step 27/32: vol_15 B budget 50:  99.8% / 17.60; 1286s elapsed, ~238s left
+[lso:10-29] step 11/92: vol_25 A budget 20:  91.6% / 16.87; 1156s elapsed, ~8511s left
+[lso:10-31] step 19/116: vol_32 B budget 12:  79.7% / 11.70; 1142s elapsed, ~5830s left
+[lso:10-31] step 20/116: vol_32 B budget 10:  36.2% /  9.70; 1142s elapsed, ~5484s left
+[lso:10-29] step 12/92: vol_25 A budget 15:  77.2% / 14.84; 1157s elapsed, ~7713s left
+[lso:10-08] step 23/92: vol_19 A budget 20:  99.9% / 16.54; 1171s elapsed, ~3513s left
+[lso:10-29] step 13/92: vol_25 A budget 12:  59.4% / 11.83; 1157s elapsed, ~7033s left
+[lso:10-29] step 14/92: vol_25 A budget 10:  38.3% /  9.58; 1158s elapsed, ~6449s left
+[lso:10-31] step 21/116: vol_33 A budget 50: 100.0% / 16.08; 1144s elapsed, ~5174s left
+[lso:10-08] step 24/92: vol_19 A budget 15:  91.8% / 14.88; 1172s elapsed, ~3321s left
+[lso:10-08] step 25/92: vol_19 A budget 12:  70.8% / 11.87; 1173s elapsed, ~3143s left
+[lso:10-08] step 26/92: vol_19 A budget 10:  42.8% /  9.61; 1173s elapsed, ~2977s left
+[lso:10-31] step 22/116: vol_33 A budget 25: 100.0% / 16.08; 1145s elapsed, ~4892s left
+[lso:08-24] step 28/32: vol_15 B budget 25:  99.8% / 17.60; 1290s elapsed, ~184s left
+[lso:10-29] step 15/92: vol_25 B budget 50:  96.7% / 16.47; 1160s elapsed, ~5953s left
+[lso:10-31] step 23/116: vol_33 A budget 20: 100.0% / 16.02; 1146s elapsed, ~4635s left
+[lso:10-08] step 27/92: vol_19 B budget 50: 100.0% / 15.77; 1175s elapsed, ~2828s left
+[lso:10-31] step 24/116: vol_33 A budget 15:  96.3% / 14.90; 1147s elapsed, ~4398s left
+[lso:10-29] step 16/92: vol_25 B budget 25:  96.7% / 16.47; 1162s elapsed, ~5518s left
+[lso:10-31] step 25/116: vol_33 A budget 12:  81.2% / 11.90; 1148s elapsed, ~4179s left
+[lso:10-31] step 26/116: vol_33 A budget 10:  56.4% /  9.67; 1148s elapsed, ~3975s left
+[lso:10-08] step 28/92: vol_19 B budget 25: 100.0% / 15.77; 1176s elapsed, ~2689s left
+[lso:08-24] step 29/32: vol_15 B budget 20:  99.8% / 17.49; 1293s elapsed, ~134s left
+[lso:10-29] step 17/92: vol_25 B budget 20:  96.7% / 16.43; 1164s elapsed, ~5133s left
+[lso:10-31] step 27/116: vol_33 B budget 50: 100.0% / 15.62; 1150s elapsed, ~3790s left
+[lso:10-08] step 29/92: vol_19 B budget 20: 100.0% / 15.77; 1178s elapsed, ~2560s left
+[lso:10-29] step 18/92: vol_25 B budget 15:  90.3% / 14.87; 1165s elapsed, ~4790s left
+[lso:08-24] step 30/32: vol_15 B budget 15:  93.0% / 14.88; 1296s elapsed, ~86s left
+[lso:10-08] step 30/92: vol_19 B budget 15: 100.0% / 14.95; 1180s elapsed, ~2438s left
+[lso:10-31] step 28/116: vol_33 B budget 25: 100.0% / 15.62; 1152s elapsed, ~3619s left
+[lso:10-29] step 19/92: vol_25 B budget 12:  68.4% / 11.66; 1166s elapsed, ~4479s left
+[lso:10-29] step 20/92: vol_25 B budget 10:  38.5% /  9.59; 1166s elapsed, ~4198s left
+[lso:10-08] step 31/92: vol_19 B budget 12:  97.0% / 11.78; 1181s elapsed, ~2323s left
+[lso:10-08] step 32/92: vol_19 B budget 10:  42.8% /  9.61; 1181s elapsed, ~2214s left
+[lso:08-24] step 31/32: vol_15 B budget 12:  51.4% / 11.32; 1297s elapsed, ~42s left
+[lso:08-24] step 32/32: vol_15 B budget 10:   8.1% /  9.61; 1298s elapsed, ~0s left
+[lso:10-31] step 29/116: vol_33 B budget 20: 100.0% / 15.62; 1153s elapsed, ~3460s left
+[lso:08-24] done in 1298s
+=== part lso:08-24 finished (rc 0); 7/12 parts done, 21.6 min elapsed
+[lso:10-29] step 21/92: vol_26 A budget 50: 100.0% / 17.36; 1168s elapsed, ~3948s left
+[lso:10-08] step 33/92: vol_20 A budget 50:  98.5% / 17.56; 1182s elapsed, ~2114s left
+[lso:10-31] step 30/116: vol_33 B budget 15: 100.0% / 14.94; 1155s elapsed, ~3310s left
+[lso:10-29] step 22/92: vol_26 A budget 25: 100.0% / 17.33; 1169s elapsed, ~3721s left
+[lso:10-31] step 31/116: vol_33 B budget 12:  94.8% / 11.84; 1156s elapsed, ~3169s left
+[lso:10-08] step 34/92: vol_20 A budget 25:  98.5% / 17.56; 1184s elapsed, ~2020s left
+[lso:10-31] step 32/116: vol_33 B budget 10:  56.5% /  9.67; 1156s elapsed, ~3034s left
+[lso:10-29] step 23/92: vol_26 A budget 20:  98.9% / 16.97; 1171s elapsed, ~3512s left
+[lso:10-08] step 35/92: vol_20 A budget 20:  98.1% / 17.23; 1185s elapsed, ~1931s left
+[lso:10-31] step 33/116: vol_34 A budget 50:  96.6% / 16.86; 1157s elapsed, ~2911s left
+[lso:10-29] step 24/92: vol_26 A budget 15:  85.7% / 14.86; 1172s elapsed, ~3320s left
+[lso:10-29] step 25/92: vol_26 A budget 12:  60.2% / 11.83; 1172s elapsed, ~3142s left
+[lso:10-08] step 36/92: vol_20 A budget 15:  82.4% / 14.87; 1186s elapsed, ~1846s left
+[lso:10-29] step 26/92: vol_26 A budget 10:  35.7% /  9.64; 1172s elapsed, ~2976s left
+[lso:10-31] step 34/116: vol_34 A budget 25:  96.6% / 16.81; 1159s elapsed, ~2794s left
+[lso:10-08] step 37/92: vol_20 A budget 12:  54.2% / 11.84; 1187s elapsed, ~1764s left
+[lso:10-08] step 38/92: vol_20 A budget 10:  31.8% /  9.66; 1187s elapsed, ~1687s left
+[v3_clean] part 3/4: jump model for knob 3 ready (4459 starts)  (63s)
+[lso:10-31] step 35/116: vol_34 A budget 20:  96.4% / 16.62; 1160s elapsed, ~2685s left
+[lso:10-29] step 27/92: vol_26 B budget 50: 100.0% / 16.18; 1174s elapsed, ~2827s left
+[lso:10-08] step 39/92: vol_20 B budget 50:  99.7% / 16.28; 1189s elapsed, ~1616s left
+[lso:10-31] step 36/116: vol_34 A budget 15:  91.4% / 14.90; 1161s elapsed, ~2580s left
+[lso:10-31] step 37/116: vol_34 A budget 12:  68.6% / 11.84; 1161s elapsed, ~2480s left
+[lso:10-31] step 38/116: vol_34 A budget 10:  41.3% /  9.61; 1162s elapsed, ~2385s left
+[lso:10-29] step 28/92: vol_26 B budget 25: 100.0% / 16.18; 1176s elapsed, ~2688s left
+[lso:10-08] step 40/92: vol_20 B budget 25:  99.7% / 16.28; 1191s elapsed, ~1548s left
+[lso:10-29] step 29/92: vol_26 B budget 20: 100.0% / 16.18; 1178s elapsed, ~2559s left
+[lso:10-31] step 39/116: vol_34 B budget 50:  97.4% / 16.11; 1164s elapsed, ~2298s left
+[lso:10-08] step 41/92: vol_20 B budget 20:  99.7% / 16.28; 1193s elapsed, ~1484s left
+[lso:10-29] step 30/92: vol_26 B budget 15:  99.6% / 14.96; 1179s elapsed, ~2437s left
+[lso:10-31] step 40/116: vol_34 B budget 25:  97.4% / 16.09; 1166s elapsed, ~2215s left
+[lso:10-08] step 42/92: vol_20 B budget 15:  99.3% / 14.97; 1194s elapsed, ~1422s left
+[lso:10-29] step 31/92: vol_26 B budget 12:  84.0% / 11.71; 1180s elapsed, ~2322s left
+[lso:10-29] step 32/92: vol_26 B budget 10:  35.7% /  9.64; 1181s elapsed, ~2213s left
+[lso:10-08] step 43/92: vol_20 B budget 12:  78.6% / 11.74; 1195s elapsed, ~1362s left
+[lso:10-08] step 44/92: vol_20 B budget 10:  32.5% /  9.65; 1195s elapsed, ~1304s left
+[lso:10-31] step 41/116: vol_34 B budget 20:  97.4% / 16.07; 1168s elapsed, ~2136s left
+[lso:10-29] step 33/92: vol_27 A budget 50:  88.1% / 17.42; 1182s elapsed, ~2113s left
+[lso:10-08] step 45/92: vol_21 A budget 50:  42.2% / 20.46; 1197s elapsed, ~1251s left
+[lso:10-31] step 42/116: vol_34 B budget 15:  97.3% / 14.97; 1169s elapsed, ~2060s left
+[lso:10-29] step 34/92: vol_27 A budget 25:  87.5% / 17.31; 1184s elapsed, ~2019s left
+[lso:10-31] step 43/116: vol_34 B budget 12:  86.8% / 11.71; 1170s elapsed, ~1986s left
+[lso:10-31] step 44/116: vol_34 B budget 10:  41.4% /  9.61; 1170s elapsed, ~1915s left
+[lso:10-08] step 46/92: vol_21 A budget 25:  42.2% / 19.19; 1199s elapsed, ~1199s left
+[lso:10-29] step 35/92: vol_27 A budget 20:  85.5% / 16.85; 1185s elapsed, ~1930s left
+[lso:10-31] step 45/116: vol_35 A budget 50: 100.0% / 16.67; 1172s elapsed, ~1849s left
+[lso:10-29] step 36/92: vol_27 A budget 15:  74.5% / 14.90; 1186s elapsed, ~1845s left
+[v3_clean] part 4/4: ranker ready (57876 pairs)  (77s)
+[lso:10-29] step 37/92: vol_27 A budget 12:  55.3% / 11.80; 1187s elapsed, ~1764s left
+[lso:10-08] step 47/92: vol_21 A budget 20:  41.8% / 17.84; 1201s elapsed, ~1150s left
+[r2o:0] step 1/332: jump + ranker trained; 80s elapsed, ~26640s left
+[lso:10-29] step 38/92: vol_27 A budget 10:  32.0% /  9.58; 1187s elapsed, ~1686s left
+[lso:10-31] step 46/116: vol_35 A budget 25:  99.9% / 16.66; 1173s elapsed, ~1785s left
+[lso:10-08] step 48/92: vol_21 A budget 15:  35.8% / 14.82; 1202s elapsed, ~1102s left
+[lso:10-08] step 49/92: vol_21 A budget 12:  24.6% / 11.70; 1202s elapsed, ~1055s left
+[lso:10-08] step 50/92: vol_21 A budget 10:  14.0% /  9.56; 1202s elapsed, ~1010s left
+[lso:10-31] step 47/116: vol_35 A budget 20:  99.9% / 16.56; 1174s elapsed, ~1724s left
+[lso:10-29] step 39/92: vol_27 B budget 50:  94.4% / 16.42; 1189s elapsed, ~1615s left
+[lso:10-31] step 48/116: vol_35 A budget 15:  94.0% / 14.89; 1176s elapsed, ~1665s left
+[lso:10-31] step 49/116: vol_35 A budget 12:  72.2% / 11.87; 1176s elapsed, ~1608s left
+[lso:10-31] step 50/116: vol_35 A budget 10:  39.4% /  9.62; 1176s elapsed, ~1553s left
+[lso:10-29] step 40/92: vol_27 B budget 25:  94.4% / 16.42; 1191s elapsed, ~1548s left
+[lso:10-08] step 51/92: vol_21 B budget 50:  52.1% / 18.40; 1205s elapsed, ~969s left
+[lso:10-31] step 51/116: vol_35 B budget 50: 100.0% / 16.22; 1178s elapsed, ~1501s left
+[lso:10-29] step 41/92: vol_27 B budget 20:  94.4% / 16.40; 1192s elapsed, ~1483s left
+[lso:10-08] step 52/92: vol_21 B budget 25:  52.1% / 18.27; 1207s elapsed, ~929s left
+[lso:10-29] step 42/92: vol_27 B budget 15:  92.3% / 14.92; 1194s elapsed, ~1421s left
+[lso:10-31] step 52/116: vol_35 B budget 25: 100.0% / 16.22; 1180s elapsed, ~1452s left
+[lso:10-29] step 43/92: vol_27 B budget 12:  65.4% / 11.70; 1195s elapsed, ~1361s left
+[lso:10-29] step 44/92: vol_27 B budget 10:  32.4% /  9.57; 1195s elapsed, ~1304s left
+[lso:10-08] step 53/92: vol_21 B budget 20:  52.1% / 17.65; 1209s elapsed, ~890s left
+[lso:08-27] step 8/32: direction model 'all' 6/6 trained on 56779 states from 38 volumes; 1214s elapsed, ~3641s left
+[lso:10-31] step 53/116: vol_35 B budget 20: 100.0% / 16.20; 1182s elapsed, ~1405s left
+[r2o:0] step 2/332: dumps written (new); 90s elapsed, ~14849s left
+[lso:10-29] step 45/92: vol_28 A budget 50: 100.0% / 17.91; 1196s elapsed, ~1250s left
+[lso:10-08] step 54/92: vol_21 B budget 15:  48.8% / 14.84; 1211s elapsed, ~852s left
+[lso:10-31] step 54/116: vol_35 B budget 15:  98.8% / 14.97; 1183s elapsed, ~1358s left
+[lso:10-08] step 55/92: vol_21 B budget 12:  30.2% / 11.57; 1211s elapsed, ~815s left
+[lso:10-08] step 56/92: vol_21 B budget 10:  14.1% /  9.56; 1212s elapsed, ~779s left
+[lso:10-31] step 55/116: vol_35 B budget 12:  79.0% / 11.82; 1184s elapsed, ~1313s left
+[lso:10-29] step 46/92: vol_28 A budget 25: 100.0% / 17.86; 1198s elapsed, ~1198s left
+[lso:10-31] step 56/116: vol_35 B budget 10:  39.8% /  9.62; 1184s elapsed, ~1269s left
+[lso:08-27] step 9/32: vol_16 A budget 50:   0.0% / 23.68; 1217s elapsed, ~3110s left
+[lso:10-08] step 57/92: vol_22 A budget 50:  73.1% / 16.73; 1213s elapsed, ~745s left
+[lso:10-29] step 47/92: vol_28 A budget 20:  98.1% / 17.34; 1199s elapsed, ~1148s left
+[lso:10-31] step 57/116: vol_36 A budget 50:  99.9% / 16.85; 1186s elapsed, ~1227s left
+[lso:10-08] step 58/92: vol_22 A budget 25:  73.1% / 16.67; 1215s elapsed, ~712s left
+[lso:10-29] step 48/92: vol_28 A budget 15:  80.5% / 14.83; 1201s elapsed, ~1100s left
+[lso:08-27] step 10/32: vol_16 A budget 25:   0.0% / 21.73; 1219s elapsed, ~2682s left
+[lso:10-29] step 49/92: vol_28 A budget 12:  52.8% / 11.78; 1201s elapsed, ~1054s left
+[lso:10-31] step 58/116: vol_36 A budget 25:  99.7% / 16.84; 1187s elapsed, ~1187s left
+[lso:10-29] step 50/92: vol_28 A budget 10:  29.1% /  9.61; 1201s elapsed, ~1009s left
+[lso:10-08] step 59/92: vol_22 A budget 20:  72.8% / 16.48; 1216s elapsed, ~680s left
+[lso:10-31] step 59/116: vol_36 A budget 20:  99.3% / 16.64; 1188s elapsed, ~1148s left
+[lso:08-27] step 11/32: vol_16 A budget 20:   0.1% / 19.09; 1221s elapsed, ~2330s left
+[lso:10-08] step 60/92: vol_22 A budget 15:  69.8% / 14.88; 1217s elapsed, ~649s left
+[lso:10-29] step 51/92: vol_28 B budget 50: 100.0% / 16.95; 1203s elapsed, ~967s left
+[lso:10-08] step 61/92: vol_22 A budget 12:  54.6% / 11.78; 1218s elapsed, ~619s left
+[lso:10-31] step 60/116: vol_36 A budget 15:  90.4% / 14.88; 1189s elapsed, ~1110s left
+[lso:08-27] step 12/32: vol_16 A budget 15:   4.7% / 14.71; 1222s elapsed, ~2036s left
+[lso:10-08] step 62/92: vol_22 A budget 10:  34.2% /  9.62; 1218s elapsed, ~589s left
+[lso:10-31] step 61/116: vol_36 A budget 12:  69.5% / 11.80; 1190s elapsed, ~1073s left
+[lso:08-27] step 13/32: vol_16 A budget 12:  13.9% / 11.70; 1222s elapsed, ~1786s left
+[lso:10-31] step 62/116: vol_36 A budget 10:  40.6% /  9.61; 1190s elapsed, ~1037s left
+[lso:08-27] step 14/32: vol_16 A budget 10:  10.0% /  9.52; 1222s elapsed, ~1572s left
+[lso:10-29] step 52/92: vol_28 B budget 25: 100.0% / 16.95; 1205s elapsed, ~927s left
+[lso:10-08] step 63/92: vol_22 B budget 50:  81.1% / 16.01; 1220s elapsed, ~561s left
+[lso:10-31] step 63/116: vol_36 B budget 50: 100.0% / 15.98; 1192s elapsed, ~1003s left
+[lso:10-29] step 53/92: vol_28 B budget 20: 100.0% / 16.86; 1207s elapsed, ~888s left
+[lso:10-08] step 64/92: vol_22 B budget 25:  81.1% / 16.01; 1221s elapsed, ~534s left
+[lso:08-27] step 15/32: vol_16 B budget 50:   0.0% / 21.06; 1226s elapsed, ~1389s left
+[lso:10-31] step 64/116: vol_36 B budget 25: 100.0% / 15.98; 1194s elapsed, ~970s left
+[lso:10-29] step 54/92: vol_28 B budget 15:  94.5% / 14.87; 1209s elapsed, ~850s left
+[lso:10-08] step 65/92: vol_22 B budget 20:  81.1% / 15.99; 1223s elapsed, ~508s left
+[lso:10-29] step 55/92: vol_28 B budget 12:  63.1% / 11.71; 1209s elapsed, ~814s left
+[lso:10-31] step 65/116: vol_36 B budget 20: 100.0% / 15.98; 1195s elapsed, ~938s left
+[lso:10-29] step 56/92: vol_28 B budget 10:  29.8% /  9.61; 1210s elapsed, ~778s left
+[lso:08-27] step 16/32: vol_16 B budget 25:   0.0% / 20.34; 1228s elapsed, ~1228s left
+[lso:10-08] step 66/92: vol_22 B budget 15:  80.4% / 14.92; 1225s elapsed, ~482s left
+[lso:10-31] step 66/116: vol_36 B budget 15:  99.6% / 14.95; 1197s elapsed, ~907s left
+[lso:10-29] step 57/92: vol_29 A budget 50: 100.0% / 17.29; 1211s elapsed, ~744s left
+[lso:10-08] step 67/92: vol_22 B budget 12:  70.2% / 11.73; 1225s elapsed, ~457s left
+[lso:10-08] step 68/92: vol_22 B budget 10:  34.4% /  9.62; 1226s elapsed, ~433s left
+[lso:10-31] step 67/116: vol_36 B budget 12:  88.9% / 11.75; 1198s elapsed, ~876s left
+[lso:10-31] step 68/116: vol_36 B budget 10:  41.2% /  9.61; 1198s elapsed, ~846s left
+[lso:08-27] step 17/32: vol_16 B budget 20:   0.1% / 18.73; 1231s elapsed, ~1086s left
+[lso:10-29] step 58/92: vol_29 A budget 25: 100.0% / 17.25; 1213s elapsed, ~711s left
+[lso:10-08] step 69/92: vol_23 A budget 50:  87.4% / 16.01; 1227s elapsed, ~409s left
+[lso:10-31] step 69/116: vol_37 A budget 50: 100.0% / 16.24; 1199s elapsed, ~817s left
+[lso:08-27] step 18/32: vol_16 B budget 15:   3.2% / 14.71; 1232s elapsed, ~958s left
+[lso:10-29] step 59/92: vol_29 A budget 20:  98.8% / 16.93; 1214s elapsed, ~679s left
+[lso:10-08] step 70/92: vol_23 A budget 25:  87.4% / 16.01; 1228s elapsed, ~386s left
+[lso:08-27] step 19/32: vol_16 B budget 12:  12.1% / 11.54; 1233s elapsed, ~843s left
+[lso:10-31] step 70/116: vol_37 A budget 25: 100.0% / 16.24; 1201s elapsed, ~789s left
+[lso:08-27] step 20/32: vol_16 B budget 10:   9.6% /  9.52; 1233s elapsed, ~740s left
+[lso:10-29] step 60/92: vol_29 A budget 15:  88.8% / 14.83; 1215s elapsed, ~648s left
+[lso:10-08] step 71/92: vol_23 A budget 20:  87.4% / 15.98; 1230s elapsed, ~364s left
+[lso:10-29] step 61/92: vol_29 A budget 12:  62.7% / 11.84; 1215s elapsed, ~618s left
+[lso:10-29] step 62/92: vol_29 A budget 10:  35.1% /  9.62; 1216s elapsed, ~588s left
+[lso:10-31] step 71/116: vol_37 A budget 20:  99.9% / 16.16; 1202s elapsed, ~762s left
+[lso:10-08] step 72/92: vol_23 A budget 15:  86.0% / 14.91; 1231s elapsed, ~342s left
+[lso:10-08] step 73/92: vol_23 A budget 12:  74.8% / 11.86; 1231s elapsed, ~320s left
+[lso:10-31] step 72/116: vol_37 A budget 15:  94.9% / 14.90; 1203s elapsed, ~735s left
+[lso:10-08] step 74/92: vol_23 A budget 10:  44.4% /  9.62; 1231s elapsed, ~300s left
+[lso:10-29] step 63/92: vol_29 B budget 50: 100.0% / 16.19; 1217s elapsed, ~560s left
+[lso:10-31] step 73/116: vol_37 A budget 12:  79.1% / 11.85; 1203s elapsed, ~709s left
+[lso:10-31] step 74/116: vol_37 A budget 10:  50.8% /  9.61; 1204s elapsed, ~683s left
+[lso:08-27] step 21/32: vol_17 A budget 50:   0.0% / 30.50; 1237s elapsed, ~648s left
+[lso:10-08] step 75/92: vol_23 B budget 50:  93.1% / 15.56; 1233s elapsed, ~279s left
+[lso:10-29] step 64/92: vol_29 B budget 25: 100.0% / 16.19; 1219s elapsed, ~533s left
+[lso:10-31] step 75/116: vol_37 B budget 50: 100.0% / 15.72; 1205s elapsed, ~659s left
+[lso:10-08] step 76/92: vol_23 B budget 25:  93.1% / 15.56; 1235s elapsed, ~260s left
+[lso:08-27] step 22/32: vol_17 A budget 25:   0.0% / 23.86; 1239s elapsed, ~563s left
+[lso:10-29] step 65/92: vol_29 B budget 20: 100.0% / 16.19; 1221s elapsed, ~507s left
+[lso:10-31] step 76/116: vol_37 B budget 25: 100.0% / 15.72; 1207s elapsed, ~635s left
+[lso:10-08] step 77/92: vol_23 B budget 20:  93.1% / 15.55; 1236s elapsed, ~241s left
+[lso:10-29] step 66/92: vol_29 B budget 15: 100.0% / 14.94; 1222s elapsed, ~482s left
+[lso:08-27] step 23/32: vol_17 A budget 20:   0.0% / 19.63; 1241s elapsed, ~485s left
+[lso:10-31] step 77/116: vol_37 B budget 20: 100.0% / 15.72; 1209s elapsed, ~612s left
+[lso:10-29] step 67/92: vol_29 B budget 12:  84.0% / 11.68; 1223s elapsed, ~456s left
+[lso:10-29] step 68/92: vol_29 B budget 10:  35.5% /  9.62; 1223s elapsed, ~432s left
+[lso:08-27] step 24/32: vol_17 A budget 15:   1.0% / 14.67; 1242s elapsed, ~414s left
+[lso:10-08] step 78/92: vol_23 B budget 15:  93.1% / 14.95; 1238s elapsed, ~222s left
+[lso:08-27] step 25/32: vol_17 A budget 12:   4.4% / 11.68; 1242s elapsed, ~348s left
+[lso:10-31] step 78/116: vol_37 B budget 15:  99.7% / 14.94; 1210s elapsed, ~590s left
+[lso:08-27] step 26/32: vol_17 A budget 10:   8.9% /  9.53; 1242s elapsed, ~287s left
+[lso:10-08] step 79/92: vol_23 B budget 12:  90.8% / 11.92; 1239s elapsed, ~204s left
+[lso:10-08] step 80/92: vol_23 B budget 10:  45.1% /  9.62; 1239s elapsed, ~186s left
+[lso:10-31] step 79/116: vol_37 B budget 12:  91.8% / 11.80; 1211s elapsed, ~567s left
+[lso:10-29] step 69/92: vol_30 A budget 50:  78.7% / 18.18; 1225s elapsed, ~408s left
+[lso:10-31] step 80/116: vol_37 B budget 10:  50.9% /  9.61; 1211s elapsed, ~545s left
+[lso:10-08] step 81/92: vol_24 A budget 50:  77.5% / 17.36; 1241s elapsed, ~168s left
+[lso:10-29] step 70/92: vol_30 A budget 25:  78.7% / 17.75; 1227s elapsed, ~385s left
+[lso:10-31] step 81/116: vol_38 A budget 50:  95.7% / 17.11; 1213s elapsed, ~524s left
+[lso:10-08] step 82/92: vol_24 A budget 25:  77.5% / 17.05; 1242s elapsed, ~151s left
+[lso:10-29] step 71/92: vol_30 A budget 20:  78.7% / 16.90; 1228s elapsed, ~363s left
+[lso:08-27] step 27/32: vol_17 B budget 50:   0.0% / 24.09; 1246s elapsed, ~231s left
+[lso:10-31] step 82/116: vol_38 A budget 25:  95.5% / 17.04; 1214s elapsed, ~503s left
+[lso:10-29] step 72/92: vol_30 A budget 15:  75.3% / 14.86; 1229s elapsed, ~341s left
+[lso:10-08] step 83/92: vol_24 A budget 20:  77.5% / 16.43; 1243s elapsed, ~135s left
+[lso:10-31] step 83/116: vol_38 A budget 20:  94.0% / 16.78; 1216s elapsed, ~483s left
+[lso:10-29] step 73/92: vol_30 A budget 12:  59.7% / 11.85; 1230s elapsed, ~320s left
+[lso:10-29] step 74/92: vol_30 A budget 10:  36.4% /  9.62; 1230s elapsed, ~299s left
+[lso:10-08] step 84/92: vol_24 A budget 15:  76.4% / 14.88; 1244s elapsed, ~119s left
+[lso:10-31] step 84/116: vol_38 A budget 15:  87.0% / 14.87; 1217s elapsed, ~463s left
+[lso:10-08] step 85/92: vol_24 A budget 12:  62.7% / 11.82; 1245s elapsed, ~103s left
+[lso:10-08] step 86/92: vol_24 A budget 10:  42.2% /  9.67; 1245s elapsed, ~87s left
+[lso:10-31] step 85/116: vol_38 A budget 12:  61.7% / 11.79; 1217s elapsed, ~444s left
+[lso:08-27] step 28/32: vol_17 B budget 25:   0.0% / 22.90; 1250s elapsed, ~179s left
+[lso:10-31] step 86/116: vol_38 A budget 10:  36.1% /  9.65; 1217s elapsed, ~425s left
+[lso:10-29] step 75/92: vol_30 B budget 50:  83.3% / 17.49; 1232s elapsed, ~279s left
+[lso:10-08] step 87/92: vol_24 B budget 50:  86.8% / 15.88; 1247s elapsed, ~72s left
+[lso:10-31] step 87/116: vol_38 B budget 50:  98.1% / 16.03; 1219s elapsed, ~406s left
+[lso:08-27] step 29/32: vol_17 B budget 20:   0.0% / 19.67; 1252s elapsed, ~130s left
+[lso:10-29] step 76/92: vol_30 B budget 25:  83.3% / 17.04; 1234s elapsed, ~260s left
+[lso:10-08] step 88/92: vol_24 B budget 25:  86.8% / 15.88; 1249s elapsed, ~57s left
+[lso:10-31] step 88/116: vol_38 B budget 25:  98.1% / 16.03; 1221s elapsed, ~389s left
+[lso:08-27] step 30/32: vol_17 B budget 15:   1.9% / 14.53; 1254s elapsed, ~84s left
+[lso:10-29] step 77/92: vol_30 B budget 20:  83.3% / 16.43; 1236s elapsed, ~241s left
+[lso:08-27] step 31/32: vol_17 B budget 12:   1.8% / 11.47; 1254s elapsed, ~40s left
+[lso:10-08] step 89/92: vol_24 B budget 20:  86.8% / 15.84; 1251s elapsed, ~42s left
+[lso:08-27] step 32/32: vol_17 B budget 10:   8.6% /  9.54; 1255s elapsed, ~0s left
+[lso:08-27] done in 1255s
+=== part lso:08-27 finished (rc 0); 8/12 parts done, 22.8 min elapsed
+[lso:10-31] step 89/116: vol_38 B budget 20:  98.1% / 16.02; 1223s elapsed, ~371s left
+[lso:10-29] step 78/92: vol_30 B budget 15:  83.1% / 14.90; 1238s elapsed, ~222s left
+[lso:10-08] step 90/92: vol_24 B budget 15:  86.8% / 14.92; 1252s elapsed, ~28s left
+[lso:10-29] step 79/92: vol_30 B budget 12:  73.8% / 11.77; 1238s elapsed, ~204s left
+[lso:10-31] step 90/116: vol_38 B budget 15:  97.8% / 14.96; 1224s elapsed, ~354s left
+[lso:10-29] step 80/92: vol_30 B budget 10:  36.8% /  9.62; 1239s elapsed, ~186s left
+[lso:10-08] step 91/92: vol_24 B budget 12:  80.0% / 11.76; 1253s elapsed, ~14s left
+[lso:10-08] step 92/92: vol_24 B budget 10:  42.4% /  9.68; 1253s elapsed, ~0s left
+[lso:10-31] step 91/116: vol_38 B budget 12:  84.8% / 11.74; 1225s elapsed, ~337s left
+[lso:10-08] done in 1253s
+=== part lso:10-08 finished (rc 0); 9/12 parts done, 22.8 min elapsed
+[lso:10-31] step 92/116: vol_38 B budget 10:  36.5% /  9.64; 1225s elapsed, ~320s left
+[lso:10-29] step 81/92: vol_31 A budget 50:  93.3% / 17.42; 1240s elapsed, ~168s left
+[lso:10-31] step 93/116: vol_39 A budget 50:  75.0% / 16.60; 1227s elapsed, ~303s left
+[lso:10-29] step 82/92: vol_31 A budget 25:  93.0% / 17.39; 1242s elapsed, ~151s left
+[lso:10-31] step 94/116: vol_39 A budget 25:  75.0% / 16.59; 1228s elapsed, ~287s left
+[lso:10-29] step 83/92: vol_31 A budget 20:  91.6% / 16.98; 1243s elapsed, ~135s left
+[lso:10-31] step 95/116: vol_39 A budget 20:  75.0% / 16.44; 1229s elapsed, ~272s left
+[lso:10-29] step 84/92: vol_31 A budget 15:  78.5% / 14.84; 1244s elapsed, ~118s left
+[lso:10-31] step 96/116: vol_39 A budget 15:  74.8% / 14.88; 1230s elapsed, ~256s left
+[lso:10-29] step 85/92: vol_31 A budget 12:  55.4% / 11.85; 1244s elapsed, ~102s left
+[lso:10-29] step 86/92: vol_31 A budget 10:  34.4% /  9.62; 1245s elapsed, ~87s left
+[lso:10-31] step 97/116: vol_39 A budget 12:  66.8% / 11.79; 1231s elapsed, ~241s left
+[lso:10-31] step 98/116: vol_39 A budget 10:  39.1% /  9.61; 1231s elapsed, ~226s left
+[lso:10-29] step 87/92: vol_31 B budget 50:  93.6% / 16.29; 1246s elapsed, ~72s left
+[lso:10-31] step 99/116: vol_39 B budget 50:  76.0% / 16.54; 1233s elapsed, ~212s left
+[lso:10-29] step 88/92: vol_31 B budget 25:  93.6% / 16.29; 1248s elapsed, ~57s left
+[lso:10-31] step 100/116: vol_39 B budget 25:  76.0% / 16.54; 1235s elapsed, ~198s left
+[lso:10-29] step 89/92: vol_31 B budget 20:  93.6% / 16.28; 1250s elapsed, ~42s left
+[lso:10-31] step 101/116: vol_39 B budget 20:  76.0% / 16.41; 1236s elapsed, ~184s left
+[lso:10-29] step 90/92: vol_31 B budget 15:  93.4% / 14.94; 1251s elapsed, ~28s left
+[lso:10-31] step 102/116: vol_39 B budget 15:  76.0% / 14.89; 1238s elapsed, ~170s left
+[lso:10-29] step 91/92: vol_31 B budget 12:  74.5% / 11.67; 1252s elapsed, ~14s left
+[lso:10-29] step 92/92: vol_31 B budget 10:  35.1% /  9.62; 1252s elapsed, ~0s left
+[lso:10-29] done in 1252s
+=== part lso:10-29 finished (rc 0); 10/12 parts done, 23.1 min elapsed
+[lso:10-31] step 103/116: vol_39 B budget 12:  73.0% / 11.81; 1239s elapsed, ~156s left
+[lso:10-31] step 104/116: vol_39 B budget 10:  38.7% /  9.62; 1239s elapsed, ~143s left
+[lso:10-31] step 105/116: vol_40 A budget 50: 100.0% / 15.85; 1240s elapsed, ~130s left
+[lso:10-31] step 106/116: vol_40 A budget 25: 100.0% / 15.85; 1241s elapsed, ~117s left
+[lso:10-31] step 107/116: vol_40 A budget 20: 100.0% / 15.81; 1243s elapsed, ~105s left
+[lso:10-31] step 108/116: vol_40 A budget 15:  97.7% / 14.90; 1244s elapsed, ~92s left
+[lso:10-31] step 109/116: vol_40 A budget 12:  85.2% / 11.92; 1244s elapsed, ~80s left
+[lso:10-31] step 110/116: vol_40 A budget 10:  63.9% /  9.71; 1244s elapsed, ~68s left
+[lso:10-31] step 111/116: vol_40 B budget 50: 100.0% / 15.53; 1246s elapsed, ~56s left
+[lso:10-31] step 112/116: vol_40 B budget 25: 100.0% / 15.53; 1248s elapsed, ~45s left
+[lso:10-31] step 113/116: vol_40 B budget 20: 100.0% / 15.53; 1249s elapsed, ~33s left
+[lso:10-31] step 114/116: vol_40 B budget 15:  99.9% / 14.94; 1250s elapsed, ~22s left
+[lso:10-31] step 115/116: vol_40 B budget 12:  94.5% / 11.87; 1251s elapsed, ~11s left
+[lso:10-31] step 116/116: vol_40 B budget 10:  64.1% /  9.71; 1251s elapsed, ~0s left
+[lso:10-31] done in 1251s
+=== part lso:10-31 finished (rc 0); 11/12 parts done, 23.3 min elapsed
+[r2o:0] step 3/332: direction model 'all' 1/6 trained on 19327 states from 13 volumes; 203s elapsed, ~22289s left
+[r2o:0] step 4/332: direction model 'all' 2/6 trained on 19272 states from 13 volumes; 314s elapsed, ~25752s left
+[r2o:0] step 5/332: direction model 'all' 3/6 trained on 19365 states from 13 volumes; 421s elapsed, ~27561s left
+[r2o:0] step 6/332: direction model 'all' 4/6 trained on 19281 states from 13 volumes; 528s elapsed, ~28708s left
+[r2o:0] step 7/332: direction model 'all' 5/6 trained on 19478 states from 13 volumes; 637s elapsed, ~29584s left
+[r2o:0] step 8/332: direction model 'all' 6/6 trained on 19229 states from 13 volumes; 744s elapsed, ~30143s left
+[r2o:0] step 9/332: vol_14 A budget 50:  15.5% / 31.04; 749s elapsed, ~26893s left
+[r2o:0] step 10/332: vol_14 A budget 25:  13.7% / 23.30; 752s elapsed, ~24218s left
+[r2o:0] step 11/332: vol_14 A budget 20:   8.7% / 19.32; 754s elapsed, ~22007s left
+[r2o:0] step 12/332: vol_14 A budget 15:   3.8% / 14.69; 755s elapsed, ~20141s left
+[r2o:0] step 13/332: vol_14 A budget 12:   2.3% / 11.77; 756s elapsed, ~18549s left
+[r2o:0] step 14/332: vol_14 A budget 10:   0.8% /  9.65; 756s elapsed, ~17175s left
+[r2o:0] step 15/332: vol_14 B budget 50:  36.5% / 21.06; 760s elapsed, ~16065s left
+[r2o:0] step 16/332: vol_14 B budget 25:  36.5% / 20.75; 764s elapsed, ~15082s left
+[r2o:0] step 17/332: vol_14 B budget 20:  33.3% / 18.89; 767s elapsed, ~14205s left
+[r2o:0] step 18/332: vol_14 B budget 15:  17.9% / 14.47; 768s elapsed, ~13404s left
+[r2o:0] step 19/332: vol_14 B budget 12:   4.9% / 11.37; 769s elapsed, ~12676s left
+[r2o:0] step 20/332: vol_14 B budget 10:   0.8% /  9.64; 770s elapsed, ~12010s left
+[r2o:0] step 21/332: vol_15 A budget 50:  83.2% / 28.45; 774s elapsed, ~11458s left
+[r2o:0] step 22/332: vol_15 A budget 25:  52.3% / 23.58; 777s elapsed, ~10946s left
+[r2o:0] step 23/332: vol_15 A budget 20:  26.5% / 19.51; 780s elapsed, ~10476s left
+[r2o:0] step 24/332: vol_15 A budget 15:   8.7% / 14.71; 782s elapsed, ~10030s left
+[r2o:0] step 25/332: vol_15 A budget 12:   3.0% / 11.71; 782s elapsed, ~9608s left
+[r2o:0] step 26/332: vol_15 A budget 10:   2.0% /  9.61; 783s elapsed, ~9213s left
+[r2o:0] step 27/332: vol_15 B budget 50:  94.8% / 20.29; 787s elapsed, ~8889s left
+[r2o:0] step 28/332: vol_15 B budget 25:  94.8% / 20.23; 790s elapsed, ~8581s left
+[r2o:0] step 29/332: vol_15 B budget 20:  92.6% / 19.12; 793s elapsed, ~8289s left
+[r2o:0] step 30/332: vol_15 B budget 15:  52.6% / 14.56; 795s elapsed, ~8005s left
+[r2o:0] step 31/332: vol_15 B budget 12:  12.0% / 11.21; 796s elapsed, ~7733s left
+[r2o:0] step 32/332: vol_15 B budget 10:   2.6% /  9.58; 797s elapsed, ~7471s left
+[r2o:0] step 33/332: vol_16 A budget 50:   0.0% / 25.48; 799s elapsed, ~7244s left
+[r2o:0] step 34/332: vol_16 A budget 25:   0.0% / 21.91; 801s elapsed, ~7024s left
+[r2o:0] step 35/332: vol_16 A budget 20:   0.0% / 18.99; 803s elapsed, ~6814s left
+[r2o:0] step 36/332: vol_16 A budget 15:   1.0% / 14.70; 804s elapsed, ~6611s left
+[r2o:0] step 37/332: vol_16 A budget 12:   1.5% / 11.65; 805s elapsed, ~6415s left
+[r2o:0] step 38/332: vol_16 A budget 10:   2.1% /  9.55; 805s elapsed, ~6226s left
+[r2o:0] step 39/332: vol_16 B budget 50:   0.0% / 21.59; 808s elapsed, ~6068s left
+[r2o:0] step 40/332: vol_16 B budget 25:   0.0% / 20.50; 810s elapsed, ~5915s left
+[r2o:0] step 41/332: vol_16 B budget 20:   0.0% / 18.69; 812s elapsed, ~5767s left
+[r2o:0] step 42/332: vol_16 B budget 15:   0.8% / 14.65; 814s elapsed, ~5619s left
+[r2o:0] step 43/332: vol_16 B budget 12:   3.7% / 11.55; 815s elapsed, ~5475s left
+[r2o:0] step 44/332: vol_16 B budget 10:   1.4% /  9.53; 815s elapsed, ~5334s left
+[r2o:0] step 45/332: vol_17 A budget 50:   0.0% / 31.50; 818s elapsed, ~5217s left
+[r2o:0] step 46/332: vol_17 A budget 25:   0.0% / 23.77; 820s elapsed, ~5101s left
+[r2o:0] step 47/332: vol_17 A budget 20:   0.0% / 19.58; 822s elapsed, ~4984s left
+[r2o:0] step 48/332: vol_17 A budget 15:   1.0% / 14.65; 823s elapsed, ~4868s left
+[r2o:0] step 49/332: vol_17 A budget 12:   0.8% / 11.68; 823s elapsed, ~4754s left
+[r2o:0] step 50/332: vol_17 A budget 10:   1.5% /  9.49; 823s elapsed, ~4644s left
+[r2o:0] step 51/332: vol_17 B budget 50:   0.0% / 29.59; 828s elapsed, ~4561s left
+[r2o:0] step 52/332: vol_17 B budget 25:   0.0% / 22.77; 831s elapsed, ~4472s left
+[r2o:0] step 53/332: vol_17 B budget 20:   0.0% / 19.43; 833s elapsed, ~4384s left
+[r2o:0] step 54/332: vol_17 B budget 15:   1.8% / 14.53; 834s elapsed, ~4294s left
+[r2o:0] step 55/332: vol_17 B budget 12:   0.1% / 11.50; 835s elapsed, ~4204s left
+[r2o:0] step 56/332: vol_17 B budget 10:   1.1% /  9.49; 835s elapsed, ~4115s left
+[r2o:0] step 57/332: vol_18 A budget 50: 100.0% / 22.71; 837s elapsed, ~4039s left
+[r2o:0] step 58/332: vol_18 A budget 25:  94.9% / 21.84; 839s elapsed, ~3963s left
+[r2o:0] step 59/332: vol_18 A budget 20:  73.0% / 19.20; 840s elapsed, ~3889s left
+[r2o:0] step 60/332: vol_18 A budget 15:  31.0% / 14.76; 841s elapsed, ~3814s left
+[r2o:0] step 61/332: vol_18 A budget 12:  11.5% / 11.78; 842s elapsed, ~3740s left
+[r2o:0] step 62/332: vol_18 A budget 10:   4.0% /  9.58; 842s elapsed, ~3666s left
+[r2o:0] step 63/332: vol_18 B budget 50: 100.0% / 18.05; 844s elapsed, ~3603s left
+[r2o:0] step 64/332: vol_18 B budget 25: 100.0% / 18.05; 846s elapsed, ~3541s left
+[r2o:0] step 65/332: vol_18 B budget 20: 100.0% / 17.98; 848s elapsed, ~3482s left
+[r2o:0] step 66/332: vol_18 B budget 15:  94.4% / 14.77; 849s elapsed, ~3422s left
+[r2o:0] step 67/332: vol_18 B budget 12:  34.0% / 11.47; 850s elapsed, ~3361s left
+[r2o:0] step 68/332: vol_18 B budget 10:   5.6% /  9.57; 850s elapsed, ~3300s left
+[r2o:0] step 69/332: vol_19 A budget 50: 100.0% / 22.14; 852s elapsed, ~3248s left
+[r2o:0] step 70/332: vol_19 A budget 25:  97.7% / 21.56; 854s elapsed, ~3197s left
+[r2o:0] step 71/332: vol_19 A budget 20:  79.4% / 19.18; 856s elapsed, ~3146s left
+[r2o:0] step 72/332: vol_19 A budget 15:  33.6% / 14.78; 857s elapsed, ~3093s left
+[r2o:0] step 73/332: vol_19 A budget 12:  13.0% / 11.77; 857s elapsed, ~3041s left
+[r2o:0] step 74/332: vol_19 A budget 10:   5.6% /  9.60; 857s elapsed, ~2989s left
+[r2o:0] step 75/332: vol_19 B budget 50: 100.0% / 18.35; 859s elapsed, ~2944s left
+[r2o:0] step 76/332: vol_19 B budget 25: 100.0% / 18.35; 861s elapsed, ~2900s left
+[r2o:0] step 77/332: vol_19 B budget 20: 100.0% / 18.10; 863s elapsed, ~2857s left
+[r2o:0] step 78/332: vol_19 B budget 15:  84.1% / 14.83; 864s elapsed, ~2813s left
+[r2o:0] step 79/332: vol_19 B budget 12:  36.8% / 11.43; 864s elapsed, ~2769s left
+[r2o:0] step 80/332: vol_19 B budget 10:   7.4% /  9.59; 865s elapsed, ~2724s left
+[r2o:0] step 81/332: vol_20 A budget 50:  95.6% / 22.29; 867s elapsed, ~2685s left
+[r2o:0] step 82/332: vol_20 A budget 25:  91.9% / 21.58; 868s elapsed, ~2648s left
+[r2o:0] step 83/332: vol_20 A budget 20:  71.3% / 19.10; 870s elapsed, ~2610s left
+[r2o:0] step 84/332: vol_20 A budget 15:  30.2% / 14.75; 871s elapsed, ~2571s left
+[r2o:0] step 85/332: vol_20 A budget 12:  12.6% / 11.70; 871s elapsed, ~2532s left
+[r2o:0] step 86/332: vol_20 A budget 10:   4.9% /  9.47; 871s elapsed, ~2493s left
+[r2o:0] step 87/332: vol_20 B budget 50:  97.0% / 18.99; 874s elapsed, ~2460s left
+[r2o:0] step 88/332: vol_20 B budget 25:  97.0% / 18.98; 876s elapsed, ~2428s left
+[r2o:0] step 89/332: vol_20 B budget 20:  96.7% / 18.46; 878s elapsed, ~2397s left
+[r2o:0] step 90/332: vol_20 B budget 15:  73.3% / 14.75; 879s elapsed, ~2364s left
+[r2o:0] step 91/332: vol_20 B budget 12:  25.4% / 11.54; 880s elapsed, ~2331s left
+[r2o:0] step 92/332: vol_20 B budget 10:   5.9% /  9.47; 880s elapsed, ~2297s left
+[r2o:0] step 93/332: vol_21 A budget 50:  13.6% / 22.29; 882s elapsed, ~2268s left
+[r2o:0] step 94/332: vol_21 A budget 25:  13.6% / 20.35; 884s elapsed, ~2238s left
+[r2o:0] step 95/332: vol_21 A budget 20:  12.6% / 18.48; 885s elapsed, ~2209s left
+[r2o:0] step 96/332: vol_21 A budget 15:   7.5% / 14.73; 886s elapsed, ~2179s left
+[r2o:0] step 97/332: vol_21 A budget 12:   4.3% / 11.69; 887s elapsed, ~2148s left
+[r2o:0] step 98/332: vol_21 A budget 10:   1.6% /  9.51; 887s elapsed, ~2118s left
+[r2o:0] step 99/332: vol_21 B budget 50:  26.7% / 20.18; 890s elapsed, ~2094s left
+[r2o:0] step 100/332: vol_21 B budget 25:  26.7% / 19.33; 892s elapsed, ~2069s left
+[r2o:0] step 101/332: vol_21 B budget 20:  24.7% / 18.17; 893s elapsed, ~2044s left
+[r2o:0] step 102/332: vol_21 B budget 15:  13.0% / 14.71; 895s elapsed, ~2018s left
+[r2o:0] step 103/332: vol_21 B budget 12:   6.0% / 11.56; 895s elapsed, ~1991s left
+[r2o:0] step 104/332: vol_21 B budget 10:   1.1% /  9.50; 896s elapsed, ~1964s left
+[r2o:0] step 105/332: vol_22 A budget 50:  21.1% / 23.88; 898s elapsed, ~1941s left
+[r2o:0] step 106/332: vol_22 A budget 25:  21.1% / 21.36; 899s elapsed, ~1918s left
+[r2o:0] step 107/332: vol_22 A budget 20:  19.6% / 18.74; 901s elapsed, ~1894s left
+[r2o:0] step 108/332: vol_22 A budget 15:  11.2% / 14.70; 902s elapsed, ~1870s left
+[r2o:0] step 109/332: vol_22 A budget 12:   4.5% / 11.68; 902s elapsed, ~1846s left
+[r2o:0] step 110/332: vol_22 A budget 10:   1.2% /  9.52; 902s elapsed, ~1821s left
+[r2o:0] step 111/332: vol_22 B budget 50:  32.4% / 21.50; 905s elapsed, ~1802s left
+[r2o:0] step 112/332: vol_22 B budget 25:  32.4% / 19.79; 907s elapsed, ~1782s left
+[r2o:0] step 113/332: vol_22 B budget 20:  32.4% / 18.15; 909s elapsed, ~1762s left
+[r2o:0] step 114/332: vol_22 B budget 15:  29.2% / 14.74; 911s elapsed, ~1741s left
+[r2o:0] step 115/332: vol_22 B budget 12:  12.6% / 11.62; 911s elapsed, ~1719s left
+[r2o:0] step 116/332: vol_22 B budget 10:   1.9% /  9.54; 912s elapsed, ~1697s left
+[r2o:0] step 117/332: vol_23 A budget 50:  49.0% / 22.64; 914s elapsed, ~1679s left
+[r2o:0] step 118/332: vol_23 A budget 25:  47.1% / 21.37; 915s elapsed, ~1660s left
+[r2o:0] step 119/332: vol_23 A budget 20:  39.2% / 19.05; 917s elapsed, ~1641s left
+[r2o:0] step 120/332: vol_23 A budget 15:  18.9% / 14.70; 918s elapsed, ~1621s left
+[r2o:0] step 121/332: vol_23 A budget 12:   6.2% / 11.68; 918s elapsed, ~1601s left
+[r2o:0] step 122/332: vol_23 A budget 10:   0.8% /  9.57; 919s elapsed, ~1581s left
+[r2o:0] step 123/332: vol_23 B budget 50:  58.7% / 19.47; 921s elapsed, ~1565s left
+[r2o:0] step 124/332: vol_23 B budget 25:  58.7% / 19.26; 924s elapsed, ~1549s left
+[r2o:0] step 125/332: vol_23 B budget 20:  58.7% / 18.38; 926s elapsed, ~1533s left
+[r2o:0] step 126/332: vol_23 B budget 15:  43.1% / 14.75; 927s elapsed, ~1516s left
+[r2o:0] step 127/332: vol_23 B budget 12:  17.6% / 11.50; 928s elapsed, ~1498s left
+[r2o:0] step 128/332: vol_23 B budget 10:   1.6% /  9.55; 928s elapsed, ~1480s left
+[r2o:0] step 129/332: vol_24 A budget 50:  38.8% / 25.00; 931s elapsed, ~1464s left
+[r2o:0] step 130/332: vol_24 A budget 25:  37.7% / 21.66; 933s elapsed, ~1449s left
+[r2o:0] step 131/332: vol_24 A budget 20:  32.6% / 19.03; 934s elapsed, ~1433s left
+[r2o:0] step 132/332: vol_24 A budget 15:  17.7% / 14.66; 935s elapsed, ~1417s left
+[r2o:0] step 133/332: vol_24 A budget 12:   6.0% / 11.69; 936s elapsed, ~1400s left
+[r2o:0] step 134/332: vol_24 A budget 10:   2.2% /  9.51; 936s elapsed, ~1383s left
+[r2o:0] step 135/332: vol_24 B budget 50:  53.1% / 21.20; 938s elapsed, ~1370s left
+[r2o:0] step 136/332: vol_24 B budget 25:  53.1% / 19.81; 941s elapsed, ~1356s left
+[r2o:0] step 137/332: vol_24 B budget 20:  53.1% / 18.49; 943s elapsed, ~1342s left
+[r2o:0] step 138/332: vol_24 B budget 15:  45.4% / 14.72; 944s elapsed, ~1327s left
+[r2o:0] step 139/332: vol_24 B budget 12:  17.8% / 11.50; 945s elapsed, ~1312s left
+[r2o:0] step 140/332: vol_24 B budget 10:   2.2% /  9.53; 945s elapsed, ~1296s left
+[r2o:0] step 141/332: vol_25 A budget 50:  68.0% / 21.80; 947s elapsed, ~1283s left
+[r2o:0] step 142/332: vol_25 A budget 25:  63.4% / 20.91; 949s elapsed, ~1269s left
+[r2o:0] step 143/332: vol_25 A budget 20:  49.2% / 18.69; 950s elapsed, ~1256s left
+[r2o:0] step 144/332: vol_25 A budget 15:  26.2% / 14.71; 951s elapsed, ~1241s left
+[r2o:0] step 145/332: vol_25 A budget 12:  11.0% / 11.73; 951s elapsed, ~1227s left
+[r2o:0] step 146/332: vol_25 A budget 10:   6.0% /  9.50; 951s elapsed, ~1212s left
+[r2o:0] step 147/332: vol_25 B budget 50:  83.4% / 18.46; 953s elapsed, ~1200s left
+[r2o:0] step 148/332: vol_25 B budget 25:  83.4% / 18.46; 955s elapsed, ~1188s left
+[r2o:0] step 149/332: vol_25 B budget 20:  82.9% / 18.08; 957s elapsed, ~1176s left
+[r2o:0] step 150/332: vol_25 B budget 15:  60.9% / 14.74; 958s elapsed, ~1163s left
+[r2o:0] step 151/332: vol_25 B budget 12:  25.0% / 11.52; 959s elapsed, ~1150s left
+[r2o:0] step 152/332: vol_25 B budget 10:   6.2% /  9.52; 959s elapsed, ~1136s left
+[r2o:0] step 153/332: vol_26 A budget 50: 100.0% / 22.03; 961s elapsed, ~1125s left
+[r2o:0] step 154/332: vol_26 A budget 25:  95.6% / 21.32; 963s elapsed, ~1113s left
+[r2o:0] step 155/332: vol_26 A budget 20:  78.3% / 19.08; 965s elapsed, ~1102s left
+[r2o:0] step 156/332: vol_26 A budget 15:  36.6% / 14.74; 965s elapsed, ~1089s left
+[r2o:0] step 157/332: vol_26 A budget 12:  12.9% / 11.72; 966s elapsed, ~1077s left
+[r2o:0] step 158/332: vol_26 A budget 10:   5.1% /  9.58; 966s elapsed, ~1064s left
+[r2o:0] step 159/332: vol_26 B budget 50: 100.0% / 18.55; 968s elapsed, ~1053s left
+[r2o:0] step 160/332: vol_26 B budget 25: 100.0% / 18.52; 970s elapsed, ~1043s left
+[r2o:0] step 161/332: vol_26 B budget 20:  98.5% / 18.17; 972s elapsed, ~1032s left
+[r2o:0] step 162/332: vol_26 B budget 15:  77.6% / 14.78; 973s elapsed, ~1021s left
+[r2o:0] step 163/332: vol_26 B budget 12:  29.4% / 11.53; 974s elapsed, ~1010s left
+[r2o:0] step 164/332: vol_26 B budget 10:   5.9% /  9.58; 974s elapsed, ~998s left
+[r2o:0] step 165/332: vol_27 A budget 50:  59.3% / 20.76; 976s elapsed, ~988s left
+[r2o:0] step 166/332: vol_27 A budget 25:  58.0% / 20.17; 977s elapsed, ~977s left
+[r2o:0] step 167/332: vol_27 A budget 20:  47.2% / 18.38; 979s elapsed, ~967s left
+[r2o:0] step 168/332: vol_27 A budget 15:  27.3% / 14.81; 980s elapsed, ~956s left
+[r2o:0] step 169/332: vol_27 A budget 12:  14.7% / 11.71; 980s elapsed, ~945s left
+[r2o:0] step 170/332: vol_27 A budget 10:   5.6% /  9.53; 980s elapsed, ~934s left
+[r2o:0] step 171/332: vol_27 B budget 50:  70.6% / 17.75; 982s elapsed, ~925s left
+[r2o:0] step 172/332: vol_27 B budget 25:  70.6% / 17.75; 984s elapsed, ~915s left
+[r2o:0] step 173/332: vol_27 B budget 20:  70.6% / 17.61; 986s elapsed, ~906s left
+[r2o:0] step 174/332: vol_27 B budget 15:  62.8% / 14.82; 987s elapsed, ~896s left
+[r2o:0] step 175/332: vol_27 B budget 12:  25.7% / 11.52; 988s elapsed, ~886s left
+[r2o:0] step 176/332: vol_27 B budget 10:   6.2% /  9.53; 988s elapsed, ~876s left
+[r2o:0] step 177/332: vol_28 A budget 50: 100.0% / 22.50; 990s elapsed, ~867s left
+[r2o:0] step 178/332: vol_28 A budget 25:  96.0% / 21.71; 992s elapsed, ~858s left
+[r2o:0] step 179/332: vol_28 A budget 20:  72.0% / 19.16; 994s elapsed, ~850s left
+[r2o:0] step 180/332: vol_28 A budget 15:  31.7% / 14.72; 995s elapsed, ~840s left
+[r2o:0] step 181/332: vol_28 A budget 12:  10.4% / 11.71; 995s elapsed, ~830s left
+[r2o:0] step 182/332: vol_28 A budget 10:   4.8% /  9.55; 996s elapsed, ~821s left
+[r2o:0] step 183/332: vol_28 B budget 50: 100.0% / 19.73; 998s elapsed, ~812s left
+[r2o:0] step 184/332: vol_28 B budget 25: 100.0% / 19.69; 1000s elapsed, ~804s left
+[r2o:0] step 185/332: vol_28 B budget 20:  97.4% / 18.68; 1002s elapsed, ~796s left
+[r2o:0] step 186/332: vol_28 B budget 15:  57.5% / 14.68; 1003s elapsed, ~787s left
+[r2o:0] step 187/332: vol_28 B budget 12:  21.3% / 11.55; 1004s elapsed, ~779s left
+[r2o:0] step 188/332: vol_28 B budget 10:   5.2% /  9.57; 1004s elapsed, ~769s left
+[r2o:0] step 189/332: vol_29 A budget 50: 100.0% / 22.22; 1006s elapsed, ~761s left
+[r2o:0] step 190/332: vol_29 A budget 25:  97.4% / 21.62; 1008s elapsed, ~753s left
+[r2o:0] step 191/332: vol_29 A budget 20:  78.2% / 19.17; 1009s elapsed, ~745s left
+[r2o:0] step 192/332: vol_29 A budget 15:  32.9% / 14.73; 1010s elapsed, ~737s left
+[r2o:0] step 193/332: vol_29 A budget 12:  10.7% / 11.77; 1011s elapsed, ~728s left
+[r2o:0] step 194/332: vol_29 A budget 10:   5.2% /  9.53; 1011s elapsed, ~719s left
+[r2o:0] step 195/332: vol_29 B budget 50:  99.9% / 19.13; 1013s elapsed, ~712s left
+[r2o:0] step 196/332: vol_29 B budget 25:  99.9% / 19.08; 1015s elapsed, ~704s left
+[r2o:0] step 197/332: vol_29 B budget 20:  97.7% / 18.47; 1017s elapsed, ~697s left
+[r2o:0] step 198/332: vol_29 B budget 15:  72.6% / 14.71; 1018s elapsed, ~689s left
+[r2o:0] step 199/332: vol_29 B budget 12:  26.6% / 11.53; 1019s elapsed, ~681s left
+[r2o:0] step 200/332: vol_29 B budget 10:   6.2% /  9.53; 1019s elapsed, ~673s left
+[r2o:0] step 201/332: vol_30 A budget 50:  25.2% / 27.88; 1022s elapsed, ~666s left
+[r2o:0] step 202/332: vol_30 A budget 25:  25.2% / 21.76; 1024s elapsed, ~659s left
+[r2o:0] step 203/332: vol_30 A budget 20:  24.1% / 18.72; 1025s elapsed, ~651s left
+[r2o:0] step 204/332: vol_30 A budget 15:  17.3% / 14.68; 1026s elapsed, ~644s left
+[r2o:0] step 205/332: vol_30 A budget 12:   8.0% / 11.74; 1026s elapsed, ~636s left
+[r2o:0] step 206/332: vol_30 A budget 10:   3.0% /  9.60; 1027s elapsed, ~628s left
+[r2o:0] step 207/332: vol_30 B budget 50:  28.3% / 25.63; 1030s elapsed, ~622s left
+[r2o:0] step 208/332: vol_30 B budget 25:  28.3% / 20.87; 1033s elapsed, ~616s left
+[r2o:0] step 209/332: vol_30 B budget 20:  28.3% / 18.37; 1035s elapsed, ~609s left
+[r2o:0] step 210/332: vol_30 B budget 15:  27.4% / 14.70; 1036s elapsed, ~602s left
+[r2o:0] step 211/332: vol_30 B budget 12:  18.7% / 11.56; 1037s elapsed, ~595s left
+[r2o:0] step 212/332: vol_30 B budget 10:   3.7% /  9.60; 1037s elapsed, ~587s left
+[r2o:0] step 213/332: vol_31 A budget 50:  77.4% / 20.79; 1039s elapsed, ~580s left
+[r2o:0] step 214/332: vol_31 A budget 25:  75.9% / 20.35; 1040s elapsed, ~574s left
+[r2o:0] step 215/332: vol_31 A budget 20:  61.3% / 18.56; 1042s elapsed, ~567s left
+[r2o:0] step 216/332: vol_31 A budget 15:  30.2% / 14.77; 1043s elapsed, ~560s left
+[r2o:0] step 217/332: vol_31 A budget 12:  13.0% / 11.77; 1043s elapsed, ~553s left
+[r2o:0] step 218/332: vol_31 A budget 10:   6.0% /  9.59; 1043s elapsed, ~546s left
+[r2o:0] step 219/332: vol_31 B budget 50:  74.1% / 17.48; 1045s elapsed, ~539s left
+[r2o:0] step 220/332: vol_31 B budget 25:  74.1% / 17.48; 1047s elapsed, ~533s left
+[r2o:0] step 221/332: vol_31 B budget 20:  74.1% / 17.39; 1049s elapsed, ~527s left
+[r2o:0] step 222/332: vol_31 B budget 15:  69.7% / 14.84; 1050s elapsed, ~520s left
+[r2o:0] step 223/332: vol_31 B budget 12:  32.2% / 11.51; 1051s elapsed, ~514s left
+[r2o:0] step 224/332: vol_31 B budget 10:   6.6% /  9.59; 1051s elapsed, ~507s left
+[r2o:0] step 225/332: vol_32 A budget 50:  86.8% / 20.57; 1053s elapsed, ~501s left
+[r2o:0] step 226/332: vol_32 A budget 25:  85.7% / 20.15; 1055s elapsed, ~495s left
+[r2o:0] step 227/332: vol_32 A budget 20:  71.2% / 18.40; 1056s elapsed, ~489s left
+[r2o:0] step 228/332: vol_32 A budget 15:  38.7% / 14.69; 1057s elapsed, ~482s left
+[r2o:0] step 229/332: vol_32 A budget 12:  16.7% / 11.78; 1058s elapsed, ~476s left
+[r2o:0] step 230/332: vol_32 A budget 10:   6.7% /  9.69; 1058s elapsed, ~469s left
+[r2o:0] step 231/332: vol_32 B budget 50:  88.6% / 17.50; 1060s elapsed, ~464s left
+[r2o:0] step 232/332: vol_32 B budget 25:  88.6% / 17.50; 1062s elapsed, ~458s left
+[r2o:0] step 233/332: vol_32 B budget 20:  88.6% / 17.39; 1064s elapsed, ~452s left
+[r2o:0] step 234/332: vol_32 B budget 15:  81.5% / 14.84; 1065s elapsed, ~446s left
+[r2o:0] step 235/332: vol_32 B budget 12:  36.5% / 11.54; 1066s elapsed, ~440s left
+[r2o:0] step 236/332: vol_32 B budget 10:   7.7% /  9.67; 1067s elapsed, ~434s left
+[r2o:0] step 237/332: vol_33 A budget 50: 100.0% / 21.11; 1068s elapsed, ~428s left
+[r2o:0] step 238/332: vol_33 A budget 25:  99.5% / 20.80; 1070s elapsed, ~423s left
+[r2o:0] step 239/332: vol_33 A budget 20:  85.5% / 18.88; 1072s elapsed, ~417s left
+[r2o:0] step 240/332: vol_33 A budget 15:  41.0% / 14.78; 1072s elapsed, ~411s left
+[r2o:0] step 241/332: vol_33 A budget 12:  17.8% / 11.74; 1073s elapsed, ~405s left
+[r2o:0] step 242/332: vol_33 A budget 10:   8.5% /  9.65; 1073s elapsed, ~399s left
+[r2o:0] step 243/332: vol_33 B budget 50: 100.0% / 17.63; 1075s elapsed, ~394s left
+[r2o:0] step 244/332: vol_33 B budget 25: 100.0% / 17.63; 1077s elapsed, ~388s left
+[r2o:0] step 245/332: vol_33 B budget 20: 100.0% / 17.58; 1078s elapsed, ~383s left
+[r2o:0] step 246/332: vol_33 B budget 15:  96.3% / 14.87; 1080s elapsed, ~377s left
+[r2o:0] step 247/332: vol_33 B budget 12:  46.0% / 11.44; 1080s elapsed, ~372s left
+[r2o:0] step 248/332: vol_33 B budget 10:   9.5% /  9.65; 1080s elapsed, ~366s left
+[r2o:0] step 249/332: vol_34 A budget 50:  78.7% / 22.65; 1082s elapsed, ~361s left
+[r2o:0] step 250/332: vol_34 A budget 25:  77.8% / 21.90; 1084s elapsed, ~356s left
+[r2o:0] step 251/332: vol_34 A budget 20:  63.1% / 19.36; 1086s elapsed, ~350s left
+[r2o:0] step 252/332: vol_34 A budget 15:  25.5% / 14.77; 1087s elapsed, ~345s left
+[r2o:0] step 253/332: vol_34 A budget 12:   8.2% / 11.67; 1087s elapsed, ~339s left
+[r2o:0] step 254/332: vol_34 A budget 10:   2.5% /  9.52; 1087s elapsed, ~334s left
+[r2o:0] step 255/332: vol_34 B budget 50:  84.6% / 18.77; 1089s elapsed, ~329s left
+[r2o:0] step 256/332: vol_34 B budget 25:  84.6% / 18.71; 1091s elapsed, ~324s left
+[r2o:0] step 257/332: vol_34 B budget 20:  84.6% / 18.32; 1093s elapsed, ~319s left
+[r2o:0] step 258/332: vol_34 B budget 15:  77.0% / 14.78; 1095s elapsed, ~314s left
+[r2o:0] step 259/332: vol_34 B budget 12:  24.4% / 11.49; 1095s elapsed, ~309s left
+[r2o:0] step 260/332: vol_34 B budget 10:   3.7% /  9.49; 1096s elapsed, ~303s left
+[r2o:0] step 261/332: vol_35 A budget 50:  93.7% / 20.56; 1098s elapsed, ~299s left
+[r2o:0] step 262/332: vol_35 A budget 25:  93.7% / 20.37; 1099s elapsed, ~294s left
+[r2o:0] step 263/332: vol_35 A budget 20:  83.3% / 18.83; 1101s elapsed, ~289s left
+[r2o:0] step 264/332: vol_35 A budget 15:  44.7% / 14.78; 1102s elapsed, ~284s left
+[r2o:0] step 265/332: vol_35 A budget 12:  15.4% / 11.77; 1102s elapsed, ~279s left
+[r2o:0] step 266/332: vol_35 A budget 10:   5.6% /  9.66; 1102s elapsed, ~273s left
+[r2o:0] step 267/332: vol_35 B budget 50:  94.0% / 17.59; 1104s elapsed, ~269s left
+[r2o:0] step 268/332: vol_35 B budget 25:  94.0% / 17.59; 1106s elapsed, ~264s left
+[r2o:0] step 269/332: vol_35 B budget 20:  94.0% / 17.51; 1107s elapsed, ~259s left
+[r2o:0] step 270/332: vol_35 B budget 15:  88.3% / 14.85; 1109s elapsed, ~255s left
+[r2o:0] step 271/332: vol_35 B budget 12:  42.1% / 11.56; 1109s elapsed, ~250s left
+[r2o:0] step 272/332: vol_35 B budget 10:   6.7% /  9.66; 1110s elapsed, ~245s left
+[r2o:0] step 273/332: vol_36 A budget 50:  97.0% / 22.09; 1111s elapsed, ~240s left
+[r2o:0] step 274/332: vol_36 A budget 25:  95.2% / 21.43; 1114s elapsed, ~236s left
+[r2o:0] step 275/332: vol_36 A budget 20:  73.0% / 18.94; 1115s elapsed, ~231s left
+[r2o:0] step 276/332: vol_36 A budget 15:  31.0% / 14.72; 1116s elapsed, ~226s left
+[r2o:0] step 277/332: vol_36 A budget 12:  12.1% / 11.71; 1116s elapsed, ~222s left
+[r2o:0] step 278/332: vol_36 A budget 10:   6.0% /  9.57; 1116s elapsed, ~217s left
+[r2o:0] step 279/332: vol_36 B budget 50:  95.9% / 19.05; 1118s elapsed, ~212s left
+[r2o:0] step 280/332: vol_36 B budget 25:  95.9% / 19.05; 1121s elapsed, ~208s left
+[r2o:0] step 281/332: vol_36 B budget 20:  95.9% / 18.48; 1123s elapsed, ~204s left
+[r2o:0] step 282/332: vol_36 B budget 15:  66.3% / 14.68; 1124s elapsed, ~199s left
+[r2o:0] step 283/332: vol_36 B budget 12:  19.1% / 11.51; 1124s elapsed, ~195s left
+[r2o:0] step 284/332: vol_36 B budget 10:   6.4% /  9.58; 1125s elapsed, ~190s left
+[r2o:0] step 285/332: vol_37 A budget 50: 100.0% / 21.84; 1127s elapsed, ~186s left
+[r2o:0] step 286/332: vol_37 A budget 25:  96.6% / 21.24; 1129s elapsed, ~182s left
+[r2o:0] step 287/332: vol_37 A budget 20:  75.4% / 18.96; 1130s elapsed, ~177s left
+[r2o:0] step 288/332: vol_37 A budget 15:  36.9% / 14.80; 1131s elapsed, ~173s left
+[r2o:0] step 289/332: vol_37 A budget 12:  14.7% / 11.76; 1132s elapsed, ~168s left
+[r2o:0] step 290/332: vol_37 A budget 10:   5.1% /  9.61; 1132s elapsed, ~164s left
+[r2o:0] step 291/332: vol_37 B budget 50: 100.0% / 17.87; 1134s elapsed, ~160s left
+[r2o:0] step 292/332: vol_37 B budget 25: 100.0% / 17.87; 1136s elapsed, ~156s left
+[r2o:0] step 293/332: vol_37 B budget 20:  99.7% / 17.71; 1138s elapsed, ~151s left
+[r2o:0] step 294/332: vol_37 B budget 15:  89.4% / 14.79; 1139s elapsed, ~147s left
+[r2o:0] step 295/332: vol_37 B budget 12:  40.3% / 11.48; 1139s elapsed, ~143s left
+[r2o:0] step 296/332: vol_37 B budget 10:   6.2% /  9.61; 1140s elapsed, ~139s left
+[r2o:0] step 297/332: vol_38 A budget 50:  73.8% / 22.15; 1142s elapsed, ~135s left
+[r2o:0] step 298/332: vol_38 A budget 25:  68.3% / 21.13; 1143s elapsed, ~130s left
+[r2o:0] step 299/332: vol_38 A budget 20:  51.0% / 18.86; 1145s elapsed, ~126s left
+[r2o:0] step 300/332: vol_38 A budget 15:  25.8% / 14.72; 1146s elapsed, ~122s left
+[r2o:0] step 301/332: vol_38 A budget 12:  10.4% / 11.72; 1146s elapsed, ~118s left
+[r2o:0] step 302/332: vol_38 A budget 10:   4.9% /  9.60; 1146s elapsed, ~114s left
+[r2o:0] step 303/332: vol_38 B budget 50:  87.4% / 19.52; 1148s elapsed, ~110s left
+[r2o:0] step 304/332: vol_38 B budget 25:  86.8% / 19.28; 1151s elapsed, ~106s left
+[r2o:0] step 305/332: vol_38 B budget 20:  78.1% / 18.16; 1153s elapsed, ~102s left
+[r2o:0] step 306/332: vol_38 B budget 15:  55.0% / 14.73; 1154s elapsed, ~98s left
+[r2o:0] step 307/332: vol_38 B budget 12:  22.9% / 11.51; 1154s elapsed, ~94s left
+[r2o:0] step 308/332: vol_38 B budget 10:   5.2% /  9.58; 1155s elapsed, ~90s left
+[r2o:0] step 309/332: vol_39 A budget 50:  13.4% / 23.52; 1157s elapsed, ~86s left
+[r2o:0] step 310/332: vol_39 A budget 25:  13.4% / 21.49; 1159s elapsed, ~82s left
+[r2o:0] step 311/332: vol_39 A budget 20:  13.4% / 18.91; 1160s elapsed, ~78s left
+[r2o:0] step 312/332: vol_39 A budget 15:  12.8% / 14.67; 1161s elapsed, ~74s left
+[r2o:0] step 313/332: vol_39 A budget 12:  10.0% / 11.67; 1162s elapsed, ~71s left
+[r2o:0] step 314/332: vol_39 A budget 10:   3.8% /  9.50; 1162s elapsed, ~67s left
+[r2o:0] step 315/332: vol_39 B budget 50:  21.0% / 21.10; 1164s elapsed, ~63s left
+[r2o:0] step 316/332: vol_39 B budget 25:  21.0% / 20.50; 1167s elapsed, ~59s left
+[r2o:0] step 317/332: vol_39 B budget 20:  21.0% / 18.62; 1169s elapsed, ~55s left
+[r2o:0] step 318/332: vol_39 B budget 15:  19.5% / 14.69; 1170s elapsed, ~52s left
+[r2o:0] step 319/332: vol_39 B budget 12:  15.1% / 11.53; 1171s elapsed, ~48s left
+[r2o:0] step 320/332: vol_39 B budget 10:   4.1% /  9.50; 1171s elapsed, ~44s left
+[r2o:0] step 321/332: vol_40 A budget 50:  92.3% / 20.72; 1173s elapsed, ~40s left
+[r2o:0] step 322/332: vol_40 A budget 25:  91.8% / 20.38; 1175s elapsed, ~36s left
+[r2o:0] step 323/332: vol_40 A budget 20:  80.1% / 18.60; 1176s elapsed, ~33s left
+[r2o:0] step 324/332: vol_40 A budget 15:  42.9% / 14.77; 1177s elapsed, ~29s left
+[r2o:0] step 325/332: vol_40 A budget 12:  21.4% / 11.77; 1177s elapsed, ~25s left
+[r2o:0] step 326/332: vol_40 A budget 10:   9.6% /  9.64; 1177s elapsed, ~22s left
+[r2o:0] step 327/332: vol_40 B budget 50:  97.7% / 17.29; 1179s elapsed, ~18s left
+[r2o:0] step 328/332: vol_40 B budget 25:  97.7% / 17.29; 1181s elapsed, ~14s left
+[r2o:0] step 329/332: vol_40 B budget 20:  97.7% / 17.27; 1183s elapsed, ~11s left
+[r2o:0] step 330/332: vol_40 B budget 15:  95.7% / 14.90; 1184s elapsed, ~7s left
+[r2o:0] step 331/332: vol_40 B budget 12:  49.1% / 11.45; 1185s elapsed, ~4s left
+[r2o:0] step 332/332: vol_40 B budget 10:  10.3% /  9.63; 1185s elapsed, ~0s left
+[r2o:0] done in 1185s
+=== part r2o:0 finished (rc 0); 12/12 parts done, 40.4 min elapsed
+all parts done in 40.4 min
+# J1: baseline table under three splits
+
+All 40 volumes, every start (25,346 episodes), 50-image budget, table replay. A = `v3_clean`; B = reorder finish (direction model orders the neighbour checks, no early stop). Budget columns are true reruns at that budget. Within 1/2 = largest offset on any knob. r2o: vol_01-13 use cv5 models (raster columns repeat cv5); vol_14-40 use models trained on vol_01-13 only.
+
+| split | ctrl | exact | images mean / p90 | within 1 | within 2 | @10 | @12 | @15 | @20 | @25 | raster 01-13 | outward 14-40 | choosing days |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| cv5 | A v3_clean | 85.2% | 17.85 / 24 | 89.0% | 93.4% | 45.7% | 64.4% | 77.0% | 83.1% | 84.8% | 98.3% / 16.07 | 82.4% / 18.23 | 88.2% / 17.51 |
+| cv5 | B reorder | 87.2% | 16.55 / 19 | 90.4% | 93.7% | 46.0% | 75.6% | 85.9% | 87.1% | 87.2% | 98.4% / 15.66 | 84.8% / 16.74 | 90.7% / 16.15 |
+| lso | A v3_clean | 83.0% | 18.74 / 25 | 87.2% | 92.6% | 30.6% | 50.9% | 69.4% | 80.3% | 82.7% | 94.2% / 18.31 | 80.6% / 18.83 | 86.1% / 18.36 |
+| lso | B reorder | 84.9% | 16.98 / 20 | 88.8% | 93.2% | 31.0% | 66.5% | 83.3% | 84.9% | 84.9% | 94.0% / 16.76 | 82.9% / 17.03 | 88.3% / 16.61 |
+| r2o | A v3_clean | 70.9% | 22.38 / 31 | 77.4% | 85.6% | 13.9% | 22.0% | 35.8% | 57.5% | 67.9% | 98.3% / 16.07 | 65.1% / 23.72 | 72.4% / 22.44 |
+| r2o | B reorder | 75.8% | 19.08 / 24 | 81.2% | 87.6% | 14.5% | 34.1% | 63.6% | 75.0% | 75.8% | 98.4% / 15.66 | 71.0% / 19.81 | 78.6% / 18.71 |
+
+B minus A, paired on identical episodes, 95% interval from resampling volumes (2000 draws):
+
+| split | exact (points) | images |
+|---|---|---|
+| cv5 | +1.96 (+0.75 to +3.60) | -1.30 (-2.02 to -0.67) |
+| lso | +1.86 (+0.93 to +2.90) | -1.76 (-2.52 to -1.11) |
+| r2o | +4.88 (+2.59 to +7.31) | -3.30 (-4.24 to -2.49) |
+
+## Where B's images go (landing distance = sum of steps over the three knobs)
+
+| split | landing | share | success | mean images | finish images | images after best = optimum |
+|---|---|---|---|---|---|---|
+| cv5 | 0 | 31.3% | 97.3% | 15.13 | 7.14 | 7.14 (in 100% that held it) |
+| cv5 | 1 | 34.8% | 93.2% | 16.07 | 8.08 | 6.05 (in 95% that held it) |
+| cv5 | 2 | 19.2% | 82.5% | 17.42 | 9.43 | 6.01 (in 84% that held it) |
+| cv5 | 3+ | 14.7% | 57.4% | 19.60 | 11.61 | 5.92 (in 58% that held it) |
+| cv5 | all | 100% | 87.2% | 16.55 | 8.56 | 6.41 (in 89%); 5.71 per episode |
+| lso | 0 | 19.3% | 97.6% | 15.04 | 7.05 | 7.05 (in 100% that held it) |
+| lso | 1 | 33.3% | 93.5% | 16.11 | 8.12 | 5.99 (in 95% that held it) |
+| lso | 2 | 26.4% | 83.6% | 17.45 | 9.46 | 5.96 (in 85% that held it) |
+| lso | 3+ | 20.9% | 61.0% | 19.59 | 11.60 | 5.93 (in 62% that held it) |
+| lso | all | 100% | 84.9% | 16.98 | 8.99 | 6.21 (in 86%); 5.37 per episode |
+
+| split | median images | 90th pct | share over 25 images | share over 35 |
+|---|---|---|---|---|
+| cv5 | 16 | 19 | 2.7% | 0.2% |
+| lso | 16 | 20 | 2.3% | 0.1% |
+
+## Outcomes, B under lso (share of all episodes in the row)
+
+| volumes | exact | within 1 | within 2 | misses | held, then left | imaged, not taken | never imaged | left area |
+|---|---|---|---|---|---|---|---|---|
+| all 40 | 84.9% | 88.8% | 93.2% | 15.1% | 1.5% | 1.7% | 12.0% | 0.0% |
+| raster 01-13 | 94.0% | 99.8% | 100.0% | 6.0% | 0.0% | 4.1% | 1.9% | 0.0% |
+| outward 14-40 | 82.9% | 86.4% | 91.7% | 17.1% | 1.8% | 1.1% | 14.1% | 0.0% |
+| choosing days | 88.3% | 89.8% | 96.3% | 11.7% | 0.0% | 0.1% | 11.6% | 0.0% |
+
+## Per volume under lso, choosing days (exact / images)
+
+| vol | day | A | B | | vol | day | A | B |
+|---|---|---|---|---|---|---|---|---|
+| 01 | 03-29 | 100.0% / 18.4 | 100.0% / 16.7 | | 22 | 10-08 | 73.1% / 16.7 | 81.1% / 16.0 |
+| 02 | 03-29 | 85.4% / 18.1 | 84.3% / 16.7 | | 23 | 10-08 | 87.4% / 16.0 | 93.1% / 15.6 |
+| 03 | 03-29 | 94.2% / 17.8 | 93.6% / 16.5 | | 24 | 10-08 | 77.5% / 17.4 | 86.8% / 15.9 |
+| 04 | 03-29 | 100.0% / 18.3 | 100.0% / 16.7 | | 32 | 10-31 | 97.0% / 17.3 | 97.0% / 16.1 |
+| 05 | 03-29 | 100.0% / 17.3 | 100.0% / 16.1 | | 33 | 10-31 | 100.0% / 16.1 | 100.0% / 15.6 |
+| 06 | 03-29 | 100.0% / 17.4 | 100.0% / 16.3 | | 34 | 10-31 | 96.6% / 16.9 | 97.4% / 16.1 |
+| 07 | 03-29 | 100.0% / 18.0 | 100.0% / 16.5 | | 35 | 10-31 | 100.0% / 16.7 | 100.0% / 16.2 |
+| 14 | 08-24 | 18.3% / 27.6 | 24.3% / 20.4 | | 36 | 10-31 | 99.9% / 16.8 | 100.0% / 16.0 |
+| 15 | 08-24 | 98.0% / 22.4 | 99.8% / 17.6 | | 37 | 10-31 | 100.0% / 16.2 | 100.0% / 15.7 |
+| 18 | 10-08 | 100.0% / 16.6 | 100.0% / 15.7 | | 38 | 10-31 | 95.7% / 17.1 | 98.1% / 16.0 |
+| 19 | 10-08 | 100.0% / 16.7 | 100.0% / 15.8 | | 39 | 10-31 | 75.0% / 16.6 | 76.0% / 16.5 |
+| 20 | 10-08 | 98.5% / 17.6 | 99.7% / 16.3 | | 40 | 10-31 | 100.0% / 15.8 | 100.0% / 15.5 |
+| 21 | 10-08 | 42.2% / 20.5 | 52.1% / 18.4 | |  | | |  |
+
+REFERENCE CHECKS
+  cv5 A: 85.22% / 17.851  (reference 85.2% / 17.85)  n=25346
+  cv5 B: 87.19% / 16.553  (reference 87.2% / 16.55)  n=25346
+  lso A: 83.02% / 18.742  (night j22 'new' lso: 83.0% / 18.74)
+  lso A vs night j22, per volume: 40/40 volumes identical episode by episode; largest gaps (choosing days) 01 +0.0, 02 +0.0, 03 +0.0, 04 +0.0, 05 +0.0

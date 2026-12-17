@@ -1,0 +1,75 @@
+[     0s] stage B: 13 re-jump models (3 knobs each), 7 processes x 2 threads; estimate ~4 min
+[  1076s]   re-jump nb for cv5:3 fitted on 114492 rows in 1073s; 1/13; 17.9 min elapsed, ~215.3 min left
+[  1076s]   re-jump nb for cv5:2 fitted on 114492 rows in 1073s; 2/13; 17.9 min elapsed, ~98.7 min left
+[  1084s]   re-jump nb for cv5:1 fitted on 114492 rows in 1081s; 3/13; 18.1 min elapsed, ~60.2 min left
+[  1093s]   re-jump nb for cv5:4 fitted on 116808 rows in 1089s; 4/13; 18.2 min elapsed, ~41.0 min left
+[  1106s]   re-jump nb for cv5:0 fitted on 119124 rows in 1103s; 5/13; 18.4 min elapsed, ~29.5 min left
+[  1172s]   re-jump nb for lso:03-29 fitted on 130446 rows in 1169s; 6/13; 19.5 min elapsed, ~22.8 min left
+[  1200s]   re-jump nb for lso:04-03 fitted on 132504 rows in 1197s; 7/13; 20.0 min elapsed, ~17.1 min left
+[  1775s]   re-jump nb for r2o:0 fitted on 26754 rows in 603s; 8/13; 29.6 min elapsed, ~18.5 min left
+[  2077s]   re-jump nb for lso:10-31 fitted on 105486 rows in 971s; 9/13; 34.6 min elapsed, ~15.4 min left
+[  2104s]   re-jump nb for lso:10-08 fitted on 114234 rows in 1019s; 10/13; 35.1 min elapsed, ~10.5 min left
+[  2111s]   re-jump nb for lso:10-29 fitted on 114234 rows in 1019s; 11/13; 35.2 min elapsed, ~6.4 min left
+[  2210s]   re-jump nb for lso:08-24 fitted on 136104 rows in 1133s; 12/13; 36.8 min elapsed, ~3.1 min left
+[  2229s]   re-jump nb for lso:08-27 fitted on 136104 rows in 1152s; 13/13; 37.1 min elapsed, ~0.0 min left
+[     0s] stage A: 45 inner jump models to fit (0 cached), 7 processes x 2 threads; estimate ~9 min
+[   118s]   inner jump 0b23629a5d fitted in 114s; 1/45; 2.0 min elapsed, ~86.4 min left
+[   119s]   inner jump 04ad308532 fitted in 115s; 2/45; 2.0 min elapsed, ~42.7 min left
+[   119s]   inner jump 1b9efc4278 fitted in 115s; 3/45; 2.0 min elapsed, ~27.9 min left
+[   120s]   inner jump 00ef236f22 fitted in 115s; 4/45; 2.0 min elapsed, ~20.4 min left
+[   120s]   inner jump 1b1d41f098 fitted in 116s; 5/45; 2.0 min elapsed, ~16.0 min left
+[   120s]   inner jump 12b218f29c fitted in 116s; 6/45; 2.0 min elapsed, ~13.0 min left
+[   121s]   inner jump 2066613223 fitted in 116s; 7/45; 2.0 min elapsed, ~10.9 min left
+[   198s]   inner jump 33340c8110 fitted in 79s; 8/45; 3.3 min elapsed, ~15.3 min left
+[   226s]   inner jump 23610b2313 fitted in 107s; 9/45; 3.8 min elapsed, ~15.1 min left
+[   230s]   inner jump 221a1efc01 fitted in 112s; 10/45; 3.8 min elapsed, ~13.4 min left
+[   236s]   inner jump 3430b688b2 fitted in 116s; 11/45; 3.9 min elapsed, ~12.1 min left
+[   238s]   inner jump 551da43dcc fitted in 118s; 12/45; 4.0 min elapsed, ~10.9 min left
+[   243s]   inner jump 53a8403641 fitted in 123s; 13/45; 4.0 min elapsed, ~10.0 min left
+[   246s]   inner jump 568eba2dc8 fitted in 125s; 14/45; 4.1 min elapsed, ~9.1 min left
+[   311s]   inner jump 5a59b65fa5 fitted in 112s; 15/45; 5.2 min elapsed, ~10.4 min left
+[   343s]   inner jump 5e1b75565a fitted in 114s; 16/45; 5.7 min elapsed, ~10.4 min left
+[   347s]   inner jump 5e76fb597a fitted in 112s; 17/45; 5.8 min elapsed, ~9.5 min left
+[   352s]   inner jump 5aa0370bf2 fitted in 125s; 18/45; 5.9 min elapsed, ~8.8 min left
+[   353s]   inner jump 6714229810 fitted in 115s; 19/45; 5.9 min elapsed, ~8.0 min left
+[   363s]   inner jump 6a6fa38bf1 fitted in 121s; 20/45; 6.1 min elapsed, ~7.6 min left
+[   370s]   inner jump 6a70e66ade fitted in 124s; 21/45; 6.2 min elapsed, ~7.0 min left
+[   429s]   inner jump 7c737e58c2 fitted in 81s; 22/45; 7.1 min elapsed, ~7.5 min left
+[   440s]   inner jump 6eb76bc475 fitted in 129s; 23/45; 7.3 min elapsed, ~7.0 min left
+[   451s]   inner jump 9c93001ece fitted in 82s; 24/45; 7.5 min elapsed, ~6.6 min left
+[   471s]   inner jump 7bb17a529b fitted in 128s; 25/45; 7.9 min elapsed, ~6.3 min left
+[   472s]   inner jump 7c9e1f8061 fitted in 121s; 26/45; 7.9 min elapsed, ~5.8 min left
+[   474s]   inner jump 80256c3da9 fitted in 121s; 27/45; 7.9 min elapsed, ~5.3 min left
+[   482s]   inner jump 84621217fe fitted in 118s; 28/45; 8.0 min elapsed, ~4.9 min left
+[   541s]   inner jump 9d0f33af0c fitted in 112s; 29/45; 9.0 min elapsed, ~5.0 min left
+[   554s]   inner jump aa578b5f71 fitted in 114s; 30/45; 9.2 min elapsed, ~4.6 min left
+[   567s]   inner jump b6b462e336 fitted in 115s; 31/45; 9.4 min elapsed, ~4.3 min left
+[   581s]   inner jump cc2c1b3b82 fitted in 108s; 32/45; 9.7 min elapsed, ~3.9 min left
+[   587s]   inner jump d3558db25f fitted in 113s; 33/45; 9.8 min elapsed, ~3.6 min left
+[   590s]   inner jump c893eacecb fitted in 119s; 34/45; 9.8 min elapsed, ~3.2 min left
+[   592s]   inner jump d452f5b2fb fitted in 110s; 35/45; 9.9 min elapsed, ~2.8 min left
+[   621s]   inner jump d556150053 fitted in 80s; 36/45; 10.4 min elapsed, ~2.6 min left
+[   673s]   inner jump d66ab8b0e0 fitted in 119s; 37/45; 11.2 min elapsed, ~2.4 min left
+[   686s]   inner jump d9f0373c67 fitted in 119s; 38/45; 11.4 min elapsed, ~2.1 min left
+[   693s]   inner jump d9fda391f8 fitted in 113s; 39/45; 11.6 min elapsed, ~1.8 min left
+[   706s]   inner jump ede2fd26be fitted in 115s; 40/45; 11.8 min elapsed, ~1.5 min left
+[   708s]   inner jump de3ad06969 fitted in 121s; 41/45; 11.8 min elapsed, ~1.2 min left
+[   709s]   inner jump e0997247e8 fitted in 118s; 42/45; 11.8 min elapsed, ~0.8 min left
+[   732s]   inner jump f5eb22f62f fitted in 110s; 43/45; 12.2 min elapsed, ~0.6 min left
+[   767s]   inner jump f8327e1d91 fitted in 95s; 44/45; 12.8 min elapsed, ~0.3 min left
+[   777s]   inner jump f97d031099 fitted in 90s; 45/45; 12.9 min elapsed, ~0.0 min left
+[     0s] stage B: 13 re-jump models (3 knobs each), 5 processes x 2 threads; estimate ~5 min
+[   343s]   re-jump all for cv5:3 fitted on 39250 rows in 339s; 1/13; 5.7 min elapsed, ~68.6 min left
+[   351s]   re-jump all for cv5:4 fitted on 40135 rows in 347s; 2/13; 5.8 min elapsed, ~32.2 min left
+[   353s]   re-jump all for cv5:1 fitted on 40112 rows in 350s; 3/13; 5.9 min elapsed, ~19.6 min left
+[   359s]   re-jump all for cv5:0 fitted on 41544 rows in 356s; 4/13; 6.0 min elapsed, ~13.5 min left
+[   360s]   re-jump all for cv5:2 fitted on 40196 rows in 357s; 5/13; 6.0 min elapsed, ~9.6 min left
+[   741s]   re-jump all for lso:03-29 fitted on 45580 rows in 398s; 6/13; 12.4 min elapsed, ~14.4 min left
+[   743s]   re-jump all for lso:04-03 fitted on 46029 rows in 393s; 7/13; 12.4 min elapsed, ~10.6 min left
+[   750s]   re-jump all for lso:08-24 fitted on 45359 rows in 396s; 8/13; 12.5 min elapsed, ~7.8 min left
+[   754s]   re-jump all for lso:10-08 fitted on 40243 rows in 394s; 9/13; 12.6 min elapsed, ~5.6 min left
+[   764s]   re-jump all for lso:08-27 fitted on 47248 rows in 404s; 10/13; 12.7 min elapsed, ~3.8 min left
+[   909s]   re-jump all for r2o:0 fitted on 8918 rows in 159s; 11/13; 15.1 min elapsed, ~2.8 min left
+[  1082s]   re-jump all for lso:10-29 fitted on 40115 rows in 341s; 12/13; 18.0 min elapsed, ~1.5 min left
+[  1087s]   re-jump all for lso:10-31 fitted on 37460 rows in 344s; 13/13; 18.1 min elapsed, ~0.0 min left
+ALLDONE 

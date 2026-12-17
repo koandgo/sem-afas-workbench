@@ -4,16 +4,52 @@ Controllers for the [SEM-FASTGym](https://github.com/zzy-kevin/SEM-FASTGym) benc
 around the starting position, uses a trained model to jump straight to the predicted optimum, then checks the
 neighbours before stopping.
 
-**Status:** the main entry is `v3_clean`. It gets **85.2% exact success** over all 40 volumes and every start, in
-17.9 images on average, without using brightness-level features, acquisition context or the lattice edge. With each
-acquisition day held out (no same-day sibling volumes in training) it gets 83.0%. Best baseline: RL agent, 78.9%.
+## Latest (17 December 2026)
 
-**Best result so far: `v4_reorder`, 88.0% exact success in 16.5 images** over all 40 volumes and every start (90.5% at
-16.1 images on 200 episodes through the official simulator). It is `v3_clean` with a guided final check and uses the
-same inputs. It has not yet been scored with each acquisition day held out, and its three settings were looked at on
-all 40 volumes, so `v3_clean` stays the fully checked entry.
+Two things were done overnight and this morning. Each has its own write-up.
 
-**Latest status, best candidates and the threshold sweep: [`UPDATE.md`](UPDATE.md).**
+**1. Second overnight survey: the entry is now `v4` with a walk limit of 3 steps.**
+Full results: [`night2/RESULTS.md`](night2/RESULTS.md). Guide to the jobs: [`night2/README.md`](night2/README.md).
+
+| Controller (all 40 volumes, 25,346 starts, 50-image budget) | Official 5 folds | **Each recording day held out** | Scoring days only (opened once) |
+|---|---|---|---|
+| **`v4`, walk limit 3 (the entry, `v4/ctrl.py`)** | 87.53% / 16.50 images | **85.63% / 16.89 images** | 78.14% / 17.56 images |
+| `v3_clean` (previous entry) | 85.22% / 17.85 | 83.02% / 18.74 | 77.07% / 19.48 |
+| FAST (`v4/ctrl_fast.py`, labelled option) | 85.80% / 14.71 | 84.27% / 15.18 | 77.51% / 15.85 |
+
+- Against `v3_clean` with days held out: +2.61 points (95% interval +0.97 to +4.84) and 1.85 fewer images. Best
+  baseline we were given: RL agent, 78.9% (official folds).
+- On the scoring days the image saving holds (1.9 images). The success gain shrinks to +1.07 points (interval +0.00
+  to +2.37).
+- `v4` as real code equals its replay on all 25,346 starts, and the official simulator on 200 of 200 episodes
+  (92.0% / 16.02). The days-held-out numbers are replay only.
+- The other ideas tried were left out (early stopping, a second jump, fewer probes, an image network as the
+  second check, training on perturbed images). Each is listed with its numbers in `night2/RESULTS.md`, section 4.
+- Still 0% on `vol_16` and `vol_17`, where the labelled optimum is not a sharpness peak.
+
+**2. Transfer test on a STEM series (a different instrument, no retraining).**
+Full write-up: [`stem/README.md`](stem/README.md). Summary [further down](#a-different-instrument-stem-series-17-december-2026).
+
+- The finish alone, from all 343 positions, stops exactly on the optimum in 72% to 88% of starts (six SEM-trained
+  models) and within one grid point in 95% to 97%, in about 15 images.
+- The jump reads direction correctly but could not be scored fairly on this grid.
+- One specimen and one session: "it worked on this series", not a transfer rate.
+
+Also new: [`curve/`](curve/learning_curve.py), how `v3_clean` scores when trained on fewer volumes (68% with 2
+volumes, 80% with 8, 85% with 32; table at the end of `curve/out/run.log`).
+
+## Earlier status (16 December)
+
+`v3_clean` gets **85.2% exact success** over all 40 volumes and every start, in 17.9 images on average, without using
+brightness-level features, acquisition context or the lattice edge. With each acquisition day held out (no same-day
+sibling volumes in training) it gets 83.0%.
+
+`v4_reorder` gets 88.0% exact success in 16.5 images (90.5% at 16.1 images on 200 episodes through the official
+simulator). It is `v3_clean` with a guided final check and uses the same inputs. Its three settings were looked at
+on all 40 volumes. `v4` keeps only the first of them (the check order); the other two were re-tested with days held
+out and left out (`night2/RESULTS.md`, J2).
+
+**Status as of 16 December, best candidates and the threshold sweep: [`UPDATE.md`](UPDATE.md).**
 
 `v3_clean` came out of the overnight survey in [`night/`](night/README.md), which has the full results, the scoring plan
 ([`night/SCORING.md`](night/SCORING.md)), the dataset quirks we must not exploit ([`night/QUIRKS.md`](night/QUIRKS.md))
@@ -311,8 +347,12 @@ fold being scored. `env.py` documents the episode interface and the step-countin
     base_gbm.py         first attempt (one probe, two learned jumps): 5.9% exact; kept for the shared feature list
     configs/            the 5-fold volume split, copied from SEM-FASTGym
     tables/             features for all 40 volumes (derived from the SEM-FASTGym dataset)
-    v3_clean/           the main controller (one file)
-    v4_reorder/         best result so far: v3_clean with a guided final check (one file, imports v3_clean's stage 1)
+    v4/                 the entry: reorder finish with a walk limit of 3 (ctrl.py), and the FAST option (ctrl_fast.py)
+    night2/             second overnight survey: final results, plan, every job's script, write-up and logs
+    stem/               transfer test on a STEM focus and stigmator series
+    curve/              learning curve: v3_clean trained on 2 to 32 volumes
+    v3_clean/           the previous entry (one file)
+    v4_reorder/         v3_clean with a guided final check (one file, imports v3_clean's stage 1)
     finish/             experiments on the final check that led to v4_reorder
     v2_*/               older controllers (use brightness and context features)
     night/              overnight survey: experiments, report, quirks and cheat ledger
@@ -326,7 +366,8 @@ fold being scored. `env.py` documents the episode interface and the step-countin
 3. Cut images: `v4_reorder` still checks all six neighbours even when the jump was already exact. Stopping early
    when the direction model rates every untested side below 0.02 saves about 2.4 more images for about 0.6 points
    (`finish/README.md`), but breaks `vol_10`; the threshold has not been chosen fairly.
-4. `v4_reorder` with each acquisition day held out, and its settings chosen on the choosing days only.
+4. Done in the second overnight survey: the reorder finish with each acquisition day held out, settings chosen on
+   the choosing days only (`night2/RESULTS.md`). Early stopping (question 3) was tested there too and not kept.
 
 ## Credits
 

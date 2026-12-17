@@ -1,0 +1,2 @@
+[f1 k2] variant moved0: 19232 training rows; held-out max |pred - P2| = 0.00e+00, rounded differs in 0/5054; 74s
+(1, 2, 'moved0', (0.0, 0, 5054, 19232), 74.26773357391357)

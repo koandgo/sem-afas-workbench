@@ -1,0 +1,18 @@
+16 tables, 28224 frames; estimate ~1 min on 8 processes
+A_vol_20: 2197 frames in 133s  [2197/28224 frames, 134s elapsed, ~1591s left]
+A_vol_16: 2197 frames in 134s  [4394/28224 frames, 135s elapsed, ~735s left]
+A_vol_39: 2197 frames in 137s  [6591/28224 frames, 138s elapsed, ~453s left]
+A_vol_28: 2197 frames in 141s  [8788/28224 frames, 142s elapsed, ~315s left]
+B_vol_20: 2197 frames in 156s  [10985/28224 frames, 158s elapsed, ~247s left]
+B_vol_39: 2197 frames in 157s  [13182/28224 frames, 158s elapsed, ~181s left]
+B_vol_16: 2197 frames in 158s  [15379/28224 frames, 160s elapsed, ~133s left]
+B_vol_28: 2197 frames in 166s  [17576/28224 frames, 167s elapsed, ~101s left]
+A_vol_01: 1331 frames in 92s  [18907/28224 frames, 226s elapsed, ~112s left]
+A_vol_02: 1331 frames in 92s  [20238/28224 frames, 230s elapsed, ~91s left]
+B_vol_01: 1331 frames in 107s  [21569/28224 frames, 242s elapsed, ~75s left]
+B_vol_02: 1331 frames in 104s  [22900/28224 frames, 246s elapsed, ~57s left]
+A_vol_05: 1331 frames in 95s  [24231/28224 frames, 252s elapsed, ~42s left]
+A_vol_09: 1331 frames in 97s  [25562/28224 frames, 257s elapsed, ~27s left]
+B_vol_05: 1331 frames in 107s  [26893/28224 frames, 265s elapsed, ~13s left]
+B_vol_09: 1331 frames in 109s  [28224/28224 frames, 276s elapsed, ~0s left]
+done in 276s
