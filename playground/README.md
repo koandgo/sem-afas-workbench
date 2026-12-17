@@ -64,6 +64,10 @@ To add a page, make `ui/<name>/index.html`, add `<name>` to `PAGES` in `serve.py
 - **The maps search** uses maps of 32 other samples, which can include ones recorded the same day. It also doesn't repeat exactly on every machine.
 - **Brightness:** Kohen's sharpness score, the RL agent's scores and DfD's last contrast check aren't corrected for the brightness drift on samples 14 to 40, so results there may be flattering.
 
+## Kohen's trained search, then climb (`kms`)
+
+`kohen_ms.py` runs Kohen's "trained search for 4 images, then climb" from `koandgo/full-workspace` (774f591), imported unedited from `vendor/koandgo_full-workspace`: a GPU search over maps learned from the samples of the other recording days, for at most 4 requests, then a climb on two sharpness scores. Settings are his frozen finalists. `kms` leaves brightness in and `kms_nb` divides it out. The `_ro` versions use his own rule, recorded images only. It needs PyTorch, and uses CUDA when there is a GPU. On the same GPU code, about 1 in 9 searches differ slightly from his saved runs, because his runs shared random numbers between 4 starts. Replaying his saved runs gives his published 83.0% / 86.3% (to within 0.1).
+
 ## Recorded images only
 
 Methods ending `_ro` (`bayes_ro`, `bayes80_ro`, `v4_ro`, `rl_ro`, `dfd2_ro` and the variants) run without the benchmark's simulated images, under Kohen's head-to-head rule (koandgo/untrained-search 3a85fc5, `results/h2h/RULES.md` rule 2): a setting that was never recorded is refused, costs one image and returns nothing, and the run goes on. What each method does with a refusal is in `reports/fairness.md`. Two edits make this possible: `kyle_dfd/bench2.py` skips refused frames in the fit and tie-break (3 lines; no change when nothing is refused), and `v4_recorded.py` is Kohen's recorded-only v4 controller. `v4_ro` uses held-out models retrained on recorded images only, as Kohen did: `python train_v4_recorded.py` (all 7 days in parallel, about 10 minutes on 20 threads; models in `vendor/jmgerac_night-survey/v4/cache_recorded`). The models are scikit-learn HistGradientBoosting, which runs on the CPU only.

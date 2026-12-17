@@ -62,6 +62,10 @@ FAIR = {
     "bayes_nb": {"name": "Bayesian search, brightness divided out", "by": "Kohen", "cap": 25, "group": "variant"},
     "rl_nb": {"name": "RL agent, brightness divided out", "by": "SEM-FASTGym", "cap": rl_agent.MAX_IMAGES, "group": "variant"},
 }
+FAIR.update({
+    "kms": {"name": "Trained search, then climb", "by": "Kohen", "cap": 25, "group": "main"},
+    "kms_nb": {"name": "Trained search, then climb, brightness divided out", "by": "Kohen", "cap": 25, "group": "variant"},
+})
 # Only for the before and after comparison in reports/
 CHECKS = {"bayes80_nb": {"name": "Bayesian search with maps, brightness divided out (needs a level shift only its GPU version has)", "by": "Kohen", "cap": 25, "group": "check"},
           "dfd2_edge": {"name": "Depth from defocus v2, edge copies", "by": "kyle", "cap": 50, "group": "check"},
@@ -590,6 +594,19 @@ def run_rl_ro(v, start, brightness=True):
     return steps, final, {"truncated": "ran out of images"}.get(end, "stopped"), {"text": "Trained on this sample: score is optimistic", "ok": False}
 
 
+def run_kms(v, start, kind="in", sim=True):
+    """Kohen's trained search for 4 images, then climb (kohen_ms.py). kind "out" divides brightness out."""
+    import kohen_ms
+    vol = volume(v)
+    out, final, outcome = kohen_ms.run(v, tuple(start), kind, sim)
+    steps = [refused(at, note) if not sim and not recorded(vol, at) else step(at, kind_, note) for at, kind_, note in out]
+    return steps, tuple(int(a) for a in final), outcome, {"text": f"Held out: maps learned only from samples recorded on days other than {day_of(v)}", "ok": True}
+
+
+RUN.update(kms=run_kms, kms_nb=lambda v, s: run_kms(v, s, "out"), kms_ro=lambda v, s: run_kms(v, s, sim=False),
+           kms_nb_ro=lambda v, s: run_kms(v, s, "out", sim=False))
+
+
 RECORDED = {"bayes_ro": {**METHODS["bayes"], "name": "Bayesian search, recorded only", "group": "recorded"},
             "v4_ro": {**METHODS["v4"], "name": "Probe-jump v4, recorded only", "group": "recorded"},
             "rl_ro": {**METHODS["rl"], "name": "RL agent, recorded only", "group": "recorded"},
@@ -597,6 +614,8 @@ RECORDED = {"bayes_ro": {**METHODS["bayes"], "name": "Bayesian search, recorded 
             "bayes80_ro": {**METHODS["bayes80"], "name": "Bayesian search with maps, recorded only", "group": "recorded"},
             "bayes_nb_ro": {**FAIR["bayes_nb"], "name": "Bayesian search, brightness divided out, recorded only", "group": "recorded"},
             "rl_nb_ro": {**FAIR["rl_nb"], "name": "RL agent, brightness divided out, recorded only", "group": "recorded"},
+            "kms_ro": {**FAIR["kms"], "name": "Trained search, then climb, recorded only", "group": "recorded"},
+            "kms_nb_ro": {**FAIR["kms_nb"], "name": "Trained search, then climb, brightness divided out, recorded only", "group": "recorded"},
             "dfd2_notie_ro": {**FAIR["dfd2_notie"], "name": "Depth from defocus v2, no tie-break, recorded only", "group": "recorded"}}
 RUN.update(bayes_ro=run_bayes_ro, v4_ro=run_v4_ro, rl_ro=run_rl_ro, dfd2_ro=run_dfd2_ro, bayes80_ro=run_bayes80_ro,
            bayes_nb_ro=lambda v, s: run_bayes_ro(v, s, "lmin_over_mean2"), rl_nb_ro=lambda v, s: run_rl_ro(v, s, False),

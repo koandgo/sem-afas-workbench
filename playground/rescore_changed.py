@@ -36,13 +36,18 @@ USES = {
          ["bayes80_fair", "bayes80_ro", "bayes_fair", "bayes_nb", "bayes_ro", "bayes_nb_ro"]),       # lmin scores it holds
         (["bayes_search/results/per_start.csv"], ["rl_heldout"]),                                    # report only
     ],
+    "koandgo_full-workspace": [
+        (["workspace/local/ms_search.py", "workspace/local/ms_signals.py", "workspace/local/ms_finish.py", "workspace/local/ms_round2.py",
+          "workspace/local/ms_scores.py", "workspace/outputs/baselines/bank"], ["kms", "kms_nb", "kms_ro", "kms_nb_ro"]),
+    ],
     "jmgerac_night-survey": [
+        (["tables"], ["kms", "kms_nb", "kms_ro", "kms_nb_ro"]),                  # the trained search reads v4's feature tables
         (["env.py", "feat.py", "configs", "tables", "v3_clean", "v4", "v4_reorder", "finish/fc02_skip.py"],
          ["v4", "v4_ro", "v4_all40"]),
         (["night2/out/j2/final_model"], ["v4_all40"]),
     ],
 }
-TIMED = {"bayes_fair", "bayes80_fair", "v4", "rl", "dfd2", "dfd2_notie", "dfd"}       # timing.py's methods
+TIMED = {"kms", "bayes_fair", "bayes80_fair", "v4", "rl", "dfd2", "dfd2_notie", "dfd"}       # timing.py's methods
 NEEDS_TRAINING = {"v4", "v4_ro"}
 PY = sys.executable
 

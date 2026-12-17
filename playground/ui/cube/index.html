@@ -91,7 +91,9 @@ const EDGE=" Blank cells have not been acquired. Grid bounds are not provided.",
  dfd2_notie:"Input per image: binned power spectrum and noise spectrum. Also uses the setting changes it commanded. Prior: optimum near the start. No training.",
  bayes80_fair:"Input per image: one sharpness score (not brightness-normalised). Also uses the setting changes it commanded and sharpness maps of 32 other samples, which set its prior on the distance to the optimum (up to 6 steps).",
  bayes_nb:"Input per image: one sharpness score divided by squared mean brightness. Also uses the setting changes it commanded. No training.",
- rl_nb:"As the RL agent, with both scores normalised by image brightness. The policy was not trained on normalised scores."};
+ rl_nb:"As the RL agent, with both scores normalised by image brightness. The policy was not trained on normalised scores.",
+ kms:"Input per image: 3 learned mixes of 137 image features and gradient energy for the first 4 requests, then two sharpness scores (not brightness-normalised) for the climb. Also uses the setting changes it commanded. Maps learned on other recording days.",
+ kms_nb:"As the trained search, with brightness-free features and scores divided by squared mean brightness."};
 let M={},VOLS=[],G=null,start=[0,0,0],method="bayes_fair",R=[],k=1,timer=0,job=0;
 async function get(u){const r=await fetch(u),d=await r.json();if(!r.ok)throw Error(d.error||r.statusText);return d}
 

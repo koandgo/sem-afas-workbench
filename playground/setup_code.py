@@ -11,6 +11,12 @@ VENDOR = HERE / "vendor"
 CODE = {   # folder: (branch, commit, paths)
     "jmgerac_night-survey": ("jmgerac/night-survey", "5c5d824307680661e7607008f1c8588304a599db",
                              ["env.py", "feat.py", "configs", "tables", "v3_clean", "v4", "v4_reorder", "finish/fc02_skip.py", "night2/out/j2/final_model"]),
+    "koandgo_full-workspace": ("koandgo/full-workspace", "774f5912078ea83ad2461e60e1f77ed8a67a1590",
+                               ["workspace/local/ms_search.py", "workspace/local/ms_signals.py", "workspace/local/ms_finish.py",
+                                "workspace/local/ms_round2.py", "workspace/local/ms_scores.py", "workspace/outputs/baselines/bank",
+                                "workspace/outputs/fixed_starts_inner.csv", "workspace/outputs/model_search/runs/final_out.jsonl",
+                                "workspace/outputs/model_search/runs/final_in.jsonl", "workspace/outputs/model_search/PLAN.md",
+                                "workspace/outputs/model_search/RESULTS.md"]),
     "koandgo_untrained-search": ("koandgo/untrained-search", "11cb06ab57a851a3fb6891a880fdb79ba1cd27a8",
                                  ["untrained_search/code", "bayes_search/search.py", "bayes_search/tables", "bayes_search/results/per_start.csv"]),
 }
@@ -35,6 +41,10 @@ def setup():
             t.extractall(part, filter="data")
         shutil.copytree(part, VENDOR / name, dirs_exist_ok=True)      # keeps models trained into vendor/ earlier
         shutil.rmtree(part)
+    link = VENDOR / "koandgo_full-workspace" / "workspace" / "local" / "sem-afas-review" / "tables"
+    if (VENDOR / "koandgo_full-workspace").is_dir() and not link.exists():   # Kohen's scripts read v4's feature tables here
+        link.parent.mkdir(parents=True, exist_ok=True)
+        link.symlink_to(Path("../../../../jmgerac_night-survey/tables"))
     name, url, commit = GYM
     if not (VENDOR / name).is_dir():
         print(f"Downloading the RL agent and simulator from {url} at {commit[:7]} (about 1 MB) ...", flush=True)

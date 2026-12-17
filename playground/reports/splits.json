@@ -156,6 +156,45 @@
   }
  },
  {
+  "key": "kms",
+  "name": "Trained search, then climb",
+  "trained": "Maps of every sample recorded on another day (its own day is always left out): the learned search is fitted to them afresh for each scored day.",
+  "chosen": "Signals, climb score and stopping rule chosen on the 25 samples of the choosing days, then frozen (koandgo/full-workspace, outputs/model_search/PLAN.md).",
+  "read": "Scoring days are the clean test. Choosing-day samples were used to pick settings, so scores there lean optimistic.",
+  "exact": 82.6,
+  "images": 15.6,
+  "tuned_on": {
+   "exact": 86.6,
+   "images": 15.0,
+   "n": 1291
+  },
+  "not_tuned_on": {
+   "exact": 75.3,
+   "images": 16.5,
+   "n": 709
+  },
+  "choosing": {
+   "exact": 86.6,
+   "images": 15.0,
+   "n": 1291
+  },
+  "scoring": {
+   "exact": 75.3,
+   "images": 16.5,
+   "n": 709
+  },
+  "scoring_clean": {
+   "exact": 59.0,
+   "images": 15.6,
+   "n": 288
+  },
+  "same": {
+   "exact": 82.6,
+   "images": 15.6,
+   "n": 2000
+  }
+ },
+ {
   "key": "rl_heldout",
   "name": "RL agent, held out",
   "trained": "32 samples. The other 8 are scored, over 5 folds and 3 repeats each. Same-day samples are on both sides.",
@@ -397,6 +436,45 @@
   "same": {
    "exact": 74.9,
    "images": 24.0,
+   "n": 2000
+  }
+ },
+ {
+  "key": "kms_nb",
+  "name": "Trained search, then climb, brightness divided out",
+  "trained": "Maps of every sample recorded on another day (its own day is always left out): the learned search is fitted to them afresh for each scored day.",
+  "chosen": "Signals, climb score and stopping rule chosen on the 25 samples of the choosing days, then frozen (koandgo/full-workspace, outputs/model_search/PLAN.md).",
+  "read": "Scoring days are the clean test. Choosing-day samples were used to pick settings, so scores there lean optimistic.",
+  "exact": 75.9,
+  "images": 15.8,
+  "tuned_on": {
+   "exact": 81.4,
+   "images": 15.2,
+   "n": 1291
+  },
+  "not_tuned_on": {
+   "exact": 66.0,
+   "images": 16.9,
+   "n": 709
+  },
+  "choosing": {
+   "exact": 81.4,
+   "images": 15.2,
+   "n": 1291
+  },
+  "scoring": {
+   "exact": 66.0,
+   "images": 16.9,
+   "n": 709
+  },
+  "scoring_clean": {
+   "exact": 51.4,
+   "images": 16.1,
+   "n": 288
+  },
+  "same": {
+   "exact": 75.9,
+   "images": 15.8,
    "n": 2000
   }
  },
@@ -701,6 +779,84 @@
   "same": {
    "exact": 71.7,
    "images": 15.3,
+   "n": 2000
+  }
+ },
+ {
+  "key": "kms_ro",
+  "name": "Trained search, then climb, recorded only",
+  "trained": "Maps of every sample recorded on another day (its own day is always left out): the learned search is fitted to them afresh for each scored day.",
+  "chosen": "Signals, climb score and stopping rule chosen on the 25 samples of the choosing days, then frozen (koandgo/full-workspace, outputs/model_search/PLAN.md).",
+  "read": "Scoring days are the clean test. Choosing-day samples were used to pick settings, so scores there lean optimistic.",
+  "exact": 81.3,
+  "images": 16.2,
+  "tuned_on": {
+   "exact": 85.1,
+   "images": 15.4,
+   "n": 1291
+  },
+  "not_tuned_on": {
+   "exact": 74.3,
+   "images": 17.6,
+   "n": 709
+  },
+  "choosing": {
+   "exact": 85.1,
+   "images": 15.4,
+   "n": 1291
+  },
+  "scoring": {
+   "exact": 74.3,
+   "images": 17.6,
+   "n": 709
+  },
+  "scoring_clean": {
+   "exact": 58.0,
+   "images": 17.3,
+   "n": 288
+  },
+  "same": {
+   "exact": 81.3,
+   "images": 16.2,
+   "n": 2000
+  }
+ },
+ {
+  "key": "kms_nb_ro",
+  "name": "Trained search, then climb, brightness divided out, recorded only",
+  "trained": "Maps of every sample recorded on another day (its own day is always left out): the learned search is fitted to them afresh for each scored day.",
+  "chosen": "Signals, climb score and stopping rule chosen on the 25 samples of the choosing days, then frozen (koandgo/full-workspace, outputs/model_search/PLAN.md).",
+  "read": "Scoring days are the clean test. Choosing-day samples were used to pick settings, so scores there lean optimistic.",
+  "exact": 75.0,
+  "images": 16.6,
+  "tuned_on": {
+   "exact": 80.5,
+   "images": 15.8,
+   "n": 1291
+  },
+  "not_tuned_on": {
+   "exact": 64.9,
+   "images": 17.9,
+   "n": 709
+  },
+  "choosing": {
+   "exact": 80.5,
+   "images": 15.8,
+   "n": 1291
+  },
+  "scoring": {
+   "exact": 64.9,
+   "images": 17.9,
+   "n": 709
+  },
+  "scoring_clean": {
+   "exact": 54.2,
+   "images": 17.8,
+   "n": 288
+  },
+  "same": {
+   "exact": 75.0,
+   "images": 16.6,
    "n": 2000
   }
  }

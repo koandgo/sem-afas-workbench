@@ -54,7 +54,7 @@ def main():
         load.append(now() - t)
     lmin = lambda im: agent.steer_lmin_s2(im, 2.0)
     score = {"bayes_fair": lmin, "bayes80_fair": lmin, "v4": feat.extract, "rl": policy.features, "dfd2": M.dfd2_features,
-             "dfd2_notie": M.dfd2_features, "dfd": lambda im: M.volume("vol_01").bins.spectrum(im.astype(float))}
+             "dfd2_notie": M.dfd2_features, "kms": feat.extract, "dfd": lambda im: M.volume("vol_01").bins.spectrum(im.astype(float))}
     old = json.loads((OUT / "timing.json").read_text()) if a.methods and (OUT / "timing.json").exists() else {"methods": {}}
     score = {m: f for m, f in score.items() if not a.methods or m in a.methods}
     out = {"cpu": cpu(), "threads": 1, "episodes": len(starts), "load_png_ms": 1e3 * float(np.median(load)), "methods": {}}
@@ -94,6 +94,9 @@ def main():
         ms = lambda x: {"median": round(1e3 * float(np.median(x)), 1), "p90": round(1e3 * float(np.percentile(x, 90)), 1)}
         out["methods"][m] = {"image_ms": round(1e3 * each, 2), "episode_ms": ms(total), "decide_ms": ms(decide),
                              "per_image_ms": ms([t / n for t, n in zip(total, count)]), "cpu_episode_ms": ms(ctotal), "first_run_s": round(first, 2)}
+        if m == "kms":                         # the trained search runs its first requests on the GPU when there is one
+            import torch
+            out["methods"][m]["device"] = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "CPU"
         print(m, out["methods"][m], flush=True)
     out["methods"] = {**old["methods"], **out["methods"]}
     OUT.mkdir(parents=True, exist_ok=True)

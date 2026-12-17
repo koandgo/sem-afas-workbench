@@ -35,13 +35,17 @@ SPLITS = {
     "dfd": ("Nothing.", "Set by hand. The samples used aren't recorded.", "Replaced by version 2.", []),
     "bayes80_fair": ("Sharpness maps of 32 samples. The other 8 are scored, over 5 folds. Same-day samples are on both sides.", "11 settings chosen on 20 samples, then frozen (bayes_search/source/config/sets.json).",
                      "The other 20 samples had no part in choosing settings, but all 40 have been looked at since.", TUNE),
+    "kms": ("Maps of every sample recorded on another day (its own day is always left out): the learned search is fitted to them afresh for each scored day.",
+            "Signals, climb score and stopping rule chosen on the 25 samples of the choosing days, then frozen (koandgo/full-workspace, outputs/model_search/PLAN.md).",
+            "Scoring days are the clean test. Choosing-day samples were used to pick settings, so scores there lean optimistic.", CHOOSING),
 }
+SPLITS["kms_nb"] = SPLITS["kms"]
 SPLITS["bayes_nb"], SPLITS["bayes80_nb"], SPLITS["rl_nb"] = SPLITS["bayes_fair"], SPLITS["bayes80_fair"], SPLITS["rl"]
 NAMES = {"rl_heldout": "RL agent, held out", "rl": "RL agent, as published", "v4": "Probe-jump v4, day held out", "v4_all40": "Probe-jump v4, trained on all 40", "dfd": "Depth from defocus v1 (old)",
          "bayes": "Bayesian search, requests refused", "bayes80": "Bayesian search with maps, as released", "dfd2_edge": "Depth from defocus v2, edge copies"}
-MAIN = ["v4", "bayes_fair", "dfd2", "bayes80_fair", "rl_heldout", "rl"]
-OTHER = ["dfd2_notie", "dfd", "v4_all40", "bayes_nb", "rl_nb"]   # bayes80_nb left out: it needs a brightness-level shift only the GPU version has (bayes_search/REPRODUCE.md)
-ONCE = {"v4": "About 6.5 minutes of training per held-out day, 45 minutes for all 7 (6 threads)", "v4_all40": "One training run", "bayes_fair": "None", "bayes_nb": "None", "dfd2": "None", "dfd2_notie": "None", "dfd": "None",
+MAIN = ["v4", "bayes_fair", "dfd2", "bayes80_fair", "kms", "rl_heldout", "rl"]
+OTHER = ["dfd2_notie", "dfd", "v4_all40", "bayes_nb", "rl_nb", "kms_nb"]   # bayes80_nb left out: it needs a brightness-level shift only the GPU version has (bayes_search/REPRODUCE.md)
+ONCE = {"kms": "Maps built per held-out day, about 3 s each on the GPU (RTX 4080 Laptop)", "kms_nb": "As above", "v4": "About 6.5 minutes of training per held-out day, 45 minutes for all 7 (6 threads)", "v4_all40": "One training run", "bayes_fair": "None", "bayes_nb": "None", "dfd2": "None", "dfd2_notie": "None", "dfd": "None",
         "bayes80_fair": "Sharpness maps from about 20,000 images, roughly half a minute", "bayes80_nb": "As above", "rl": "Trained by the benchmark's authors, time not published", "rl_heldout": "15 agents trained by the benchmark's authors, time not published", "rl_nb": "As above"}
 
 # method, what it knows about the grid, verdict, what was done, before key, after key
@@ -64,6 +68,8 @@ RECORDED = [
     ("Bayesian search, brightness divided out", "bayes_nb", "bayes_nb_ro", "As the Bayesian search."),
     ("RL agent, brightness divided out", "rl_nb", "rl_nb_ro", "As the RL agent."),
     ("Depth from defocus v2, no tie-break", "dfd2_notie", "dfd2_notie_ro", "As DfD v2."),
+    ("Trained search, then climb", "kms", "kms_ro", "Kohen's own rule: the refusal is recorded, that setting is never chosen, the run goes on."),
+    ("Trained search, then climb, brightness divided out", "kms_nb", "kms_nb_ro", "As above."),
 ]
 RO = [r[2] for r in RECORDED]
 SPLITS.update({ro: SPLITS[base] for _, base, ro, _ in RECORDED})
@@ -83,7 +89,7 @@ def kohen_view(r):
     return {"exact": round(100 * float(ok.mean()), 1), "sd": round(100 * float(ok.std()), 1), "images": round(float(n.mean()), 1), "samples": len(test)}
 
 
-BRIGHT = [("Bayesian search", "bayes_fair", "bayes_nb"), ("RL agent, as published", "rl", "rl_nb"), ("Depth from defocus v2, last contrast check off", "dfd2", "dfd2_notie")]
+BRIGHT = [("Trained search, then climb", "kms", "kms_nb"), ("Bayesian search", "bayes_fair", "bayes_nb"), ("RL agent, as published", "rl", "rl_nb"), ("Depth from defocus v2, last contrast check off", "dfd2", "dfd2_notie")]
 
 
 def main():
@@ -125,7 +131,7 @@ def main():
         return {"exact": round(100 * float(r["ok"][sel].mean()), 1), "images": round(float(r["n"][sel].mean()), 1), "n": int(sel.sum())} if sel.any() else None
 
     timing = json.loads((OUT / "timing.json").read_text())
-    tkey = {**{ro: base for _, base, ro, _ in RECORDED}, "rl_heldout": "rl", "rl_nb": "rl", "v4_all40": "v4", "bayes_nb": "bayes_fair", "bayes80_nb": "bayes80_fair"}
+    tkey = {"kms_nb": "kms", **{ro: base for _, base, ro, _ in RECORDED}, "rl_heldout": "rl", "rl_nb": "rl", "v4_all40": "v4", "bayes_nb": "bayes_fair", "bayes80_nb": "bayes80_fair"}
     out = []
     for k in MAIN + OTHER + RO:
         if k not in res:
