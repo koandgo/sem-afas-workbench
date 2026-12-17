@@ -157,7 +157,9 @@ Not verified:
 
 - The jump model trains on synthetic margin frames (`night/CHEATS.md` row 9). This is labelled, and it is in every row above.
 - `vol_14`-`40` were recorded outward from the optimum, so recording order follows distance. No model sees recording order.
-  The rankers train only on pairs inside one recording shell in those volumes.
+  The rankers train only on pairs inside one recording shell in those volumes. The direction models are not trained this
+  way; swapping them for ones trained only on raster-recorded volumes changes success by -0.03 points (-0.66 to +0.53) and
+  costs 0.22 images (cv5, no walk limit; `finish/fc14_dir_order.py`, added after this session).
 - Nothing above uses the brightness columns 134-136, acquisition context (magnification, DAC step), volume id, absolute
   lattice position, or whether a frame is synthetic.
 - r2o rows reuse cv5 results for volumes 01-13 (J1's convention).

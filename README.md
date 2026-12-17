@@ -60,7 +60,7 @@ predate it and use brightness and context features, so their numbers are not tru
 
 Exact success means stopping exactly on the expert optimum; one step off is a failure. Budget is 50 images.
 
-### All 40 volumes (`v3_clean`, the main entry)
+### All 40 volumes (`v3_clean`, the previous entry)
 
 Every start of every volume, each volume scored by a model that never saw it (5-fold cross-validation, table
 evaluator, 25,346 episodes, 50-image budget). Reproduce with `python run.py v3_clean --folds 0 1 2 3 4 --starts all`.
@@ -85,7 +85,7 @@ evaluator, 25,346 episodes, 50-image budget). Reproduce with `python run.py v3_c
   table evaluator (J31).
 - The run reproduces the overnight live run (J31) volume by volume.
 
-### All 40 volumes (`v4_reorder`, best so far)
+### All 40 volumes (`v4_reorder`, settings looked at on all 40 volumes)
 
 Same protocol as above (25,346 episodes, 50-image budget, each volume scored by models that never saw it). Reproduce
 with `python run.py v4_reorder --folds 0 1 2 3 4 --starts all`, or one process per fold as below.
@@ -242,7 +242,12 @@ with a local check. What we learned building four finishers:
 
 All share stage 1: start image, 6 probes, jump (8 images).
 
-- **`v3_clean`** (main entry): the jump sees only the six probe-minus-start feature differences, nothing about the
+- **`v4`** (the entry): `v3_clean`'s probes and jump, then `v4_reorder`'s finish with only its first change (the
+  direction model orders the neighbour checks) and a walk limit: the finish never checks or accepts a position more
+  than 3 steps from the landing. The direction models are not trained order-blind; ones trained only on
+  raster-recorded volumes give the same success (-0.03 points, interval -0.66 to +0.53) at 0.22 more images
+  (`finish/fc14_dir_order.py`). Single file: `v4/ctrl.py`.
+- **`v3_clean`** (previous entry): the jump sees only the six probe-minus-start feature differences, nothing about the
   start image on its own. The finish keeps a current best position and images its six one-step neighbours one at a
   time (most likely direction first). It moves only if the neighbour is sharper (log normalised variance) *and* a
   ranker gives the neighbour more than 0.2 probability of being closer to the optimum. The ranker sees only the
@@ -250,7 +255,7 @@ All share stage 1: start image, 6 probes, jump (8 images).
   the optimum outward it only sees pairs from the same acquisition shell, so it cannot learn recording order. No
   features 134 to 136, no magnification or DAC step. Stops when all six neighbours of the best have been rejected.
   Single file: `ctrl.py`.
-- **`v4_reorder`** (best so far): `v3_clean` with three changes to the finish, none of which uses a new input.
+- **`v4_reorder`** (superseded by `v4`): `v3_clean` with three changes to the finish, none of which uses a new input.
   (1) After the first neighbour check, a direction model (one classifier per direction) rates how likely the optimum
   is on each untested side, from the neighbours already imaged, and the highest-rated side is imaged next. Nothing is
   skipped; the search moves at the first neighbour that passes and never goes back, so checking the right side first

@@ -1,0 +1,33 @@
+[    0s] part 1/2: end to end, direction models trained on all volumes against raster volumes only (seconds)
+
+volumes                      all-trained    raster-trained   all minus raster-trained (95% interval over volumes)
+outward 14-40             84.79% / 16.74    84.88% / 17.01   -0.09 points (-0.77 to +0.58), -0.26 images (-0.36 to -0.16)
+raster 01-13              98.39% / 15.66    98.16% / 15.68   +0.22 points (-0.20 to +0.87), -0.03 images (-0.16 to +0.07)
+all 40                    87.19% / 16.55    87.22% / 16.78   -0.03 points (-0.66 to +0.53), -0.22 images (-0.30 to -0.13)
+outward volumes where all-trained gains most over raster-trained (points): vol_22 +4.7, vol_30 +3.7, vol_27 +0.8, vol_39 +0.3, vol_38 +0.0
+outward volumes where it loses most: vol_14 -4.4, vol_21 -2.6, vol_24 -0.7, vol_31 -0.3, vol_15 -0.2
+
+[    2s] part 2/2: decision level, 40 held-out volumes with the cached cv5 models (about 1-2 min)
+[    4s]   4/40 volumes scored, ~34s left
+[    5s]   8/40 volumes scored, ~19s left
+[    6s]   12/40 volumes scored, ~14s left
+[    7s]   16/40 volumes scored, ~10s left
+[    8s]   20/40 volumes scored, ~8s left
+[    9s]   24/40 volumes scored, ~6s left
+[   11s]   28/40 volumes scored, ~5s left
+[   12s]   32/40 volumes scored, ~3s left
+[   13s]   36/40 volumes scored, ~1s left
+[   14s]   40/40 volumes scored, ~0s left
+
+AUC of 'the optimum is on this side' on held-out volumes (mean over volumes; states weighted as the jump lands)
+test volumes    cell      all-trained  raster-trained   all minus raster-trained (95% interval over volumes)
+outward 14-40   cue            0.9873          0.9429   +0.0444 (+0.0250 to +0.0710)
+outward 14-40   no cue         0.8048          0.7266   +0.0782 (+0.0583 to +0.0960)
+outward 14-40   both           0.8567          0.7703   +0.0865 (+0.0678 to +0.1039)
+raster 01-13    cue            0.9607          0.9450   +0.0157 (-0.0062 to +0.0516)
+raster 01-13    no cue         0.8162          0.8266   -0.0104 (-0.0331 to +0.0196)
+raster 01-13    both           0.8553          0.8572   -0.0019 (-0.0251 to +0.0324)
+
+The test: on outward volumes, (gain with cue) minus (gain without cue) = -0.0338 (-0.0565 to -0.0080)
+Same on raster volumes (no order cue exists there)           = +0.0261 (+0.0155 to +0.0378)
+[   14s] done
