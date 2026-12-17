@@ -2,47 +2,47 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>How DfD works: SEM autofocus playground</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/ui/style.css">
 <style>ol.short{margin:0;padding-left:1.5rem;max-width:85ch}ol.short li{margin-bottom:.4rem}.big{font-size:1.1rem;font-weight:700}.stack{position:relative}.stack svg{position:absolute;inset:0;height:100%}canvas.pic{image-rendering:pixelated}figure{margin:0}figcaption{margin-bottom:.5rem}#err{border-left-color:var(--bad)}[hidden]{display:none!important}</style>
-<header><p><a href="/">← All pages</a></p><h1>🎯 HOW DfD WORKS</h1><p style="margin:0">Depth from defocus, version 2. Every picture and number below comes from the recorded images and the code the playground runs.</p></header>
+<header><p><a href="/">← All pages</a></p><h1>🎯 HOW DfD WORKS</h1><p style="margin:0">Depth from defocus, version 2. All figures are computed from the recorded images with the code used by the playground.</p></header>
 <main>
 <p class="note" id="err" role="alert" hidden></p>
 <section class="card"><h2>The short version</h2><div class="body"><ol class="short">
-<li>Blur removes fine detail from an image. How much it removes at each level of detail tells you how wide the blur is.</li>
+<li>Blur removes fine detail from an image. The attenuation at each spatial frequency determines the blur width.</li>
 <li>Two images of the same spot share the same sample. Divide one by the other and the sample cancels, which leaves only the difference in blur.</li>
-<li>Blur grows with distance from best focus in a known way. A few images at known knob settings are enough to work out where it would vanish.</li>
+<li>Blur grows with distance from best focus in a known way. A few images at known setting offsets determine where it vanishes.</li>
 <li>If the blur is wider in one direction than the other, the stigmators are off. The direction says which one to turn.</li>
 <li>So DfD takes 5 images, calculates the best setting, jumps there, and checks with a few more. It needs no training.</li></ol></div></section>
 
 <section class="card"><h2>1. Blur leaves a fingerprint</h2><div class="body">
-<p>Pick a sample and two focus settings. The stigmators stay at the expert's best setting, so only focus changes.</p>
-<div class="row"><label for="vol">Sample</label><select id="vol"></select><button id="swap">Try a sample that fooled version 1</button></div>
+<p>Select a sample and two focus settings. The stigmators are held at the expert-selected setting, so only focus varies.</p>
+<div class="row"><label for="vol">Sample</label><select id="vol"></select><button id="swap">Next example where v1 failed (samples 26, 28, 30, 31)</button></div>
 <div class="row"><label for="za">Image A focus</label><input type="range" id="za"><output id="zat"></output></div>
 <div class="row"><label for="zb">Image B focus</label><input type="range" id="zb"><output id="zbt"></output></div>
 <div class="two"><figure><figcaption><b>Image A</b></figcaption><img id="ia" alt="Image A"></figure><figure><figcaption><b>Image B</b></figcaption><img id="ib" alt="Image B"></figure></div>
 <h3>How much detail each image holds</h3>
 <p>This is the power spectrum: broad shapes on the left, fine detail on the right. Dashed lines are image noise. Once an image's curve meets its noise line, no detail is left to measure.</p><div id="c1"></div>
 <h3>Divide B by A and the sample disappears</h3>
-<p>Plotted against (2πf)², the log of the ratio should fall on a straight line. Its slope is the change in blur. Its height is only a change in brightness or contrast, so those can't be mistaken for blur. Moving the image sideways doesn't change it either.</p><div id="c2"></div>
+<p>Plotted against (2πf)², the log of the ratio should fall on a straight line. Its slope is the change in blur. Its height is only a change in brightness or contrast, so they are not confused with blur. Moving the image sideways doesn't change it either.</p><div id="c2"></div>
 <p class="say big" id="s1" role="status"></p>
 <div class="eq"><math display="block"><mi>ln</mi><mfrac><mrow><msub><mi>P</mi><mi>B</mi></msub><mo>−</mo><msub><mi>N</mi><mi>B</mi></msub></mrow><mrow><msub><mi>P</mi><mi>A</mi></msub><mo>−</mo><msub><mi>N</mi><mi>A</mi></msub></mrow></mfrac><mo>=</mo><mi>ln</mi><mi>g</mi><mo>−</mo><msup><mrow><mo>(</mo><mn>2</mn><mi>π</mi><mi>f</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>(</mo><msubsup><mi>σ</mi><mi>B</mi><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>σ</mi><mi>A</mi><mn>2</mn></msubsup><mo>)</mo></math>
 <dl><dt>P</dt><dd>power of the image at this level of detail (grey levels squared)</dd><dt>N</dt><dd>the part of that power which is noise</dd><dt>f</dt><dd>level of detail, in cycles per pixel. 0.1 means a pattern that repeats every 10 pixels</dd><dt>σ</dt><dd>width of the blur, in pixels</dd><dt>g</dt><dd>change in brightness or contrast, no unit</dd></dl></div></div></section>
 
 <section class="card"><h2>2. Why the noise has to be measured properly</h2><div class="body">
-<p>Noise has to be subtracted before dividing. Version 1 assumed it was the same at every level of detail. On this microscope it isn't: along the scan line the noise falls to about a quarter from coarse to fine. Version 2 measures that curve in every image, from the part of the spectrum where no detail is left.</p>
+<p>Noise has to be subtracted before dividing. Version 1 assumed it was the same at every level of detail. On this instrument it is not: along the scan line the noise falls to about a quarter from coarse to fine. Version 2 measures that curve in every image, from the part of the spectrum where no detail is left.</p>
 <div id="c3"></div>
 <p>The chart below shows what that does to the answer. Blur should be smallest at the expert's focus and grow on both sides.</p>
 <div id="c4"></div><p class="say" id="s2" role="status"></p></div></section>
 
 <section class="card"><h2>3. Which way to turn the focus, and how far</h2><div class="body">
-<p>Blur squared follows a U shape (a parabola) as focus changes. Two images tell you which one is blurrier, so which way is better, but not how far to go, because you don't yet know how steep the U is. With three images the whole U is fixed, and its lowest point is the best focus.</p>
+<p>Blur squared follows a U shape (a parabola) as focus changes. Two images establish which is blurrier, and hence the direction of the optimum, but not the distance, because the curvature k² is unknown. With three images the whole U is fixed, and its lowest point is the best focus.</p>
 <div class="row"><label for="pc">Middle of the three images</label><input type="range" id="pc"><output id="pct"></output></div>
 <div class="row" role="group" aria-label="Noise model"><button id="n2" aria-pressed="true">Measured noise (version 2)</button><button id="n1" aria-pressed="false">Flat noise (version 1)</button></div>
 <div id="c5"></div><p class="say big" id="s3" role="status"></p>
 <div class="eq"><math display="block"><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><msubsup><mi>σ</mi><mn>0</mn><mn>2</mn></msubsup><mo>+</mo><msup><mi>k</mi><mn>2</mn></msup><mo>[</mo><msup><mrow><mo>(</mo><mi>z</mi><mo>−</mo><msub><mi>z</mi><mn>0</mn></msub><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mi>α</mi><mn>2</mn></msup><mo>]</mo></math>
-<dl><dt>z</dt><dd>focus setting, in steps</dd><dt>z₀</dt><dd>best focus, the number we want</dd><dt>k</dt><dd>how fast blur grows, in pixels per focus step. DfD works it out from the images</dd><dt>α</dt><dd>how far off the stigmators are, in focus steps</dd><dt>σ₀</dt><dd>blur that is always there, in pixels. It cancels when two images are compared</dd></dl></div>
+<dl><dt>z</dt><dd>focus setting, in steps</dd><dt>z₀</dt><dd>best focus, the quantity estimated</dd><dt>k</dt><dd>how fast blur grows, in pixels per focus step. DfD works it out from the images</dd><dt>α</dt><dd>how far off the stigmators are, in focus steps</dd><dt>σ₀</dt><dd>blur that is always there, in pixels. It cancels when two images are compared</dd></dl></div>
 <p><small>This chart uses three images and changes only focus, to keep it readable. The real method fits everything at once (part 5).</small></p></div></section>
 
 <section class="card"><h2>4. Stigmators: blur with a direction</h2><div class="body">
-<p>When a stigmator is off, the beam is stretched, so the image blurs more along one direction. Turn the knobs and watch the ellipse. It turns by 90° when focus passes through its best value, and it is round, even with a stigmator off, right at best focus.</p>
+<p>When a stigmator is off, the beam is stretched, so the image blurs more along one direction. Vary the settings to observe the ellipse. It turns by 90° when focus passes through its best value, and it is round, even with a stigmator off, right at best focus.</p>
 <div class="row"><label for="ez">Focus</label><input type="range" id="ez"><output id="ezt"></output></div>
 <div class="row"><label for="ex">Stig X</label><input type="range" id="ex"><output id="ext"></output></div>
 <div class="row"><label for="ey">Stig Y</label><input type="range" id="ey"><output id="eyt"></output></div>
@@ -58,7 +58,7 @@
 <div class="scroll"><table><thead><tr><th class="n">Images so far</th><th class="n">Focus</th><th class="n">Stig X</th><th class="n">Stig Y</th><th class="n">Furthest off</th></tr></thead><tbody id="rt"></tbody></table></div>
 <p style="margin-top:.75rem"><small>All in steps from the start. ± is the method's own uncertainty. It never sees the last row.</small></p>
 <h3>What it assumes</h3>
-<p>It expects the best setting to be near the start: usually within 3 focus steps and 2 stigmator steps, but it can go further if the images say so. It also expects the two stigmators to be equally strong and to stretch the beam in directions 45° apart. It isn't told where the recorded settings end.</p>
+<p>Prior: the optimum lies near the start (standard deviation 3 focus steps and 2 stigmator steps); the data can override it. It also expects the two stigmators to be equally strong and to stretch the beam in directions 45° apart. It isn't told where the recorded settings end.</p>
 <h3>The last check</h3>
 <p>The answer usually falls between two settings. When it is close to halfway, DfD takes the neighbouring image and keeps the one with more contrast. <span id="tie"></span> Contrast can also change because the sample slowly darkens or brightens during recording, and the expert's setting was recorded first on samples 14 to 40. So part of what this check gains may come from that and not from focus.</p></div></section>
 
@@ -107,7 +107,7 @@ let tk=0;const stig=guard(async()=>{const me=++tk,at=[z("ez"),z("ex"),z("ey")],o
  const g=$("ep").getContext("2d"),im=g.createImageData(q.size,q.size);q.pic.forEach((v,i)=>{im.data[4*i]=im.data[4*i+1]=im.data[4*i+2]=v;im.data[4*i+3]=255});g.putImageData(im,0,0);
  const e=ell(q.blur),R=v=>Math.sqrt(Math.max(v,0))*8;$("e1").innerHTML=e&&e.l1>.05?`<g transform="translate(194 194) rotate(${e.ang})" fill="none"><ellipse rx="${R(e.l1)}" ry="${Math.max(R(e.l2),1)}" stroke="#000" stroke-width="7"/><ellipse rx="${R(e.l1)}" ry="${Math.max(R(e.l2),1)}" stroke="#ffc107" stroke-width="4"/></g>`:"";
  const r=v=>Math.min(3,1/(2*Math.PI*Math.sqrt(Math.max(v,.003)))/q.fmax);$("e2").innerHTML=e&&e.l1>.05?`<ellipse transform="rotate(${e.ang})" rx="${r(e.l1)}" ry="${r(e.l2)}" fill="none" stroke="#ffc107" stroke-width=".025"/>`:"";
- const stretch=e?(e.l1-e.l2)/2:0,mean=e?(e.l1+e.l2)/2:0;$("s4").textContent=at.every((v,i)=>v==o[i])?"This is the expert's setting, which the others are compared with. Turn a knob.":!e?"Too little detail rises above the noise to measure the blur here.":`Extra blur squared: ${fx(mean)} pixels squared on average, ${fx(stretch)} more along ${Math.round((180-e.ang)%180)}° and ${fx(stretch)} less across it. ${Math.abs(stretch)<.25*Math.abs(mean)?"That is nearly round, so mostly a focus error.":"That is stretched, so a stigmator is off."} The yellow line on the spectrum marks where blur has cut the power to about a third.`});
+ const stretch=e?(e.l1-e.l2)/2:0,mean=e?(e.l1+e.l2)/2:0;$("s4").textContent=at.every((v,i)=>v==o[i])?"This is the expert's setting, which the others are compared with. Vary a setting to compare.":!e?"Too little detail rises above the noise to measure the blur here.":`Extra blur squared: ${fx(mean)} pixels squared on average, ${fx(stretch)} more along ${Math.round((180-e.ang)%180)}° and ${fx(stretch)} less across it. ${Math.abs(stretch)<.25*Math.abs(mean)?"That is nearly round, so mostly a focus error.":"That is stretched, so a stigmator is off."} The yellow line on the spectrum marks where blur has cut the power to about a third.`});
 let tr=0;const run=guard(async()=>{const me=++tr,s=G.shape.map(n=>Math.floor(Math.random()*n));$("rs").textContent="Running…";const t=await get(`/api/dfd/trace?vol=${G.vol}&z=${s[0]}&x=${s[1]}&y=${s[2]}`);if(me!=tr)return;
  const worst=e=>Math.max(...e.map((v,i)=>Math.abs(v-t.truth[i])));$("rt").innerHTML=t.fits.map(f=>`<tr><td class="n">${f.n}</td>${f.est.map((v,i)=>`<td class="n">${fx(v)} ± ${f.sd[i].toFixed(1)}</td>`).join("")}<td class="n">${worst(f.est).toFixed(1)}</td></tr>`).join("")+`<tr class="sub"><td>Expert's setting</td>${t.truth.map(v=>`<td class="n">${sg(v)}</td>`).join("")}<td></td></tr>`;
  const hit=t.final.every((v,i)=>v==t.truth[i]);$("rs").textContent=t.outcome=="left the area"?"It asked for a setting more than 2 steps outside the recorded ones, which counts as a failure.":`${t.images.length} images. ${hit?"It stopped exactly at the expert's setting.":"It stopped at "+t.final.map((v,i)=>["focus ","stig X ","stig Y "][i]+sg(v)).join(", ")+", not at the expert's setting."}`});
