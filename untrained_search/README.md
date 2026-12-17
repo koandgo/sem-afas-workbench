@@ -8,6 +8,7 @@ These searches use **no trained model**: a Gaussian-process (Bayesian) search on
 - **FASTGym:** the plain Bayesian search is best, and the jump adds nothing proven.
 - **DeepFocus:** the jump helps on the training fields. On the test fields the evidence is only suggestive.
 - **Against the RL agent** on 30 held-back FASTGym samples, the search leads by 17 points with brightness left in, using 4 fewer images. With brightness divided out, the lead isn't proven.
+- **Added later on 17 Dec** ([section below](#added-later-on-17-december)): under our rules your `v4` beats our brightness-free search by about 14 points. Your score alone doesn't help our search. On the new MoS2 STEM series our search with the calibrated settings gets 93–97%.
 
 Everything here is averaged **per sample** (FASTGym) or **per field of view** (DeepFocus), then shown as mean ± SD between samples. Your `night/` pages average per start, so convert before comparing (see `bayes_search/RESULTS.md`).
 
@@ -42,6 +43,55 @@ Bayesian only minus RL: **+17.2 points (+9.3 to +25.6)** with brightness left in
 
 **Windows**, averaged within each original field first: on the 7 test fields with brightness divided out, the jump adds +7.5 to +11.8 points, with ranges clear of zero. With brightness left in it adds about 1 point. The full tables, the calibration runs and the stop-rule check are in [REPORT.md](REPORT.md).
 
+## Added later on 17 December
+
+### 1. Your `v4` under our rules
+
+We ran your `v4` code unmodified (branch head 5c5d824, walk limit 3) on our 1,794 non-edge starts. Each sample used the official-fold models that never saw it, and nothing was retrained. Rerun on all 25,346 starts, the same setup gives 87.53% in 16.50 images, exactly your headline. Results are scored like ours: 25 images, per sample, 30 test samples.
+
+| 30 test samples, non-edge starts, 25 images | Success | Images |
+|---|---|---|
+| Your `v4` | 88.7 ± 27.4% | 16.1 ± 1.8 |
+| Our Bayesian search, brightness left in | 88.8 ± 26.7% | 14.2 ± 1.7 |
+| Our Bayesian search, brightness divided out | 74.7 ± 40.2% | 14.4 ± 2.1 |
+| RL agent, recorded images only | 71.7 ± 25.5% | 18.2 ± 2.7 |
+
+- `v4` minus ours with brightness divided out: **+13.9 points (+4.6 to +25.1)**, for 1.7 more images. Level with ours with brightness left in, which your ledger (row 14) rightly counts as a cheat.
+- 68% of these non-edge runs still imaged a simulated off-grid frame, because the ±2 probes reach past the edge. On the 423 starts where `v4` never saw one, the lead is the same: +13.4 (+4.4 to +24.0).
+- These runs use the official folds. Your day-held-out table, averaged over our 30 test samples, gives 87.3% (all starts, 50 images), so the lead is about +12 under day-held-out training.
+- Files: `results/v4_vs_ours.txt` and `.json`; code `code/v4_inner.py` and `code/v4_inner_score.py`. Our review of your second overnight study is in [reviews/review_of_night2_2026-12-17.md](reviews/review_of_night2_2026-12-17.md).
+
+### 2. Your sharpness score inside our search
+
+We swapped your normalised variance (feature 133, a formula with no model) in for our score, on the 10 design samples. The rule, fixed beforehand, was to take it further only if it gained more than 1 point with brightness divided out. It is far worse: −39.7 points (−61.6 to −18.7) with brightness left in and −32.8 (−54.7 to −13.3) divided out. It rates the answer sharpest on 6 of 10 samples, against 9 of 10 for ours. So `v4`'s lead comes from its trained models, not from the score. File: `results/nv_search.txt`.
+
+### 3. The MoS2 STEM series (new data)
+
+These are the 343 HAADF images of the MoS2 focus × stigmator series your `stem/` test used. The images aren't in this repository; ask the collaborator who recorded them. These settings were fixed before any result:
+- The signed settings are read from each image's metadata title. They match your `stem/index.csv` on all 343 files.
+- One step is one grid point.
+- Our score is computed on the full 512 × 512 frame, with no crop.
+- The jump's spectrum features come from your `feat.py` on the centre 388-pixel crop.
+- The headline uses the 125 non-edge settings as starts.
+- No metadata (C10, C12 and so on) reaches any search.
+
+Our score rates the labelled best as the sharpest of all 343 images, both with brightness left in and divided out.
+
+| Our search, 25 images | 125 non-edge starts, left in | Non-edge, divided out | All 343 starts, left in | All 343, divided out |
+|---|---|---|---|---|
+| Planned settings (stop below 10%, unit step), Bayesian only | 74.4% in 14.2 | 73.6% in 14.0 | 72.3% in 16.9 | 77.0% in 16.9 |
+| Planned settings, then jump to the middle of the formula's guesses | 80.8% in 15.0 | 81.6% in 14.9 | 74.3% in 17.6 | 81.9% in 17.6 |
+| **Calibrated settings (stop below 5%, half step), Bayesian only** | **93.6% in 16.5** | **92.8% in 16.5** | **97.1% in 19.6** | **94.8% in 19.5** |
+| Calibrated settings, then jump to the middle | 95.2% in 17.2 | 94.4% in 17.1 | 96.5% in 20.1 | 94.5% in 20.0 |
+
+- The calibrated settings were chosen on the DeepFocus training fields before this data arrived. With the planned settings, every miss from a non-edge start stops one grid point off on all three knobs at once, at (1, 1, −1) or (−1, −1, 1). The calibrated settings fix that, for about 2.5 more images.
+- With the planned settings, the jump adds +6.4 points with brightness left in (+1.6 to +12.0) and +8.0 divided out (+2.4 to +13.6), on non-edge starts. With the calibrated settings it adds little.
+- Your finish alone, from all 343 starts with the bottom-left crop, got 72–88% in about 15 images.
+- **One specimen and one session.** The ranges come from resampling starts within the one series, so they're too narrow, and there's no spread between samples.
+- Files: `results/mos2/` (`search.txt`, `combined_planned.txt`, `combined_calibrated.txt`, the per-search JSONs, and per-image scores and spectra in `scores.npz` and `spectra.npz`). Code: `code/mos2_build.py`, `code/mos2_search.py`, `code/mos2_jump.py`.
+
+**Paths in the new scripts:** `local/` is `code/` here and `outputs/` is `results/`. `local/v4_run/` is a `git archive` of your branch, plus the feature tables and the five official-fold model caches from your `v3_clean/cache` and `finish/cache`. `data_mos2/` is the unzipped MoS2 series.
+
 ## Read this before quoting any number
 1. **The 30 FASTGym test samples aren't untouched.** We've scored them with many versions over two days. Nothing was chosen on them overnight, but treat them as lightly used.
 2. **The DeepFocus test set is 7 fields.** The +7.5 to +11.8 window gain is the best of 12 test comparisons and needs fresh data to confirm. On the original test fields, Bayesian only already scores 90 to 97%.
@@ -57,6 +107,8 @@ Bayesian only minus RL: **+17.2 points (+9.3 to +25.6)** with brightness left in
 | The all-methods summary page as a PDF | [view/summary_2026-12-17.pdf](view/summary_2026-12-17.pdf) |
 | Score tables as text | [results/](results/) (`info_scores.txt`, `info_scores_win.txt`, `win_by_series.txt`, `calibration.txt`, `calibration_train.txt`, `middle_jump.txt`, `fastgym_robust.txt`, `misses.txt`, `measure_free.txt`, `deepfocus_hmin3.txt`, `deepfocus_win_hmin3.txt`) |
 | Every single search (start, images taken, result) | [results/per_search.zip](results/per_search.zip) |
+| Your `v4` on our starts, your score in our search, the MoS2 series (added later on 17 Dec) | [results/v4_vs_ours.txt](results/v4_vs_ours.txt), [results/nv_search.txt](results/nv_search.txt), [results/mos2/](results/mos2/) |
+| Our review of your second overnight study | [reviews/review_of_night2_2026-12-17.md](reviews/review_of_night2_2026-12-17.md) |
 | The code | [code/](code/) |
 | What was planned, and the night's log | [notes/](notes/) |
 | Claude's code review and report reviews | [reviews/](reviews/) |
