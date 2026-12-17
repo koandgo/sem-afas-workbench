@@ -19,6 +19,9 @@ button[aria-pressed=true],button.go{background:#000;color:#fff}button:disabled{o
 input[type=range]{width:100%;height:44px;accent-color:#000}
 img{display:block;border:3px solid #000;background:#ddd;aspect-ratio:1;object-fit:cover}
 svg{display:block}svg text{font-family:inherit;fill:var(--fg)}
+/* the start map is drawn in its own small units and scaled up; --k is that scale, so its text stays about 17px on the stage */
+#pick svg{width:100%;height:auto}#pick svg text{font-size:calc(17px / var(--k,1))}#pick svg text.axis{font-size:calc(20px / var(--k,1));font-weight:700}#pick rect.cell{cursor:pointer}
+.fitimg{width:100%;height:auto;max-width:100%;object-fit:contain}
 .go{font-size:34px;padding:18px 40px;width:100%}
 .methods{display:flex;flex-direction:column;gap:10px}.methods button{text-align:left;font-size:20px;padding:8px 18px}
 .read{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}.read div{border:3px solid #000;padding:10px 14px;background:#fff}.read small{display:block;font-size:16px;color:var(--dim);text-transform:uppercase}.read b{font-size:30px}
@@ -35,17 +38,17 @@ canvas.cube{display:block;background:#fff;border:3px solid #000;touch-action:non
 </style>
 <div id="stage">
 <section class="slide" data-kind="setup"><h1></h1><div class="content">
- <div class="card" style="width:620px"><span class="lab" id="slicelab">dSx × dSy</span><div id="pick" style="width:560px"></div>
+ <div class="card" style="width:620px;display:flex;flex-direction:column"><span class="lab" id="slicelab">dSx × dSy</span><div id="pick" style="width:100%;max-width:566px"></div>
   <div class="legend"><span><i style="border-color:var(--good)"></i>Expert setting</span><span><i></i>Start</span></div></div>
  <div class="card" style="width:500px;display:flex;flex-direction:column;gap:26px">
   <div><label for="vol">Sample</label><select id="vol"></select></div>
   <div><label for="kz">Focus (dZ) <span id="vz"></span></label><input type="range" id="kz" min="0" value="0"></div>
   <div><span class="lab">Method</span><div class="methods" id="methods"></div></div>
   <button class="go" id="start">▶ Start</button></div>
- <div class="card" style="flex:1;display:flex;flex-direction:column;align-items:center"><span class="lab" style="align-self:flex-start">Initial image</span><img id="simg" style="width:620px" alt="Image at the starting setting"></div>
+ <div class="card" style="flex:1;display:flex;flex-direction:column;min-height:0"><span class="lab">Initial image</span><img id="simg" class="fitimg" style="max-height:680px" alt="Image at the starting setting"></div>
 </div></section>
 <section class="slide" data-kind="run"><h1></h1><div class="content">
- <div style="width:760px"><img id="rimg" style="width:540px" alt="Current image">
+ <div style="width:760px"><img id="rimg" class="fitimg" style="width:540px" alt="Current image">
   <div class="read" id="rread"></div><div class="verdict" id="rverdict"></div>
   <div class="ctl"><button id="rplay">⏸ Pause</button><select id="rspeed" aria-label="Speed"><option value="1000">0.5×</option><option value="500" selected>1×</option><option value="250">2×</option></select><button id="rrestart">↺</button></div></div>
  <div style="flex:1;display:flex;justify-content:center"><canvas class="cube" id="rcube" style="width:800px;height:800px" tabindex="0" aria-label="3D view of the settings acquired"></canvas></div>
@@ -167,7 +170,7 @@ $("prev").onclick=()=>show(cur-1);$("next").onclick=()=>show(cur+1);
 
 // ---- slide 1: initial settings
 function setup(){$("kz").max=G.shape[0]-1;$("kz").value=start[0];$("vz").textContent=dac(0,start[0])+" DAC";
- $("slicelab").textContent=`dSx × dSy at focus ${dac(0,start[0])} DAC`;$("pick").innerHTML=map(2,1,start,{start,truth:true});$("simg").src=`/img/${G.vol}/${start.join("/")}.png`}
+ $("slicelab").textContent=`dSx × dSy at focus ${dac(0,start[0])} DAC`;const svg=map(2,1,start,{start,truth:true}),vw=+svg.match(/viewBox="0 0 ([\d.]+)/)[1];$("pick").innerHTML=`<div style="--k:${(566/vw).toFixed(3)}">${svg}</div>`;$("simg").src=`/img/${G.vol}/${start.join("/")}.png`}
 $("pick").onclick=e=>{const c=e.target.closest("rect.cell");if(c){start=[start[0],+c.dataset.c,+c.dataset.r];setup()}};
 $("kz").oninput=e=>{start[0]=+e.target.value;setup()};
 function randomStart(){const p=[];for(let z=0;z<G.shape[0];z++)if(Math.abs(z-G.label[0])>=3)p.push(z);const r=n=>Math.floor(Math.random()*n);start=[p[r(p.length)],r(G.shape[1]),r(G.shape[2])]}
@@ -192,7 +195,7 @@ function cdraw(){CUBES=[];[...$("four").children].forEach((e,i)=>{const q=CQ[i],
 const cend=()=>Math.max(...CQ.map(q=>q.images));
 function cplay(){clearInterval(CT);if(CK>=cend())CK=1;$("cplay").textContent="⏸ Pause";CT=setInterval(()=>{if(CK<cend()){CK++;cdraw()}if(CK>=cend()){clearInterval(CT);CT=0;$("cplay").textContent="▶ Play"}},500);cdraw()}
 async function compare(){const ms=SLIDES[cur].methods;status("Running…");try{CQ=await Promise.all(ms.map(runOf));status("");
- $("four").innerHTML=CQ.map(q=>`<div class="card"><h2 style="border-left:12px solid ${col(q.method)};padding-left:12px">${esc(SHORTNAME[q.method]||q.name)}</h2><canvas class="cube" style="width:100%;aspect-ratio:1" tabindex="0" aria-label="3D view: ${esc(q.name)}"></canvas><img style="width:240px;align-self:center" alt=""><div class="line"></div></div>`).join("");
+ $("four").innerHTML=CQ.map(q=>`<div class="card"><h2 style="border-left:12px solid ${col(q.method)};padding-left:12px">${esc(SHORTNAME[q.method]||q.name)}</h2><canvas class="cube" style="width:100%;aspect-ratio:1" tabindex="0" aria-label="3D view: ${esc(q.name)}"></canvas><img class="fitimg" style="width:240px;align-self:center" alt=""><div class="line"></div></div>`).join("");
  $("four").querySelectorAll("canvas").forEach(grab);CK=1;cplay()}catch(e){status("Run failed: "+e.message)}}
 $("cplay").onclick=()=>CT?stopAll():cplay();$("crestart").onclick=()=>{CK=1;cplay()};
 

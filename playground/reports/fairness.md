@@ -24,7 +24,7 @@ Rule (Kohen's head-to-head, koandgo/untrained-search 3a85fc5, results/h2h/RULES.
 |---|---|---|---|---|
 | Bayesian search | 83.2% / 16.0 | 82.9% / 16.7 | 62.0% | Kohen's own handling: the setting is marked as refused and never asked for or chosen again. |
 | Bayesian search with maps | 80.2% / 13.9 | 79.7% / 15.9 | 59.2% | The refusal is not scored, and the refused setting is given zero probability of being the answer. |
-| Probe-jump v4 | 85.5% / 17.0 | 51.9% / 18.5 | 84.4% | Kohen's recorded-only controller: if a probe is refused the jump is skipped and the finish starts from the sharpest image; a refused neighbour is crossed off. Models are the existing held-out ones, trained with simulated frames, not retrained (Kohen retrained them). |
+| Probe-jump v4 | 85.5% / 17.0 | 52.2% / 18.4 | 84.4% | Kohen's recorded-only controller: if a probe is refused the jump is skipped and the finish starts from the sharpest image; a refused neighbour is crossed off. Models retrained per held-out day on recorded images only, as Kohen did (train_v4_recorded.py). |
 | RL agent, as published | 86.9% / 21.8 | 84.5% / 24.8 | 37.2% | The agent stays where it was; that move is masked at that setting and the policy's next most likely action is taken. |
 | Depth from defocus v2 | 85.0% / 15.0 | 82.7% / 16.4 | 68.8% | The refused setting is left out of the fit. If the final setting was refused, the nearest recorded setting acquired is the answer. |
 | Bayesian search, brightness divided out | 67.8% / 15.9 | 66.6% / 17.0 | 64.8% | As the Bayesian search. |

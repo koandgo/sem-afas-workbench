@@ -33,6 +33,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--data")
     ap.add_argument("--per", type=int, default=5)
+    ap.add_argument("methods", nargs="*", help="only these; the others in timing.json are kept")
     a = ap.parse_args()
     os.environ["SEM_DATA"] = str(find_data(a.data))
     import cv2
@@ -54,6 +55,8 @@ def main():
     lmin = lambda im: agent.steer_lmin_s2(im, 2.0)
     score = {"bayes_fair": lmin, "bayes80_fair": lmin, "v4": feat.extract, "rl": policy.features, "dfd2": M.dfd2_features,
              "dfd2_notie": M.dfd2_features, "dfd": lambda im: M.volume("vol_01").bins.spectrum(im.astype(float))}
+    old = json.loads((OUT / "timing.json").read_text()) if a.methods and (OUT / "timing.json").exists() else {"methods": {}}
+    score = {m: f for m, f in score.items() if not a.methods or m in a.methods}
     out = {"cpu": cpu(), "threads": 1, "episodes": len(starts), "load_png_ms": 1e3 * float(np.median(load)), "methods": {}}
 
     sim, spent = M.rl_agent.simulator(M.DATA), [0.0]
@@ -92,6 +95,7 @@ def main():
         out["methods"][m] = {"image_ms": round(1e3 * each, 2), "episode_ms": ms(total), "decide_ms": ms(decide),
                              "per_image_ms": ms([t / n for t, n in zip(total, count)]), "cpu_episode_ms": ms(ctotal), "first_run_s": round(first, 2)}
         print(m, out["methods"][m], flush=True)
+    out["methods"] = {**old["methods"], **out["methods"]}
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "timing.json").write_text(json.dumps(out, indent=1))
 

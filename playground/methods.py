@@ -481,11 +481,24 @@ def run_bayes80_ro(v, start, params=None):
         "text": "Held out by fold: its maps exclude this volume but can include others recorded the same day", "ok": True}
 
 
-def run_v4_ro(v, start):
-    """v4 with Kohen's recorded-only controller. Models: the playground's held-out ones (trained with simulated frames)."""
-    vol, t = volume(v), ENV.table(v)
+@lru_cache(maxsize=None)
+def v4_models_ro(v):
+    """Held-out models trained on recorded images only (train_v4_recorded.py); the simulated-frame ones if missing."""
+    import joblib
+    tr, d = sorted(train_vols(day_of(v))), VENDOR / "jmgerac_night-survey" / "v4" / "cache_recorded"
+    f, g = d / f"models_{V4.key(tr)}.joblib", d / f"dir_all_{V4.key(tr)}.joblib"
+    if f.exists() and g.exists():
+        m3 = joblib.load(f)
+        return {"jump": m3["jump"], "rank": m3["rank"], "dirs": joblib.load(g)}, {
+            "text": f"Held out: model never saw this volume or any other from {day_of(v)}. Trained on recorded images only", "ok": True}
     models, badge = v4_models(v)
-    badge = {**badge, "text": badge["text"] + ". Models trained with simulated frames; run on recorded images only"}
+    return models, {**badge, "text": badge["text"] + ". Models trained with simulated frames (run train_v4_recorded.py)"}
+
+
+def run_v4_ro(v, start):
+    """v4 with Kohen's recorded-only controller and models trained on recorded images only (train_v4_recorded.py)."""
+    vol, t = volume(v), ENV.table(v)
+    models, badge = v4_models_ro(v)
     u, steps = [], [step(start, "start")]
     nan = np.full(t.F.shape[1], np.nan, np.float32)
 

@@ -484,36 +484,36 @@
   "trained": "Recordings from the other 6 days. Each sample is scored by a model that saw nothing from its day. I trained these 7 models with jclmb7's code.",
   "chosen": "Thresholds chosen on the 25 samples from the choosing days.",
   "read": "The scoring days are the cleaner number. Earlier versions of the thresholds were looked at on all 40 samples, so no sample is fully untouched.",
-  "exact": 51.9,
-  "images": 18.5,
+  "exact": 52.2,
+  "images": 18.4,
   "tuned_on": {
-   "exact": 49.3,
-   "images": 18.3,
+   "exact": 49.7,
+   "images": 18.2,
    "n": 1291
   },
   "not_tuned_on": {
-   "exact": 56.7,
-   "images": 18.8,
+   "exact": 57.0,
+   "images": 18.7,
    "n": 709
   },
   "choosing": {
-   "exact": 49.3,
-   "images": 18.3,
+   "exact": 49.7,
+   "images": 18.2,
    "n": 1291
   },
   "scoring": {
-   "exact": 56.7,
-   "images": 18.8,
+   "exact": 57.0,
+   "images": 18.7,
    "n": 709
   },
   "scoring_clean": {
    "exact": 49.3,
-   "images": 19.0,
+   "images": 18.9,
    "n": 288
   },
   "same": {
-   "exact": 51.9,
-   "images": 18.5,
+   "exact": 52.2,
+   "images": 18.4,
    "n": 2000
   }
  },

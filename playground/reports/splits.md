@@ -21,7 +21,7 @@ Each cell is the share of runs that stop exactly at the expert's setting / image
 | RL agent, brightness divided out | 74.9% / 24.0 | 74.9% / 24.0 | n/a | 78.7% / 23.3 | 68.0% / 25.4 | 48.6% / 27.1 | 74.9% / 24.0 |
 | Bayesian search, recorded only | 82.9% / 16.7 | 92.9% / 16.3 | 79.0% / 16.9 | 78.0% / 16.8 | 91.8% / 16.6 | 86.1% / 16.6 | 82.9% / 16.7 |
 | Bayesian search with maps, recorded only | 79.7% / 15.9 | 85.7% / 15.8 | 73.9% / 16.0 | 75.2% / 15.0 | 87.9% / 17.6 | 79.5% / 20.4 | 79.7% / 15.9 |
-| Probe-jump v4, recorded only | 51.9% / 18.5 | 49.3% / 18.3 | 56.7% / 18.8 | 49.3% / 18.3 | 56.7% / 18.8 | 49.3% / 19.0 | 51.9% / 18.5 |
+| Probe-jump v4, recorded only | 52.2% / 18.4 | 49.7% / 18.2 | 57.0% / 18.7 | 49.7% / 18.2 | 57.0% / 18.7 | 49.3% / 18.9 | 52.2% / 18.4 |
 | RL agent, as published, recorded only | 84.5% / 24.8 | 84.5% / 24.8 | n/a | 83.5% / 24.7 | 86.5% / 24.8 | 75.0% / 27.5 | 84.5% / 24.8 |
 | Depth from defocus v2, recorded only | 82.7% / 16.4 | 85.0% / 16.5 | 78.4% / 16.2 | 85.0% / 16.5 | 78.4% / 16.2 | 49.7% / 16.3 | 82.7% / 16.4 |
 | Bayesian search, brightness divided out, recorded only | 66.6% / 17.0 | 71.6% / 16.9 | 64.7% / 17.0 | 67.6% / 16.8 | 64.9% / 17.3 | 58.7% / 17.5 | 66.6% / 17.0 |

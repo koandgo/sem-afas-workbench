@@ -58,7 +58,7 @@ FAIR = [
 RECORDED = [
     ("Bayesian search", "bayes_fair", "bayes_ro", "Kohen's own handling: the setting is marked as refused and never asked for or chosen again."),
     ("Bayesian search with maps", "bayes80_fair", "bayes80_ro", "The refusal is not scored, and the refused setting is given zero probability of being the answer."),
-    ("Probe-jump v4", "v4", "v4_ro", "Kohen's recorded-only controller: if a probe is refused the jump is skipped and the finish starts from the sharpest image; a refused neighbour is crossed off. Models are the existing held-out ones, trained with simulated frames, not retrained (Kohen retrained them)."),
+    ("Probe-jump v4", "v4", "v4_ro", "Kohen's recorded-only controller: if a probe is refused the jump is skipped and the finish starts from the sharpest image; a refused neighbour is crossed off. Models retrained per held-out day on recorded images only, as Kohen did (train_v4_recorded.py)."),
     ("RL agent, as published", "rl", "rl_ro", "The agent stays where it was; that move is masked at that setting and the policy's next most likely action is taken."),
     ("Depth from defocus v2", "dfd2", "dfd2_ro", "The refused setting is left out of the fit. If the final setting was refused, the nearest recorded setting acquired is the answer."),
     ("Bayesian search, brightness divided out", "bayes_nb", "bayes_nb_ro", "As the Bayesian search."),
