@@ -4,19 +4,22 @@ The team's rule (night/SCORING.md): a method may use the images it has taken, th
 
 | Method | What it knows | Verdict | What was done | Before | Now |
 |---|---|---|---|---|---|
-| Bayesian search | Asking for a setting that was never recorded was refused, which told it where the grid ends. | Was unfair, now fixed | It now gets the benchmark's simulated image, like every other method, and fails if it goes more than 2 steps out. | n/a | 82.0% / 15.9 |
-| Bayesian search with maps | It avoided settings likely to be off the grid, judged by how big the other samples' grids were. | Was unfair, now fixed | That rule is switched off. It still expects the best setting within about 6 steps of the start, learned from the other samples. | n/a | n/a |
+| Bayesian search | Asking for a setting that was never recorded was refused, which told it where the grid ends. | Was unfair, now fixed | It now gets the benchmark's simulated image, like every other method, and fails if it goes more than 2 steps out. | 82.9% / 16.7 | 82.0% / 15.9 |
+| Bayesian search with maps | It avoided settings likely to be off the grid, judged by how big the other samples' grids were. | Was unfair, now fixed | That rule is switched off. It still expects the best setting within about 6 steps of the start, learned from the other samples. | 82.7% / 14.8 | 80.2% / 13.9 |
 | Probe-jump v4 | Doesn't know the edges, the centre, the brightness level, the magnification or the knob step size. Its jump model learned typical distances from other days. | Fair | No change needed. | n/a | 85.2% / 16.9 |
 | RL agent | Sees only how far it has moved. But it was trained on these grids with a penalty for leaving them, so it may have picked up their size. The published version also trained on the samples it is scored on. | Published version unfair as a score, held-out version fair | Judge it by the held-out row. The benchmark's authors warn that a trained agent may also learn to spot simulated images. | 86.3% / 21.8 | 76.7% / 23.2 |
-| Depth from defocus v2 | Isn't told the edges. It expects the best setting near the start: usually within 3 focus steps and 2 stigmator steps. | Fair | Its own benchmark repeated the edge image outside the grid. It now gets the same simulated images as everyone else. | 81.8% / 15.1 | n/a |
-| Depth from defocus v1 (old) | Never asks for a setting outside the grid, because it is told where the grid ends. | Unfair, not fixed | Replaced by version 2. Kept only on the baseline page. | n/a | n/a |
+| Depth from defocus v2 | Isn't told the edges. It expects the best setting near the start: usually within 3 focus steps and 2 stigmator steps. | Fair | Its own benchmark repeated the edge image outside the grid. It now gets the same simulated images as everyone else. | 81.8% / 15.1 | 83.7% / 15.0 |
+| Depth from defocus v1 (old) | Never asks for a setting outside the grid, because it is told where the grid ends. | Unfair, not fixed | Replaced by version 2. Kept only on the baseline page. | n/a | 37.3% / 21.0 |
 
 ## Brightness
 
-Brightness isn't allowed as a clue either, because the sample can darken or brighten during recording and the expert's setting was recorded first on samples 14 to 40. These scores all use images without correcting for that. Dividing the brightness out shows how much each one may depend on it. The RL agent wasn't trained on corrected images, so part of its drop is just that.
+Brightness isn't allowed as a clue either, because the sample can darken or brighten during recording and the expert's setting was recorded first on samples 14 to 40. These scores all use images without correcting for that. Dividing the brightness out shows how much each one may depend on it. The maps search is left out: its corrected version needs a brightness-level adjustment that only its GPU version has. The RL agent wasn't trained on corrected images, so part of its drop is just that.
 
 | Method | As used | Corrected |
 |---|---|---|
+| Bayesian search | 82.0% / 15.9 | 67.8% / 15.9 |
+| RL agent, as published | 86.3% / 21.8 | 74.9% / 24.0 |
+| Depth from defocus v2, last contrast check off | 83.7% / 15.0 | 75.8% / 14.0 |
 
 ## Runs that used at least one simulated image
 
@@ -24,4 +27,11 @@ Brightness isn't allowed as a clue either, because the sample can darken or brig
 |---|---|---|
 | Probe-jump v4, day held out | 83.8% | 0.0% |
 | Bayesian search | 62.0% | 0.0% |
+| Depth from defocus v2 | 69.1% | 2.8% |
+| Bayesian search with maps, 80% stop | 55.9% | 5.9% |
 | RL agent, as published | 37.5% | 1.9% |
+| Depth from defocus v2, no tie-break | 68.8% | 3.1% |
+| Depth from defocus v1 (old) | 0.0% | 0.0% |
+| Probe-jump v4, trained on all 40 | 84.2% | 0.0% |
+| Bayesian search, brightness divided out | 64.8% | 0.0% |
+| RL agent, brightness divided out | 40.8% | 2.2% |

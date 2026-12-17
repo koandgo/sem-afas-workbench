@@ -2,7 +2,7 @@
 
     python serve.py [--data FOLDER] [--port 8765] [--no-browser]
 
-FOLDER holds vol_01, vol_02, ... The first start copies the team's code into vendor/. Serves on 127.0.0.1 only. If the port is taken, the next free one is used.
+FOLDER holds vol_01, vol_02, ... The first start copies the team's code into vendor/. Serves on 127.0.0.1 only, unless --host or --tailscale says otherwise. If the port is taken, the next free one is used.
 """
 import os
 os.environ.setdefault("OMP_NUM_THREADS", "2")          # models predict one row at a time; more threads only add overhead
@@ -167,7 +167,14 @@ def main():
     ap.add_argument("--data", help="folder that holds volumes.csv and vol_01, vol_02, ...")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--no-browser", action="store_true")
+    ap.add_argument("--host", default="127.0.0.1", help="address to listen on")
+    ap.add_argument("--tailscale", action="store_true", help="listen on this computer's Tailscale address, so anyone in your tailnet can open it")
     a = ap.parse_args()
+    host = a.host
+    if a.tailscale:
+        import subprocess
+        host = subprocess.run(["tailscale", "ip", "-4"], capture_output=True, text=True, check=True).stdout.split()[0]
+        a.no_browser = True
     os.environ["SEM_DATA"] = str(find_data(a.data))
     setup()
     import methods
@@ -175,13 +182,13 @@ def main():
     M, E = methods, explain
     for port in range(a.port, a.port + 20):
         try:
-            server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+            server = ThreadingHTTPServer((host, port), Handler)
             break
         except OSError:
             continue
     else:
         sys.exit(f"No free port between {a.port} and {a.port + 19}")
-    url = f"http://127.0.0.1:{port}/"
+    url = f"http://{host}:{port}/"
     print(f"Autofocus playground: {url}   (Ctrl+C to stop)", flush=True)
     if not a.no_browser:
         threading.Timer(0.3, webbrowser.open, [url]).start()

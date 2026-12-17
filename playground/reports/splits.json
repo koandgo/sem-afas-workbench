@@ -9,27 +9,33 @@
   "images": 16.9,
   "tuned_on": {
    "exact": 89.8,
-   "images": 16.5
+   "images": 16.5,
+   "n": 16727
   },
   "not_tuned_on": {
    "exact": 76.2,
-   "images": 17.7
+   "images": 17.7,
+   "n": 8619
   },
   "choosing": {
    "exact": 89.8,
-   "images": 16.5
+   "images": 16.5,
+   "n": 16727
   },
   "scoring": {
    "exact": 76.2,
-   "images": 17.7
+   "images": 17.7,
+   "n": 8619
   },
   "scoring_clean": {
    "exact": 50.3,
-   "images": 19.2
+   "images": 19.2,
+   "n": 3516
   },
-  "same400": {
-   "exact": 85.8,
-   "images": 16.9
+  "same": {
+   "exact": 85.5,
+   "images": 17.0,
+   "n": 2000
   }
  },
  {
@@ -42,27 +48,111 @@
   "images": 15.9,
   "tuned_on": {
    "exact": 92.9,
-   "images": 15.6
+   "images": 15.6,
+   "n": 6734
   },
   "not_tuned_on": {
    "exact": 78.0,
-   "images": 16.0
+   "images": 16.0,
+   "n": 18612
   },
   "choosing": {
    "exact": 76.7,
-   "images": 15.8
+   "images": 15.8,
+   "n": 16727
   },
   "scoring": {
    "exact": 92.2,
-   "images": 16.2
+   "images": 16.2,
+   "n": 8619
   },
   "scoring_clean": {
    "exact": 85.2,
-   "images": 16.0
+   "images": 16.0,
+   "n": 3516
   },
-  "same400": {
-   "exact": 82.0,
-   "images": 15.9
+  "same": {
+   "exact": 83.2,
+   "images": 16.0,
+   "n": 2000
+  }
+ },
+ {
+  "key": "dfd2",
+  "name": "Depth from defocus v2",
+  "trained": "Nothing. It calculates the answer from physics.",
+  "chosen": "17 settings, over 30 combinations tried, all on the 25 samples from the choosing days.",
+  "read": "The scoring days are the cleaner number, with one catch: the noise fix was worked out by studying samples 25 to 31, which are scoring days. Without those 7 samples, 8 remain.",
+  "exact": 83.7,
+  "images": 15.0,
+  "tuned_on": {
+   "exact": 86.7,
+   "images": 15.0,
+   "n": 16727
+  },
+  "not_tuned_on": {
+   "exact": 78.1,
+   "images": 15.1,
+   "n": 8619
+  },
+  "choosing": {
+   "exact": 86.7,
+   "images": 15.0,
+   "n": 16727
+  },
+  "scoring": {
+   "exact": 78.1,
+   "images": 15.1,
+   "n": 8619
+  },
+  "scoring_clean": {
+   "exact": 49.6,
+   "images": 14.8,
+   "n": 3516
+  },
+  "same": {
+   "exact": 85.0,
+   "images": 15.0,
+   "n": 2000
+  }
+ },
+ {
+  "key": "bayes80_fair",
+  "name": "Bayesian search with maps, 80% stop",
+  "trained": "Sharpness maps of 32 samples. The other 8 are scored, over 5 folds. Same-day samples are on both sides.",
+  "chosen": "11 settings chosen on 20 samples, then frozen (bayes_search/source/config/sets.json).",
+  "read": "The other 20 samples had no part in choosing settings, but all 40 have been looked at since.",
+  "exact": 80.2,
+  "images": 13.9,
+  "tuned_on": {
+   "exact": 86.5,
+   "images": 13.9,
+   "n": 983
+  },
+  "not_tuned_on": {
+   "exact": 74.2,
+   "images": 13.9,
+   "n": 1017
+  },
+  "choosing": {
+   "exact": 73.7,
+   "images": 13.2,
+   "n": 1291
+  },
+  "scoring": {
+   "exact": 92.1,
+   "images": 15.3,
+   "n": 709
+  },
+  "scoring_clean": {
+   "exact": 87.8,
+   "images": 17.3,
+   "n": 288
+  },
+  "same": {
+   "exact": 80.2,
+   "images": 13.9,
+   "n": 2000
   }
  },
  {
@@ -77,19 +167,23 @@
   "not_tuned_on": null,
   "choosing": {
    "exact": 73.9,
-   "images": 22.9
+   "images": 22.9,
+   "n": 16727
   },
   "scoring": {
    "exact": 82.0,
-   "images": 23.7
+   "images": 23.7,
+   "n": 8619
   },
   "scoring_clean": {
    "exact": 69.9,
-   "images": 25.5
+   "images": 25.5,
+   "n": 3516
   },
-  "same400": {
-   "exact": 79.1,
-   "images": 23.0
+  "same": {
+   "exact": 77.8,
+   "images": 23.2,
+   "n": 2000
   }
  },
  {
@@ -102,24 +196,208 @@
   "images": 21.8,
   "tuned_on": {
    "exact": 86.3,
-   "images": 21.8
+   "images": 21.8,
+   "n": 25346
   },
   "not_tuned_on": null,
   "choosing": {
    "exact": 85.3,
-   "images": 21.5
+   "images": 21.5,
+   "n": 16727
   },
   "scoring": {
    "exact": 88.4,
-   "images": 22.4
+   "images": 22.4,
+   "n": 8619
   },
   "scoring_clean": {
    "exact": 77.0,
-   "images": 25.0
+   "images": 25.0,
+   "n": 3516
   },
-  "same400": {
-   "exact": 84.0,
-   "images": 22.0
+  "same": {
+   "exact": 86.9,
+   "images": 21.8,
+   "n": 2000
+  }
+ },
+ {
+  "key": "dfd2_notie",
+  "name": "Depth from defocus v2, no tie-break",
+  "trained": "Nothing.",
+  "chosen": "As DfD v2, with the last contrast check turned off.",
+  "read": "Shows what the score is without any help from brightness drift.",
+  "exact": 75.8,
+  "images": 14.0,
+  "tuned_on": {
+   "exact": 78.5,
+   "images": 14.2,
+   "n": 1291
+  },
+  "not_tuned_on": {
+   "exact": 70.7,
+   "images": 13.6,
+   "n": 709
+  },
+  "choosing": {
+   "exact": 78.5,
+   "images": 14.2,
+   "n": 1291
+  },
+  "scoring": {
+   "exact": 70.7,
+   "images": 13.6,
+   "n": 709
+  },
+  "scoring_clean": {
+   "exact": 49.0,
+   "images": 13.6,
+   "n": 288
+  },
+  "same": {
+   "exact": 75.8,
+   "images": 14.0,
+   "n": 2000
+  }
+ },
+ {
+  "key": "dfd",
+  "name": "Depth from defocus v1 (old)",
+  "trained": "Nothing.",
+  "chosen": "Set by hand. The samples used aren't recorded.",
+  "read": "Replaced by version 2.",
+  "exact": 37.3,
+  "images": 21.0,
+  "tuned_on": null,
+  "not_tuned_on": null,
+  "choosing": {
+   "exact": 48.9,
+   "images": 21.7,
+   "n": 1291
+  },
+  "scoring": {
+   "exact": 16.2,
+   "images": 19.6,
+   "n": 709
+  },
+  "scoring_clean": {
+   "exact": 38.5,
+   "images": 20.8,
+   "n": 288
+  },
+  "same": {
+   "exact": 37.3,
+   "images": 21.0,
+   "n": 2000
+  }
+ },
+ {
+  "key": "v4_all40",
+  "name": "Probe-jump v4, trained on all 40",
+  "trained": "All 40 samples, including the one being scored.",
+  "chosen": "Same thresholds as v4.",
+  "read": "Not a fair test: it has seen every sample. It shows how much training on the test sample flatters the score.",
+  "exact": 93.2,
+  "images": 15.3,
+  "tuned_on": {
+   "exact": 93.2,
+   "images": 15.3,
+   "n": 2000
+  },
+  "not_tuned_on": null,
+  "choosing": {
+   "exact": 99.1,
+   "images": 15.0,
+   "n": 1291
+  },
+  "scoring": {
+   "exact": 82.7,
+   "images": 15.9,
+   "n": 709
+  },
+  "scoring_clean": {
+   "exact": 60.1,
+   "images": 17.0,
+   "n": 288
+  },
+  "same": {
+   "exact": 93.2,
+   "images": 15.3,
+   "n": 2000
+  }
+ },
+ {
+  "key": "bayes_nb",
+  "name": "Bayesian search, brightness divided out",
+  "trained": "Nothing. It starts from zero on every sample.",
+  "chosen": "Stop rule and search neighbourhood picked from 12 combinations on 10 samples (2, 6, 10, 15, 19, 22, 26, 30, 34, 38).",
+  "read": "The other 30 samples had no part in choosing settings, though they were looked at lightly during development.",
+  "exact": 67.8,
+  "images": 15.9,
+  "tuned_on": {
+   "exact": 72.9,
+   "images": 15.3,
+   "n": 564
+  },
+  "not_tuned_on": {
+   "exact": 65.7,
+   "images": 16.1,
+   "n": 1436
+  },
+  "choosing": {
+   "exact": 69.0,
+   "images": 15.9,
+   "n": 1291
+  },
+  "scoring": {
+   "exact": 65.4,
+   "images": 16.0,
+   "n": 709
+  },
+  "scoring_clean": {
+   "exact": 59.7,
+   "images": 15.8,
+   "n": 288
+  },
+  "same": {
+   "exact": 67.8,
+   "images": 15.9,
+   "n": 2000
+  }
+ },
+ {
+  "key": "rl_nb",
+  "name": "RL agent, brightness divided out",
+  "trained": "All 40 samples, including the one being scored. 3.5 million practice steps.",
+  "chosen": "By the benchmark's authors. They don't say on which samples.",
+  "read": "Not a fair test: it has practised on these same images. Use the held-out row to judge the method.",
+  "exact": 74.9,
+  "images": 24.0,
+  "tuned_on": {
+   "exact": 74.9,
+   "images": 24.0,
+   "n": 2000
+  },
+  "not_tuned_on": null,
+  "choosing": {
+   "exact": 78.7,
+   "images": 23.3,
+   "n": 1291
+  },
+  "scoring": {
+   "exact": 68.0,
+   "images": 25.4,
+   "n": 709
+  },
+  "scoring_clean": {
+   "exact": 48.6,
+   "images": 27.1,
+   "n": 288
+  },
+  "same": {
+   "exact": 74.9,
+   "images": 24.0,
+   "n": 2000
   }
  }
 ]

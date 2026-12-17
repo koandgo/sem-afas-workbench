@@ -1,8 +1,11 @@
 """Score methods from every recorded start. Results go to reports/data/<method>.npz, and finished ones are skipped.
 
-    python benchmark.py [--data FOLDER] [--workers 10] [method ...]
+    python benchmark.py [--data FOLDER] [--workers 10] [--sample 2000] [method ...]
+
+--sample N scores the same N random starts for every method instead, into reports/data/sample/. report.py uses that until the full run is there.
 """
 import os
+import random
 for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(k, "1")
 import argparse
@@ -23,9 +26,13 @@ def one(job):
     import cv2
     cv2.setNumThreads(1)
     import methods as M
-    method, v, part, parts = job
+    method, v, part, parts, sample = job
     vol, rows = M.volume(v), []
-    for k in sorted(vol.files)[part::parts]:
+    keys = sorted(vol.files)
+    if sample:
+        every = [(u, k) for u in sorted(M.info()) for k in sorted(M.volume(u).files)]
+        keys = sorted(k for u, k in random.Random(11).sample(every, sample) if u == v)
+    for k in keys[part::parts]:
         steps, final, outcome, _ = M.RUN[method](v, k)
         n = len(steps) + (outcome == "stopped" and steps[-1]["at"] != final)
         outside = sum(not M.recorded(vol, s["at"]) for s in steps)
@@ -38,18 +45,20 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--data")
     ap.add_argument("--workers", type=int, default=10)
+    ap.add_argument("--sample", type=int, default=0)
     ap.add_argument("methods", nargs="*")
     a = ap.parse_args()
     os.environ["SEM_DATA"] = str(find_data(a.data))
-    OUT.mkdir(parents=True, exist_ok=True)
+    out = OUT / "sample" if a.sample else OUT
+    out.mkdir(parents=True, exist_ok=True)
     with mp.get_context("spawn").Pool(a.workers) as pool:
         for m in a.methods or DEFAULT:
-            if (OUT / f"{m}.npz").exists():
+            if (out / f"{m}.npz").exists():
                 continue
             t = time.time()
-            jobs = [(m, f"vol_{i:02d}", p, 2) for i in range(40, 0, -1) for p in range(2)]
+            jobs = [(m, f"vol_{i:02d}", p, 2, a.sample) for i in range(40, 0, -1) for p in range(2)]
             rows = np.array(sorted(r for part in pool.imap_unordered(one, jobs) for r in part), np.int16)
-            np.savez_compressed(OUT / f"{m}.npz", rows=rows)
+            np.savez_compressed(out / f"{m}.npz", rows=rows)
             exact = (rows[:, 7] == 0) & (rows[:, 4:7] == 0).all(1)
             print(f"{m}: {len(rows)} starts, exact {100 * exact.mean():.2f}%, images {rows[:, 8].mean():.2f}, left {100 * (rows[:, 7] == 1).mean():.1f}%, {time.time() - t:.0f}s", flush=True)
 
