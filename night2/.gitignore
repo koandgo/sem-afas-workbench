@@ -10,3 +10,33 @@ fast_models/
 __pycache__/
 # job brief for the overnight workers (contains a private machine address)
 BRIEF.md
+# also kept: the episode arrays night2/j6b_final.py reads (29 files, 17 MB), so the tables in RESULTS.md can be recomputed
+!out/g3/hybrid/lso_03-29.npz
+!out/g3/hybrid/lso_04-03.npz
+!out/g3/hybrid/lso_08-24.npz
+!out/g3/hybrid/lso_08-27.npz
+!out/g3/hybrid/lso_10-08.npz
+!out/g3/hybrid/lso_10-29.npz
+!out/g3/hybrid/lso_10-31.npz
+!out/j1/cv5.npz
+!out/j1/lso.npz
+!out/j1/r2o.npz
+!out/j2/lso.npz
+!out/j2/r2o.npz
+!out/j3/lso.npz
+!out/j3/r2o.npz
+!out/j4/cv5.npz
+!out/j4/lso.npz
+!out/j4/r2o.npz
+!out/j5/lso.npz
+!out/j5/r2o.npz
+!out/j6/official_fast_wl3.npz
+!out/j6/official_wl3.npz
+!out/j6/real_table_cv5_wl3.npz
+!out/j6/real_table_cv5_wl3_fast.npz
+!out/j7/lso.npz
+!out/j7/r2o.npz
+!out/j8/lso_E.npz
+!out/p3/cv5.npz
+!out/p3/lso.npz
+!out/p3/r2o.npz
