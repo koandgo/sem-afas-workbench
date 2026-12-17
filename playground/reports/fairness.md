@@ -13,6 +13,27 @@ Before and Now are on the same random sample of starts.
 | Depth from defocus v2 | Isn't told the edges. It expects the best setting near the start: usually within 3 focus steps and 2 stigmator steps. | Fair | Its own benchmark repeated the edge image outside the grid. It now gets the same simulated images as everyone else. | 82.8% / 15.1 | 85.0% / 15.0 |
 | Depth from defocus v1 (old) | Never asks for a setting outside the grid, because it is told where the grid ends. | Unfair, not fixed | Replaced by version 2. Kept only on the baseline page. | n/a | 37.3% / 21.0 |
 
+## On Kohen's convention
+
+Kohen's reports (koandgo/full-workspace, workspace/outputs/edge/results.txt) stop every run at 25 images and give the mean and SD of per-sample averages over 30 test samples (all but samples 2, 6, 10, 15, 19, 22, 26, 30, 34, 38). The same saved runs, read that way: a run counts as exact only if it stopped right within 25 images, and image counts are capped at 25. Our own numbers allow 50 images (night/SCORING.md) and average over all starts. The start sets differ too: Kohen's all-starts table uses 4,000 fixed starts, ours every start or the 2,000-start sample.
+
+| Method | Ours: exact / images | Kohen's convention: exact (SD) / images |
+|---|---|---|
+| Probe-jump v4, day held out | 85.2% / 16.9 | 87.4% (± 27.1) / 16.9 |
+| Bayesian search | 82.0% / 15.9 | 82.8% (± 28.3) / 15.7 |
+| Depth from defocus v2 | 83.7% / 15.0 | 82.5% (± 32.4) / 14.7 |
+| Bayesian search with maps, 80% stop | 80.2% / 13.9 | 82.6% (± 22.1) / 14.1 |
+| RL agent, held out | 76.7% / 23.2 | 63.4% (± 27.0) / 20.5 |
+| RL agent, as published | 86.3% / 21.8 | 73.1% (± 20.8) / 19.2 |
+| Bayesian search, recorded only | 82.9% / 16.7 | 82.7% (± 28.0) / 16.4 |
+| Bayesian search with maps, recorded only | 79.7% / 15.9 | 80.8% (± 26.4) / 16.4 |
+| Probe-jump v4, recorded only | 52.2% / 18.4 | 63.2% (± 32.8) / 18.2 |
+| RL agent, as published, recorded only | 84.5% / 24.8 | 64.7% (± 20.5) / 20.1 |
+| Depth from defocus v2, recorded only | 82.7% / 16.4 | 79.8% (± 32.7) / 16.0 |
+| Bayesian search, brightness divided out, recorded only | 66.6% / 17.0 | 71.8% (± 39.4) / 16.6 |
+| RL agent, brightness divided out, recorded only | 72.5% / 27.0 | 60.0% (± 27.3) / 20.1 |
+| Depth from defocus v2, no tie-break, recorded only | 71.7% / 15.3 | 68.8% (± 36.9) / 15.0 |
+
 ## Simulated images point toward the answer
 
 Kohen found (koandgo/untrained-search d3f7885, results/h2h/sim_results.txt) that the benchmark's simulated images outside the grid are blurred by a beam model centred on the expert's setting, so they carry information about where it is. Every method here gets them under the team's rule. How much they help differs a lot: in Kohen's runs, Kohen's own search gained 0.3 points from them, while v4 went from 74.7% (recorded images only, days held out) to 88.7% (simulated images, official folds; two changes at once). Share of runs that used at least one simulated image here: Probe-jump v4, day held out 83.8%, Bayesian search 62.0%, Depth from defocus v2 69.1%, Bayesian search with maps, 80% stop 55.9%, RL agent, as published 37.5%. 

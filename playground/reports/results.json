@@ -19,6 +19,12 @@
     93.6
    ],
    "exact25": 85.2,
+   "kohen": {
+    "exact": 87.4,
+    "sd": 27.1,
+    "images": 16.9,
+    "samples": 30
+   },
    "left": 0.0,
    "outside": 83.8,
    "by_sample": 87.1,
@@ -299,6 +305,12 @@
     91.3
    ],
    "exact25": 82.0,
+   "kohen": {
+    "exact": 82.8,
+    "sd": 28.3,
+    "images": 15.7,
+    "samples": 30
+   },
    "left": 0.0,
    "outside": 62.0,
    "by_sample": 85.8,
@@ -579,6 +591,12 @@
     94.7
    ],
    "exact25": 83.7,
+   "kohen": {
+    "exact": 82.5,
+    "sd": 32.4,
+    "images": 14.7,
+    "samples": 30
+   },
    "left": 2.8,
    "outside": 69.1,
    "by_sample": 86.8,
@@ -859,6 +877,12 @@
     88.6
    ],
    "exact25": 80.2,
+   "kohen": {
+    "exact": 82.6,
+    "sd": 22.1,
+    "images": 14.1,
+    "samples": 30
+   },
    "left": 5.9,
    "outside": 55.9,
    "by_sample": 82.7,
@@ -1139,6 +1163,12 @@
     84.9
    ],
    "exact25": 62.9,
+   "kohen": {
+    "exact": 63.4,
+    "sd": 27.0,
+    "images": 20.5,
+    "samples": 30
+   },
    "left": null,
    "outside": null,
    "by_sample": 78.6,
@@ -1411,6 +1441,12 @@
     91.7
    ],
    "exact25": 70.8,
+   "kohen": {
+    "exact": 73.1,
+    "sd": 20.8,
+    "images": 19.2,
+    "samples": 30
+   },
    "left": 1.9,
    "outside": 37.5,
    "by_sample": 87.0,
@@ -1687,6 +1723,12 @@
     87.8
    ],
    "exact25": 75.8,
+   "kohen": {
+    "exact": 72.5,
+    "sd": 38.9,
+    "images": 13.8,
+    "samples": 30
+   },
    "left": 3.1,
    "outside": 68.8,
    "by_sample": 78.5,
@@ -1967,6 +2009,12 @@
     49.8
    ],
    "exact25": 23.2,
+   "kohen": {
+    "exact": 29.4,
+    "sd": 29.6,
+    "images": 20.0,
+    "samples": 30
+   },
    "left": 0.0,
    "outside": 0.0,
    "by_sample": 44.9,
@@ -2239,6 +2287,12 @@
     99.5
    ],
    "exact25": 93.2,
+   "kohen": {
+    "exact": 92.9,
+    "sd": 24.9,
+    "images": 15.3,
+    "samples": 30
+   },
    "left": 0.0,
    "outside": 84.2,
    "by_sample": 94.2,
@@ -2515,6 +2569,12 @@
     80.4
    ],
    "exact25": 67.8,
+   "kohen": {
+    "exact": 72.8,
+    "sd": 39.0,
+    "images": 15.8,
+    "samples": 30
+   },
    "left": 0.0,
    "outside": 64.8,
    "by_sample": 73.9,
@@ -2795,6 +2855,12 @@
     84.0
    ],
    "exact25": 58.8,
+   "kohen": {
+    "exact": 67.1,
+    "sd": 29.7,
+    "images": 19.4,
+    "samples": 30
+   },
    "left": 2.2,
    "outside": 40.8,
    "by_sample": 77.2,
@@ -3071,6 +3137,12 @@
     91.4
    ],
    "exact25": 82.9,
+   "kohen": {
+    "exact": 82.7,
+    "sd": 28.0,
+    "images": 16.4,
+    "samples": 30
+   },
    "left": 0.0,
    "outside": 62.0,
    "by_sample": 85.7,
@@ -3351,6 +3423,12 @@
     88.3
    ],
    "exact25": 79.7,
+   "kohen": {
+    "exact": 80.8,
+    "sd": 26.4,
+    "images": 16.4,
+    "samples": 30
+   },
    "left": 0.0,
    "outside": 59.2,
    "by_sample": 81.9,
@@ -3631,6 +3709,12 @@
     62.3
    ],
    "exact25": 52.1,
+   "kohen": {
+    "exact": 63.2,
+    "sd": 32.8,
+    "images": 18.2,
+    "samples": 30
+   },
    "left": 0.0,
    "outside": 84.4,
    "by_sample": 59.0,
@@ -3911,6 +3995,12 @@
     89.5
    ],
    "exact25": 63.7,
+   "kohen": {
+    "exact": 64.7,
+    "sd": 20.5,
+    "images": 20.1,
+    "samples": 30
+   },
    "left": 0.0,
    "outside": 37.2,
    "by_sample": 84.7,
@@ -4187,6 +4277,12 @@
     92.8
    ],
    "exact25": 81.5,
+   "kohen": {
+    "exact": 79.8,
+    "sd": 32.7,
+    "images": 16.0,
+    "samples": 30
+   },
    "left": 0.0,
    "outside": 68.8,
    "by_sample": 85.1,
@@ -4467,6 +4563,12 @@
     79.5
    ],
    "exact25": 66.6,
+   "kohen": {
+    "exact": 71.8,
+    "sd": 39.4,
+    "images": 16.6,
+    "samples": 30
+   },
    "left": 0.0,
    "outside": 64.8,
    "by_sample": 72.8,
@@ -4747,6 +4849,12 @@
     81.5
    ],
    "exact25": 52.9,
+   "kohen": {
+    "exact": 60.0,
+    "sd": 27.3,
+    "images": 20.1,
+    "samples": 30
+   },
    "left": 0.0,
    "outside": 40.8,
    "by_sample": 75.0,
@@ -5023,6 +5131,12 @@
     82.6
    ],
    "exact25": 71.0,
+   "kohen": {
+    "exact": 68.8,
+    "sd": 36.9,
+    "images": 15.0,
+    "samples": 30
+   },
    "left": 0.0,
    "outside": 68.8,
    "by_sample": 74.9,

@@ -69,6 +69,20 @@ RO = [r[2] for r in RECORDED]
 SPLITS.update({ro: SPLITS[base] for _, base, ro, _ in RECORDED})
 ONCE.update({ro: ONCE[base] for _, base, ro, _ in RECORDED})
 NAMES.update({ro: name + ", recorded only" for name, _, ro, _ in RECORDED})
+# Kohen's convention (koandgo/full-workspace, workspace/local/edge_score.py): at most 25 images, mean +- SD of the per-sample
+# averages over the 30 samples outside the 10 they chose settings on. Computed from the same saved runs, no re-runs.
+KOHEN_DEV = {2, 6, 10, 15, 19, 22, 26, 30, 34, 38}
+
+
+def kohen_view(r):
+    """Exact within 25 images and images capped at 25, averaged per sample over Kohen's 30 test samples."""
+    v = r["id"][:, 0]
+    test = [i for i in ALL if i not in KOHEN_DEV and (v == i).any()]
+    ok = np.array([r["ok25"][v == i].mean() for i in test])
+    n = np.array([np.minimum(r["n"][v == i], 25).mean() for i in test])
+    return {"exact": round(100 * float(ok.mean()), 1), "sd": round(100 * float(ok.std()), 1), "images": round(float(n.mean()), 1), "samples": len(test)}
+
+
 BRIGHT = [("Bayesian search", "bayes_fair", "bayes_nb"), ("RL agent, as published", "rl", "rl_nb"), ("Depth from defocus v2, last contrast check off", "dfd2", "dfd2_notie")]
 
 
@@ -129,7 +143,7 @@ def main():
         t = timing["methods"].get(tkey.get(tkey.get(k, k), tkey.get(k, k)), {})
         used = SPLITS[k][3]
         out.append({"key": k, "name": NAMES.get(k) or M.FAIR[k]["name"], "by": "SEM-FASTGym" if k.startswith("rl") else {**M.METHODS, **M.FAIR, **M.CHECKS, **M.RECORDED}[k]["by"], "main": k in MAIN, "n": len(v), "sample": k not in full, **stat(k), "ci": [round(x, 1) for x in ci],
-                    "exact25": round(100 * float(r["ok25"].mean()), 1), "left": None if r["left"] is None else round(100 * float(r["left"].mean()), 1), "outside": None if r["out"] is None else round(100 * float(r["out"].mean()), 1),
+                    "exact25": round(100 * float(r["ok25"].mean()), 1), "kohen": kohen_view(r), "left": None if r["left"] is None else round(100 * float(r["left"].mean()), 1), "outside": None if r["out"] is None else round(100 * float(r["out"].mean()), 1),
                     "by_sample": round(100 * float(np.mean(by[:, 0] / by[:, 1])), 1), "ms": t.get("episode_ms"), "cpu_ms": t.get("cpu_episode_ms"), "image_ms": t.get("image_ms"), "decide_ms": t.get("decide_ms"), "step_ms": t.get("per_image_ms"), "once": ONCE[k],
                     "trained": SPLITS[k][0], "chosen": SPLITS[k][1], "read": SPLITS[k][2], "n_used": len(used), "tuned_on": stat(k, used) if used else None, "not_tuned_on": stat(k, rest(used)) if 0 < len(used) < 40 else None,
                     "choosing": stat(k, CHOOSING), "scoring": stat(k, SCORING), "ci_choosing": ci_on(CHOOSING), "ci_scoring": ci_on(SCORING), "scoring_clean": stat(k, [8, 9, 10, 11, 12, 13, 16, 17]), "same": stat(k, src=samp),
@@ -161,6 +175,12 @@ def main():
     L = ["# What each method knows about the grid", "", "The team's rule (night/SCORING.md): a method may use the images it has taken, the moves it has made, and models trained on other samples. It may not know where the recorded settings end or that the best one is at their centre. "
          "Settings up to 2 steps outside give an image simulated by the benchmark. Going further ends the run as a failure.", "", "Before and Now are on the same random sample of starts.", "", "| Method | What it knows | Verdict | What was done | Before | Now |", "|---|---|---|---|---|---|"]
     L += [f"| {f['name']} | {f['knows']} | {f['verdict']} | {f['done']} | {c(f['before'])} | {c(f['after'])} |" for f in fair]
+    L += ["", "## On Kohen's convention", "",
+          "Kohen's reports (koandgo/full-workspace, workspace/outputs/edge/results.txt) stop every run at 25 images and give the mean and SD of per-sample averages over 30 test samples (all but samples 2, 6, 10, 15, 19, 22, 26, 30, 34, 38). "
+          "The same saved runs, read that way: a run counts as exact only if it stopped right within 25 images, and image counts are capped at 25. Our own numbers allow 50 images (night/SCORING.md) and average over all starts. "
+          "The start sets differ too: Kohen's all-starts table uses 4,000 fixed starts, ours every start or the 2,000-start sample.", "",
+          "| Method | Ours: exact / images | Kohen's convention: exact (SD) / images |", "|---|---|---|"]
+    L += [f"| {m['name']} | {m['exact']}% / {m['images']} | {m['kohen']['exact']}% (± {m['kohen']['sd']}) / {m['kohen']['images']} |" for m in out if m["main"] or m["key"] in RO]
     L += ["", "## Simulated images point toward the answer", "",
           "Kohen found (koandgo/untrained-search d3f7885, results/h2h/sim_results.txt) that the benchmark's simulated images outside the grid are blurred by a beam model centred on the expert's setting, so they carry information about where it is. "
           "Every method here gets them under the team's rule. How much they help differs a lot: in Kohen's runs, Kohen's own search gained 0.3 points from them, while v4 went from 74.7% (recorded images only, days held out) to 88.7% (simulated images, official folds; two changes at once). "
