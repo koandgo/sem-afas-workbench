@@ -22,7 +22,9 @@ sys.path[:0] = [str(HERE / "kyle_dfd"), str(VENDOR / "koandgo_untrained-search" 
 
 import numpy as np
 
-import bench                                   # kyle's DfD policy and volume loader
+import bench                                   # kyle's volume loader and first DfD policy
+import bench2                                  # kyle's DfD v2 policy
+import dfd2
 import combined                                # Kohen's untrained Bayesian search
 import rl_agent                                # the benchmark's pretrained agent and simulator
 from train_v4_heldout import day_of, train_vols
@@ -46,7 +48,24 @@ METHODS = {
     "rl": {"name": "RL agent (benchmark baseline)", "by": "SEM-FASTGym", "cap": rl_agent.MAX_IMAGES},
     "dfd": {"name": "Depth from defocus", "by": "kyle", "cap": None, "experimental": True},
     "bayes80": {"name": "Bayesian search with maps, 80% stop", "by": "Kohen", "cap": 25},
+}                                              # the first version of the page (ui/baseline) shows these five, as they were then
+
+# Every method under one set of rules: nobody is told where the recorded settings end. Settings up to 2 steps past them give
+# the benchmark's simulated image, and going further ends the run as a failure (the team's night/SCORING.md).
+FAIR = {
+    "bayes_fair": {**METHODS["bayes"], "group": "main"},
+    "v4": {**METHODS["v4"], "group": "main"},
+    "rl": {**METHODS["rl"], "group": "main"},
+    "dfd2": {"name": "Depth from defocus v2", "by": "kyle", "cap": 50, "group": "main"},
+    "bayes80_fair": {**METHODS["bayes80"], "group": "main"},
+    "dfd2_notie": {"name": "Depth from defocus v2, no tie-break", "by": "kyle", "cap": 50, "group": "variant"},
+    "bayes_nb": {"name": "Bayesian search, brightness divided out", "by": "Kohen", "cap": 25, "group": "variant"},
+    "bayes80_nb": {"name": "Bayesian search with maps, brightness divided out", "by": "Kohen", "cap": 25, "group": "variant"},
+    "rl_nb": {"name": "RL agent, brightness divided out", "by": "SEM-FASTGym", "cap": rl_agent.MAX_IMAGES, "group": "variant"},
 }
+# Only for the before and after comparison in reports/
+CHECKS = {"dfd2_edge": {"name": "Depth from defocus v2, edge copies", "by": "kyle", "cap": 50, "group": "check"},
+          "v4_all40": {"name": "Probe-jump v4, trained on all 40", "by": "jclmb7", "cap": 50, "group": "check"}}
 
 
 # ---------------------------------------------------------------- volumes
@@ -119,8 +138,47 @@ def run_bayes(v, start):
     return steps, final, "stopped", {"text": "No training", "ok": True}
 
 
-def run_bayes80(v, start):
-    r = MAPS.run(v, start)                     # defaults: stop 0.8, cap 25
+class Left(Exception):
+    """Asked for a setting more than 2 steps past the recorded ones."""
+
+
+def run_bayes_fair(v, start, measure="lmin"):
+    """The same search on the same scores, with the simulated images around the recorded settings instead of refusals."""
+    vol, key = volume(v), ("fastgym", measure + " with margin")
+    S = combined._C.setdefault(key, dict(S={}, D=None))["S"]
+    if v not in S:
+        S[v] = {tuple(int(a - o - MARGIN) for a, o in zip(i, vol.opt)): float(np.log(s + 1e-12)) for i, s in np.ndenumerate(MAPS.scores(v, measure))}
+    steps, me = [], []
+
+    class Rec(combined.Play):
+        chance = None
+
+        def step(self):
+            r = super().step()
+            self.chance = r[1]
+            return r
+
+        def image(self, x):
+            if not me:
+                me.append(self)
+            n = len(steps)
+            steps.append(step([a + b + o for a, b, o in zip(self.st, x, vol.opt)], "check" if n > 2 else "probe" if n else "start",
+                              f"{100 * self.chance:.0f}% chance of beating the sharpest so far" if n > 2 else "Fixed focus probe" if n else ""))
+            super().image(x)
+            if x in self.bad:
+                raise Left
+
+    badge = {"text": "No training", "ok": True}
+    try:
+        p = Rec(*key, (v, tuple(a - o for a, o in zip(start, vol.opt))))
+        p.finish()
+    except Left:
+        return steps, steps[-1]["at"], "left the area", badge
+    return steps, tuple(int(a + b + o) for a, b, o in zip(p.st, p.best(), vol.opt)), "stopped", badge
+
+
+def run_bayes80(v, start, params=None):
+    r = MAPS.run(v, start, params=params)      # defaults: stop 0.8, cap 25
     steps = []
     for i, at in enumerate(r["settings"]):
         note = ""
@@ -134,10 +192,10 @@ def run_bayes80(v, start):
 
 
 @lru_cache(maxsize=None)
-def v4_models(v):
+def v4_models(v, all40=False):
     tr = train_vols(day_of(v))
     f, g = V4._find("models", tr), V4._find("dir_all", tr)
-    if f and g:                                # fit_models only reads these two files when both exist
+    if f and g and not all40:                                # fit_models only reads these two files when both exist
         return V4.fit_models(tr, verbose=False), {"text": f"Held out: model never saw this volume or any other from {day_of(v)}", "ok": True}
     return V4.joblib.load(V4.FINAL), {"text": "Trained on this volume: score is optimistic. Run train_v4_heldout.py for held-out models", "ok": False}
 
@@ -153,11 +211,11 @@ class _Jump:
         return r
 
 
-def run_v4(v, start):
+def run_v4(v, start, all40=False):
     vol, t = volume(v), ENV.table(v)
     if t.half != tuple(n // 2 for n in vol.shape):
         raise ValueError(f"{v}: feature table does not match the grid")
-    models, badge = v4_models(v)
+    models, badge = v4_models(v, all40)
     u, steps = [], [step(start, "start")]
 
     class Rec(ENV.TableEp):
@@ -212,6 +270,67 @@ def run_dfd(v, start):
     return steps, tuple(int(a) for a in final), "stopped", {"text": "No training. Work in progress", "ok": True}
 
 
+BINS = dfd2.Bins()
+SPECTRA = {}
+
+
+def dfd2_frame(v, off, sim=True):
+    """What DfD v2 takes from one image: (power, noise, normalised variance). off counts from the label."""
+    vol = volume(v)
+    if not sim:                                # kyle's own benchmark: past the recorded settings, repeat the nearest image
+        off = tuple(a - o for a, o in zip(bench.clipk(vol, [a + o for a, o in zip(off, vol.opt)]), vol.opt))
+    if (v, off) not in SPECTRA:
+        SPECTRA[v, off] = dfd2_features(rl_agent.frame(DATA, v, off))
+    return SPECTRA[v, off]
+
+
+def dfd2_features(img):
+    img = img.astype(np.float64)
+    return (*BINS.spectrum(img), img.var() / img.mean() ** 2)
+
+
+def run_dfd2(v, start, sim=True, log=None, **change):
+    vol, cfg = volume(v), {**bench2.CFG, **change}
+    seen, steps, log = {}, [], [] if log is None else log
+
+    def look(rel):                             # bench2.World.look, with a note for the page
+        rel = tuple(int(a) for a in rel)
+        if rel in seen:
+            return seen[rel]
+        if len(steps) >= cfg["budget"]:
+            raise bench2.Budget
+        at = tuple(a + b for a, b in zip(start, rel))
+        kind, note = "probe", ""
+        if not steps:
+            kind = "start"
+        elif not log:
+            note = "First pattern: 4 images around the start, with focus and both stigmators changed together"
+        else:
+            est = log[-1][6]
+            c = tuple(int(a) for a in np.round(est))
+            says = f"Fit to {log[-1][5]} images: best focus and stigmators at {knobs(vol, est)}"
+            if rel == c:
+                kind, note = "jump", "Jump. " + says
+            elif rel in bench2.tetra(c, cfg["dz"], cfg["ds"]) + bench2.tetra(c, -cfg["dz"], cfg["ds"]):
+                note = "Image around the new estimate. " + says
+            else:
+                kind, note = "check", "Tie-break: the estimate falls between two settings, so compare their contrast"
+        steps.append(step(at, kind, note))
+        if max(max(-a, a - n + 1) for a, n in zip(at, vol.shape)) > MARGIN:
+            raise bench2.Left
+        seen[rel] = dfd2_frame(v, tuple(a - o for a, o in zip(at, vol.opt)), sim)
+        return seen[rel]
+
+    badge = {"text": "No training", "ok": True}
+    try:
+        rel = bench2.controller(look, BINS, cfg, log)
+    except bench2.Left:
+        return steps, steps[-1]["at"], "left the area", badge
+    except bench2.Budget:
+        return steps, steps[-1]["at"], "ran out of images", badge
+    return steps, tuple(int(a + b) for a, b in zip(start, rel)), "stopped", badge
+
+
 @lru_cache(maxsize=1)
 def rl_heldout():
     """The benchmark's own test for every start: 3 agents retrained without that sample's fold, limit 50. From Kohen's branch."""
@@ -220,9 +339,26 @@ def rl_heldout():
                 [(int(r[f"rl_cap50_seed{s}_ok"]), int(r[f"rl_cap50_seed{s}_images"])) for s in range(3)] for r in csv.DictReader(f)}
 
 
-def run_rl(v, start):
+SCORES = {}
+
+
+def rl_scores(v, off, img):
+    """The agent's two scores and the mean brightness of one image."""
+    if (v, off) not in SCORES:
+        SCORES[v, off] = rl_agent.load()[1].features(img), float(img.mean())
+    return SCORES[v, off]
+
+
+def run_rl(v, start, brightness=True):
     vol = volume(v)
-    end, rec = rl_agent.play(DATA, v, tuple(a - o for a, o in zip(start, vol.opt)))
+    first = []
+
+    def scores(off, img):
+        f, m = rl_scores(v, tuple(off), img)
+        first.append(m)                        # gradient energy grows with brightness squared, spectrum amplitude with brightness
+        return f if brightness else f * np.array([(first[0] / m) ** 2, first[0] / m])
+
+    end, rec = rl_agent.play(DATA, v, tuple(a - o for a, o in zip(start, vol.opt)), scores)
     steps = []
     for i, (rel, f, move, p) in enumerate(rec):
         if f is None:
@@ -239,7 +375,12 @@ def run_rl(v, start):
     return steps, steps[-1]["at"], outcome, {"text": "Trained on this sample: score is optimistic", "ok": False}
 
 
-RUN = {"bayes": run_bayes, "v4": run_v4, "rl": run_rl, "dfd": run_dfd, "bayes80": run_bayes80}
+RUN = {"bayes": run_bayes, "v4": run_v4, "rl": run_rl, "dfd": run_dfd, "bayes80": run_bayes80,
+       "bayes_fair": run_bayes_fair, "bayes_nb": lambda v, s: run_bayes_fair(v, s, "lmin_over_mean2"),
+       "bayes80_fair": lambda v, s: run_bayes80(v, s, {"risk": 1.0}),       # risk: avoid settings likely to be off the grid, judged by other samples' grid sizes
+       "bayes80_nb": lambda v, s: run_bayes80(v, s, {"risk": 1.0, "measure": "lmin_over_mean2"}),
+       "dfd2": run_dfd2, "dfd2_notie": lambda v, s: run_dfd2(v, s, ties=0), "dfd2_edge": lambda v, s: run_dfd2(v, s, sim=False),
+       "rl_nb": lambda v, s: run_rl(v, s, False), "v4_all40": lambda v, s: run_v4(v, s, True)}
 
 
 # ---------------------------------------------------------------- what the page gets
@@ -261,6 +402,6 @@ def run(v, start, method):
         out.append({**s, "n": n, "recorded": recorded(vol, at), "img": f"/img/{v}/{near[0]}/{near[1]}/{near[2]}.png",
                     "off": [int(a - o) for a, o in zip(at, vol.opt)]})
     off = [int(a - o) for a, o in zip(final, vol.opt)]
-    extra = {"heldout": rl_heldout()[(v, *start)]} if method == "rl" else {}
-    return {**extra, "vol": v, "method": method, **METHODS[method], "badge": badge, "start": start, "label": vol.opt, "final": final,
+    extra = {"heldout": rl_heldout()[(v, *start)]} if method.startswith("rl") else {}
+    return {**extra, "vol": v, "method": method, **{**METHODS, **FAIR, **CHECKS}[method], "badge": badge, "start": start, "label": vol.opt, "final": final,
             "offset": off, "exact": outcome == "stopped" and not any(off), "outcome": outcome, "images": len(steps), "steps": out}

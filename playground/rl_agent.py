@@ -81,3 +81,10 @@ def play(data, vol, start_offset, features=None):
             if sim.outcome == "left_area":     # the move out is counted, as the benchmark does, but gives no image
                 out.append((sim.rel_pos, None, None, None))
             return sim.outcome, out
+
+
+def frame(data, vol, offset):
+    """The benchmark's image at an offset from the label: recorded, or simulated up to 2 steps past the recorded settings."""
+    sim = simulator(data)
+    grid = sim._get_grid_images(vol)
+    return grid.image(offset) if grid.inside(offset) else sim._get_synth(vol).frame(offset)[0]
