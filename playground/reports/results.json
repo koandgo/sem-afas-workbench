@@ -2,8 +2,8 @@
  "sample_n": 2000,
  "full_n": 25346,
  "cpu": "13th Gen Intel(R) Core(TM) i7-13800H",
- "load_png_ms": 1.21,
- "episodes_timed": 40,
+ "load_png_ms": 1.06,
+ "episodes_timed": 200,
  "methods": [
   {
    "key": "v4",
@@ -23,18 +23,21 @@
    "outside": 83.8,
    "by_sample": 87.1,
    "ms": {
-    "median": 88.6,
-    "p90": 122.6
+    "median": 81.2,
+    "p90": 107.2
    },
-   "cpu_ms": null,
-   "image_ms": 4.24,
+   "cpu_ms": {
+    "median": 81.2,
+    "p90": 107.2
+   },
+   "image_ms": 4.19,
    "decide_ms": {
-    "median": 25.0,
-    "p90": 41.6
+    "median": 19.3,
+    "p90": 30.0
    },
    "step_ms": {
-    "median": 5.9,
-    "p90": 6.4
+    "median": 5.5,
+    "p90": 5.8
    },
    "once": "About 6.5 minutes of training per held-out day, 45 minutes for all 7 (6 threads)",
    "trained": "Recordings from the other 6 days. Each sample is scored by a model that saw nothing from its day. I trained these 7 models with jclmb7's code.",
@@ -292,18 +295,21 @@
    "outside": 62.0,
    "by_sample": 85.8,
    "ms": {
-    "median": 37.5,
-    "p90": 56.3
+    "median": 40.9,
+    "p90": 60.9
    },
-   "cpu_ms": null,
-   "image_ms": 1.54,
+   "cpu_ms": {
+    "median": 40.9,
+    "p90": 60.9
+   },
+   "image_ms": 1.79,
    "decide_ms": {
-    "median": 15.9,
-    "p90": 25.3
+    "median": 15.8,
+    "p90": 25.1
    },
    "step_ms": {
-    "median": 2.7,
-    "p90": 2.8
+    "median": 2.9,
+    "p90": 3.0
    },
    "once": "None",
    "trained": "Nothing. It starts from zero on every sample.",
@@ -561,18 +567,21 @@
    "outside": 69.1,
    "by_sample": 86.8,
    "ms": {
-    "median": 346.8,
-    "p90": 474.7
+    "median": 348.7,
+    "p90": 486.5
    },
-   "cpu_ms": null,
-   "image_ms": 16.25,
+   "cpu_ms": {
+    "median": 348.7,
+    "p90": 486.4
+   },
+   "image_ms": 16.18,
    "decide_ms": {
-    "median": 133.7,
-    "p90": 203.0
+    "median": 127.4,
+    "p90": 215.6
    },
    "step_ms": {
     "median": 25.8,
-    "p90": 29.2
+    "p90": 30.4
    },
    "once": "None",
    "trained": "Nothing. It calculates the answer from physics.",
@@ -830,18 +839,21 @@
    "outside": 55.9,
    "by_sample": 82.7,
    "ms": {
-    "median": 346.2,
-    "p90": 480.1
+    "median": 340.4,
+    "p90": 479.4
    },
-   "cpu_ms": null,
-   "image_ms": 1.83,
+   "cpu_ms": {
+    "median": 340.4,
+    "p90": 479.3
+   },
+   "image_ms": 1.82,
    "decide_ms": {
-    "median": 323.4,
-    "p90": 436.8
+    "median": 317.3,
+    "p90": 435.7
    },
    "step_ms": {
-    "median": 27.9,
-    "p90": 36.6
+    "median": 27.4,
+    "p90": 33.0
    },
    "once": "Sharpness maps from about 20,000 images, roughly half a minute",
    "trained": "Sharpness maps of 32 samples. The other 8 are scored, over 5 folds. Same-day samples are on both sides.",
@@ -1099,18 +1111,21 @@
    "outside": null,
    "by_sample": 78.6,
    "ms": {
-    "median": 176.0,
-    "p90": 269.8
+    "median": 194.4,
+    "p90": 302.5
    },
-   "cpu_ms": null,
-   "image_ms": 9.72,
+   "cpu_ms": {
+    "median": 194.3,
+    "p90": 302.4
+   },
+   "image_ms": 9.68,
    "decide_ms": {
-    "median": 1.0,
+    "median": 0.9,
     "p90": 1.6
    },
    "step_ms": {
-    "median": 9.8,
-    "p90": 9.8
+    "median": 9.7,
+    "p90": 9.7
    },
    "once": "15 agents trained by the benchmark's authors, time not published",
    "trained": "32 samples. The other 8 are scored, over 5 folds and 3 repeats each. Same-day samples are on both sides.",
@@ -1360,18 +1375,21 @@
    "outside": 37.5,
    "by_sample": 87.0,
    "ms": {
-    "median": 176.0,
-    "p90": 269.8
+    "median": 194.4,
+    "p90": 302.5
    },
-   "cpu_ms": null,
-   "image_ms": 9.72,
+   "cpu_ms": {
+    "median": 194.3,
+    "p90": 302.4
+   },
+   "image_ms": 9.68,
    "decide_ms": {
-    "median": 1.0,
+    "median": 0.9,
     "p90": 1.6
    },
    "step_ms": {
-    "median": 9.8,
-    "p90": 9.8
+    "median": 9.7,
+    "p90": 9.7
    },
    "once": "Trained by the benchmark's authors, time not published",
    "trained": "All 40 samples, including the one being scored. 3.5 million practice steps.",
@@ -1625,18 +1643,21 @@
    "outside": 68.8,
    "by_sample": 78.5,
    "ms": {
-    "median": 332.3,
-    "p90": 451.5
+    "median": 338.1,
+    "p90": 473.7
    },
-   "cpu_ms": null,
-   "image_ms": 16.9,
+   "cpu_ms": {
+    "median": 338.1,
+    "p90": 473.6
+   },
+   "image_ms": 16.22,
    "decide_ms": {
-    "median": 133.0,
-    "p90": 201.3
+    "median": 133.8,
+    "p90": 223.6
    },
    "step_ms": {
-    "median": 27.1,
-    "p90": 31.6
+    "median": 27.7,
+    "p90": 31.4
    },
    "once": "None",
    "trained": "Nothing.",
@@ -1894,14 +1915,17 @@
    "outside": 0.0,
    "by_sample": 44.9,
    "ms": {
-    "median": 352.9,
-    "p90": 466.1
+    "median": 344.0,
+    "p90": 463.2
    },
-   "cpu_ms": null,
-   "image_ms": 17.09,
+   "cpu_ms": {
+    "median": 344.0,
+    "p90": 463.3
+   },
+   "image_ms": 17.08,
    "decide_ms": {
-    "median": 2.2,
-    "p90": 2.7
+    "median": 1.9,
+    "p90": 2.5
    },
    "step_ms": {
     "median": 17.2,
@@ -2155,18 +2179,21 @@
    "outside": 84.2,
    "by_sample": 94.2,
    "ms": {
-    "median": 88.6,
-    "p90": 122.6
+    "median": 81.2,
+    "p90": 107.2
    },
-   "cpu_ms": null,
-   "image_ms": 4.24,
+   "cpu_ms": {
+    "median": 81.2,
+    "p90": 107.2
+   },
+   "image_ms": 4.19,
    "decide_ms": {
-    "median": 25.0,
-    "p90": 41.6
+    "median": 19.3,
+    "p90": 30.0
    },
    "step_ms": {
-    "median": 5.9,
-    "p90": 6.4
+    "median": 5.5,
+    "p90": 5.8
    },
    "once": "One training run",
    "trained": "All 40 samples, including the one being scored.",
@@ -2420,18 +2447,21 @@
    "outside": 64.8,
    "by_sample": 73.9,
    "ms": {
-    "median": 37.5,
-    "p90": 56.3
+    "median": 40.9,
+    "p90": 60.9
    },
-   "cpu_ms": null,
-   "image_ms": 1.54,
+   "cpu_ms": {
+    "median": 40.9,
+    "p90": 60.9
+   },
+   "image_ms": 1.79,
    "decide_ms": {
-    "median": 15.9,
-    "p90": 25.3
+    "median": 15.8,
+    "p90": 25.1
    },
    "step_ms": {
-    "median": 2.7,
-    "p90": 2.8
+    "median": 2.9,
+    "p90": 3.0
    },
    "once": "None",
    "trained": "Nothing. It starts from zero on every sample.",
@@ -2689,18 +2719,21 @@
    "outside": 40.8,
    "by_sample": 77.2,
    "ms": {
-    "median": 176.0,
-    "p90": 269.8
+    "median": 194.4,
+    "p90": 302.5
    },
-   "cpu_ms": null,
-   "image_ms": 9.72,
+   "cpu_ms": {
+    "median": 194.3,
+    "p90": 302.4
+   },
+   "image_ms": 9.68,
    "decide_ms": {
-    "median": 1.0,
+    "median": 0.9,
     "p90": 1.6
    },
    "step_ms": {
-    "median": 9.8,
-    "p90": 9.8
+    "median": 9.7,
+    "p90": 9.7
    },
    "once": "As above",
    "trained": "All 40 samples, including the one being scored. 3.5 million practice steps.",
