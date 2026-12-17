@@ -1,0 +1,41 @@
+DeepFocus TRAINING fields only (40 fields of view; windows averaged within their field first). Planned settings (step as set, stop 10%) vs calibrated (half step, stop 5%). Ranges: bootstrap over the 40 fields.
+
+original fields, brightness left in:
+  Bayesian only                      planned  76.8 ± 29.6% in 12.2 | calibrated  87.0 ± 20.3% in 14.4
+  Bayesian, then jump (middle)       planned  84.5 ± 20.0% in 12.0 | calibrated  92.2 ± 13.3% in 13.9
+  Bayesian, then jump (most likely)  planned  81.0 ± 23.7% in 11.9 | calibrated  89.8 ± 16.7% in 13.7
+  Information-seeking, then jump     planned  87.5 ± 20.7% in 11.4 | calibrated  91.8 ± 16.8% in 13.3
+  calibrated: Bayesian, then jump (middle) minus Bayesian only +5.2 (+2.0 to +8.8) points, -0.42 images (-0.65 to -0.19)
+  calibrated: Bayesian, then jump (most likely) minus Bayesian only +2.8 (+0.5 to +5.2) points, -0.61 images (-0.81 to -0.42)
+  calibrated: Information-seeking, then jump minus Bayesian only +4.8 (+0.8 to +9.0) points, -1.05 images (-1.32 to -0.80)
+  calibration itself, Bayesian only: +10.2 (+5.2 to +16.0) points, +2.17 images
+
+original fields, brightness divided out:
+  Bayesian only                      planned  63.2 ± 36.9% in 13.0 | calibrated  66.2 ± 36.6% in 14.5
+  Bayesian, then jump (middle)       planned  74.2 ± 25.7% in 13.1 | calibrated  76.8 ± 27.1% in 14.2
+  Bayesian, then jump (most likely)  planned  69.0 ± 31.5% in 12.8 | calibrated  73.2 ± 30.5% in 14.2
+  Information-seeking, then jump     planned  78.8 ± 25.7% in 12.2 | calibrated  83.2 ± 23.6% in 13.4
+  calibrated: Bayesian, then jump (middle) minus Bayesian only +10.5 (+5.8 to +15.8) points, -0.30 images (-0.66 to +0.06)
+  calibrated: Bayesian, then jump (most likely) minus Bayesian only +7.0 (+3.0 to +11.2) points, -0.32 images (-0.63 to -0.01)
+  calibrated: Information-seeking, then jump minus Bayesian only +17.0 (+10.2 to +24.2) points, -1.13 images (-1.60 to -0.66)
+  calibration itself, Bayesian only: +3.0 (-2.2 to +8.2) points, +1.55 images
+
+windows, brightness left in:
+  Bayesian only                      planned  85.0 ± 19.6% in 12.7 | calibrated  93.7 ± 10.1% in 13.2
+  Bayesian, then jump (middle)       planned  86.0 ± 17.6% in 12.6 | calibrated  93.9 ±  8.8% in 13.0
+  Bayesian, then jump (most likely)  planned  87.1 ± 16.5% in 12.4 | calibrated  94.1 ±  8.2% in 12.9
+  Information-seeking, then jump     planned  88.5 ± 13.2% in 12.1 | calibrated  93.7 ±  9.2% in 12.9
+  calibrated: Bayesian, then jump (middle) minus Bayesian only +0.2 (-0.5 to +1.0) points, -0.12 images (-0.19 to -0.04)
+  calibrated: Bayesian, then jump (most likely) minus Bayesian only +0.4 (-0.5 to +1.5) points, -0.22 images (-0.31 to -0.13)
+  calibrated: Information-seeking, then jump minus Bayesian only +0.0 (-1.2 to +1.4) points, -0.25 images (-0.41 to -0.10)
+  calibration itself, Bayesian only: +8.7 (+3.5 to +14.6) points, +0.47 images
+
+windows, brightness divided out:
+  Bayesian only                      planned  61.1 ± 24.1% in 13.2 | calibrated  69.9 ± 24.9% in 14.4
+  Bayesian, then jump (middle)       planned  67.2 ± 20.9% in 13.3 | calibrated  74.6 ± 21.5% in 14.2
+  Bayesian, then jump (most likely)  planned  68.7 ± 22.6% in 13.2 | calibrated  74.0 ± 22.8% in 14.0
+  Information-seeking, then jump     planned  68.1 ± 21.7% in 12.9 | calibrated  75.8 ± 19.9% in 13.7
+  calibrated: Bayesian, then jump (middle) minus Bayesian only +4.6 (+2.8 to +6.6) points, -0.14 images (-0.26 to -0.01)
+  calibrated: Bayesian, then jump (most likely) minus Bayesian only +4.0 (+1.8 to +6.4) points, -0.40 images (-0.53 to -0.27)
+  calibrated: Information-seeking, then jump minus Bayesian only +5.9 (+2.9 to +9.1) points, -0.71 images (-0.91 to -0.50)
+  calibration itself, Bayesian only: +8.9 (+3.6 to +14.5) points, +1.17 images
