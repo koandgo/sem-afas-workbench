@@ -105,13 +105,18 @@ def main():
         by = np.array([[r["ok"][v == i].sum(), (v == i).sum()] for i in ALL])
         b = by[boots].sum(1)
         ci = np.percentile(100 * b[:, 0] / b[:, 1], [2.5, 97.5])
+
+        def ci_on(vols):                       # the same bootstrap, over the samples of one group of days
+            idx = np.array([i - 1 for i in vols])
+            bb = by[idx][rng.integers(0, len(idx), (2000, len(idx)))].sum(1)
+            return [round(float(x), 1) for x in np.percentile(100 * bb[:, 0] / np.maximum(bb[:, 1], 1), [2.5, 97.5])]
         t = timing["methods"].get(tkey.get(k, k), {})
         used = SPLITS[k][3]
         out.append({"key": k, "name": NAMES.get(k) or M.FAIR[k]["name"], "by": "SEM-FASTGym" if k.startswith("rl") else {**M.METHODS, **M.FAIR, **M.CHECKS}[k]["by"], "main": k in MAIN, "n": len(v), "sample": k not in full, **stat(k), "ci": [round(x, 1) for x in ci],
                     "exact25": round(100 * float(r["ok25"].mean()), 1), "left": None if r["left"] is None else round(100 * float(r["left"].mean()), 1), "outside": None if r["out"] is None else round(100 * float(r["out"].mean()), 1),
                     "by_sample": round(100 * float(np.mean(by[:, 0] / by[:, 1])), 1), "ms": t.get("episode_ms"), "cpu_ms": t.get("cpu_episode_ms"), "image_ms": t.get("image_ms"), "decide_ms": t.get("decide_ms"), "step_ms": t.get("per_image_ms"), "once": ONCE[k],
                     "trained": SPLITS[k][0], "chosen": SPLITS[k][1], "read": SPLITS[k][2], "n_used": len(used), "tuned_on": stat(k, used) if used else None, "not_tuned_on": stat(k, rest(used)) if 0 < len(used) < 40 else None,
-                    "choosing": stat(k, CHOOSING), "scoring": stat(k, SCORING), "scoring_clean": stat(k, [8, 9, 10, 11, 12, 13, 16, 17]), "same": stat(k, src=samp),
+                    "choosing": stat(k, CHOOSING), "scoring": stat(k, SCORING), "ci_choosing": ci_on(CHOOSING), "ci_scoring": ci_on(SCORING), "scoring_clean": stat(k, [8, 9, 10, 11, 12, 13, 16, 17]), "same": stat(k, src=samp),
                     "per_vol": {f"vol_{i:02d}": [round(100 * float(r["ok"][v == i].mean()), 1), round(float(r["n"][v == i].mean()), 1), int((v == i).sum())] for i in ALL}})
     ids = next(iter(samp.values()))["id"] if samp else None
     for k, r in full.items():                  # a method with only the full run: its rows for the sample's starts
