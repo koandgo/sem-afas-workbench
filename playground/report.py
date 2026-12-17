@@ -113,6 +113,12 @@ def main():
                     "trained": SPLITS[k][0], "chosen": SPLITS[k][1], "read": SPLITS[k][2], "n_used": len(used), "tuned_on": stat(k, used) if used else None, "not_tuned_on": stat(k, rest(used)) if 0 < len(used) < 40 else None,
                     "choosing": stat(k, CHOOSING), "scoring": stat(k, SCORING), "scoring_clean": stat(k, [8, 9, 10, 11, 12, 13, 16, 17]), "same": stat(k, src=samp),
                     "per_vol": {f"vol_{i:02d}": [round(100 * float(r["ok"][v == i].mean()), 1), round(float(r["n"][v == i].mean()), 1), int((v == i).sum())] for i in ALL}})
+    ids = next(iter(samp.values()))["id"] if samp else None
+    for k, r in full.items():                  # a method with only the full run: its rows for the sample's starts
+        if k not in samp and ids is not None:
+            at = {tuple(x): i for i, x in enumerate(r["id"].tolist())}
+            pick = np.array([at[tuple(x)] for x in ids.tolist()])
+            samp[k] = {q: None if a is None else a[pick] for q, a in r.items()}
     same = lambda k: stat(k, src=samp) if k in samp else None   # before and after on identical starts
     fair = [{"name": a, "knows": b, "verdict": c, "done": d, "before": same(e), "before_name": NAMES.get(e), "after": same(f)} for a, b, c, d, e, f in FAIR]
     bright = [{"name": a, "with": stat(b), "without": stat(c)} for a, b, c in BRIGHT if c in res]

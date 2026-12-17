@@ -2996,7 +2996,11 @@
    "knows": "Isn't told the edges. It expects the best setting near the start: usually within 3 focus steps and 2 stigmator steps.",
    "verdict": "Fair",
    "done": "Its own benchmark repeated the edge image outside the grid. It now gets the same simulated images as everyone else.",
-   "before": null,
+   "before": {
+    "exact": 82.8,
+    "images": 15.1,
+    "n": 2000
+   },
    "before_name": "Depth from defocus v2, edge copies",
    "after": {
     "exact": 85.0,
