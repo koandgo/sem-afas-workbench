@@ -1,0 +1,42 @@
+Their v4 entry (official-fold models, walk limit 3) on our 1,794 non-edge starts; 30 test samples
+                                     success %        images
+v4, 25 images, strict            88.7 ± 27.4    16.1 ± 1.8
+v4, 25 images, lenient           88.7 ± 27.4    16.1 ± 1.8
+v4, 50 images, strict            88.7 ± 27.4    16.2 ± 2.2
+v4, 50 images, lenient           88.7 ± 27.4    16.2 ± 2.2
+ours, raw                        88.8 ± 26.7    14.2 ± 1.7
+ours, corrected                  74.7 ± 40.2    14.4 ± 2.1
+RL agent                         71.7 ± 25.5    18.2 ± 2.7
+
+Paired differences on the 30 test samples (95% bootstrap range over samples)
+  v4, 25 images, strict minus ours, corrected: +13.9 points (+4.6 to +25.1), +1.69 images (+1.31 to +2.07)
+  v4, 25 images, strict minus ours, raw: -0.2 points (-12.1 to +11.1), +1.91 images (+1.36 to +2.53)
+  v4, 25 images, strict minus RL agent: +17.0 points (+6.1 to +27.4), -2.16 images (-3.05 to -1.23)
+  v4, 25 images, lenient minus ours, corrected: +13.9 points (+4.6 to +25.1), +1.69 images (+1.31 to +2.07)
+  v4, 50 images, strict minus v4, 25 images, strict: +0.0 points (+0.0 to +0.0), +0.11 images (+0.00 to +0.30)
+
+Runs that imaged a synthetic off-grid frame (25 images): 67.9% of all starts, 68.1% on test samples
+  No synthetic image (423 starts, 30 test samples): v4 88.5 ± 27.5% in 15.7, ours corrected 75.2 ± 38.8% in 12.5; difference +13.4 (+4.4 to +24.0)
+  No synthetic image (423 starts, 30 test samples): v4 88.5 ± 27.5% in 15.7, ours raw 90.4 ± 25.8% in 12.2; difference -1.9 (-14.1 to +9.9)
+
+Per test sample, success % at 25 images (v4 strict / ours corrected / ours raw / RL), where any is below 90:
+  vol_07: 100.0 / 100.0 / 100.0 /  38.1
+  vol_09: 100.0 /  97.1 / 100.0 /  78.1
+  vol_12: 100.0 /  97.4 / 100.0 /  75.2
+  vol_13: 100.0 / 100.0 /  56.1 /  42.3
+  vol_14:  40.7 /   5.6 /   5.6 /  24.7
+  vol_16:   0.0 /   0.0 /  88.6 /  54.5
+  vol_17:   0.0 /   0.0 / 100.0 /  62.1
+  vol_18: 100.0 /  89.1 /  98.2 /  78.8
+  vol_21:  58.8 /  31.4 /  45.1 /  35.3
+  vol_23:  97.7 /  90.9 /  97.7 /  87.1
+  vol_24:  80.4 /   0.0 /  88.2 /  56.9
+  vol_25:  97.7 /  83.7 / 100.0 /  85.3
+  vol_27:  90.5 /  97.6 /  85.7 /  84.1
+  vol_28: 100.0 /   3.9 / 100.0 /  41.8
+  vol_29: 100.0 / 100.0 / 100.0 /  82.4
+  vol_32: 100.0 / 100.0 / 100.0 /  64.2
+  vol_35:  98.0 /  48.0 /   0.0 /  30.7
+  vol_37: 100.0 /   0.0 / 100.0 /  15.9
+  vol_39:  98.0 / 100.0 / 100.0 /  74.8
+  vol_40: 100.0 / 100.0 / 100.0 /  74.8

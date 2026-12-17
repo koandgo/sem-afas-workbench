@@ -1,0 +1,164 @@
+  recounted: 69 of 7176 searches change by one image
+
+FASTGYM, brightness left in: 1794 starts on 40 samples
+  all:
+    Bayesian search only                                     91.0 ± 23.5% in 14.0 ± 1.6 images; within one step 94.8%
+    combined, jump to the middle of the formula's guesses    90.9 ± 23.3% in 14.4 ± 1.5 images; within one step 94.8%
+    combined, jump to the formula's most likely setting      91.0 ± 22.9% in 14.2 ± 1.6 images; within one step 94.8%
+    control: same 6 images, no jump                          91.0 ± 23.5% in 14.0 ± 1.6 images; within one step 94.8%
+    RL agent, recorded images only                           73.3 ± 26.4% in 18.1 ± 2.6 images
+    jump (middle) minus Bayesian only:  -0.1 points (-0.5 to +0.2), +0.39 images (+0.31 to +0.48); better on 3, worse on 4
+    jump (most likely) minus Bayesian only:  +0.0 points (-0.6 to +0.6), +0.22 images (+0.10 to +0.34); better on 6, worse on 5
+    jump (most likely) minus same 6 images, no jump:  +0.0 points (-0.6 to +0.6), +0.22 images (+0.10 to +0.34); better on 6, worse on 5
+    bayes minus RL: +17.7 points (+10.5 to +25.7), -4.09 images (-4.80 to -3.38); better on 36, worse on 2
+    jump_top minus RL: +17.7 points (+10.8 to +25.5), -3.87 images (-4.59 to -3.16); better on 36, worse on 2
+  30 test samples:
+    Bayesian search only                                     88.8 ± 26.7% in 14.2 ± 1.7 images; within one step 93.4%
+    combined, jump to the middle of the formula's guesses    88.6 ± 26.5% in 14.6 ± 1.7 images; within one step 93.3%
+    combined, jump to the formula's most likely setting      89.0 ± 25.9% in 14.4 ± 1.7 images; within one step 93.5%
+    control: same 6 images, no jump                          88.8 ± 26.7% in 14.2 ± 1.7 images; within one step 93.4%
+    RL agent, recorded images only                           71.7 ± 25.5% in 18.2 ± 2.7 images
+    jump (middle) minus Bayesian only:  -0.2 points (-0.7 to +0.2), +0.41 images (+0.30 to +0.51); better on 2, worse on 4
+    jump (most likely) minus Bayesian only:  +0.2 points (-0.4 to +0.8), +0.24 images (+0.09 to +0.40); better on 5, worse on 3
+    jump (most likely) minus same 6 images, no jump:  +0.2 points (-0.4 to +0.8), +0.24 images (+0.09 to +0.40); better on 5, worse on 3
+    bayes minus RL: +17.2 points (+9.3 to +25.6), -4.08 images (-4.87 to -3.28); better on 26, worse on 2
+    jump_top minus RL: +17.4 points (+9.9 to +25.4), -3.83 images (-4.61 to -3.02); better on 26, worse on 2
+  jump: jumped in 90% of searches, landed on the answer in 4.7%; limit of 25 reached in 1.0%
+  jump_top: jumped in 88% of searches, landed on the answer in 6.9%; limit of 25 reached in 0.9%
+  recounted: 115 of 7176 searches change by one image
+
+FASTGYM, brightness divided out: 1794 starts on 40 samples
+  all:
+    Bayesian search only                                     77.1 ± 37.5% in 14.3 ± 2.0 images; within one step 86.8%
+    combined, jump to the middle of the formula's guesses    77.4 ± 37.1% in 14.8 ± 2.2 images; within one step 86.8%
+    combined, jump to the formula's most likely setting      78.3 ± 37.2% in 14.5 ± 2.1 images; within one step 87.2%
+    control: same 6 images, no jump                          77.1 ± 37.5% in 14.3 ± 2.0 images; within one step 86.8%
+    RL agent, recorded images only                           73.3 ± 26.4% in 18.1 ± 2.6 images
+    jump (middle) minus Bayesian only:  +0.3 points (-0.6 to +1.5), +0.46 images (+0.34 to +0.59); better on 4, worse on 8
+    jump (most likely) minus Bayesian only:  +1.2 points (+0.0 to +3.0), +0.25 images (+0.12 to +0.39); better on 7, worse on 3
+    jump (most likely) minus same 6 images, no jump:  +1.2 points (+0.0 to +2.9), +0.25 images (+0.12 to +0.38); better on 7, worse on 3
+    bayes minus RL:  +3.8 points (-5.8 to +13.7), -3.82 images (-4.61 to -3.02); better on 27, worse on 11
+    jump_top minus RL:  +5.0 points (-4.8 to +14.7), -3.57 images (-4.38 to -2.75); better on 28, worse on 10
+  30 test samples:
+    Bayesian search only                                     74.7 ± 40.2% in 14.4 ± 2.1 images; within one step 87.3%
+    combined, jump to the middle of the formula's guesses    74.7 ± 39.8% in 14.8 ± 2.2 images; within one step 87.0%
+    combined, jump to the formula's most likely setting      76.0 ± 40.0% in 14.6 ± 2.0 images; within one step 87.5%
+    control: same 6 images, no jump                          74.7 ± 40.2% in 14.4 ± 2.1 images; within one step 87.3%
+    RL agent, recorded images only                           71.7 ± 25.5% in 18.2 ± 2.7 images
+    jump (middle) minus Bayesian only:  -0.0 points (-0.9 to +1.0), +0.47 images (+0.32 to +0.61); better on 2, worse on 5
+    jump (most likely) minus Bayesian only:  +1.3 points (-0.1 to +3.5), +0.24 images (+0.09 to +0.38); better on 5, worse on 2
+    jump (most likely) minus same 6 images, no jump:  +1.3 points (-0.1 to +3.4), +0.24 images (+0.10 to +0.39); better on 5, worse on 2
+    bayes minus RL:  +3.1 points (-7.2 to +12.9), -3.86 images (-4.70 to -3.00); better on 20, worse on 8
+    jump_top minus RL:  +4.3 points (-6.4 to +14.5), -3.62 images (-4.46 to -2.75); better on 21, worse on 7
+  jump: jumped in 89% of searches, landed on the answer in 4.3%; limit of 25 reached in 2.8%
+  jump_top: jumped in 88% of searches, landed on the answer in 7.1%; limit of 25 reached in 2.1%
+
+DEEPFOCUS, brightness left in: 530 starts on 47 fields of view
+  all:
+    Bayesian search only                                     79.7 ± 28.3% in 12.3 ± 1.3 images; within one step 99.4%
+    combined, jump to the middle of the formula's guesses    86.4 ± 19.1% in 12.0 ± 1.1 images; within one step 99.7%
+    combined, jump to the formula's most likely setting      83.5 ± 22.7% in 11.9 ± 1.1 images; within one step 99.5%
+    control: same 6 images, no jump                          79.7 ± 28.3% in 12.3 ± 1.3 images; within one step 99.4%
+    jump (middle) minus Bayesian only:  +6.6 points (+3.0 to +10.6), -0.23 images (-0.45 to +0.00); better on 16, worse on 2
+    jump (most likely) minus Bayesian only:  +3.8 points (+0.9 to +7.1), -0.34 images (-0.57 to -0.10); better on 11, worse on 4
+    jump (most likely) minus same 6 images, no jump:  +3.8 points (+0.9 to +7.0), -0.34 images (-0.57 to -0.11); better on 11, worse on 4
+  jump: jumped in 100% of searches, landed on the answer in 29.6%; limit of 25 reached in 0.0%
+  jump_top: jumped in 100% of searches, landed on the answer in 29.6%; limit of 25 reached in 0.0%
+
+DEEPFOCUS, brightness divided out: 530 starts on 47 fields of view
+  all:
+    Bayesian search only                                     67.2 ± 35.6% in 13.0 ± 1.4 images; within one step 90.2%
+    combined, jump to the middle of the formula's guesses    76.6 ± 24.8% in 13.1 ± 1.4 images; within one step 92.4%
+    combined, jump to the formula's most likely setting      72.2 ± 30.3% in 12.8 ± 1.5 images; within one step 92.4%
+    control: same 6 images, no jump                          67.2 ± 35.6% in 13.0 ± 1.4 images; within one step 89.9%
+    jump (middle) minus Bayesian only:  +9.5 points (+5.3 to +13.9), +0.07 images (-0.26 to +0.41); better on 22, worse on 5
+    jump (most likely) minus Bayesian only:  +5.0 points (+2.3 to +7.8), -0.19 images (-0.50 to +0.11); better on 18, worse on 5
+    jump (most likely) minus same 6 images, no jump:  +5.0 points (+2.3 to +7.9), -0.19 images (-0.50 to +0.12); better on 18, worse on 5
+  jump: jumped in 100% of searches, landed on the answer in 29.1%; limit of 25 reached in 0.0%
+  jump_top: jumped in 100% of searches, landed on the answer in 27.0%; limit of 25 reached in 0.2%
+  recounted: 78 of 8970 searches change by one image
+
+FASTGYM, brightness left in: 1794 starts
+  design samples (10):
+    Bayesian search only                    97.6 ±  5.6% in 13.6 ± 1.0 images
+    Bayesian 4-6, jump (most likely)        97.1 ±  7.7% in 13.8 ± 1.1 images
+    Bayesian 4-6, jump (middle)             97.8 ±  4.9% in 14.0 ± 1.1 images
+    information-seeking 4-6, no jump        96.3 ±  7.2% in 14.2 ± 1.3 images
+    information-seeking 4-6, jump           97.0 ±  6.4% in 14.2 ± 1.4 images
+    info6 minus Bayesian only:  -1.3 points (-4.0 to +0.0), +0.56 images (+0.35 to +0.79); better on 0, worse on 1
+    info_jump minus Bayesian only:  -0.6 points (-3.7 to +1.6), +0.56 images (+0.22 to +0.89); better on 2, worse on 1
+    info_jump minus info6 (the jump itself):  +0.7 points (+0.0 to +1.8), -0.00 images (-0.21 to +0.18); better on 2, worse on 0
+  30 test samples (30):
+    Bayesian search only                    88.8 ± 26.7% in 14.2 ± 1.7 images
+    Bayesian 4-6, jump (most likely)        89.0 ± 25.9% in 14.4 ± 1.7 images
+    Bayesian 4-6, jump (middle)             88.6 ± 26.5% in 14.6 ± 1.7 images
+    information-seeking 4-6, no jump        87.9 ± 25.6% in 14.5 ± 1.6 images
+    information-seeking 4-6, jump           88.4 ± 25.4% in 14.8 ± 1.8 images
+    info6 minus Bayesian only:  -0.9 points (-2.3 to +0.3), +0.39 images (+0.18 to +0.60); better on 6, worse on 8
+    info_jump minus Bayesian only:  -0.4 points (-1.7 to +0.8), +0.64 images (+0.37 to +0.92); better on 5, worse on 8
+    info_jump minus info6 (the jump itself):  +0.5 points (-0.3 to +1.4), +0.25 images (+0.10 to +0.39); better on 8, worse on 5
+  info_jump: jumped in 89%, landed on the answer in 9.2%
+  recounted: 138 of 8970 searches change by one image
+
+FASTGYM, brightness divided out: 1794 starts
+  design samples (10):
+    Bayesian search only                    84.2 ± 28.6% in 14.1 ± 2.0 images
+    Bayesian 4-6, jump (most likely)        85.2 ± 28.1% in 14.3 ± 2.4 images
+    Bayesian 4-6, jump (middle)             85.5 ± 27.7% in 14.5 ± 2.3 images
+    information-seeking 4-6, no jump        86.5 ± 24.9% in 14.9 ± 2.6 images
+    information-seeking 4-6, jump           87.6 ± 23.3% in 14.8 ± 2.4 images
+    info6 minus Bayesian only:  +2.4 points (-2.0 to +8.9), +0.85 images (+0.52 to +1.30); better on 2, worse on 3
+    info_jump minus Bayesian only:  +3.4 points (-0.5 to +8.9), +0.70 images (+0.29 to +1.13); better on 3, worse on 2
+    info_jump minus info6 (the jump itself):  +1.0 points (-0.7 to +3.0), -0.15 images (-0.49 to +0.15); better on 3, worse on 1
+  30 test samples (30):
+    Bayesian search only                    74.7 ± 40.2% in 14.4 ± 2.1 images
+    Bayesian 4-6, jump (most likely)        76.0 ± 40.0% in 14.6 ± 2.0 images
+    Bayesian 4-6, jump (middle)             74.7 ± 39.8% in 14.8 ± 2.2 images
+    information-seeking 4-6, no jump        75.7 ± 39.4% in 14.9 ± 2.2 images
+    information-seeking 4-6, jump           76.4 ± 39.2% in 15.0 ± 2.2 images
+    info6 minus Bayesian only:  +1.0 points (-0.6 to +2.9), +0.52 images (+0.33 to +0.72); better on 8, worse on 6
+    info_jump minus Bayesian only:  +1.6 points (-0.4 to +4.6), +0.68 images (+0.42 to +0.95); better on 8, worse on 6
+    info_jump minus info6 (the jump itself):  +0.7 points (-0.4 to +2.2), +0.16 images (+0.04 to +0.27); better on 5, worse on 4
+  info_jump: jumped in 88%, landed on the answer in 11.3%
+
+DEEPFOCUS, brightness left in: 530 starts
+  training sets (40):
+    Bayesian search only                    76.8 ± 29.6% in 12.2 ± 1.2 images
+    Bayesian 4-6, jump (most likely)        81.0 ± 23.7% in 11.9 ± 1.0 images
+    Bayesian 4-6, jump (middle)             84.5 ± 20.0% in 12.0 ± 1.0 images
+    information-seeking 4-6, no jump        83.0 ± 23.2% in 11.7 ± 1.2 images
+    information-seeking 4-6, jump           87.5 ± 20.7% in 11.4 ± 1.0 images
+    info6 minus Bayesian only:  +6.2 points (+1.8 to +11.0), -0.46 images (-0.74 to -0.19); better on 14, worse on 5
+    info_jump minus Bayesian only: +10.8 points (+5.2 to +16.5), -0.83 images (-1.11 to -0.54); better on 15, worse on 2
+    info_jump minus info6 (the jump itself):  +4.5 points (+2.5 to +7.0), -0.37 images (-0.58 to -0.18); better on 13, worse on 0
+  test sets (neural_tissue, tin_on_carbon) (7):
+    Bayesian search only                    96.8 ±  6.6% in 12.8 ± 1.6 images
+    Bayesian 4-6, jump (most likely)        97.9 ±  4.7% in 12.3 ± 1.4 images
+    Bayesian 4-6, jump (middle)             97.1 ±  5.7% in 12.3 ± 1.6 images
+    information-seeking 4-6, no jump        95.7 ±  7.9% in 12.3 ± 1.4 images
+    information-seeking 4-6, jump           96.4 ±  6.7% in 12.3 ± 1.5 images
+    info6 minus Bayesian only:  -1.1 points (-2.5 to +0.0), -0.48 images (-0.99 to -0.06); better on 0, worse on 2
+    info_jump minus Bayesian only:  -0.4 points (-1.1 to +0.0), -0.51 images (-1.23 to +0.03); better on 0, worse on 1
+    info_jump minus info6 (the jump itself):  +0.7 points (+0.0 to +1.4), -0.03 images (-0.30 to +0.21); better on 2, worse on 0
+  info_jump: jumped in 100%, landed on the answer in 24.3%
+
+DEEPFOCUS, brightness divided out: 530 starts
+  training sets (40):
+    Bayesian search only                    63.2 ± 36.9% in 13.0 ± 1.5 images
+    Bayesian 4-6, jump (most likely)        69.0 ± 31.5% in 12.8 ± 1.5 images
+    Bayesian 4-6, jump (middle)             74.2 ± 25.7% in 13.1 ± 1.5 images
+    information-seeking 4-6, no jump        68.5 ± 32.3% in 12.5 ± 1.4 images
+    information-seeking 4-6, jump           78.8 ± 25.7% in 12.2 ± 1.8 images
+    info6 minus Bayesian only:  +5.2 points (-0.8 to +11.2), -0.46 images (-0.89 to -0.03); better on 14, worse on 9
+    info_jump minus Bayesian only: +15.5 points (+8.2 to +23.0), -0.82 images (-1.41 to -0.21); better on 18, worse on 3
+    info_jump minus info6 (the jump itself): +10.2 points (+6.0 to +14.8), -0.36 images (-0.65 to -0.06); better on 19, worse on 2
+  test sets (neural_tissue, tin_on_carbon) (7):
+    Bayesian search only                    89.6 ± 13.6% in 13.0 ± 1.2 images
+    Bayesian 4-6, jump (most likely)        90.4 ± 12.1% in 12.6 ± 1.4 images
+    Bayesian 4-6, jump (middle)             90.4 ± 12.1% in 12.7 ± 1.1 images
+    information-seeking 4-6, no jump        93.6 ± 11.0% in 12.5 ± 1.6 images
+    information-seeking 4-6, jump           94.6 ±  9.2% in 12.1 ± 1.8 images
+    info6 minus Bayesian only:  +3.9 points (-0.7 to +10.0), -0.50 images (-1.25 to +0.18); better on 2, worse on 1
+    info_jump minus Bayesian only:  +5.0 points (+0.0 to +11.4), -0.89 images (-1.46 to -0.27); better on 2, worse on 0
+    info_jump minus info6 (the jump itself):  +1.1 points (+0.0 to +2.5), -0.39 images (-0.92 to +0.10); better on 2, worse on 0
+  info_jump: jumped in 100%, landed on the answer in 29.4%

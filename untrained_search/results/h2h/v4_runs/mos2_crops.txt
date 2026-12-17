@@ -1,0 +1,6 @@
+centre       best ranked  95 of 343 by their sharpness | inner:  38.4% in 17.8 | all:  28.9% in 18.6
+top-left     best ranked 176 of 343 by their sharpness | inner:   0.0% in 19.3 | all:   0.0% in 19.6
+top-right    best ranked 138 of 343 by their sharpness | inner:   0.0% in 20.0 | all:   0.9% in 19.6
+bottom-left  best ranked   1 of 343 by their sharpness | inner:  80.0% in 16.2 | all:  74.9% in 18.4
+bottom-right best ranked  95 of 343 by their sharpness | inner:  37.6% in 18.5 | all:  30.0% in 19.3
+mean of the five windows | inner:  31.2% in 18.4 | all:  26.9% in 19.1
