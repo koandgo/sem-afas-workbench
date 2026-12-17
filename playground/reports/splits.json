@@ -1,0 +1,125 @@
+[
+ {
+  "key": "v4",
+  "name": "Probe-jump v4, day held out",
+  "trained": "Recordings from the other 6 days. Each sample is scored by a model that saw nothing from its day. I trained these 7 models with jclmb7's code.",
+  "chosen": "Thresholds chosen on the 25 samples from the choosing days.",
+  "read": "The scoring days are the cleaner number. Earlier versions of the thresholds were looked at on all 40 samples, so no sample is fully untouched.",
+  "exact": 85.2,
+  "images": 16.9,
+  "tuned_on": {
+   "exact": 89.8,
+   "images": 16.5
+  },
+  "not_tuned_on": {
+   "exact": 76.2,
+   "images": 17.7
+  },
+  "choosing": {
+   "exact": 89.8,
+   "images": 16.5
+  },
+  "scoring": {
+   "exact": 76.2,
+   "images": 17.7
+  },
+  "scoring_clean": {
+   "exact": 50.3,
+   "images": 19.2
+  },
+  "same400": {
+   "exact": 85.8,
+   "images": 16.9
+  }
+ },
+ {
+  "key": "bayes_fair",
+  "name": "Bayesian search",
+  "trained": "Nothing. It starts from zero on every sample.",
+  "chosen": "Stop rule and search neighbourhood picked from 12 combinations on 10 samples (2, 6, 10, 15, 19, 22, 26, 30, 34, 38).",
+  "read": "The other 30 samples had no part in choosing settings, though they were looked at lightly during development.",
+  "exact": 82.0,
+  "images": 15.9,
+  "tuned_on": {
+   "exact": 92.9,
+   "images": 15.6
+  },
+  "not_tuned_on": {
+   "exact": 78.0,
+   "images": 16.0
+  },
+  "choosing": {
+   "exact": 76.7,
+   "images": 15.8
+  },
+  "scoring": {
+   "exact": 92.2,
+   "images": 16.2
+  },
+  "scoring_clean": {
+   "exact": 85.2,
+   "images": 16.0
+  },
+  "same400": {
+   "exact": 82.0,
+   "images": 15.9
+  }
+ },
+ {
+  "key": "rl_heldout",
+  "name": "RL agent, held out",
+  "trained": "32 samples. The other 8 are scored, over 5 folds and 3 repeats each. Same-day samples are on both sides.",
+  "chosen": "By the benchmark's authors. They don't say on which samples.",
+  "read": "The benchmark's own test. The saved results have scores only, so the page can't replay these runs.",
+  "exact": 76.7,
+  "images": 23.2,
+  "tuned_on": null,
+  "not_tuned_on": null,
+  "choosing": {
+   "exact": 73.9,
+   "images": 22.9
+  },
+  "scoring": {
+   "exact": 82.0,
+   "images": 23.7
+  },
+  "scoring_clean": {
+   "exact": 69.9,
+   "images": 25.5
+  },
+  "same400": {
+   "exact": 79.1,
+   "images": 23.0
+  }
+ },
+ {
+  "key": "rl",
+  "name": "RL agent, as published",
+  "trained": "All 40 samples, including the one being scored. 3.5 million practice steps.",
+  "chosen": "By the benchmark's authors. They don't say on which samples.",
+  "read": "Not a fair test: it has practised on these same images. Use the held-out row to judge the method.",
+  "exact": 86.3,
+  "images": 21.8,
+  "tuned_on": {
+   "exact": 86.3,
+   "images": 21.8
+  },
+  "not_tuned_on": null,
+  "choosing": {
+   "exact": 85.3,
+   "images": 21.5
+  },
+  "scoring": {
+   "exact": 88.4,
+   "images": 22.4
+  },
+  "scoring_clean": {
+   "exact": 77.0,
+   "images": 25.0
+  },
+  "same400": {
+   "exact": 84.0,
+   "images": 22.0
+  }
+ }
+]

@@ -22,7 +22,19 @@ The browser opens by itself. Stop the server with Ctrl+C.
 
 Other options: `--port N`, `--no-browser`. Keys during playback: left and right arrows step, space plays or pauses.
 
-## Reading the page
+## Pages
+
+| Address | What it is |
+|---|---|
+| `/` | Landing page, links to the others |
+| `/ui/cube/` | Watch a search, with every setting drawn as a cube you can turn. Includes the new DfD |
+| `/ui/dfd-explained/` | How DfD works, step by step, on real images |
+| `/ui/results/` | Scores, images, compute time, training and test samples, and the grid check |
+| `/ui/baseline/` | The first version of the page, kept as it was on 17 December 2026 |
+
+To add a page, make `ui/<name>/index.html`, add `<name>` to `PAGES` in `serve.py`, and add a card to `ui/index.html`.
+
+## Reading the search pages
 
 - **The maps show microscope settings, not places on the sample.** Every cell is the same field of view at a different focus (dZ) and stigmator (dSx, dSy) setting.
 - **Black panel, what the search sees:** only the images it took and the settings it tried, counted from its start.
@@ -36,18 +48,35 @@ Other options: `--port N`, `--no-browser`. Keys during playback: left and right 
 | Bayesian search (Kohen) | `koandgo/untrained-search` at `11cb06a`, the `bayes` arm of `untrained_search/code/combined.py`, brightness left in | 25 images |
 | Probe-jump v4 (jclmb7) | `jmgerac/night-survey` at `5c5d824`, `v4/ctrl.py` | 50 images |
 | RL agent (benchmark baseline) | [`zzy-kevin/SEM-FASTGym`](https://github.com/zzy-kevin/SEM-FASTGym) at `95d5048`, `pretrained/plain47_64_64_32/policy.onnx` (PPO) | 50 images |
-| Depth from defocus (kyle, experimental) | `kyle_dfd/`, a snapshot of work in progress | none |
+| Depth from defocus v2 (kyle) | `kyle_dfd/dfd2.py` and `kyle_dfd/bench2.py`, unedited | 50 images |
 | Bayesian search with maps, 80% stop (Kohen) | `koandgo/untrained-search` at `11cb06a`, `bayes_search/search.py` | 25 images |
 
-The code runs unedited. `methods.py` wraps it and records each image it asks for.
+`methods.py` wraps this code and records each image it asks for. The first DfD (`kyle_dfd/dfd.py`, `bench.py`) is only on the baseline page.
+
+**Every search on the cube and results pages follows the same rules.** None is told where the recorded settings end. Up to 2 steps outside, it gets the benchmark's simulated image. Further out, the run fails. The baseline page still runs the older versions, where three methods had some knowledge of the edges (`reports/fairness.md`).
 
 ## Know before you quote a result
 
+- **Which samples were used for what** is in `reports/splits.md`. Read it first: some scores are on samples the method was trained or tuned on.
 - **v4:** once the held-out models are trained, each run uses one that never saw any sample from that recording day.
-- **RL agent:** the only published model was trained on all 40 samples, so what you watch is optimistic. The green panel also shows the fair result for the same start: 3 agents the benchmark retrained without that sample's fold (scores from Kohen's `per_start.csv`). On 400 random starts the published model is exact 84.0% of the time in 22.0 images, and the retrained ones 79.1% in 23.0. Quote the second.
+- **RL agent:** the only published model was trained on all 40 samples, so what you watch is optimistic. Quote the held-out row in `reports/splits.md`.
 - **The maps search** uses maps of 32 other samples, which can include ones recorded the same day. It also doesn't repeat exactly on every machine.
-- **Brightness:** Kohen's sharpness score isn't corrected for the brightness drift on samples 14 to 40, so his results there are probably flattering.
-- **DfD** knows where the recorded settings end. The other searches don't.
-- **Simulated frames:** v4 and the maps search may ask for settings just outside the recorded ones. They get the benchmark's simulated values from the branches' tables. The RL agent can too, and gets frames from the benchmark's own simulator. The page has no picture for those, so it shows the nearest real one, faded and labelled.
+- **Brightness:** Kohen's sharpness score, the RL agent's scores and DfD's last contrast check aren't corrected for the brightness drift on samples 14 to 40, so results there may be flattering.
+
+## Making the reports again
+
+```bash
+python playground/benchmark.py --workers 14
+```
+
+```bash
+python playground/timing.py
+```
+
+```bash
+python playground/report.py
+```
+
+The first runs every method from all 25,346 starts and takes a while. It skips methods that already have a file in `reports/data/`, so you can stop it and run it again. Run the second with nothing else going on.
 
 To test a running server: `python playground/check.py`.

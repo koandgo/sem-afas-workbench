@@ -1,0 +1,27 @@
+# What each method knows about the grid
+
+The team's rule (night/SCORING.md): a method may use the images it has taken, the moves it has made, and models trained on other samples. It may not know where the recorded settings end or that the best one is at their centre. Settings up to 2 steps outside give an image simulated by the benchmark. Going further ends the run as a failure.
+
+| Method | What it knows | Verdict | What was done | Before | Now |
+|---|---|---|---|---|---|
+| Bayesian search | Asking for a setting that was never recorded was refused, which told it where the grid ends. | Was unfair, now fixed | It now gets the benchmark's simulated image, like every other method, and fails if it goes more than 2 steps out. | n/a | 82.0% / 15.9 |
+| Bayesian search with maps | It avoided settings likely to be off the grid, judged by how big the other samples' grids were. | Was unfair, now fixed | That rule is switched off. It still expects the best setting within about 6 steps of the start, learned from the other samples. | n/a | n/a |
+| Probe-jump v4 | Doesn't know the edges, the centre, the brightness level, the magnification or the knob step size. Its jump model learned typical distances from other days. | Fair | No change needed. | n/a | 85.2% / 16.9 |
+| RL agent | Sees only how far it has moved. But it was trained on these grids with a penalty for leaving them, so it may have picked up their size. The published version also trained on the samples it is scored on. | Published version unfair as a score, held-out version fair | Judge it by the held-out row. The benchmark's authors warn that a trained agent may also learn to spot simulated images. | 86.3% / 21.8 | 76.7% / 23.2 |
+| Depth from defocus v2 | Isn't told the edges. It expects the best setting near the start: usually within 3 focus steps and 2 stigmator steps. | Fair | Its own benchmark repeated the edge image outside the grid. It now gets the same simulated images as everyone else. | 81.8% / 15.1 | n/a |
+| Depth from defocus v1 (old) | Never asks for a setting outside the grid, because it is told where the grid ends. | Unfair, not fixed | Replaced by version 2. Kept only on the baseline page. | n/a | n/a |
+
+## Brightness
+
+Brightness isn't allowed as a clue either, because the sample can darken or brighten during recording and the expert's setting was recorded first on samples 14 to 40. These scores all use images without correcting for that. Dividing the brightness out shows how much each one may depend on it. The RL agent wasn't trained on corrected images, so part of its drop is just that.
+
+| Method | As used | Corrected |
+|---|---|---|
+
+## Runs that used at least one simulated image
+
+| Method | Runs | Runs that left the area |
+|---|---|---|
+| Probe-jump v4, day held out | 83.8% | 0.0% |
+| Bayesian search | 62.0% | 0.0% |
+| RL agent, as published | 37.5% | 1.9% |
