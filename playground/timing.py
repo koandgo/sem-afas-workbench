@@ -1,8 +1,8 @@
 """Compute time per method on one core: reading scores out of each image, plus deciding what to do next.
 
-    python timing.py [--data FOLDER]      -> reports/data/timing.json
+    python timing.py [--data FOLDER] [--per 5]      -> reports/data/timing.json
 
-40 episodes, one per sample. Each runs twice: the second time all image scores are cached, so it times the decisions alone.
+--per episodes per sample (default 5, so 200). Each runs twice: the second time all image scores are cached, so it times the decisions alone.
 Loading images from disk and drawing the benchmark's simulated images are left out, because a microscope does neither.
 """
 import os
@@ -32,15 +32,17 @@ def main():
     from benchmark import OUT
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--data")
-    os.environ["SEM_DATA"] = str(find_data(ap.parse_args().data))
+    ap.add_argument("--per", type=int, default=5)
+    a = ap.parse_args()
+    os.environ["SEM_DATA"] = str(find_data(a.data))
     import cv2
     cv2.setNumThreads(1)
     import methods as M
     import feat                                # v4's image features, on sys.path through its env.py
-    now = time.perf_counter
+    now, cpu_now = time.perf_counter, time.process_time
     agent, policy = M.rl_agent.load()
     rng = random.Random(0)
-    starts = [(v, rng.choice(sorted(M.volume(v).files))) for v in sorted(M.info())]
+    starts = [(v, k) for v in sorted(M.info()) for k in rng.sample(sorted(M.volume(v).files), a.per)]
     folds = {v: i for i, f in enumerate(M.MAPS.folds()) for v in f["val"]}
     starts.sort(key=lambda s: folds[s[0]])     # the maps search keeps 4 sets of maps in memory
 
@@ -65,28 +67,30 @@ def main():
         setattr(sim, name, timed)
 
     for m, f in score.items():
-        per = []
-        for im in images * 3:
-            t = now()
+        per, cper = [], []
+        for im in images * 2:
+            t, c = now(), cpu_now()
             f(im)
             per.append(now() - t)
-        each = float(np.median(per[len(images):]))
+            cper.append(cpu_now() - c)
+        each, ceach = float(np.median(per[len(images):])), float(np.median(cper[len(images):]))
         first = now()
         M.RUN[m](*starts[0])
         first = now() - first
-        total, decide, count = [], [], []
+        total, decide, count, ctotal = [], [], [], []
         for v, k in starts:
             M.RUN[m](v, k)
-            spent[0], t = 0.0, now()
+            spent[0], t, c = 0.0, now(), cpu_now()
             steps, *_ = M.RUN[m](v, k)
-            d = now() - t - spent[0]
+            d, cd = now() - t - spent[0], cpu_now() - c - spent[0]
             n = sum(s["kind"] != "return" for s in steps)
             decide.append(d)
             count.append(n)
             total.append(d + n * each)
+            ctotal.append(cd + n * ceach)
         ms = lambda x: {"median": round(1e3 * float(np.median(x)), 1), "p90": round(1e3 * float(np.percentile(x, 90)), 1)}
         out["methods"][m] = {"image_ms": round(1e3 * each, 2), "episode_ms": ms(total), "decide_ms": ms(decide),
-                             "per_image_ms": ms([t / n for t, n in zip(total, count)]), "first_run_s": round(first, 2)}
+                             "per_image_ms": ms([t / n for t, n in zip(total, count)]), "cpu_episode_ms": ms(ctotal), "first_run_s": round(first, 2)}
         print(m, out["methods"][m], flush=True)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "timing.json").write_text(json.dumps(out, indent=1))
