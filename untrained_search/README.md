@@ -8,7 +8,8 @@ These searches use **no trained model**: a Gaussian-process (Bayesian) search on
 - **FASTGym:** the plain Bayesian search is best, and the jump adds nothing proven.
 - **DeepFocus:** the jump helps on the training fields. On the test fields the evidence is only suggestive.
 - **Against the RL agent** on 30 held-back FASTGym samples, the search leads by 17 points with brightness left in, using 4 fewer images. With brightness divided out, the lead isn't proven.
-- **Added later on 17 Dec** ([section below](#added-later-on-17-december)): under our rules your `v4` beats our brightness-free search by about 14 points. Your score alone doesn't help our search. On the new MoS2 STEM series our search with the calibrated settings gets 93–97%.
+- **Added later on 17 Dec** ([section below](#added-later-on-17-december)): run as published, your `v4` beats our brightness-free search by about 14 points. Your score alone doesn't help our search. On the new MoS2 STEM series our search with the calibrated settings gets 93–97%.
+- **Head-to-head under one set of rules** ([section 4](#4-head-to-head-under-one-set-of-rules)): recorded images only, training only on other recording days. On the 30 FASTGym test samples, our brightness-free search and `v4` are **tied on success** (+2.2 points, range −10.8 to +13.9). Ours uses **1.9 fewer images**, and that gap is proven. Most of `v4`'s published lead came from simulated off-grid frames. On MoS2, ours gets 93% and `v4` gets 38%.
 
 Everything here is averaged **per sample** (FASTGym) or **per field of view** (DeepFocus), then shown as mean ± SD between samples. Your `night/` pages average per start, so convert before comparing (see `bayes_search/RESULTS.md`).
 
@@ -46,6 +47,8 @@ Bayesian only minus RL: **+17.2 points (+9.3 to +25.6)** with brightness left in
 ## Added later on 17 December
 
 ### 1. Your `v4` under our rules
+
+> These runs give `v4` simulated off-grid frames and same-day training. [Section 4](#4-head-to-head-under-one-set-of-rules) takes both away, so quote that section for any comparison.
 
 We ran your `v4` code unmodified (branch head 5c5d824, walk limit 3) on our 1,794 non-edge starts. Each sample used the official-fold models that never saw it, and nothing was retrained. Rerun on all 25,346 starts, the same setup gives 87.53% in 16.50 images, exactly your headline. Results are scored like ours: 25 images, per sample, 30 test samples.
 
@@ -90,7 +93,60 @@ Our score rates the labelled best as the sharpest of all 343 images, both with b
 - **One specimen and one session.** The ranges come from resampling starts within the one series, so they're too narrow, and there's no spread between samples.
 - Files: `results/mos2/` (`search.txt`, `combined_planned.txt`, `combined_calibrated.txt`, the per-search JSONs, and per-image scores and spectra in `scores.npz` and `spectra.npz`). Code: `code/mos2_build.py`, `code/mos2_search.py`, `code/mos2_jump.py`.
 
-**Paths in the new scripts:** `local/` is `code/` here and `outputs/` is `results/`. `local/v4_run/` is a `git archive` of your branch, plus the feature tables and the five official-fold model caches from your `v3_clean/cache` and `finish/cache`. `data_mos2/` is the unzipped MoS2 series.
+**Which setting does the work on MoS2** (a diagnosis on the test data, not used to choose anything; `results/mos2/search_stop5.txt` and `search_half.txt`): stop below 5% with the unit step gives 97.6% (non-edge, left in) and 100% (divided out) in 17.5 images. The half step with the 10% stop gives 75.2% and 71.2% in 13.3, no better than planned. So the stop threshold does all the work. The planned search stops one grid point off because the diagonal neighbour's chance of being sharper falls just under 10%.
+
+### 4. Head-to-head under one set of rules
+
+The rules were written before any run, and the same rules apply to both methods ([results/h2h/RULES.md](results/h2h/RULES.md)):
+- Recorded images only. A refused setting costs one image, returns nothing, and the run goes on.
+- Neither method is told the grid size or its edges.
+- Same 1,794 non-edge starts, 25 images, same counting.
+- Our search: calibrated settings (stop below 5%, half step), untrained.
+
+What changed in `v4`, and nothing else:
+- It was retrained with each of the 7 recording days held out, on recorded images only.
+- Its simulated off-grid frames were set to missing.
+- If a probe is refused, the jump has no inputs, so it's skipped and your finish starts from the sharpest image so far.
+
+`v4`'s features don't change when an image is multiplied by a constant (largest change 7e-7), so one `v4` run counts for both brightness versions.
+
+| 30 FASTGym test samples, non-edge starts, 25 images | Success | Images |
+|---|---|---|
+| Your `v4`, retrained without simulated frames, days held out | 74.7 ± 33.8% | 17.1 ± 1.1 |
+| **Ours, brightness divided out** | **76.9 ± 40.8%** | **15.1 ± 2.6** |
+| Ours, brightness left in | 89.5 ± 26.5% | 15.0 ± 2.1 |
+| For reference: `v4` as published (simulated frames, same-day training) | 88.7 ± 27.4% | 16.1 ± 1.8 |
+| For reference: RL agent, recorded images only | 71.7 ± 25.5% | 18.2 ± 2.7 |
+
+- **Ours (divided out) minus `v4`:** +2.2 points (−10.8 to +13.9), so success is tied. We use 1.94 fewer images (−2.53 to −1.25), and that difference is proven. Ours is better on 14 samples and worse on 4.
+- **Ours (left in) minus `v4`:** +14.8 points (+1.8 to +27.9). Brightness drift probably flatters this column on samples 14 to 40.
+- **Where `v4`'s published lead came from:** 68% of non-edge starts have a probe past the edge, so `v4` jumped in only 32% of runs. On the 30 test samples it is right 87% of the time when it can jump and 68% when it can't (per-sample means; pooled over all 40 samples, 86% and 63%).
+- **On the 427 starts where all six probes were recorded,** the closest stand-in for a real microscope, `v4` leads ours (divided out) by 8.9 points (−20.0 to −0.0). That's borderline, and on these starts ours still uses 2.2 fewer images. This is where `v4` is strongest, and where your trained models clearly earn their keep.
+- All 40 samples: ours (divided out) minus `v4` is +7.5 (−3.5 to +17.7).
+
+**MoS2 STEM series.** This uses the `v4` model trained on all 40 FASTGym samples, recorded on another instrument. Ranges come from resampling starts within the one series, so they're too narrow.
+
+| MoS2 | 125 non-edge starts | All 343 starts |
+|---|---|---|
+| Your `v4`, centre 388-pixel window | 38.4% in 17.8 | 28.9% in 18.6 |
+| Your `v4`, mean of five fixed windows | 31.2% in 18.4 | 26.9% in 19.1 |
+| Your `v4`, bottom-left window (the one your STEM test picked after seeing the answer) | 80.0% in 16.2 | 74.9% in 18.4 |
+| **Ours, brightness divided out, full frame** | **92.8% in 16.5** | **94.8% in 19.5** |
+
+- Your sharpness score (feature 133) ranks the labelled best 1st only in the bottom-left window. In the other four it ranks it 95th to 176th. Ours ranks it 1st to 7th in every window.
+- `v4` could jump from the same 27 starts in every window. With the centre window it was right on 24 of those 27 (89%). Across all five windows its jumps were right 53% of the time, so the window choice affects the jump as well as the sharpness score.
+
+**DeepFocus is left out for `v4`.** Each field there has stigmator values at only 11 random points, so `v4`'s fixed probes have nothing to land on.
+
+**Files:**
+- Results: `results/h2h/results.txt` and `.json`. Our per-start runs are in `ours_fastgym_raw.json` and `ours_fastgym_corrected.json`. `v4`'s per-day and MoS2 runs are in `results/h2h/v4_runs/`.
+- Code:
+  - `code/v4_fair.py`: trains, then runs `v4` under these rules. It imports your code without editing it.
+  - `code/h2h_ours.py`, `code/h2h_score.py`.
+  - `code/mos2_v4_features.py`, `code/mos2_v4_crops.py`.
+- Not included: the 7 retrained day-held-out models (141 MB). `python code/v4_fair.py train DAY` rebuilds each one.
+
+**Paths in the new scripts:** `local/` is `code/` here and `outputs/` is `results/`. Head-to-head outputs go to `outputs/h2h/` and `outputs/v4_fair/`, which are `results/h2h/` and `results/h2h/v4_runs/` here. `local/v4_run/` is a `git archive` of your branch, plus the feature tables and the five official-fold model caches from your `v3_clean/cache` and `finish/cache`. `data_mos2/` is the unzipped MoS2 series.
 
 ## Read this before quoting any number
 1. **The 30 FASTGym test samples aren't untouched.** We've scored them with many versions over two days. Nothing was chosen on them overnight, but treat them as lightly used.
@@ -108,6 +164,7 @@ Our score rates the labelled best as the sharpest of all 343 images, both with b
 | Score tables as text | [results/](results/) (`info_scores.txt`, `info_scores_win.txt`, `win_by_series.txt`, `calibration.txt`, `calibration_train.txt`, `middle_jump.txt`, `fastgym_robust.txt`, `misses.txt`, `measure_free.txt`, `deepfocus_hmin3.txt`, `deepfocus_win_hmin3.txt`) |
 | Every single search (start, images taken, result) | [results/per_search.zip](results/per_search.zip) |
 | Your `v4` on our starts, your score in our search, the MoS2 series (added later on 17 Dec) | [results/v4_vs_ours.txt](results/v4_vs_ours.txt), [results/nv_search.txt](results/nv_search.txt), [results/mos2/](results/mos2/) |
+| The head-to-head under one set of rules (FASTGym and MoS2) | [results/h2h/RULES.md](results/h2h/RULES.md), [results/h2h/results.txt](results/h2h/results.txt) |
 | Our review of your second overnight study | [reviews/review_of_night2_2026-12-17.md](reviews/review_of_night2_2026-12-17.md) |
 | The code | [code/](code/) |
 | What was planned, and the night's log | [notes/](notes/) |
