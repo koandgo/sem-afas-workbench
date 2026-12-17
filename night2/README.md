@@ -42,6 +42,8 @@ The final numbers come from `j6b_final.py` (log: `out/j6/j6b_final.log`). How to
 
 ## Not in git
 
-Episode arrays (`*.npz`, about 200 MB) and model files (about 450 MB) are left out to keep the repo small. They are
-on the laptop and on the GPU machine; ask if you need them. That includes the all-40 model the entry loads
-(`out/j2/final_model/v4_all40.joblib`, 18 MB); without it `v4/ctrl.py` retrains from `tables/` in about 15 minutes.
+Episode arrays (`*.npz`, about 200 MB) and the fold and stage model files (about 430 MB) are left out to keep the repo
+small. They are on the laptop and on the GPU machine; ask if you need them.
+
+The one model in git is the entry's, trained on all 40 volumes: `out/j2/final_model/v4_all40.joblib` (18 MB), loaded
+by `ctrl.load_final()` in `v4/ctrl.py`. It is a joblib file, so load it only from this repo.

@@ -5,7 +5,8 @@
 *.joblib
 cache/
 fast_models/
-final_model/
+# the one model kept: the entry's model trained on all 40 volumes (18 MB)
+!out/j2/final_model/v4_all40.joblib
 __pycache__/
 # job brief for the overnight workers (contains a private machine address)
 BRIEF.md
