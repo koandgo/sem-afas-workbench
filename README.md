@@ -307,6 +307,18 @@ faster (about 1.5 min for fold 0). `v4_reorder` is slower: about 15 min to train
 Trained models are cached in `<controller>/cache/`, keyed by the list of training volumes. The key does not include
 the code, so delete the cache after changing a model or its features.
 
+### Run the entry (`v4`)
+
+`run.py` does not know `v4` yet. The steps to reproduce its numbers are in
+[`night2/out/j6/HOWTO.md`](night2/out/j6/HOWTO.md). To run one episode with the model trained on all 40 volumes
+(the model file is in the repo, so nothing is trained):
+
+    python night2/j2_final.py --episode vol_05
+
+In code, load `v4/ctrl.py` and call `load_final()`, or `make_controller(train_vols)` for a model trained on your own
+list of volumes (about 15 min on 8 cores if the fold models are not cached). The result runs on any `env.py` episode
+object, the same as the other controllers.
+
 ### Use the official simulator
 
 `--official` drives the real `sem_fastgym.evaluate_controller` on real images. It needs SEM-FASTGym installed and
