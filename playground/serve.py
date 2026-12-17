@@ -24,8 +24,9 @@ warnings.filterwarnings("ignore", message="Trying to unpickle")
 from setup_code import setup
 
 HERE = Path(__file__).resolve().parent
-PAGE = HERE / "index.html"
-M = None                                                # methods.py, imported by main() once the code and the data are in place
+UI, REPORTS = HERE / "ui", HERE / "reports"
+PAGES = ["baseline", "cube", "dfd-explained", "results"]
+M = E = None                                                # methods.py, imported by main() once the code and the data are in place
 
 
 def find_data(given):
@@ -49,8 +50,12 @@ class BadRequest(Exception):
 
 
 def volumes():
-    return {"api": 3, "methods": M.METHODS, "volumes": [
-        {"vol": v, "shape": [int(r["grid_size"])] * 3, "date": r["acquired_date"], "mag": r["magnification_x"]} for v, r in sorted(M.info().items())]}
+    return {"api": 3, "methods": M.METHODS, "volumes": volume_list()}
+
+
+def volume_list():
+    return [
+        {"vol": v, "shape": [int(r["grid_size"])] * 3, "date": r["acquired_date"], "mag": r["magnification_x"]} for v, r in sorted(M.info().items())]
 
 
 def grid(v):
@@ -75,8 +80,40 @@ class Handler(BaseHTTPRequestHandler):
         u = urlsplit(self.path)
         q = {k: a[0] for k, a in parse_qs(u.query).items()}
         try:
+            part = u.path.strip("/").split("/")
             if u.path == "/":
-                self.send(200, PAGE.read_bytes(), "text/html; charset=utf-8")
+                self.send(200, (UI / "index.html").read_bytes(), "text/html; charset=utf-8")
+            elif u.path == "/ui/style.css":
+                self.send(200, (UI / "style.css").read_bytes(), "text/css; charset=utf-8")
+            elif part[0] == "ui" and len(part) == 2 and part[1] in PAGES:
+                if not u.path.endswith("/"):
+                    self.send_response(301)
+                    self.send_header("Location", u.path + "/")
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
+                else:
+                    self.send(200, (UI / part[1] / "index.html").read_bytes(), "text/html; charset=utf-8")
+            elif u.path == "/api/methods":
+                self.json({"api": 4, "methods": M.FAIR, "volumes": volume_list()})
+            elif u.path == "/api/results":
+                self.json(json.loads((REPORTS / "results.json").read_text()))
+            elif u.path.startswith("/sim/") and u.path.endswith(".png"):
+                v = self.vol({"vol": part[1]}) if len(part) == 5 else None
+                if v is None:
+                    raise BadRequest("use /sim/<vol>/<z>/<x>/<y>.png")
+                self.send(200, M.frame_png(v, self.at(v, [*part[2:4], part[4][:-4]], M.MARGIN)), "image/png", "max-age=86400")
+            elif u.path == "/api/dfd/pair":
+                v = self.vol(q)
+                self.json(E.pair(v, self.at(v, [q.get(k) for k in ("z1", "x", "y")]), self.at(v, [q.get(k) for k in ("z2", "x", "y")])))
+            elif u.path == "/api/dfd/column":
+                v = self.vol(q)
+                self.json(E.column(v, *self.at(v, [0, q.get("x"), q.get("y")])[1:]))
+            elif u.path == "/api/dfd/spectrum":
+                v = self.vol(q)
+                self.json(E.spectrum(v, self.at(v, [q.get(k) for k in "zxy"]), self.at(v, [q.get(k) for k in ("rz", "rx", "ry")])))
+            elif u.path == "/api/dfd/trace":
+                v = self.vol(q)
+                self.json(E.trace(v, self.at(v, [q.get(k) for k in "zxy"])))
             elif u.path == "/api/volumes":
                 self.json(volumes())
             elif u.path == "/api/grid":
@@ -84,8 +121,8 @@ class Handler(BaseHTTPRequestHandler):
             elif u.path == "/api/run":
                 v, t0 = self.vol(q), time.time()
                 method = q.get("method")
-                if method not in M.METHODS:
-                    raise BadRequest(f"method must be one of {', '.join(M.METHODS)}")
+                if method not in {**M.METHODS, **M.FAIR}:
+                    raise BadRequest(f"method must be one of {', '.join({**M.METHODS, **M.FAIR})}")
                 at = self.at(v, [q.get(k) for k in "zxy"])
                 self.json({**M.run(v, at, method), "seconds": round(time.time() - t0, 2)})
             elif u.path.startswith("/img/") and u.path.endswith(".png"):
@@ -111,12 +148,12 @@ class Handler(BaseHTTPRequestHandler):
         return q["vol"]
 
     @staticmethod
-    def at(v, parts):
+    def at(v, parts, past=0):
         try:
             at = tuple(int(a) for a in parts)
         except (TypeError, ValueError):
             raise BadRequest("z, x and y must be whole numbers") from None
-        if not M.recorded(M.volume(v), at):
+        if not all(-past <= a < n + past for a, n in zip(at, M.volume(v).shape)):
             raise BadRequest(f"{at} is outside the recorded grid {M.volume(v).shape}")
         return at
 
@@ -125,7 +162,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
-    global M
+    global M, E
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--data", help="folder that holds volumes.csv and vol_01, vol_02, ...")
     ap.add_argument("--port", type=int, default=8765)
@@ -134,7 +171,8 @@ def main():
     os.environ["SEM_DATA"] = str(find_data(a.data))
     setup()
     import methods
-    M = methods
+    import explain
+    M, E = methods, explain
     for port in range(a.port, a.port + 20):
         try:
             server = ThreadingHTTPServer(("127.0.0.1", port), Handler)

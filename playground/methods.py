@@ -98,6 +98,14 @@ def knobs(vol, moves):
                      zip(("focus", "stig X", "stig Y"), moves, (vol.zstep, vol.xstep, vol.ystep))) + " from the start"
 
 
+def frame_png(v, at):
+    """The image a search gets at any setting up to 2 steps past the recorded ones, as PNG bytes."""
+    import cv2
+    with LOCK:
+        img = rl_agent.frame(DATA, v, tuple(a - o for a, o in zip(at, volume(v).opt)))
+    return cv2.imencode(".png", img)[1].tobytes()
+
+
 def recorded(vol, at):
     return tuple(at) in vol.files
 
@@ -399,7 +407,10 @@ def run(v, start, method):
     for n, s in enumerate(steps, 1):
         at = s["at"]
         near = bench.clipk(vol, at)
-        out.append({**s, "n": n, "recorded": recorded(vol, at), "img": f"/img/{v}/{near[0]}/{near[1]}/{near[2]}.png",
+        inside = all(-MARGIN <= a < size + MARGIN for a, size in zip(at, vol.shape))
+        out.append({**s, "n": n, "recorded": recorded(vol, at), "inside": inside,
+                    "score": float(MAPS.scores(v)[tuple(a + MARGIN for a in at)] / sharpness(v).max()) if inside else None,
+                    "img": f"/img/{v}/{near[0]}/{near[1]}/{near[2]}.png",
                     "off": [int(a - o) for a, o in zip(at, vol.opt)]})
     off = [int(a - o) for a, o in zip(final, vol.opt)]
     extra = {"heldout": rl_heldout()[(v, *start)]} if method.startswith("rl") else {}
