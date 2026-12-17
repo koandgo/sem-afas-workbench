@@ -125,6 +125,20 @@ Things to know before trusting the numbers:
   is slightly optimistic. Fold 1 was never looked at during development and scored higher.
 - An independent audit of each controller found no training leakage and no use of forbidden inputs.
 
+### A different instrument: STEM series (17 December 2026)
+
+One focus and stigmator series from a STEM (MoS2, 7 x 7 x 7 positions, up to 250 nm from the optimum on each knob),
+scored with SEM-trained models and no retraining. Details, caveats and how to run: [`stem/README.md`](stem/README.md).
+
+- **The finish alone transfers.** Run from all 343 positions, the reorder finish (walk limit 3) stops exactly on the optimum in
+  72% to 88% of starts (six models) and within one grid point in 95% to 97%, in about 15 images. Positions outside the
+  grid were simulated with the benchmark's own method and offered; none was ever accepted.
+- **The input mattered more than the models.** With a bright region drifting in and out of the frame, the same test
+  scored 29% to 36%. Normalised variance is fragile when the field of view shifts over uneven specimen.
+- **The jump reads direction (sign right in 86% to 97% of starts) but could not be scored fairly:** one SEM step is
+  about 80 to 100 nm here, and the grid has only 8 starts with probes at that distance.
+- One specimen and one session, so this is "it worked on this series", not a transfer rate.
+
 ## The logic: why probe first, then jump
 
 ### One image is not enough

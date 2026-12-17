@@ -1,0 +1,113 @@
+features: feat_u8.npy
+sharpness (feature 133): highest at (0, 0, 0) nm; 6 positions are sharper than all their grid neighbours (1 = a single clean peak)
+6 model(s), 343 starts each, one process per model; rough estimate 1 to 4 min in all
+[all-40 model] 49/343 starts, 36s elapsed, about 216s left
+[fold model 91e048611a] 49/343 starts, 36s elapsed, about 216s left
+[fold model 22dfeea61b] 49/343 starts, 37s elapsed, about 220s left
+[fold model b40519fcb3] 49/343 starts, 37s elapsed, about 223s left
+[fold model 7a8234a131] 49/343 starts, 38s elapsed, about 229s left
+[fold model 0dab2dcb8a] 49/343 starts, 38s elapsed, about 230s left
+[fold model 22dfeea61b] 98/343 starts, 70s elapsed, about 176s left
+[fold model 91e048611a] 98/343 starts, 70s elapsed, about 176s left
+[all-40 model] 98/343 starts, 70s elapsed, about 176s left
+[fold model b40519fcb3] 98/343 starts, 73s elapsed, about 182s left
+[fold model 7a8234a131] 98/343 starts, 75s elapsed, about 186s left
+[fold model 0dab2dcb8a] 98/343 starts, 75s elapsed, about 188s left
+[fold model 22dfeea61b] 147/343 starts, 98s elapsed, about 131s left
+[fold model 91e048611a] 147/343 starts, 100s elapsed, about 133s left
+[all-40 model] 147/343 starts, 100s elapsed, about 134s left
+[fold model b40519fcb3] 147/343 starts, 101s elapsed, about 134s left
+[fold model 7a8234a131] 147/343 starts, 104s elapsed, about 139s left
+[fold model 0dab2dcb8a] 147/343 starts, 105s elapsed, about 140s left
+[fold model 22dfeea61b] 196/343 starts, 124s elapsed, about 93s left
+[fold model 91e048611a] 196/343 starts, 125s elapsed, about 94s left
+[all-40 model] 196/343 starts, 126s elapsed, about 95s left
+[fold model b40519fcb3] 196/343 starts, 127s elapsed, about 95s left
+[fold model 7a8234a131] 196/343 starts, 130s elapsed, about 98s left
+[fold model 0dab2dcb8a] 196/343 starts, 132s elapsed, about 99s left
+[fold model 22dfeea61b] 245/343 starts, 153s elapsed, about 61s left
+[all-40 model] 245/343 starts, 155s elapsed, about 62s left
+[fold model 91e048611a] 245/343 starts, 155s elapsed, about 62s left
+[fold model b40519fcb3] 245/343 starts, 155s elapsed, about 62s left
+[fold model 7a8234a131] 245/343 starts, 159s elapsed, about 64s left
+[fold model 0dab2dcb8a] 245/343 starts, 163s elapsed, about 65s left
+[all-40 model] 294/343 starts, 185s elapsed, about 31s left
+[fold model 22dfeea61b] 294/343 starts, 185s elapsed, about 31s left
+[fold model b40519fcb3] 294/343 starts, 187s elapsed, about 31s left
+[fold model 7a8234a131] 294/343 starts, 190s elapsed, about 32s left
+[fold model 91e048611a] 294/343 starts, 191s elapsed, about 32s left
+[fold model 0dab2dcb8a] 294/343 starts, 195s elapsed, about 33s left
+[all-40 model] 343/343 starts, 212s elapsed, about 0s left
+[fold model b40519fcb3] 343/343 starts, 215s elapsed, about 0s left
+[fold model 22dfeea61b] 343/343 starts, 216s elapsed, about 0s left
+[fold model 7a8234a131] 343/343 starts, 218s elapsed, about 0s left
+[fold model 91e048611a] 343/343 starts, 219s elapsed, about 0s left
+[fold model 0dab2dcb8a] 343/343 starts, 220s elapsed, about 0s left
+
+=== all-40 model: finish only, all 343 starts ===
+   stops exactly on the optimum 68.8%;  within one grid point 93.3%;  mean images 14.4 (max 25);  ends further out than it started 0.0%
+   starts 0 grid points out (  1): exact 100.0%   within one 100.0%   images   8.0   moved at all   0.0%
+   starts 1 grid points out ( 26): exact  76.9%   within one 100.0%   images  10.5   moved at all  96.2%
+   starts 2 grid points out ( 98): exact  76.5%   within one 100.0%   images  14.0   moved at all 100.0%
+   starts 3 grid points out (218): exact  64.2%   within one  89.4%   images  15.2   moved at all  98.2%
+   focus   mean |error| before   129 nm, after    25 nm;  exactly right on this knob 68.8%
+   stig x  mean |error| before   129 nm, after    23 nm;  exactly right on this knob 69.1%
+   stig y  mean |error| before   129 nm, after     7 nm;  exactly right on this knob 97.1%
+   most common stopping points (nm: focus, stig x, stig y -> starts): (0, 0, 0) 236; (50, -50, 0) 84; (150, 250, 0) 13; (250, 50, 250) 5; (250, 50, -250) 4; (-250, 0, -250) 1
+
+=== fold model 0dab2dcb8a: finish only, all 343 starts ===
+   stops exactly on the optimum 84.3%;  within one grid point 93.9%;  mean images 15.4 (max 29);  ends further out than it started 0.0%
+   starts 0 grid points out (  1): exact 100.0%   within one 100.0%   images   8.0   moved at all   0.0%
+   starts 1 grid points out ( 26): exact  88.5%   within one 100.0%   images  10.5   moved at all  96.2%
+   starts 2 grid points out ( 98): exact  88.8%   within one 100.0%   images  14.5   moved at all 100.0%
+   starts 3 grid points out (218): exact  81.7%   within one  90.4%   images  16.4   moved at all  98.2%
+   focus   mean |error| before   129 nm, after    17 nm;  exactly right on this knob 84.3%
+   stig x  mean |error| before   129 nm, after    15 nm;  exactly right on this knob 84.5%
+   stig y  mean |error| before   129 nm, after     7 nm;  exactly right on this knob 97.4%
+   most common stopping points (nm: focus, stig x, stig y -> starts): (0, 0, 0) 289; (50, -50, 0) 33; (150, 250, 0) 12; (250, 50, -250) 4; (250, 50, 250) 4; (-250, 0, -250) 1
+
+=== fold model 22dfeea61b: finish only, all 343 starts ===
+   stops exactly on the optimum 79.6%;  within one grid point 93.6%;  mean images 14.7 (max 27);  ends further out than it started 0.0%
+   starts 0 grid points out (  1): exact 100.0%   within one 100.0%   images   8.0   moved at all   0.0%
+   starts 1 grid points out ( 26): exact  80.8%   within one 100.0%   images  10.8   moved at all  96.2%
+   starts 2 grid points out ( 98): exact  80.6%   within one 100.0%   images  14.1   moved at all 100.0%
+   starts 3 grid points out (218): exact  78.9%   within one  89.9%   images  15.5   moved at all  98.2%
+   focus   mean |error| before   129 nm, after    19 nm;  exactly right on this knob 79.6%
+   stig x  mean |error| before   129 nm, after    18 nm;  exactly right on this knob 79.9%
+   stig y  mean |error| before   129 nm, after     7 nm;  exactly right on this knob 97.4%
+   most common stopping points (nm: focus, stig x, stig y -> starts): (0, 0, 0) 273; (50, -50, 0) 48; (150, 250, 0) 13; (250, 50, 250) 5; (250, 50, -250) 3; (-250, 0, -250) 1
+
+=== fold model 7a8234a131: finish only, all 343 starts ===
+   stops exactly on the optimum 70.0%;  within one grid point 93.9%;  mean images 14.9 (max 28);  ends further out than it started 0.0%
+   starts 0 grid points out (  1): exact 100.0%   within one 100.0%   images   8.0   moved at all   0.0%
+   starts 1 grid points out ( 26): exact  80.8%   within one 100.0%   images  10.7   moved at all  96.2%
+   starts 2 grid points out ( 98): exact  75.5%   within one 100.0%   images  14.4   moved at all 100.0%
+   starts 3 grid points out (218): exact  66.1%   within one  90.4%   images  15.7   moved at all  98.2%
+   focus   mean |error| before   129 nm, after    24 nm;  exactly right on this knob 70.0%
+   stig x  mean |error| before   129 nm, after    22 nm;  exactly right on this knob 70.3%
+   stig y  mean |error| before   129 nm, after     7 nm;  exactly right on this knob 97.4%
+   most common stopping points (nm: focus, stig x, stig y -> starts): (0, 0, 0) 240; (50, -50, 0) 82; (150, 250, 0) 12; (250, 50, 250) 5; (250, 50, -250) 3; (-250, 0, -250) 1
+
+=== fold model 91e048611a: finish only, all 343 starts ===
+   stops exactly on the optimum 84.5%;  within one grid point 95.9%;  mean images 15.1 (max 27);  ends further out than it started 0.0%
+   starts 0 grid points out (  1): exact 100.0%   within one 100.0%   images   8.0   moved at all   0.0%
+   starts 1 grid points out ( 26): exact  84.6%   within one 100.0%   images  10.8   moved at all  96.2%
+   starts 2 grid points out ( 98): exact  86.7%   within one 100.0%   images  14.2   moved at all 100.0%
+   starts 3 grid points out (218): exact  83.5%   within one  93.6%   images  16.0   moved at all  97.7%
+   focus   mean |error| before   129 nm, after    14 nm;  exactly right on this knob 84.5%
+   stig x  mean |error| before   129 nm, after    11 nm;  exactly right on this knob 84.8%
+   stig y  mean |error| before   129 nm, after     7 nm;  exactly right on this knob 96.2%
+   most common stopping points (nm: focus, stig x, stig y -> starts): (0, 0, 0) 290; (50, -50, 0) 39; (150, 250, 50) 5; (250, 50, 250) 4; (250, 50, -250) 3; (-250, 0, -250) 1
+
+=== fold model b40519fcb3: finish only, all 343 starts ===
+   stops exactly on the optimum 72.0%;  within one grid point 95.3%;  mean images 14.6 (max 26);  ends further out than it started 0.0%
+   starts 0 grid points out (  1): exact 100.0%   within one 100.0%   images   8.0   moved at all   0.0%
+   starts 1 grid points out ( 26): exact  76.9%   within one 100.0%   images  10.5   moved at all  96.2%
+   starts 2 grid points out ( 98): exact  79.6%   within one 100.0%   images  13.9   moved at all 100.0%
+   starts 3 grid points out (218): exact  67.9%   within one  92.7%   images  15.5   moved at all  97.7%
+   focus   mean |error| before   129 nm, after    21 nm;  exactly right on this knob 72.0%
+   stig x  mean |error| before   129 nm, after    19 nm;  exactly right on this knob 72.3%
+   stig y  mean |error| before   129 nm, after     6 nm;  exactly right on this knob 95.6%
+   most common stopping points (nm: focus, stig x, stig y -> starts): (0, 0, 0) 247; (50, -50, 0) 80; (150, 250, 50) 8; (250, 50, -250) 3; (250, 50, 250) 3; (-250, 0, -250) 1
+
+exact success across models: [68.8 84.3 79.6 70.  84.5 72. ] %;  done in 221s
