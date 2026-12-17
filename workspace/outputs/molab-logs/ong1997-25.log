@@ -1,0 +1,8 @@
+benchmark v1: 40 volumes from /tmp/fastgym/SEM-FASTGym-95d5048c8623050ba747a8a16940952c23c87350/data/sem_fastgym_v1, plan /tmp/fastgym/SEM-FASTGym-95d5048c8623050ba747a8a16940952c23c87350/configs/folds_cv5.json, outputs /tmp/fastgym/SEM-FASTGym-95d5048c8623050ba747a8a16940952c23c87350/outputs/baselines
+selection done in 994s
+ong1997                  fold 0  held-out success 0.147  steps 11.0
+ong1997                  fold 4  held-out success 0.183  steps 20.8
+ong1997                  fold 1  held-out success 0.220  steps 20.8
+ong1997                  fold 2  held-out success 0.003  steps 23.5
+ong1997                  fold 3  held-out success 0.115  steps 22.4
+all done in 1001s

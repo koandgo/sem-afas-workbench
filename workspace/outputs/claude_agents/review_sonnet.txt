@@ -1,0 +1,7 @@
+100 stops 50 right; 18 samples; free check within-sample AUC 0.753
+[stops sonnet:low:lines] batch: 100 questions, $0.109 (total $0.78), 127 s, 0 unanswered
+sonnet:low:lines                 Claude alone AUC 0.751 | free check 0.824 | together 0.850
+    within-sample AUC 0.738
+[stops sonnet:low:near+lines] batch: 100 questions, $0.190 (total $1.47), 186 s, 0 unanswered
+sonnet:low:near+lines            Claude alone AUC 0.722 | free check 0.824 | together 0.831
+    within-sample AUC 0.726

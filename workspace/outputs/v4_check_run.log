@@ -1,0 +1,3 @@
+[fold 0: 1 of 5] training on 32 volumes (cached after the first run) ...
+[fold 0] models ready in 7s; evaluating 8 held-out volumes
+  vol_01: exact 100.0%  images 15.22  n=343   [343/4288 episodes, 104s elapsed, ~1196s left]

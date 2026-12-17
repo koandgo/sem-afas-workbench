@@ -1,0 +1,62 @@
+$ C:\Users\koand\Projects\SEM-FASTGym\.venv\Scripts\python.exe -m baselines.tables --workers 7
+benchmark v1: 40 volumes from C:\Users\koand\Projects\SEM-FASTGym\data\sem_fastgym_v1, plan C:\Users\koand\Projects\SEM-FASTGym\configs\folds_cv5.json, outputs C:\Users\koand\Projects\SEM-FASTGym\outputs\baselines
+24 volumes already built; building 16
+wrote C:\Users\koand\Projects\SEM-FASTGym\outputs\baselines\tables\vol_25.npz
+wrote C:\Users\koand\Projects\SEM-FASTGym\outputs\baselines\tables\vol_26.npz
+wrote C:\Users\koand\Projects\SEM-FASTGym\outputs\baselines\tables\vol_27.npz
+wrote C:\Users\koand\Projects\SEM-FASTGym\outputs\baselines\tables\vol_28.npz
+wrote C:\Users\koand\Projects\SEM-FASTGym\outputs\baselines\tables\vol_29.npz
+wrote C:\Users\koand\Projects\SEM-FASTGym\outputs\baselines\tables\vol_30.npz
+wrote C:\Users\koand\Projects\SEM-FASTGym\outputs\baselines\tables\vol_31.npz
+wrote C:\Users\koand\Projects\SEM-FASTGym\outputs\baselines\tables\vol_32.npz
+wrote C:\Users\koand\Projects\SEM-FASTGym\outputs\baselines\tables\vol_33.npz
+wrote C:\Users\koand\Projects\SEM-FASTGym\outputs\baselines\tables\vol_34.npz
+wrote C:\Users\koand\Projects\SEM-FASTGym\outputs\baselines\tables\vol_35.npz
+wrote C:\Users\koand\Projects\SEM-FASTGym\outputs\baselines\tables\vol_36.npz
+wrote C:\Users\koand\Projects\SEM-FASTGym\outputs\baselines\tables\vol_37.npz
+wrote C:\Users\koand\Projects\SEM-FASTGym\outputs\baselines\tables\vol_38.npz
+wrote C:\Users\koand\Projects\SEM-FASTGym\outputs\baselines\tables\vol_39.npz
+wrote C:\Users\koand\Projects\SEM-FASTGym\outputs\baselines\tables\vol_40.npz
+$ C:\Users\koand\Projects\SEM-FASTGym\.venv\Scripts\python.exe -m baselines.tables_open --workers 7
+benchmark v1: 40 volumes from C:\Users\koand\Projects\SEM-FASTGym\data\sem_fastgym_v1, plan C:\Users\koand\Projects\SEM-FASTGym\configs\folds_cv5.json, outputs C:\Users\koand\Projects\SEM-FASTGym\outputs\baselines
+0 volumes already built; building 40
+vol_01 {"rendered": 988, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_02 {"rendered": 988, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_03 {"rendered": 988, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_04 {"rendered": 988, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_05 {"rendered": 988, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_06 {"rendered": 988, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_07 {"rendered": 988, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_08 {"rendered": 988, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_09 {"rendered": 988, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_10 {"rendered": 988, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_11 {"rendered": 988, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_12 {"rendered": 988, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_13 {"rendered": 988, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_14 {"rendered": 2044, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_15 {"rendered": 2044, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_16 {"rendered": 1468, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_17 {"rendered": 1468, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_18 {"rendered": 1468, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_19 {"rendered": 1468, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_20 {"rendered": 1468, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_21 {"rendered": 1468, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_22 {"rendered": 1468, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_23 {"rendered": 1468, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_24 {"rendered": 1468, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_25 {"rendered": 1468, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_26 {"rendered": 1468, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_27 {"rendered": 1468, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_28 {"rendered": 1468, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_29 {"rendered": 1468, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_30 {"rendered": 1468, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_31 {"rendered": 1468, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_32 {"rendered": 1468, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_33 {"rendered": 1468, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_34 {"rendered": 1468, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_35 {"rendered": 1468, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_36 {"rendered": 1468, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_37 {"rendered": 1468, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_38 {"rendered": 1468, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_39 {"rendered": 1468, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}
+vol_40 {"rendered": 1468, "real_frames_checked": 3, "polar_total_vs_agent_rel": null}

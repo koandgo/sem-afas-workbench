@@ -1,0 +1,12 @@
+Our Bayesian search on the MoS2 STEM series (343 images, 7 x 7 x 7); stop below 0.1, step x0.5; 25 images
+  non-edge starts (125)  brightness left in    :  75.2% right (67.2 to 82.4) in 13.5 ± 3.1 images; within one step  99.2%; limit reached 0.0%  [3s]
+      misses stop at (steps from best): (-1, -1, 1) x20, (1, 1, -1) x10, (-1, -2, 1) x1
+  non-edge starts (125)  brightness divided out:  71.2% right (63.2 to 79.2) in 13.1 ± 2.9 images; within one step  98.4%; limit reached 0.0%  [5s]
+      misses stop at (steps from best): (-1, -1, 1) x22, (1, 1, -1) x12, (-1, -2, 1) x1, (-1, -2, 2) x1
+  every start (343)      brightness left in    :  72.6% right (67.9 to 77.3) in 16.1 ± 4.0 images; within one step  96.2%; limit reached 4.7%  [11s]
+      misses stop at (steps from best): (-1, -1, 1) x60, (1, 1, -1) x21, (0, 2, -2) x8, (-2, -1, 1) x1
+  every start (343)      brightness divided out:  70.3% right (65.3 to 74.9) in 15.8 ± 4.0 images; within one step  95.0%; limit reached 3.8%  [18s]
+      misses stop at (steps from best): (-1, -1, 1) x62, (1, 1, -1) x23, (0, 2, -2) x9, (0, -3, 2) x3
+
+For reference, the other team's STEM test (stem/README.md): their finish alone from every setting, no probes, no jump, six
+SEM-trained models, bottom-left 388-pixel crop chosen after a first attempt: 72-88% exact, 95-97% within one step, 15.0-15.8 images.

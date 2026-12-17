@@ -1,0 +1,8 @@
+Algorithm: ppo   mode=train_val   fold=3   seed=1
+Dataset:   data/sem_fastgym_v1
+Train volumes: 32  Val volumes: 8
+Observation dim: 47 (features=['steer_lmin_s2', 'polar_total'])
+Run directory: /tmp/fastgym/SEM-FASTGym-95d5048c8623050ba747a8a16940952c23c87350/outputs/runs/cv5_plain47_64_64_32/seed1/cv5_plain47_64_64_32_fold3
+Training for 3,500,000 timesteps...
+
+Training complete in 2995.4s -> /tmp/fastgym/SEM-FASTGym-95d5048c8623050ba747a8a16940952c23c87350/outputs/runs/cv5_plain47_64_64_32/seed1/cv5_plain47_64_64_32_fold3/model.zip

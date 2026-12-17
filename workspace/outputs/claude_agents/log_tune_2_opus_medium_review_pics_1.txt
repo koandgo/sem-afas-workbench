@@ -1,0 +1,8 @@
+tune: 120 starts. RL agent 66.1% in 19.4 images (cap 25), 79.7% in 22.8 (cap 50)
+[opus:medium:review:pics=1 round 1] batch: 113 questions, $1.549 (total $11.20), 120 s, 0 unanswered
+[opus:medium:review:pics=1 round 2] batch: 84 questions, $1.147 (total $12.64), 116 s, 0 unanswered
+[opus:medium:review:pics=1 round 3] batch: 57 questions, $0.793 (total $13.71), 134 s, 0 unanswered
+[opus:medium:review:pics=1 round 4] batch: 33 questions, $0.448 (total $14.36), 121 s, 0 unanswered
+[opus:medium:review:pics=1 round 5] batch: 11 questions, $0.182 (total $14.74), 137 s, 0 unanswered
+[opus:medium:review:pics=1 round 6] batch: 3 questions, $0.046 (total $14.91), 153 s, 0 unanswered
+opus:medium:review:pics=1                     86.7% in 15.9 images, left area 0.0%, $5.38, 17 min

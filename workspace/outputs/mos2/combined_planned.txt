@@ -1,0 +1,27 @@
+Combined search on the MoS2 STEM series, planned settings (stop below 0.1, step 1); 25 images; formula on GPU
+
+brightness left in  [41s]
+  non-edge starts (125):
+    Bayesian only                       74.4% (66.4 to 81.6) in 14.2 ± 3.9 images; within one step 100.0%
+    jump to the middle of the cloud     80.8% (73.6 to 87.2) in 15.0 ± 3.8 images; within one step 100.0%; minus Bayesian only +6.4 (+1.6 to +12.0); landed on the best 0.0%
+    jump to the most likely setting     80.8% (73.6 to 87.2) in 14.6 ± 3.8 images; within one step 100.0%; minus Bayesian only +6.4 (+0.8 to +12.0); landed on the best 5.6%
+    control: same 6 images, no jump     74.4% (66.4 to 81.6) in 14.2 ± 3.9 images; within one step 100.0%
+  every start (343):
+    Bayesian only                       72.3% (67.6 to 77.0) in 16.9 ± 4.6 images; within one step  95.0%
+    jump to the middle of the cloud     74.3% (69.7 to 78.7) in 17.6 ± 4.4 images; within one step  95.0%; minus Bayesian only +2.0 (-1.2 to +5.2); landed on the best 0.0%
+    jump to the most likely setting     74.6% (70.0 to 79.3) in 17.3 ± 4.5 images; within one step  94.8%; minus Bayesian only +2.3 (-0.9 to +5.5); landed on the best 2.3%
+    control: same 6 images, no jump     72.3% (67.6 to 77.0) in 16.9 ± 4.6 images; within one step  95.0%
+
+brightness divided out  [73s]
+  non-edge starts (125):
+    Bayesian only                       73.6% (65.6 to 80.8) in 14.0 ± 3.7 images; within one step 100.0%
+    jump to the middle of the cloud     81.6% (74.4 to 88.0) in 14.9 ± 3.7 images; within one step 100.0%; minus Bayesian only +8.0 (+2.4 to +13.6); landed on the best 0.8%
+    jump to the most likely setting     77.6% (70.4 to 84.8) in 14.5 ± 3.7 images; within one step 100.0%; minus Bayesian only +4.0 (-1.6 to +9.6); landed on the best 5.6%
+    control: same 6 images, no jump     73.6% (65.6 to 80.8) in 14.0 ± 3.7 images; within one step 100.0%
+  every start (343):
+    Bayesian only                       77.0% (72.6 to 81.3) in 16.9 ± 4.5 images; within one step  97.4%
+    jump to the middle of the cloud     81.9% (77.8 to 86.0) in 17.6 ± 4.3 images; within one step  97.7%; minus Bayesian only +5.0 (+2.3 to +7.9); landed on the best 0.3%
+    jump to the most likely setting     78.4% (74.1 to 82.8) in 17.2 ± 4.4 images; within one step  96.2%; minus Bayesian only +1.5 (-1.5 to +4.4); landed on the best 2.3%
+    control: same 6 images, no jump     77.0% (72.3 to 81.3) in 16.9 ± 4.5 images; within one step  97.4%
+
+Ranges are from resampling starts within this one series (optimistic: every start shares one specimen).

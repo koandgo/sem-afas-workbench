@@ -1,0 +1,9 @@
+tune: 120 starts. RL agent 66.1% in 19.4 images (cap 25), 79.7% in 22.8 (cap 50)
+[sonnet:medium:review:pics=1 round 1] batch: 113 questions, $0.261 (total $11.48), 185 s, 1 unanswered
+[sonnet:medium:review:pics=1 round 2] batch: 98 questions, $0.250 (total $12.91), 126 s, 1 unanswered
+[sonnet:medium:review:pics=1 round 3] batch: 69 questions, $0.166 (total $13.89), 111 s, 1 unanswered
+[sonnet:medium:review:pics=1 round 4] batch: 45 questions, $0.146 (total $14.52), 134 s, 1 unanswered
+[sonnet:medium:review:pics=1 round 5] batch: 20 questions, $0.049 (total $14.79), 136 s, 0 unanswered
+[sonnet:medium:review:pics=1 round 6] batch: 5 questions, $0.013 (total $14.84), 69 s, 0 unanswered
+[sonnet:medium:review:pics=1 round 7] batch: 2 questions, $0.005 (total $14.92), 75 s, 0 unanswered
+sonnet:medium:review:pics=1                   87.5% in 16.8 images, left area 0.0%, $5.38, 18 min

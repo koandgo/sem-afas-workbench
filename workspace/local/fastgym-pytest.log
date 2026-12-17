@@ -1,0 +1,186 @@
+.EE.EEEEEEE..EEEEE.                                                      [100%]
+=================================== ERRORS ====================================
+____________ ERROR at setup of test_dataset_discovery_and_manifest ____________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x000002306217F8F0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="session")
+    def synthetic_dataset(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        """Create a 3-volume 5x5x5 160x160 grayscale dataset matching the V1.0 schema."""
+>       root = tmp_path_factory.mktemp("sem_fastgym_synth")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: [WinError 5] Access is denied: 'C:\\Users\\koand\\AppData\\Local\\Temp\\pytest-of-koand'
+
+tests\conftest.py:44: PermissionError
+_____________ ERROR at setup of test_features_and_polar_roundtrip _____________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x000002306217F8F0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="session")
+    def synthetic_dataset(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        """Create a 3-volume 5x5x5 160x160 grayscale dataset matching the V1.0 schema."""
+>       root = tmp_path_factory.mktemp("sem_fastgym_synth")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: [WinError 5] Access is denied: 'C:\\Users\\koand\\AppData\\Local\\Temp\\pytest-of-koand'
+
+tests\conftest.py:44: PermissionError
+_______________ ERROR at setup of test_env_and_plain47_wrapper ________________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x000002306217F8F0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="session")
+    def synthetic_dataset(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        """Create a 3-volume 5x5x5 160x160 grayscale dataset matching the V1.0 schema."""
+>       root = tmp_path_factory.mktemp("sem_fastgym_synth")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: [WinError 5] Access is denied: 'C:\\Users\\koand\\AppData\\Local\\Temp\\pytest-of-koand'
+
+tests\conftest.py:44: PermissionError
+_____________ ERROR at setup of test_interpolation_and_oob_synth ______________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x000002306217F8F0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="session")
+    def synthetic_dataset(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        """Create a 3-volume 5x5x5 160x160 grayscale dataset matching the V1.0 schema."""
+>       root = tmp_path_factory.mktemp("sem_fastgym_synth")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: [WinError 5] Access is denied: 'C:\\Users\\koand\\AppData\\Local\\Temp\\pytest-of-koand'
+
+tests\conftest.py:44: PermissionError
+___________ ERROR at setup of test_env_factory_and_config_roundtrip ___________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x000002306217F8F0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="session")
+    def synthetic_dataset(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        """Create a 3-volume 5x5x5 160x160 grayscale dataset matching the V1.0 schema."""
+>       root = tmp_path_factory.mktemp("sem_fastgym_synth")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: [WinError 5] Access is denied: 'C:\\Users\\koand\\AppData\\Local\\Temp\\pytest-of-koand'
+
+tests\conftest.py:44: PermissionError
+_______ ERROR at setup of test_baselines_episode_and_classical_methods ________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x000002306217F8F0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="session")
+    def synthetic_dataset(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        """Create a 3-volume 5x5x5 160x160 grayscale dataset matching the V1.0 schema."""
+>       root = tmp_path_factory.mktemp("sem_fastgym_synth")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: [WinError 5] Access is denied: 'C:\\Users\\koand\\AppData\\Local\\Temp\\pytest-of-koand'
+
+tests\conftest.py:44: PermissionError
+_____ ERROR at setup of test_afas_rl_v2_self_check_and_observation_parity _____
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x000002306217F8F0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="session")
+    def synthetic_dataset(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        """Create a 3-volume 5x5x5 160x160 grayscale dataset matching the V1.0 schema."""
+>       root = tmp_path_factory.mktemp("sem_fastgym_synth")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: [WinError 5] Access is denied: 'C:\\Users\\koand\\AppData\\Local\\Temp\\pytest-of-koand'
+
+tests\conftest.py:44: PermissionError
+_________ ERROR at setup of test_open_world_left_area_and_feature_aug _________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x000002306217F8F0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="session")
+    def synthetic_dataset(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        """Create a 3-volume 5x5x5 160x160 grayscale dataset matching the V1.0 schema."""
+>       root = tmp_path_factory.mktemp("sem_fastgym_synth")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: [WinError 5] Access is denied: 'C:\\Users\\koand\\AppData\\Local\\Temp\\pytest-of-koand'
+
+tests\conftest.py:44: PermissionError
+_______ ERROR at setup of test_synthetic_oob_tables_fold_and_parent_dir _______
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x000002306217F8F0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="session")
+    def synthetic_dataset(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        """Create a 3-volume 5x5x5 160x160 grayscale dataset matching the V1.0 schema."""
+>       root = tmp_path_factory.mktemp("sem_fastgym_synth")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: [WinError 5] Access is denied: 'C:\\Users\\koand\\AppData\\Local\\Temp\\pytest-of-koand'
+
+tests\conftest.py:44: PermissionError
+______ ERROR at setup of test_simulator_core_zero_leakage_and_open_world ______
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x000002306217F8F0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="session")
+    def synthetic_dataset(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        """Create a 3-volume 5x5x5 160x160 grayscale dataset matching the V1.0 schema."""
+>       root = tmp_path_factory.mktemp("sem_fastgym_synth")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: [WinError 5] Access is denied: 'C:\\Users\\koand\\AppData\\Local\\Temp\\pytest-of-koand'
+
+tests\conftest.py:44: PermissionError
+__________ ERROR at setup of test_simulator_budget_stop_and_acquire ___________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x000002306217F8F0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="session")
+    def synthetic_dataset(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        """Create a 3-volume 5x5x5 160x160 grayscale dataset matching the V1.0 schema."""
+>       root = tmp_path_factory.mktemp("sem_fastgym_synth")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: [WinError 5] Access is denied: 'C:\\Users\\koand\\AppData\\Local\\Temp\\pytest-of-koand'
+
+tests\conftest.py:44: PermissionError
+_________ ERROR at setup of test_simulator_drives_afas_rl_v2_directly _________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x000002306217F8F0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="session")
+    def synthetic_dataset(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        """Create a 3-volume 5x5x5 160x160 grayscale dataset matching the V1.0 schema."""
+>       root = tmp_path_factory.mktemp("sem_fastgym_synth")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: [WinError 5] Access is denied: 'C:\\Users\\koand\\AppData\\Local\\Temp\\pytest-of-koand'
+
+tests\conftest.py:44: PermissionError
+______ ERROR at setup of test_sem_fastgym_gymnasium_compliance_and_modes ______
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x000002306217F8F0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="session")
+    def synthetic_dataset(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        """Create a 3-volume 5x5x5 160x160 grayscale dataset matching the V1.0 schema."""
+>       root = tmp_path_factory.mktemp("sem_fastgym_synth")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: [WinError 5] Access is denied: 'C:\\Users\\koand\\AppData\\Local\\Temp\\pytest-of-koand'
+
+tests\conftest.py:44: PermissionError
+________ ERROR at setup of test_evaluate_controller_simulator_and_gym _________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x000002306217F8F0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="session")
+    def synthetic_dataset(tmp_path_factory: pytest.TempPathFactory) -> Path:
+        """Create a 3-volume 5x5x5 160x160 grayscale dataset matching the V1.0 schema."""
+>       root = tmp_path_factory.mktemp("sem_fastgym_synth")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: [WinError 5] Access is denied: 'C:\\Users\\koand\\AppData\\Local\\Temp\\pytest-of-koand'
+
+tests\conftest.py:44: PermissionError
+=========================== short test summary info ===========================
+ERROR tests/test_core.py::test_dataset_discovery_and_manifest - PermissionErr...
+ERROR tests/test_core.py::test_features_and_polar_roundtrip - PermissionError...
+ERROR tests/test_core.py::test_env_and_plain47_wrapper - PermissionError: [Wi...
+ERROR tests/test_core.py::test_interpolation_and_oob_synth - PermissionError:...
+ERROR tests/test_core.py::test_env_factory_and_config_roundtrip - PermissionE...
+ERROR tests/test_core.py::test_baselines_episode_and_classical_methods - Perm...
+ERROR tests/test_core.py::test_afas_rl_v2_self_check_and_observation_parity
+ERROR tests/test_core.py::test_open_world_left_area_and_feature_aug - Permiss...
+ERROR tests/test_core.py::test_synthetic_oob_tables_fold_and_parent_dir - Per...
+ERROR tests/test_simulator_and_gym.py::test_simulator_core_zero_leakage_and_open_world
+ERROR tests/test_simulator_and_gym.py::test_simulator_budget_stop_and_acquire
+ERROR tests/test_simulator_and_gym.py::test_simulator_drives_afas_rl_v2_directly
+ERROR tests/test_simulator_and_gym.py::test_sem_fastgym_gymnasium_compliance_and_modes
+ERROR tests/test_simulator_and_gym.py::test_evaluate_controller_simulator_and_gym
+5 passed, 14 errors in 40.38s

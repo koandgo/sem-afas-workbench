@@ -1,0 +1,10 @@
+$ C:\Users\koand\Documents\Codex\2026-12-15\new-chat-2\work\fastgym-venv\Scripts\python.exe -m baselines.tables --workers 7
+benchmark v1: 40 volumes from C:\Users\koand\Documents\Codex\2026-12-15\new-chat-2\work\SEM-FASTGym\data\sem_fastgym_v1, plan C:\Users\koand\Documents\Codex\2026-12-15\new-chat-2\work\SEM-FASTGym\configs\folds_cv5.json, outputs C:\Users\koand\Documents\Codex\2026-12-15\new-chat-2\work\SEM-FASTGym\outputs\baselines
+17 volumes already built; building 23
+wrote C:\Users\koand\Documents\Codex\2026-12-15\new-chat-2\work\SEM-FASTGym\outputs\baselines\tables\vol_18.npz
+wrote C:\Users\koand\Documents\Codex\2026-12-15\new-chat-2\work\SEM-FASTGym\outputs\baselines\tables\vol_19.npz
+wrote C:\Users\koand\Documents\Codex\2026-12-15\new-chat-2\work\SEM-FASTGym\outputs\baselines\tables\vol_20.npz
+wrote C:\Users\koand\Documents\Codex\2026-12-15\new-chat-2\work\SEM-FASTGym\outputs\baselines\tables\vol_21.npz
+wrote C:\Users\koand\Documents\Codex\2026-12-15\new-chat-2\work\SEM-FASTGym\outputs\baselines\tables\vol_22.npz
+wrote C:\Users\koand\Documents\Codex\2026-12-15\new-chat-2\work\SEM-FASTGym\outputs\baselines\tables\vol_23.npz
+wrote C:\Users\koand\Documents\Codex\2026-12-15\new-chat-2\work\SEM-FASTGym\outputs\baselines\tables\vol_24.npz

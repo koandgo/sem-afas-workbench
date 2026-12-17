@@ -1,0 +1,23 @@
+tune: 60 starts. RL agent 67.2% in 19.5 images (cap 25), 80.0% in 22.6 (cap 50)
+[haiku:low:drive:hint=1 round 1] batch: 60 questions, $0.017 (total $8.98), 134 s, 0 unanswered
+[haiku:low:drive:hint=1 round 2] batch: 60 questions, $0.018 (total $9.11), 125 s, 0 unanswered
+[haiku:low:drive:hint=1 round 3] batch: 60 questions, $0.019 (total $9.17), 126 s, 0 unanswered
+[haiku:low:drive:hint=1 round 4] batch: 60 questions, $0.021 (total $9.28), 143 s, 0 unanswered
+[haiku:low:drive:hint=1 round 5] batch: 60 questions, $0.021 (total $9.39), 134 s, 0 unanswered
+[haiku:low:drive:hint=1 round 6] batch: 60 questions, $0.021 (total $9.41), 110 s, 0 unanswered
+[haiku:low:drive:hint=1 round 7] batch: 60 questions, $0.021 (total $9.47), 135 s, 0 unanswered
+[haiku:low:drive:hint=1 round 8] batch: 60 questions, $0.022 (total $9.52), 143 s, 0 unanswered
+[haiku:low:drive:hint=1 round 9] batch: 60 questions, $0.021 (total $9.56), 118 s, 0 unanswered
+[haiku:low:drive:hint=1 round 10] batch: 60 questions, $0.021 (total $9.60), 126 s, 0 unanswered
+[haiku:low:drive:hint=1 round 11] batch: 60 questions, $0.021 (total $9.63), 134 s, 0 unanswered
+[haiku:low:drive:hint=1 round 12] batch: 60 questions, $0.022 (total $11.22), 125 s, 0 unanswered
+[haiku:low:drive:hint=1 round 13] batch: 60 questions, $0.023 (total $12.66), 134 s, 0 unanswered
+[haiku:low:drive:hint=1 round 14] batch: 60 questions, $0.023 (total $13.91), 134 s, 0 unanswered
+[haiku:low:drive:hint=1 round 15] batch: 60 questions, $0.024 (total $14.54), 134 s, 0 unanswered
+[haiku:low:drive:hint=1 round 16] batch: 59 questions, $0.024 (total $14.81), 135 s, 0 unanswered
+[haiku:low:drive:hint=1 round 17] batch: 59 questions, $0.024 (total $14.87), 68 s, 0 unanswered
+[haiku:low:drive:hint=1 round 18] batch: 59 questions, $0.024 (total $14.96), 134 s, 0 unanswered
+[haiku:low:drive:hint=1 round 19] batch: 59 questions, $0.026 (total $15.00), 117 s, 0 unanswered
+[haiku:low:drive:hint=1 round 20] batch: 59 questions, $0.027 (total $15.03), 117 s, 0 unanswered
+[haiku:low:drive:hint=1 round 21] batch: 59 questions, $0.022 (total $15.33), 201 s, 0 unanswered
+haiku:low:drive:hint=1                        71.7% in 23.9 images, left area 0.0%, $6.38, 46 min

@@ -1,0 +1,36 @@
+[v3_clean] training on 32 volumes: 3 jump models then the ranker (about 1-2 min each on 8 cores; 4 parts)  (0s)
+[v3_clean] part 1/4: jump model for knob 1 ready (21058 starts)  (34s)
+[v3_clean] part 2/4: jump model for knob 2 ready (21058 starts)  (70s)
+[v3_clean] part 3/4: jump model for knob 3 ready (21058 starts)  (105s)
+[v3_clean] part 4/4: ranker ready (104100 pairs)  (125s)
+fold 0: models ready [132s]
+fold 0 done: 400 episodes so far, exact 86.0% [155s]
+[v3_clean] training on 32 volumes: 3 jump models then the ranker (about 1-2 min each on 8 cores; 4 parts)  (0s)
+[v3_clean] part 1/4: jump model for knob 1 ready (20286 starts)  (35s)
+[v3_clean] part 2/4: jump model for knob 2 ready (20286 starts)  (87s)
+[v3_clean] part 3/4: jump model for knob 3 ready (20286 starts)  (138s)
+[v3_clean] part 4/4: ranker ready (107436 pairs)  (160s)
+fold 1: models ready [316s]
+fold 1 done: 800 episodes so far, exact 89.8% [341s]
+[v3_clean] training on 32 volumes: 3 jump models then the ranker (about 1-2 min each on 8 cores; 4 parts)  (0s)
+[v3_clean] part 1/4: jump model for knob 1 ready (20286 starts)  (35s)
+[v3_clean] part 2/4: jump model for knob 2 ready (20286 starts)  (65s)
+[v3_clean] part 3/4: jump model for knob 3 ready (20286 starts)  (96s)
+[v3_clean] part 4/4: ranker ready (107436 pairs)  (112s)
+fold 2: models ready [454s]
+fold 2 done: 1200 episodes so far, exact 90.7% [475s]
+[v3_clean] training on 32 volumes: 3 jump models then the ranker (about 1-2 min each on 8 cores; 4 parts)  (0s)
+[v3_clean] part 1/4: jump model for knob 1 ready (19684 starts)  (31s)
+[v3_clean] part 2/4: jump model for knob 2 ready (19684 starts)  (63s)
+[v3_clean] part 3/4: jump model for knob 3 ready (19684 starts)  (94s)
+[v3_clean] part 4/4: ranker ready (107436 pairs)  (113s)
+fold 3: models ready [589s]
+fold 3 done: 1600 episodes so far, exact 89.2% [621s]
+[v3_clean] training on 32 volumes: 3 jump models then the ranker (about 1-2 min each on 8 cores; 4 parts)  (0s)
+[v3_clean] part 1/4: jump model for knob 1 ready (20070 starts)  (34s)
+[v3_clean] part 2/4: jump model for knob 2 ready (20070 starts)  (67s)
+[v3_clean] part 3/4: jump model for knob 3 ready (20070 starts)  (100s)
+[v3_clean] part 4/4: ranker ready (105768 pairs)  (121s)
+fold 4: models ready [742s]
+fold 4 done: 2000 episodes so far, exact 89.3% [767s]
+written outputs/starts50/v3_clean_episodes.csv

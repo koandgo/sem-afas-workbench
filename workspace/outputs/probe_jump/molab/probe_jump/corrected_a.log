@@ -1,0 +1,13 @@
+160/1794 searches, 63.1% right so far, 0.20s each
+320/1794 searches, 64.1% right so far, 0.20s each
+480/1794 searches, 64.4% right so far, 0.19s each
+640/1794 searches, 64.2% right so far, 0.19s each
+800/1794 searches, 64.6% right so far, 0.19s each
+960/1794 searches, 64.6% right so far, 0.19s each
+1120/1794 searches, 64.7% right so far, 0.19s each
+1280/1794 searches, 64.6% right so far, 0.19s each
+1440/1794 searches, 64.7% right so far, 0.19s each
+1600/1794 searches, 63.9% right so far, 0.23s each
+1760/1794 searches, 63.6% right so far, 0.23s each
+1794/1794 searches, 63.5% right so far, 0.23s each
+RESULT /marimo/probe_jump_results/corrected_a.jsonl corrected: 64.5 ± 41.4% right in 25.0 ± 0.0 images; within one step 78%; 1794 searches, 40 samples | 1:100 2:100 3:100 4:97 5:100 6:100 7:98 8:95 9:94 10:100 11:94 12:0 13:2 14:0 15:75 16:0 17:0 18:82 19:96 20:98 21:4 22:42 23:100 24:6 25:0 26:59 27:7 28:47 29:86 30:18 31:47 32:49 33:93 34:94 35:100 36:97 37:2 38:100 39:100 40:98

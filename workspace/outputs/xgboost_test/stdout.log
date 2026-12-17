@@ -1,0 +1,43 @@
+03-29: train 10783 starts from 33 samples, test 265 starts from 7 samples
+  hgb clean  inputs 804 | exact 15.5% within1 98.9% | 236s
+  xgb clean  inputs 804 | exact 16.2% within1 97.0% | 247s
+  hgb bright inputs 816 | exact 19.6% within1 98.1% | 204s
+  xgb bright inputs 816 | exact 18.1% within1 98.1% | 310s
+03-29: done in 998s
+04-03: train 10908 starts from 34 samples, test 226 starts from 6 samples
+  hgb clean  inputs 804 | exact 11.5% within1 58.8% | 109s
+  xgb clean  inputs 804 | exact 10.2% within1 57.5% | 578s
+  hgb bright inputs 816 | exact 10.6% within1 60.2% | 333s
+  xgb bright inputs 816 | exact 11.5% within1 57.5% | 347s
+04-03: done in 1368s
+08-24: train 10200 starts from 38 samples, test 114 starts from 2 samples
+  hgb clean  inputs 804 | exact 9.6% within1 32.5% | 226s
+  xgb clean  inputs 804 | exact 7.0% within1 34.2% | 241s
+  hgb bright inputs 816 | exact 6.1% within1 33.3% | 163s
+  xgb bright inputs 816 | exact 9.6% within1 35.1% | 321s
+08-24: done in 952s
+08-27: train 10972 starts from 38 samples, test 88 starts from 2 samples
+  hgb clean  inputs 804 | exact 4.5% within1 27.3% | 170s
+  xgb clean  inputs 804 | exact 1.1% within1 27.3% | 308s
+  hgb bright inputs 816 | exact 2.3% within1 37.5% | 209s
+  xgb bright inputs 816 | exact 0.0% within1 31.8% | 278s
+08-27: done in 965s
+10-08: train 9257 starts from 33 samples, test 348 starts from 7 samples
+  hgb clean  inputs 804 | exact 10.3% within1 70.7% | 369s
+  xgb clean  inputs 804 | exact 10.3% within1 69.0% | 267s
+  hgb bright inputs 816 | exact 9.8% within1 67.5% | 315s
+  xgb bright inputs 816 | exact 10.3% within1 65.5% | 736s
+10-08: done in 1688s
+10-29: train 9257 starts from 33 samples, test 328 starts from 7 samples
+  hgb clean  inputs 804 | exact 6.1% within1 71.6% | 847s
+  xgb clean  inputs 804 | exact 8.8% within1 69.8% | 908s
+  hgb bright inputs 816 | exact 10.1% within1 75.3% | 299s
+  xgb bright inputs 816 | exact 11.9% within1 75.9% | 628s
+10-29: done in 2682s
+10-31: train 8571 starts from 31 samples, test 425 starts from 9 samples
+  hgb clean  inputs 804 | exact 13.9% within1 79.3% | 1985s
+  xgb clean  inputs 804 | exact 16.0% within1 77.4% | 833s
+  hgb bright inputs 816 | exact 15.3% within1 81.2% | 101s
+  xgb bright inputs 816 | exact 16.9% within1 83.3% | 149s
+10-31: done in 3069s
+all splits done

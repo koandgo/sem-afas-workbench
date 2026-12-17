@@ -1,0 +1,9 @@
+{
+  "python": "3.12.13",
+  "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+  "commit": null,
+  "numpy": "2.5.5",
+  "gymnasium": "1.4.0",
+  "torch": "2.8.0+cu128",
+  "stable_baselines3": "2.9.2"
+}

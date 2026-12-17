@@ -1,0 +1,33 @@
+Our calibrated Bayesian search WITH the benchmark's simulated off-grid frames (local/h2h_sim.py), as a comparison metric.
+Same search, settings, starts (1,794 non-edge) and 25-image limit as the head-to-head; a request up to 2 steps past the
+recorded grid gets the benchmark's simulated frame instead of a refusal (past that it is still refused). The simulated
+frames are blurred by a beam model centred on the expert's setting, so they point toward the answer: not a fair-rules result.
+Mean ± SD between samples; ranges: paired bootstrap over samples (20,000 draws, seed 0).
+
+FASTGYM, 30 test samples
+  ours with simulated frames, brightness left in                              89.8 ± 25.9% in 15.0 ± 1.9 images
+  ours recorded only, brightness left in                                      89.5 ± 26.5% in 15.0 ± 2.1 images
+  ours with simulated frames, brightness divided out                          77.3 ± 40.7% in 15.0 ± 1.9 images
+  ours recorded only, brightness divided out                                  76.9 ± 40.8% in 15.1 ± 2.6 images
+  v4 as published (simulated frames, official folds = same-day training)      88.7 ± 27.4% in 16.1 ± 1.8 images
+  v4 under the shared rules (recorded only, days held out)                    74.7 ± 33.8% in 17.1 ± 1.1 images
+  simulated (left in) minus ours recorded only    +0.3 points (-0.1 to +0.9), +0.08 images (-0.09 to +0.26); better on 2, worse on 1
+  simulated (left in) minus v4 as published       +1.1 points (-9.7 to +12.6), -1.03 images (-1.61 to -0.51); better on 7, worse on 5
+  use of simulated frames (left in): 0.44 ± 0.36 per run, in 34.5% of runs; chose a simulated frame as the answer in 0.3%; still refused past the margin 0.04 per run
+  simulated (divided out) minus ours recorded only    +0.4 points (+0.1 to +0.9), -0.14 images (-0.57 to +0.15); better on 4, worse on 0
+  simulated (divided out) minus v4 as published      -11.3 points (-22.7 to -2.2), -1.09 images (-1.62 to -0.58); better on 4, worse on 8
+  use of simulated frames (divided out): 0.48 ± 0.43 per run, in 36.7% of runs; chose a simulated frame as the answer in 0.5%; still refused past the margin 0.04 per run
+
+FASTGYM, all 40 samples
+  ours with simulated frames, brightness left in                              92.0 ± 22.8% in 15.0 ± 1.7 images
+  ours recorded only, brightness left in                                      91.6 ± 23.3% in 14.9 ± 1.9 images
+  ours with simulated frames, brightness divided out                          79.5 ± 37.3% in 14.9 ± 1.8 images
+  ours recorded only, brightness divided out                                  79.3 ± 37.2% in 15.1 ± 2.4 images
+  v4 as published (simulated frames, official folds = same-day training)      90.1 ± 24.0% in 16.0 ± 1.6 images
+  v4 under the shared rules (recorded only, days held out)                    71.8 ± 33.2% in 17.1 ± 1.1 images
+  simulated (left in) minus ours recorded only    +0.4 points (+0.0 to +0.9), +0.10 images (-0.04 to +0.25); better on 4, worse on 1
+  simulated (left in) minus v4 as published       +1.9 points (-6.4 to +10.6), -1.06 images (-1.51 to -0.63); better on 12, worse on 6
+  use of simulated frames (left in): 0.41 ± 0.31 per run, in 33.8% of runs; chose a simulated frame as the answer in 0.2%; still refused past the margin 0.03 per run
+  simulated (divided out) minus ours recorded only    +0.2 points (-0.5 to +0.7), -0.14 images (-0.48 to +0.12); better on 5, worse on 2
+  simulated (divided out) minus v4 as published      -10.6 points (-19.8 to -3.0), -1.07 images (-1.52 to -0.64); better on 7, worse on 12
+  use of simulated frames (divided out): 0.49 ± 0.42 per run, in 37.4% of runs; chose a simulated frame as the answer in 0.4%; still refused past the margin 0.03 per run

@@ -1,0 +1,19 @@
+                                                  stop       right (%)        images   searches
+brightness divided out                             50%     64.2 ± 41.1   16.4 ± 6.1   1794 on 40 samples
+brightness divided out                             70%     64.5 ± 41.4   20.3 ± 5.6   1794 on 40 samples
+brightness divided out                             90%     64.5 ± 41.4   25.0 ± 0.0   1794 on 40 samples
+brightness left in                                 50%     66.0 ± 41.1   16.4 ± 6.3   1794 on 40 samples
+brightness left in                                 70%     66.3 ± 41.4   20.4 ± 5.6   1794 on 40 samples
+brightness left in                                 90%     66.4 ± 41.5   25.0 ± 0.0   1794 on 40 samples
+divided out, looser noise cut-off                  50%     55.4 ± 44.6   14.5 ± 6.2   1794 on 40 samples
+divided out, looser noise cut-off                  70%     56.2 ± 44.9   20.6 ± 5.3   1794 on 40 samples
+divided out, looser noise cut-off                  90%     56.1 ± 44.8   25.0 ± 0.0   1794 on 40 samples
+left in, looser noise cut-off                      50%     56.4 ± 44.6   14.7 ± 6.3   1794 on 40 samples
+left in, looser noise cut-off                      70%     57.0 ± 45.0   20.6 ± 5.4   1794 on 40 samples
+left in, looser noise cut-off                      90%     56.9 ± 44.9   25.0 ± 0.0   1794 on 40 samples
+divided out, repeat                                50%     64.9 ± 41.5   16.2 ± 6.3   1794 on 40 samples
+divided out, repeat                                70%     65.2 ± 42.2   20.4 ± 5.7   1794 on 40 samples
+divided out, repeat                                90%     65.0 ± 42.0   25.0 ± 0.0   1794 on 40 samples
+left in, repeat                                    50%     65.4 ± 40.7   16.6 ± 6.2   1794 on 40 samples
+left in, repeat                                    70%     65.7 ± 40.9   20.6 ± 5.6   1794 on 40 samples
+left in, repeat                                    90%     65.7 ± 40.9   25.0 ± 0.0   1794 on 40 samples

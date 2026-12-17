@@ -1,0 +1,6 @@
+Episodes: 5662
+  exact-optimum success : 0.755 (macro 0.687)
+  wrong stop            : 0.168
+  truncated             : 0.076
+  left area             : 0.000
+Wrote /tmp/fastgym/SEM-FASTGym-95d5048c8623050ba747a8a16940952c23c87350/outputs/runs/cv5_plain47_64_64_32/seed0/cv5_plain47_64_64_32_fold3/eval_val_final.json and /tmp/fastgym/SEM-FASTGym-95d5048c8623050ba747a8a16940952c23c87350/outputs/runs/cv5_plain47_64_64_32/seed0/cv5_plain47_64_64_32_fold3/eval_val_final.csv

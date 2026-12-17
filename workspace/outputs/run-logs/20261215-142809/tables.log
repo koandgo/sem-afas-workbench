@@ -1,0 +1,2 @@
+benchmark v1: 40 volumes from C:\Users\koand\Projects\SEM-FASTGym\data\sem_fastgym_v1, plan C:\Users\koand\Projects\SEM-FASTGym\configs\folds_cv5.json, outputs C:\Users\koand\Projects\SEM-FASTGym\outputs\baselines
+40 volumes already built; building 0

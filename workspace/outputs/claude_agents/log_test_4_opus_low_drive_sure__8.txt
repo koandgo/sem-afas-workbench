@@ -1,0 +1,16 @@
+test: 60 starts. RL agent 66.1% in 19.5 images (cap 25), 76.7% in 22.6 (cap 50)
+[opus:low:drive:sure=.8 round 1] batch: 60 questions, $0.349 (total $16.14), 109 s, 0 unanswered
+[opus:low:drive:sure=.8 round 2] batch: 60 questions, $0.326 (total $16.91), 126 s, 0 unanswered
+[opus:low:drive:sure=.8 round 3] batch: 59 questions, $0.360 (total $17.48), 118 s, 0 unanswered
+[opus:low:drive:sure=.8 round 4] batch: 59 questions, $0.376 (total $18.00), 134 s, 0 unanswered
+[opus:low:drive:sure=.8 round 5] batch: 59 questions, $0.354 (total $18.58), 143 s, 0 unanswered
+[opus:low:drive:sure=.8 round 6] batch: 59 questions, $0.379 (total $19.17), 134 s, 0 unanswered
+[opus:low:drive:sure=.8 round 7] batch: 57 questions, $0.355 (total $19.59), 117 s, 0 unanswered
+[opus:low:drive:sure=.8 round 8] batch: 57 questions, $0.342 (total $20.21), 142 s, 0 unanswered
+[opus:low:drive:sure=.8 round 9] batch: 56 questions, $0.344 (total $20.60), 117 s, 0 unanswered
+[opus:low:drive:sure=.8 round 10] batch: 56 questions, $0.356 (total $21.15), 125 s, 0 unanswered
+[opus:low:drive:sure=.8 round 11] batch: 54 questions, $0.359 (total $21.64), 75 s, 0 unanswered
+[opus:low:drive:sure=.8 round 12] batch: 51 questions, $0.291 (total $22.13), 126 s, 0 unanswered
+[opus:low:drive:sure=.8 round 13] batch: 49 questions, $0.333 (total $22.51), 76 s, 0 unanswered
+[opus:low:drive:sure=.8 round 14] batch: 44 questions, $0.302 (total $23.10), 125 s, 0 unanswered
+[opus:low:drive:sure=.8 round 15] batch: 40 questions, $0.340 (total $23.82), 160 s, 2 unanswered

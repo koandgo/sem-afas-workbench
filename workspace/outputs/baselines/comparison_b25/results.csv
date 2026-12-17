@@ -1,0 +1,16 @@
+key,label,kind,success,within_1,wrong_spot,never_terminate,left_area,landed,mean_steps,fail_mean_distance
+rl_plain47_s2,"RL agent (plain47 [64,64,32], seed 2)",rl,0.669622,0.048437,0.038235,0.236434,0.007273,0.718641,19.366253,1.761772
+rl_plain47_s0,"RL agent (plain47 [64,64,32], seed 0)",rl,0.657145,0.040046,0.026383,0.269866,0.006561,0.720892,19.628617,1.676734
+rl_plain47_s1,"RL agent (plain47 [64,64,32], seed 1)",rl,0.642879,0.063031,0.030925,0.257534,0.005632,0.695732,19.407303,1.820514
+imitation_dagger_aug,Imitation (DAgger) + augmentation,baseline,0.466273,0.253519,0.230236,0.041619,0.008353,0.469185,11.225479,2.031578
+imitation_dagger,Imitation (DAgger),baseline,0.440812,0.197976,0.201415,0.141754,0.018043,0.461828,13.71572,2.193368
+gpr_exploit,GP regression (exploitation only),baseline,0.155259,0.164083,0.577509,0.000796,0.102353,0.155328,10.287586,4.704093
+coordinate_sweep,Fixed-step sweep (Batten 2000),baseline,0.143588,0.105695,0.750717,0.0,0.0,0.143588,18.0,4.410397
+ong1997,FFT-sector rule (Ong 1997),baseline,0.133411,0.028393,0.201973,0.633417,0.002806,0.247715,19.691358,3.623241
+quadratic_line_search,Quadratic line search,baseline,0.127925,0.024917,0.032512,0.799989,0.014656,0.700331,23.490992,0.958286
+beacon,BEACON (GP-BO),baseline,0.105849,0.09603,0.460418,0.0,0.337703,0.105849,15.715761,7.480603
+hill_climb,Greedy hill climbing,baseline,0.096308,0.007948,0.127561,0.768183,0.0,0.186967,23.744614,3.498784
+nelder_mead,Nelder-Mead simplex (Rudnaya 2011),baseline,0.082541,0.02758,0.101151,0.611916,0.176811,0.185892,21.675326,4.640217
+mapfost,MAPFoSt (Binding 2013),baseline,0.068717,0.219347,0.686493,0.0,0.025443,0.068717,8.038015,3.300106
+random_sampling,Random sampling,baseline,0.017849,0.057249,0.924902,0.0,0.0,0.017849,11.0,4.97719
+stop_at_start,Stop at start,baseline,0.001842,0.011055,0.987103,0.0,0.0,0.001842,1.0,6.258104

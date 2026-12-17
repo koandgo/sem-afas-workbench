@@ -1,0 +1,20 @@
+test: 60 starts. RL agent 66.1% in 19.5 images (cap 25), 76.7% in 22.6 (cap 50)
+[sonnet:low:drive:sure=.8 round 1] batch: 60 questions, $0.089 (total $16.23), 109 s, 0 unanswered
+[sonnet:low:drive:sure=.8 round 2] batch: 60 questions, $0.090 (total $16.59), 118 s, 0 unanswered
+[sonnet:low:drive:sure=.8 round 3] batch: 60 questions, $0.111 (total $17.07), 118 s, 0 unanswered
+[sonnet:low:drive:sure=.8 round 4] batch: 60 questions, $0.099 (total $18.12), 152 s, 0 unanswered
+[sonnet:low:drive:sure=.8 round 5] batch: 60 questions, $0.096 (total $18.22), 117 s, 0 unanswered
+[sonnet:low:drive:sure=.8 round 6] batch: 60 questions, $0.104 (total $18.80), 142 s, 0 unanswered
+[sonnet:low:drive:sure=.8 round 7] batch: 59 questions, $0.102 (total $19.69), 142 s, 0 unanswered
+[sonnet:low:drive:sure=.8 round 8] batch: 59 questions, $0.117 (total $19.87), 109 s, 0 unanswered
+[sonnet:low:drive:sure=.8 round 9] batch: 59 questions, $0.140 (total $20.74), 135 s, 1 unanswered
+[sonnet:low:drive:sure=.8 round 10] batch: 59 questions, $0.130 (total $21.28), 143 s, 1 unanswered
+[sonnet:low:drive:sure=.8 round 11] batch: 59 questions, $0.152 (total $21.84), 125 s, 0 unanswered
+[sonnet:low:drive:sure=.8 round 12] batch: 57 questions, $0.129 (total $22.64), 134 s, 0 unanswered
+[sonnet:low:drive:sure=.8 round 13] batch: 57 questions, $0.165 (total $22.80), 67 s, 1 unanswered
+[sonnet:low:drive:sure=.8 round 14] batch: 56 questions, $0.157 (total $23.31), 136 s, 2 unanswered
+[sonnet:low:drive:sure=.8 round 15] batch: 55 questions, $0.127 (total $23.44), 61 s, 0 unanswered
+[sonnet:low:drive:sure=.8 round 16] batch: 55 questions, $0.162 (total $24.03), 142 s, 1 unanswered
+[sonnet:low:drive:sure=.8 round 17] batch: 53 questions, $0.142 (total $24.21), 118 s, 2 unanswered
+[sonnet:low:drive:sure=.8 round 18] batch: 53 questions, $0.131 (total $24.34), 133 s, 1 unanswered
+[sonnet:low:drive:sure=.8 round 19] batch: 52 questions, $0.207 (total $24.59), 117 s, 5 unanswered

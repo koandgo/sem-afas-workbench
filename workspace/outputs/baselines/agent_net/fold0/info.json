@@ -1,0 +1,50 @@
+{
+ "steps": 6000,
+ "seed": 0,
+ "log": [
+  {
+   "fold": 0,
+   "step": 1500,
+   "rank_loss": 0.2128409892320633,
+   "advisor_nll": 1.2626985311508179,
+   "one_step_acc": 1.0,
+   "random_pair_acc": 0.83492296404989,
+   "advisor_error": 1.7407033527075932,
+   "predict_zero_error": 1.9845833333333331,
+   "seconds": 58
+  },
+  {
+   "fold": 0,
+   "step": 3000,
+   "rank_loss": 0.11446438729763031,
+   "advisor_nll": 1.056910514831543,
+   "one_step_acc": 0.9375,
+   "random_pair_acc": 0.8396918561995598,
+   "advisor_error": 1.1847502882914218,
+   "predict_zero_error": 1.9845833333333331,
+   "seconds": 108
+  },
+  {
+   "fold": 0,
+   "step": 4500,
+   "rank_loss": 0.10705479234457016,
+   "advisor_nll": 0.7226303815841675,
+   "one_step_acc": 0.9583333333333334,
+   "random_pair_acc": 0.8371239911958914,
+   "advisor_error": 0.9892441425445334,
+   "predict_zero_error": 1.9845833333333331,
+   "seconds": 159
+  },
+  {
+   "fold": 0,
+   "step": 6000,
+   "rank_loss": 0.05633773282170296,
+   "advisor_nll": 0.7449478507041931,
+   "one_step_acc": 0.9583333333333334,
+   "random_pair_acc": 0.8418928833455612,
+   "advisor_error": 0.967875117667912,
+   "predict_zero_error": 1.9845833333333331,
+   "seconds": 209
+  }
+ ]
+}

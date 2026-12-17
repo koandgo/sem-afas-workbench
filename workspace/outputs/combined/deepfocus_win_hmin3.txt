@@ -1,0 +1,12 @@
+42800 windows in 93s; same window check: lmin2 max diff 3.79e-07, log mean max diff 2.38e-07
+raw: 4520 searches done, 243s
+corrected: 4520 searches done, 397s
+Bayesian search on the windows, hmin3 vs lmin2 on the same starts; windows averaged within their original field first; mean ± SD and bootstrap over fields.
+  left in     training fields (40): lmin2  85.0 ± 19.6% in 12.7 | hmin3  78.2 ± 17.4% in 12.9 | hmin3 minus lmin2 -6.7 (-11.1 to -2.5) points, +0.24 images; better on 13, worse on 23
+  left in     test fields (7): lmin2  93.9 ±  7.1% in 13.4 | hmin3  83.9 ± 14.6% in 13.7 | hmin3 minus lmin2 -10.0 (-16.4 to -4.7) points, +0.25 images; better on 0, worse on 7
+  divided out training fields (40): lmin2  61.1 ± 24.1% in 13.2 | hmin3  56.1 ± 24.4% in 13.3 | hmin3 minus lmin2 -4.9 (-10.0 to +0.1) points, +0.06 images; better on 19, worse on 20
+  divided out test fields (7): lmin2  67.4 ± 23.4% in 14.0 | hmin3  53.1 ± 25.7% in 13.8 | hmin3 minus lmin2 -14.3 (-20.5 to -8.4) points, -0.13 images; better on 0, worse on 7
+windows, raw      : focused window is the sharpest in 380/380 window fields with lmin2
+windows, raw      : focused window is the sharpest in 379/380 window fields with hmin3
+windows, corrected: focused window is the sharpest in 380/380 window fields with lmin2
+windows, corrected: focused window is the sharpest in 380/380 window fields with hmin3

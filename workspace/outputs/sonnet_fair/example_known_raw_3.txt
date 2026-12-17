@@ -1,0 +1,43 @@
+Candidate A:
+[picture]
+Candidate B:
+[picture]
+A scanning electron microscope has three knobs: focus (z), astigmatism x and astigmatism y, each with whole-number positions. Exactly one setting of all three gives the clearest image, and the job is to find exactly that one with few images. Each image gets a sharpness score from a formula.
+
+What is known from other samples:
+- The score typically has a peak at the best setting. One position off in focus typically leaves about 60% of the peak score, two 30%, three 19%. One position off on an astigmatism knob leaves 80%, two 50%, three 30%.
+- Errors on several knobs multiply.
+- Comparing the two sides of a knob shows which way the peak leans: equal scores on both sides mean the knob is centred.
+- Far from the peak the score is low and nearly flat, so small differences there mean little.
+- Sometimes astigmatism and focus errors partly cancel, which makes a diagonal ridge or a false peak away from the best setting.
+
+A search program proposes an answer. Offsets are from its favourite, A (score 100). Settings tried, worst first:
+z-1 x+2 y+3: 13
+z+2 x+3 y+0: 14
+z-2 x+1 y+2: 15
+z+1 x+3 y+0: 17
+z+1 x-2 y+2: 17
+z+0 x+3 y+0: 18
+z-1 x-1 y-2: 18
+z+2 x-1 y+1: 19
+z+0 x-2 y-1: 25
+z-1 x+0 y+1: 40
+z+0 x-1 y+1: 50
+z+0 x-1 y+0: 61
+z+0 x+0 y-1: 61
+z+1 x+0 y+0: 64
+z+0 x+0 y+1: 72
+z+0 x+0 y+0: 100
+
+Lines through the favourite:
+focus z: +0: 100, +1: 64  (untried: -1)
+astigmatism x: -1: 61, +0: 100, +3: 18  (untried: +1)
+astigmatism y: -1: 61, +0: 100, +1: 72
+
+Candidates for the best setting, with the program's probabilities, which compare the scores with those of other samples:
+A: offset z+0 x+0 y+0, score 100, program says 0.87
+B: offset z+0 x+0 y+1, score 72, program says 0.05
+C: offset z+0 x+1 y+0, untried, program says 0.02
+D: offset z+1 x+0 y-1, untried, program says 0.01
+
+The program can miss a lean toward an untried neighbour or be caught on a false peak. How far the best setting is from the settings tried is not known. Give your own probability that each candidate is exactly the best setting, and `other` for anything else, adding up to 1. In `check`, name the one untried setting (offset from A) that would best settle the remaining doubt.

@@ -1,0 +1,7 @@
+100 stops 50 right; 18 samples; free check within-sample AUC 0.753
+[stops opus:medium:lines] batch: 100 questions, $0.835 (total $2.30), 118 s, 0 unanswered
+opus:medium:lines                Claude alone AUC 0.827 | free check 0.824 | together 0.868
+    within-sample AUC 0.835
+[stops opus:high:lines] batch: 100 questions, $1.019 (total $3.88), 134 s, 0 unanswered
+opus:high:lines                  Claude alone AUC 0.799 | free check 0.824 | together 0.854
+    within-sample AUC 0.868

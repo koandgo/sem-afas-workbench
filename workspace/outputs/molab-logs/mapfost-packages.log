@@ -1,0 +1,16 @@
+Using Python 3.12.13 environment at: /tmp/fastgym/venv
+Resolved 15 packages in 829ms
+Downloading scikit-image (12.9MiB)
+ Downloaded scikit-image
+Prepared 10 packages in 620ms
+Installed 10 packages in 51ms
+ + certifi==2026.11.20
+ + charset-normalizer==3.5.3
+ + idna==3.22
+ + imageio==2.38.2
+ + lazy-loader==0.6
+ + mapfost==4.3.1
+ + requests==2.34.2
+ + scikit-image==0.26.0
+ + tifffile==2026.12.12
+ + urllib3==2.8.1
