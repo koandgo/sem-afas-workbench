@@ -8,10 +8,14 @@ Before and Now are on the same random sample of starts.
 |---|---|---|---|---|---|
 | Bayesian search | Asking for a setting that was never recorded was refused, which told it where the grid ends. | Was unfair, now fixed | It now gets the benchmark's simulated image, like every other method, and fails if it goes more than 2 steps out. | 82.9% / 16.7 | 83.2% / 16.0 |
 | Bayesian search with maps | It avoided settings likely to be off the grid, judged by how big the other samples' grids were. | Was unfair, now fixed | That rule is switched off. It still expects the best setting within about 6 steps of the start, learned from the other samples. | 82.7% / 14.8 | 80.2% / 13.9 |
-| Probe-jump v4 | Doesn't know the edges, the centre, the brightness level, the magnification or the knob step size. Its jump model learned typical distances from other days. | Fair | No change needed. | n/a | 85.5% / 17.0 |
+| Probe-jump v4 | Doesn't know the edges, the centre, the brightness level, the magnification or the knob step size. Its jump model learned typical distances from other days. Its direction models are not trained order-blind; jclmb7 tested this (night-survey a5fa741): models trained only on raster-recorded samples score the same (-0.03 points). | Fair | No change needed. | n/a | 85.5% / 17.0 |
 | RL agent | Sees only how far it has moved. But it was trained on these grids with a penalty for leaving them, so it may have picked up their size. The published version also trained on the samples it is scored on. | Published version unfair as a score, held-out version fair | Judge it by the held-out row. The benchmark's authors warn that a trained agent may also learn to spot simulated images. | 86.9% / 21.8 | 77.8% / 23.2 |
 | Depth from defocus v2 | Isn't told the edges. It expects the best setting near the start: usually within 3 focus steps and 2 stigmator steps. | Fair | Its own benchmark repeated the edge image outside the grid. It now gets the same simulated images as everyone else. | 82.8% / 15.1 | 85.0% / 15.0 |
 | Depth from defocus v1 (old) | Never asks for a setting outside the grid, because it is told where the grid ends. | Unfair, not fixed | Replaced by version 2. Kept only on the baseline page. | n/a | 37.3% / 21.0 |
+
+## Simulated images point toward the answer
+
+Kohen found (koandgo/untrained-search d3f7885, results/h2h/sim_results.txt) that the benchmark's simulated images outside the grid are blurred by a beam model centred on the expert's setting, so they carry information about where it is. Every method here gets them under the team's rule. How much they help differs a lot: in Kohen's runs, Kohen's own search gained 0.3 points from them, while v4 went from 74.7% (recorded images only, days held out) to 88.7% (simulated images, official folds; two changes at once). Share of runs that used at least one simulated image here: Probe-jump v4, day held out 83.8%, Bayesian search 62.0%, Depth from defocus v2 69.1%, Bayesian search with maps, 80% stop 55.9%, RL agent, as published 37.5%. A recorded-images-only comparison of every method has not been run here yet.
 
 ## Brightness
 

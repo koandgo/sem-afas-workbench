@@ -3095,7 +3095,7 @@
   },
   {
    "name": "Probe-jump v4",
-   "knows": "Doesn't know the edges, the centre, the brightness level, the magnification or the knob step size. Its jump model learned typical distances from other days.",
+   "knows": "Doesn't know the edges, the centre, the brightness level, the magnification or the knob step size. Its jump model learned typical distances from other days. Its direction models are not trained order-blind; jclmb7 tested this (night-survey a5fa741): models trained only on raster-recorded samples score the same (-0.03 points).",
    "verdict": "Fair",
    "done": "No change needed.",
    "before": null,
