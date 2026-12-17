@@ -11,7 +11,7 @@
 <p>A score is only a fair test on samples that weren't used to train the method or to choose its settings. The team tunes on 25 samples (the <b>choosing days</b>) and keeps 15 for the final check (the <b>scoring days</b>). Each cell shows the exact share, then images per run.</p>
 <div class="scroll"><table id="split"></table></div><h3>What each one was trained and tuned on</h3><div class="scroll"><table id="train"></table></div></div></section>
 <section class="card"><h2>What each method knows about the grid</h2><div class="body">
-<p>No method may know where the recorded settings end, or that the best one is at their centre. Up to 2 steps outside, the benchmark simulates an image. Going further ends the run as a failure.</p>
+<p>No method may know where the recorded settings end, or that the best one is at their centre. Up to 2 steps outside, the benchmark simulates an image. Going further ends the run as a failure. "Before" and "Now" are on the same random sample of starts.</p>
 <div class="scroll"><table id="fair"></table></div>
 <h3>Help from brightness</h3><p>The sample can slowly darken or brighten while it is recorded, and on samples 14 to 40 the expert's setting was recorded first. A method that notices brightness could use that as a clue. Dividing the brightness out shows how much each one may depend on it. The RL agent wasn't trained on corrected images, so part of its drop is just that.</p><div class="scroll"><table id="bright"></table></div>
 <div id="sens"></div></div></section>

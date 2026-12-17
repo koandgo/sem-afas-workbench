@@ -2939,9 +2939,9 @@
    },
    "before_name": "Bayesian search, requests refused",
    "after": {
-    "exact": 82.0,
-    "images": 15.9,
-    "n": 25346
+    "exact": 83.2,
+    "images": 16.0,
+    "n": 2000
    }
   },
   {
@@ -2969,9 +2969,9 @@
    "before": null,
    "before_name": null,
    "after": {
-    "exact": 85.2,
-    "images": 16.9,
-    "n": 25346
+    "exact": 85.5,
+    "images": 17.0,
+    "n": 2000
    }
   },
   {
@@ -2980,15 +2980,15 @@
    "verdict": "Published version unfair as a score, held-out version fair",
    "done": "Judge it by the held-out row. The benchmark's authors warn that a trained agent may also learn to spot simulated images.",
    "before": {
-    "exact": 86.3,
+    "exact": 86.9,
     "images": 21.8,
-    "n": 25346
+    "n": 2000
    },
    "before_name": "RL agent, as published",
    "after": {
-    "exact": 76.7,
+    "exact": 77.8,
     "images": 23.2,
-    "n": 25346
+    "n": 2000
    }
   },
   {
@@ -2996,16 +2996,12 @@
    "knows": "Isn't told the edges. It expects the best setting near the start: usually within 3 focus steps and 2 stigmator steps.",
    "verdict": "Fair",
    "done": "Its own benchmark repeated the edge image outside the grid. It now gets the same simulated images as everyone else.",
-   "before": {
-    "exact": 81.8,
-    "images": 15.1,
-    "n": 25346
-   },
+   "before": null,
    "before_name": "Depth from defocus v2, edge copies",
    "after": {
-    "exact": 83.7,
+    "exact": 85.0,
     "images": 15.0,
-    "n": 25346
+    "n": 2000
    }
   },
   {

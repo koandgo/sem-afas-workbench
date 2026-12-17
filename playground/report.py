@@ -113,7 +113,8 @@ def main():
                     "trained": SPLITS[k][0], "chosen": SPLITS[k][1], "read": SPLITS[k][2], "n_used": len(used), "tuned_on": stat(k, used) if used else None, "not_tuned_on": stat(k, rest(used)) if 0 < len(used) < 40 else None,
                     "choosing": stat(k, CHOOSING), "scoring": stat(k, SCORING), "scoring_clean": stat(k, [8, 9, 10, 11, 12, 13, 16, 17]), "same": stat(k, src=samp),
                     "per_vol": {f"vol_{i:02d}": [round(100 * float(r["ok"][v == i].mean()), 1), round(float(r["n"][v == i].mean()), 1), int((v == i).sum())] for i in ALL}})
-    fair = [{"name": a, "knows": b, "verdict": c, "done": d, "before": stat(e) if e in res else None, "before_name": NAMES.get(e), "after": stat(f) if f in res else None} for a, b, c, d, e, f in FAIR]
+    same = lambda k: stat(k, src=samp) if k in samp else None   # before and after on identical starts
+    fair = [{"name": a, "knows": b, "verdict": c, "done": d, "before": same(e), "before_name": NAMES.get(e), "after": same(f)} for a, b, c, d, e, f in FAIR]
     bright = [{"name": a, "with": stat(b), "without": stat(c)} for a, b, c in BRIGHT if c in res]
     sens = json.loads((OUT / "sensitivity.json").read_text()) if (OUT / "sensitivity.json").exists() else []
     js = {"sample_n": len(next(iter(samp.values()))["id"]) if samp else 0, "full_n": 25346, "cpu": timing["cpu"], "load_png_ms": round(timing["load_png_ms"], 2), "episodes_timed": timing["episodes"], "methods": out, "fairness": fair, "brightness": bright, "sensitivity": sens}
@@ -130,7 +131,7 @@ def main():
     L += ["", "| Method | Trained on | Settings chosen on | How to read the score |", "|---|---|---|---|"] + [f"| {m['name']} | {m['trained']} | {m['chosen']} | {m['read']} |" for m in out]
     (REP / "splits.md").write_text("\n".join(L) + "\n")
     L = ["# What each method knows about the grid", "", "The team's rule (night/SCORING.md): a method may use the images it has taken, the moves it has made, and models trained on other samples. It may not know where the recorded settings end or that the best one is at their centre. "
-         "Settings up to 2 steps outside give an image simulated by the benchmark. Going further ends the run as a failure.", "", "| Method | What it knows | Verdict | What was done | Before | Now |", "|---|---|---|---|---|---|"]
+         "Settings up to 2 steps outside give an image simulated by the benchmark. Going further ends the run as a failure.", "", "Before and Now are on the same random sample of starts.", "", "| Method | What it knows | Verdict | What was done | Before | Now |", "|---|---|---|---|---|---|"]
     L += [f"| {f['name']} | {f['knows']} | {f['verdict']} | {f['done']} | {c(f['before'])} | {c(f['after'])} |" for f in fair]
     L += ["", "## Brightness", "", "Brightness isn't allowed as a clue either, because the sample can darken or brighten during recording and the expert's setting was recorded first on samples 14 to 40. "
           "These scores all use images without correcting for that. Dividing the brightness out shows how much each one may depend on it. The maps search is left out: its corrected version needs a brightness-level adjustment that only its GPU version has. The RL agent wasn't trained on corrected images, so part of its drop is just that.", "",
