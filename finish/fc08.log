@@ -1,0 +1,361 @@
+5 folds in parallel, 3 threads each. Each fold: 6 jump fits (most of the time) then 8 volumes x 6 replays. Estimate 6-8 min in all.
+[fold 0] step 1/54: p1int jump loaded from cache; 2s elapsed, ~132s left
+[fold 0] step 2/54: p1int jump loaded from cache; 2s elapsed, ~65s left
+[fold 0] step 3/54: p1int jump loaded from cache; 2s elapsed, ~42s left
+[fold 0] step 4/54: p1all jump loaded from cache; 3s elapsed, ~34s left
+[fold 0] step 5/54: p1all jump loaded from cache; 3s elapsed, ~27s left
+[fold 0] step 6/54: p1all jump loaded from cache; 3s elapsed, ~22s left
+[fold 0] step 7/54: vol_01 jump p1all finish v3       100.0% / 15.92; 5s elapsed, ~32s left
+[fold 0] step 8/54: vol_01 jump p1all finish all|0    100.0% / 15.67; 6s elapsed, ~33s left
+[fold 0] step 9/54: vol_01 jump p1all finish raster|0 100.0% / 15.80; 7s elapsed, ~34s left
+[fold 0] step 10/54: vol_01 jump p1int finish v3       100.0% / 17.83; 8s elapsed, ~34s left
+[fold 0] step 11/54: vol_01 jump p1int finish all|0    100.0% / 16.11; 9s elapsed, ~34s left
+[fold 0] step 12/54: vol_01 jump p1int finish raster|0 100.0% / 16.16; 10s elapsed, ~35s left
+[fold 0] step 13/54: vol_02 jump p1all finish v3        88.3% / 16.53; 11s elapsed, ~34s left
+[fold 0] step 14/54: vol_02 jump p1all finish all|0     84.3% / 15.89; 12s elapsed, ~34s left
+[fold 0] step 15/54: vol_02 jump p1all finish raster|0  87.2% / 15.93; 13s elapsed, ~34s left
+[fold 0] step 16/54: vol_02 jump p1int finish v3        86.9% / 17.36; 14s elapsed, ~33s left
+[fold 0] step 17/54: vol_02 jump p1int finish all|0     84.5% / 16.13; 15s elapsed, ~33s left
+[fold 0] step 18/54: vol_02 jump p1int finish raster|0  85.7% / 16.17; 16s elapsed, ~32s left
+[fold 0] step 19/54: vol_05 jump p1all finish v3       100.0% / 15.83; 17s elapsed, ~31s left
+[fold 0] step 20/54: vol_05 jump p1all finish all|0    100.0% / 15.50; 18s elapsed, ~31s left
+[fold 0] step 21/54: vol_05 jump p1all finish raster|0 100.0% / 15.56; 19s elapsed, ~30s left
+[fold 0] step 22/54: vol_05 jump p1int finish v3       100.0% / 17.33; 20s elapsed, ~29s left
+[fold 0] step 23/54: vol_05 jump p1int finish all|0    100.0% / 16.01; 21s elapsed, ~29s left
+[fold 0] step 24/54: vol_05 jump p1int finish raster|0 100.0% / 16.01; 22s elapsed, ~28s left
+[fold 0] step 25/54: vol_09 jump p1all finish v3       100.0% / 18.88; 23s elapsed, ~27s left
+[fold 0] step 26/54: vol_09 jump p1all finish all|0    100.0% / 17.05; 25s elapsed, ~27s left
+[fold 3] step 1/54: p1int jump, knob 1/3 trained on 8964 of 19684 starts (largest offset 4); 25s elapsed, ~1332s left
+[fold 2] step 1/54: p1int jump, knob 1/3 trained on 9350 of 20286 starts (largest offset 4); 25s elapsed, ~1343s left
+[fold 1] step 1/54: p1int jump, knob 1/3 trained on 9350 of 20286 starts (largest offset 4); 25s elapsed, ~1351s left
+[fold 4] step 1/54: p1int jump, knob 1/3 trained on 9182 of 20070 starts (largest offset 4); 26s elapsed, ~1352s left
+[fold 0] step 27/54: vol_09 jump p1all finish raster|0 100.0% / 16.93; 26s elapsed, ~26s left
+[fold 0] step 28/54: vol_09 jump p1int finish v3       100.0% / 19.36; 27s elapsed, ~25s left
+[fold 0] step 29/54: vol_09 jump p1int finish all|0    100.0% / 17.09; 28s elapsed, ~24s left
+[fold 0] step 30/54: vol_09 jump p1int finish raster|0 100.0% / 16.94; 29s elapsed, ~24s left
+[fold 0] step 31/54: vol_16 jump p1all finish v3         0.0% / 24.20; 33s elapsed, ~24s left
+[fold 0] step 32/54: vol_16 jump p1all finish all|0      0.0% / 21.69; 37s elapsed, ~25s left
+[fold 0] step 33/54: vol_16 jump p1all finish raster|0   0.0% / 21.31; 42s elapsed, ~26s left
+[fold 0] step 34/54: vol_16 jump p1int finish v3         0.0% / 25.43; 45s elapsed, ~27s left
+[fold 3] step 2/54: p1int jump, knob 2/3 trained on 8964 of 19684 starts (largest offset 4); 48s elapsed, ~1239s left
+[fold 1] step 2/54: p1int jump, knob 2/3 trained on 9350 of 20286 starts (largest offset 4); 48s elapsed, ~1250s left
+[fold 2] step 2/54: p1int jump, knob 2/3 trained on 9350 of 20286 starts (largest offset 4); 48s elapsed, ~1254s left
+[fold 4] step 2/54: p1int jump, knob 2/3 trained on 9182 of 20070 starts (largest offset 4); 48s elapsed, ~1257s left
+[fold 0] step 35/54: vol_16 jump p1int finish all|0      0.0% / 22.57; 50s elapsed, ~27s left
+[fold 0] step 36/54: vol_16 jump p1int finish raster|0   0.0% / 22.14; 54s elapsed, ~27s left
+[fold 0] step 37/54: vol_20 jump p1all finish v3        96.6% / 18.21; 56s elapsed, ~26s left
+[fold 0] step 38/54: vol_20 jump p1all finish all|0     98.2% / 16.35; 59s elapsed, ~25s left
+[fold 0] step 39/54: vol_20 jump p1all finish raster|0  98.1% / 17.00; 61s elapsed, ~24s left
+[fold 0] step 40/54: vol_20 jump p1int finish v3        87.2% / 21.58; 64s elapsed, ~22s left
+[fold 0] step 41/54: vol_20 jump p1int finish all|0     93.8% / 17.59; 67s elapsed, ~21s left
+[fold 0] step 42/54: vol_20 jump p1int finish raster|0  93.7% / 18.42; 70s elapsed, ~20s left
+[fold 3] step 3/54: p1int jump, knob 3/3 trained on 8964 of 19684 starts (largest offset 4); 70s elapsed, ~1196s left
+[fold 1] step 3/54: p1int jump, knob 3/3 trained on 9350 of 20286 starts (largest offset 4); 71s elapsed, ~1201s left
+[fold 4] step 3/54: p1int jump, knob 3/3 trained on 9182 of 20070 starts (largest offset 4); 71s elapsed, ~1206s left
+[fold 2] step 3/54: p1int jump, knob 3/3 trained on 9350 of 20286 starts (largest offset 4); 71s elapsed, ~1207s left
+[fold 0] step 43/54: vol_28 jump p1all finish v3       100.0% / 19.97; 72s elapsed, ~18s left
+[fold 0] step 44/54: vol_28 jump p1all finish all|0    100.0% / 17.62; 74s elapsed, ~17s left
+[fold 0] step 45/54: vol_28 jump p1all finish raster|0 100.0% / 18.26; 77s elapsed, ~15s left
+[fold 0] step 46/54: vol_28 jump p1int finish v3        99.9% / 24.58; 81s elapsed, ~14s left
+[fold 0] step 47/54: vol_28 jump p1int finish all|0    100.0% / 19.41; 84s elapsed, ~13s left
+[fold 0] step 48/54: vol_28 jump p1int finish raster|0  99.9% / 20.51; 88s elapsed, ~11s left
+[fold 0] step 49/54: vol_39 jump p1all finish v3        66.5% / 16.97; 90s elapsed, ~9s left
+[fold 0] step 50/54: vol_39 jump p1all finish all|0     73.7% / 16.12; 92s elapsed, ~7s left
+[fold 0] step 51/54: vol_39 jump p1all finish raster|0  72.6% / 16.51; 95s elapsed, ~6s left
+[fold 0] step 52/54: vol_39 jump p1int finish v3        31.0% / 19.20; 97s elapsed, ~4s left
+[fold 3] step 4/54: p1all jump, knob 1/3 trained on 19684 of 19684 starts (largest offset 5); 97s elapsed, ~1215s left
+[fold 1] step 4/54: p1all jump, knob 1/3 trained on 20286 of 20286 starts (largest offset 5); 98s elapsed, ~1227s left
+[fold 2] step 4/54: p1all jump, knob 1/3 trained on 20286 of 20286 starts (largest offset 5); 98s elapsed, ~1230s left
+[fold 4] step 4/54: p1all jump, knob 1/3 trained on 20070 of 20070 starts (largest offset 5); 99s elapsed, ~1236s left
+[fold 0] step 53/54: vol_39 jump p1int finish all|0     39.8% / 17.45; 100s elapsed, ~2s left
+[fold 0] step 54/54: vol_39 jump p1int finish raster|0  39.2% / 18.02; 103s elapsed, ~0s left
+[fold 3] step 5/54: p1all jump, knob 2/3 trained on 19684 of 19684 starts (largest offset 5); 124s elapsed, ~1213s left
+[fold 1] step 5/54: p1all jump, knob 2/3 trained on 20286 of 20286 starts (largest offset 5); 125s elapsed, ~1225s left
+[fold 2] step 5/54: p1all jump, knob 2/3 trained on 20286 of 20286 starts (largest offset 5); 125s elapsed, ~1226s left
+[fold 4] step 5/54: p1all jump, knob 2/3 trained on 20070 of 20070 starts (largest offset 5); 126s elapsed, ~1233s left
+[fold 3] step 6/54: p1all jump, knob 3/3 trained on 19684 of 19684 starts (largest offset 5); 150s elapsed, ~1201s left
+[fold 1] step 6/54: p1all jump, knob 3/3 trained on 20286 of 20286 starts (largest offset 5); 152s elapsed, ~1213s left
+[fold 2] step 6/54: p1all jump, knob 3/3 trained on 20286 of 20286 starts (largest offset 5); 152s elapsed, ~1215s left
+[fold 3] step 7/54: vol_07 jump p1all finish v3       100.0% / 15.79; 152s elapsed, ~1021s left
+[fold 4] step 6/54: p1all jump, knob 3/3 trained on 20070 of 20070 starts (largest offset 5); 152s elapsed, ~1220s left
+[fold 3] step 8/54: vol_07 jump p1all finish all|0    100.0% / 15.45; 153s elapsed, ~879s left
+[fold 1] step 7/54: vol_11 jump p1all finish v3       100.0% / 16.00; 153s elapsed, ~1030s left
+[fold 3] step 9/54: vol_07 jump p1all finish raster|0 100.0% / 15.36; 154s elapsed, ~768s left
+[fold 2] step 7/54: vol_04 jump p1all finish v3       100.0% / 16.05; 154s elapsed, ~1032s left
+[fold 4] step 7/54: vol_03 jump p1all finish v3        98.5% / 15.31; 154s elapsed, ~1035s left
+[fold 1] step 8/54: vol_11 jump p1all finish all|0    100.0% / 15.68; 154s elapsed, ~887s left
+[fold 3] step 10/54: vol_07 jump p1int finish v3       100.0% / 18.54; 154s elapsed, ~679s left
+[fold 2] step 8/54: vol_04 jump p1all finish all|0    100.0% / 15.62; 154s elapsed, ~887s left
+[fold 4] step 8/54: vol_03 jump p1all finish all|0     98.5% / 15.14; 155s elapsed, ~890s left
+[fold 1] step 9/54: vol_11 jump p1all finish raster|0 100.0% / 15.88; 155s elapsed, ~775s left
+[fold 2] step 9/54: vol_04 jump p1all finish raster|0 100.0% / 15.57; 155s elapsed, ~776s left
+[fold 3] step 11/54: vol_07 jump p1int finish all|0    100.0% / 16.29; 155s elapsed, ~606s left
+[fold 4] step 9/54: vol_03 jump p1all finish raster|0  98.5% / 15.15; 156s elapsed, ~778s left
+[fold 1] step 10/54: vol_11 jump p1int finish v3       100.0% / 17.34; 156s elapsed, ~685s left
+[fold 2] step 10/54: vol_04 jump p1int finish v3       100.0% / 17.99; 156s elapsed, ~686s left
+[fold 3] step 12/54: vol_07 jump p1int finish raster|0 100.0% / 16.13; 156s elapsed, ~546s left
+[fold 4] step 10/54: vol_03 jump p1int finish v3        93.6% / 16.84; 156s elapsed, ~687s left
+[fold 1] step 11/54: vol_11 jump p1int finish all|0    100.0% / 16.22; 156s elapsed, ~612s left
+[fold 2] step 11/54: vol_04 jump p1int finish all|0    100.0% / 16.27; 157s elapsed, ~613s left
+[fold 3] step 13/54: vol_10 jump p1all finish v3        74.1% / 19.12; 157s elapsed, ~494s left
+[fold 4] step 11/54: vol_03 jump p1int finish all|0     93.6% / 15.62; 157s elapsed, ~614s left
+[fold 1] step 12/54: vol_11 jump p1int finish raster|0 100.0% / 16.46; 157s elapsed, ~551s left
+[fold 2] step 12/54: vol_04 jump p1int finish raster|0 100.0% / 16.23; 158s elapsed, ~551s left
+[fold 4] step 12/54: vol_03 jump p1int finish raster|0  94.8% / 15.66; 158s elapsed, ~552s left
+[fold 3] step 14/54: vol_10 jump p1all finish all|0     77.6% / 17.52; 158s elapsed, ~451s left
+[fold 2] step 13/54: vol_06 jump p1all finish v3       100.0% / 15.78; 158s elapsed, ~499s left
+[fold 1] step 13/54: vol_12 jump p1all finish v3        98.5% / 20.31; 158s elapsed, ~499s left
+[fold 4] step 13/54: vol_08 jump p1all finish v3        99.7% / 18.56; 159s elapsed, ~500s left
+[fold 2] step 14/54: vol_06 jump p1all finish all|0    100.0% / 15.42; 159s elapsed, ~454s left
+[fold 3] step 15/54: vol_10 jump p1all finish raster|0  71.4% / 18.41; 159s elapsed, ~414s left
+[fold 1] step 14/54: vol_12 jump p1all finish all|0     98.3% / 17.62; 159s elapsed, ~455s left
+[fold 4] step 14/54: vol_08 jump p1all finish all|0     99.7% / 16.83; 159s elapsed, ~456s left
+[fold 2] step 15/54: vol_06 jump p1all finish raster|0 100.0% / 15.34; 160s elapsed, ~415s left
+[fold 3] step 16/54: vol_10 jump p1int finish v3        68.2% / 21.34; 160s elapsed, ~381s left
+[fold 4] step 15/54: vol_08 jump p1all finish raster|0  99.7% / 16.47; 160s elapsed, ~417s left
+[fold 2] step 16/54: vol_06 jump p1int finish v3       100.0% / 18.19; 160s elapsed, ~381s left
+[fold 1] step 15/54: vol_12 jump p1all finish raster|0  98.3% / 17.63; 160s elapsed, ~417s left
+[fold 2] step 17/54: vol_06 jump p1int finish all|0    100.0% / 16.25; 161s elapsed, ~351s left
+[fold 4] step 16/54: vol_08 jump p1int finish v3        96.5% / 19.52; 161s elapsed, ~383s left
+[fold 3] step 17/54: vol_10 jump p1int finish all|0     73.8% / 18.25; 162s elapsed, ~352s left
+[fold 1] step 16/54: vol_12 jump p1int finish v3        96.2% / 23.17; 162s elapsed, ~384s left
+[fold 2] step 18/54: vol_06 jump p1int finish raster|0 100.0% / 16.23; 162s elapsed, ~324s left
+[fold 4] step 17/54: vol_08 jump p1int finish all|0     97.1% / 17.12; 162s elapsed, ~353s left
+[fold 1] step 17/54: vol_12 jump p1int finish all|0     95.6% / 18.52; 163s elapsed, ~354s left
+[fold 3] step 18/54: vol_10 jump p1int finish raster|0  70.6% / 19.92; 163s elapsed, ~326s left
+[fold 4] step 18/54: vol_08 jump p1int finish raster|0  97.1% / 16.76; 163s elapsed, ~327s left
+[fold 2] step 19/54: vol_18 jump p1all finish v3       100.0% / 17.82; 164s elapsed, ~302s left
+[fold 1] step 18/54: vol_12 jump p1int finish raster|0  95.9% / 18.57; 164s elapsed, ~328s left
+[fold 4] step 19/54: vol_13 jump p1all finish v3        99.1% / 20.21; 164s elapsed, ~302s left
+[fold 4] step 20/54: vol_13 jump p1all finish all|0     98.8% / 17.96; 165s elapsed, ~281s left
+[fold 2] step 20/54: vol_18 jump p1all finish all|0    100.0% / 16.13; 165s elapsed, ~281s left
+[fold 1] step 19/54: vol_21 jump p1all finish v3        31.3% / 22.30; 166s elapsed, ~306s left
+[fold 4] step 21/54: vol_13 jump p1all finish raster|0  99.4% / 17.78; 166s elapsed, ~261s left
+[fold 2] step 21/54: vol_18 jump p1all finish raster|0 100.0% / 16.49; 167s elapsed, ~263s left
+[fold 3] step 19/54: vol_15 jump p1all finish v3        92.9% / 23.78; 167s elapsed, ~308s left
+[fold 4] step 22/54: vol_13 jump p1int finish v3        94.8% / 23.59; 167s elapsed, ~244s left
+[fold 1] step 20/54: vol_21 jump p1all finish all|0     39.6% / 18.75; 169s elapsed, ~287s left
+[fold 4] step 23/54: vol_13 jump p1int finish all|0     95.3% / 19.25; 169s elapsed, ~227s left
+[fold 2] step 22/54: vol_18 jump p1int finish v3        99.2% / 22.12; 169s elapsed, ~246s left
+[fold 4] step 24/54: vol_13 jump p1int finish raster|0  95.9% / 19.09; 170s elapsed, ~213s left
+[fold 3] step 20/54: vol_15 jump p1all finish all|0     96.5% / 18.32; 171s elapsed, ~290s left
+[fold 1] step 21/54: vol_21 jump p1all finish raster|0  40.1% / 19.67; 171s elapsed, ~269s left
+[fold 2] step 23/54: vol_18 jump p1int finish all|0     98.4% / 17.36; 171s elapsed, ~231s left
+[fold 2] step 24/54: vol_18 jump p1int finish raster|0  98.1% / 18.01; 173s elapsed, ~216s left
+[fold 1] step 22/54: vol_21 jump p1int finish v3        11.2% / 24.64; 174s elapsed, ~252s left
+[fold 2] step 25/54: vol_19 jump p1all finish v3       100.0% / 17.02; 174s elapsed, ~202s left
+[fold 3] step 21/54: vol_15 jump p1all finish raster|0  96.8% / 18.69; 174s elapsed, ~274s left
+[fold 4] step 25/54: vol_14 jump p1all finish v3        13.6% / 27.75; 176s elapsed, ~204s left
+[fold 2] step 26/54: vol_19 jump p1all finish all|0    100.0% / 15.83; 176s elapsed, ~190s left
+[fold 1] step 23/54: vol_21 jump p1int finish all|0     17.7% / 20.18; 176s elapsed, ~238s left
+[fold 2] step 27/54: vol_19 jump p1all finish raster|0 100.0% / 16.18; 178s elapsed, ~178s left
+[fold 3] step 22/54: vol_15 jump p1int finish v3        66.2% / 23.53; 178s elapsed, ~260s left
+[fold 1] step 24/54: vol_21 jump p1int finish raster|0  18.5% / 21.22; 180s elapsed, ~225s left
+[fold 2] step 28/54: vol_19 jump p1int finish v3       100.0% / 21.08; 180s elapsed, ~167s left
+[fold 4] step 26/54: vol_14 jump p1all finish all|0     24.6% / 20.98; 181s elapsed, ~194s left
+[fold 2] step 29/54: vol_19 jump p1int finish all|0    100.0% / 17.02; 181s elapsed, ~156s left
+[fold 1] step 25/54: vol_25 jump p1all finish v3        90.0% / 19.97; 182s elapsed, ~211s left
+[fold 3] step 23/54: vol_15 jump p1int finish all|0     73.6% / 18.86; 182s elapsed, ~246s left
+[fold 2] step 30/54: vol_19 jump p1int finish raster|0 100.0% / 17.66; 183s elapsed, ~147s left
+[fold 1] step 26/54: vol_25 jump p1all finish all|0     94.4% / 17.20; 183s elapsed, ~198s left
+[fold 2] step 31/54: vol_22 jump p1all finish v3        64.1% / 18.10; 185s elapsed, ~137s left
+[fold 1] step 27/54: vol_25 jump p1all finish raster|0  94.2% / 17.62; 185s elapsed, ~185s left
+[fold 4] step 27/54: vol_14 jump p1all finish raster|0  28.9% / 21.08; 185s elapsed, ~185s left
+[fold 3] step 24/54: vol_15 jump p1int finish raster|0  73.1% / 19.06; 187s elapsed, ~233s left
+[fold 2] step 32/54: vol_22 jump p1all finish all|0     74.2% / 16.71; 187s elapsed, ~129s left
+[fold 1] step 28/54: vol_25 jump p1int finish v3        82.6% / 23.33; 188s elapsed, ~174s left
+[fold 2] step 33/54: vol_22 jump p1all finish raster|0  67.2% / 17.36; 189s elapsed, ~120s left
+[fold 3] step 25/54: vol_17 jump p1all finish v3         0.0% / 27.99; 189s elapsed, ~220s left
+[fold 1] step 29/54: vol_25 jump p1int finish all|0     88.1% / 18.21; 190s elapsed, ~164s left
+[fold 2] step 34/54: vol_22 jump p1int finish v3        30.0% / 20.91; 191s elapsed, ~113s left
+[fold 4] step 28/54: vol_14 jump p1int finish v3        12.2% / 28.24; 192s elapsed, ~178s left
+[fold 1] step 30/54: vol_25 jump p1int finish raster|0  88.2% / 19.03; 192s elapsed, ~154s left
+[fold 3] step 26/54: vol_17 jump p1all finish all|0      0.0% / 22.96; 193s elapsed, ~208s left
+[fold 2] step 35/54: vol_22 jump p1int finish all|0     46.4% / 18.62; 194s elapsed, ~105s left
+[fold 1] step 31/54: vol_26 jump p1all finish v3       100.0% / 18.96; 194s elapsed, ~144s left
+[fold 1] step 32/54: vol_26 jump p1all finish all|0    100.0% / 16.57; 196s elapsed, ~134s left
+[fold 3] step 27/54: vol_17 jump p1all finish raster|0   0.0% / 23.99; 196s elapsed, ~196s left
+[fold 2] step 36/54: vol_22 jump p1int finish raster|0  34.6% / 19.15; 196s elapsed, ~98s left
+[fold 4] step 29/54: vol_14 jump p1int finish all|0     18.2% / 21.67; 197s elapsed, ~170s left
+[fold 1] step 33/54: vol_26 jump p1all finish raster|0 100.0% / 17.15; 197s elapsed, ~126s left
+[fold 2] step 37/54: vol_24 jump p1all finish v3        63.5% / 18.58; 198s elapsed, ~91s left
+[fold 3] step 28/54: vol_17 jump p1int finish v3         0.0% / 28.69; 199s elapsed, ~185s left
+[fold 1] step 34/54: vol_26 jump p1int finish v3       100.0% / 23.20; 200s elapsed, ~117s left
+[fold 2] step 38/54: vol_24 jump p1all finish all|0     73.0% / 17.05; 200s elapsed, ~84s left
+[fold 1] step 35/54: vol_26 jump p1int finish all|0    100.0% / 17.81; 202s elapsed, ~109s left
+[fold 2] step 39/54: vol_24 jump p1all finish raster|0  73.0% / 17.16; 202s elapsed, ~78s left
+[fold 4] step 30/54: vol_14 jump p1int finish raster|0  21.9% / 21.72; 202s elapsed, ~162s left
+[fold 3] step 29/54: vol_17 jump p1int finish all|0      0.0% / 22.98; 203s elapsed, ~175s left
+[fold 1] step 36/54: vol_26 jump p1int finish raster|0 100.0% / 18.70; 204s elapsed, ~102s left
+[fold 4] step 31/54: vol_23 jump p1all finish v3        95.3% / 16.06; 204s elapsed, ~151s left
+[fold 2] step 40/54: vol_24 jump p1int finish v3        47.6% / 20.82; 204s elapsed, ~71s left
+[fold 1] step 37/54: vol_29 jump p1all finish v3       100.0% / 18.56; 205s elapsed, ~94s left
+[fold 4] step 32/54: vol_23 jump p1all finish all|0     97.8% / 15.58; 205s elapsed, ~141s left
+[fold 2] step 41/54: vol_24 jump p1int finish all|0     56.5% / 18.25; 206s elapsed, ~65s left
+[fold 3] step 30/54: vol_17 jump p1int finish raster|0   0.0% / 24.94; 207s elapsed, ~165s left
+[fold 4] step 33/54: vol_23 jump p1all finish raster|0  97.8% / 15.75; 207s elapsed, ~132s left
+[fold 1] step 38/54: vol_29 jump p1all finish all|0    100.0% / 16.56; 207s elapsed, ~87s left
+[fold 3] step 31/54: vol_31 jump p1all finish v3        93.7% / 17.75; 208s elapsed, ~154s left
+[fold 2] step 42/54: vol_24 jump p1int finish raster|0  56.2% / 18.72; 209s elapsed, ~60s left
+[fold 4] step 34/54: vol_23 jump p1int finish v3        70.0% / 19.40; 209s elapsed, ~123s left
+[fold 1] step 39/54: vol_29 jump p1all finish raster|0 100.0% / 17.33; 209s elapsed, ~80s left
+[fold 3] step 32/54: vol_31 jump p1all finish all|0     94.4% / 16.33; 210s elapsed, ~144s left
+[fold 2] step 43/54: vol_27 jump p1all finish v3        78.9% / 18.38; 210s elapsed, ~54s left
+[fold 4] step 35/54: vol_23 jump p1int finish all|0     74.5% / 17.32; 211s elapsed, ~115s left
+[fold 1] step 40/54: vol_29 jump p1int finish v3        99.7% / 22.24; 211s elapsed, ~74s left
+[fold 3] step 33/54: vol_31 jump p1all finish raster|0  95.1% / 16.55; 212s elapsed, ~135s left
+[fold 2] step 44/54: vol_27 jump p1all finish all|0     89.2% / 16.57; 212s elapsed, ~48s left
+[fold 4] step 36/54: vol_23 jump p1int finish raster|0  73.1% / 17.81; 213s elapsed, ~107s left
+[fold 1] step 41/54: vol_29 jump p1int finish all|0     99.7% / 17.87; 213s elapsed, ~68s left
+[fold 3] step 34/54: vol_31 jump p1int finish v3        73.1% / 21.09; 214s elapsed, ~126s left
+[fold 2] step 45/54: vol_27 jump p1all finish raster|0  85.6% / 16.98; 214s elapsed, ~43s left
+[fold 4] step 37/54: vol_30 jump p1all finish v3        64.5% / 21.54; 215s elapsed, ~99s left
+[fold 1] step 42/54: vol_29 jump p1int finish raster|0  99.7% / 19.16; 216s elapsed, ~62s left
+[fold 3] step 35/54: vol_31 jump p1int finish all|0     76.8% / 17.86; 216s elapsed, ~117s left
+[fold 2] step 46/54: vol_27 jump p1int finish v3        64.1% / 22.14; 216s elapsed, ~38s left
+[fold 1] step 43/54: vol_33 jump p1all finish v3       100.0% / 16.36; 217s elapsed, ~55s left
+[fold 3] step 36/54: vol_31 jump p1int finish raster|0  76.5% / 18.18; 218s elapsed, ~109s left
+[fold 4] step 38/54: vol_30 jump p1all finish all|0     71.9% / 20.26; 218s elapsed, ~92s left
+[fold 2] step 47/54: vol_27 jump p1int finish all|0     83.5% / 17.80; 218s elapsed, ~32s left
+[fold 1] step 44/54: vol_33 jump p1all finish all|0    100.0% / 15.70; 218s elapsed, ~50s left
+[fold 3] step 37/54: vol_32 jump p1all finish v3        91.9% / 20.08; 220s elapsed, ~101s left
+[fold 1] step 45/54: vol_33 jump p1all finish raster|0 100.0% / 16.01; 220s elapsed, ~44s left
+[fold 2] step 48/54: vol_27 jump p1int finish raster|0  77.1% / 18.39; 220s elapsed, ~28s left
+[fold 4] step 39/54: vol_30 jump p1all finish raster|0  66.8% / 21.30; 221s elapsed, ~85s left
+[fold 3] step 38/54: vol_32 jump p1all finish all|0     92.0% / 17.48; 222s elapsed, ~93s left
+[fold 2] step 49/54: vol_35 jump p1all finish v3        93.8% / 17.39; 222s elapsed, ~23s left
+[fold 1] step 46/54: vol_33 jump p1int finish v3       100.0% / 20.72; 222s elapsed, ~39s left
+[fold 4] step 40/54: vol_30 jump p1int finish v3        48.6% / 23.04; 223s elapsed, ~78s left
+[fold 2] step 50/54: vol_35 jump p1all finish all|0     94.1% / 16.09; 223s elapsed, ~18s left
+[fold 3] step 39/54: vol_32 jump p1all finish raster|0  91.9% / 17.56; 224s elapsed, ~86s left
+[fold 1] step 47/54: vol_33 jump p1int finish all|0    100.0% / 17.19; 224s elapsed, ~33s left
+[fold 2] step 51/54: vol_35 jump p1all finish raster|0  94.2% / 16.53; 225s elapsed, ~13s left
+[fold 1] step 48/54: vol_33 jump p1int finish raster|0 100.0% / 17.78; 226s elapsed, ~28s left
+[fold 3] step 40/54: vol_32 jump p1int finish v3        76.1% / 21.35; 226s elapsed, ~79s left
+[fold 4] step 41/54: vol_30 jump p1int finish all|0     56.1% / 22.08; 226s elapsed, ~72s left
+[fold 1] step 49/54: vol_37 jump p1all finish v3       100.0% / 16.76; 227s elapsed, ~23s left
+[fold 2] step 52/54: vol_35 jump p1int finish v3        88.5% / 21.34; 227s elapsed, ~9s left
+[fold 3] step 41/54: vol_32 jump p1int finish all|0     77.1% / 18.07; 228s elapsed, ~72s left
+[fold 1] step 50/54: vol_37 jump p1all finish all|0    100.0% / 15.94; 229s elapsed, ~18s left
+[fold 2] step 53/54: vol_35 jump p1int finish all|0     91.1% / 17.77; 229s elapsed, ~4s left
+[fold 4] step 42/54: vol_30 jump p1int finish raster|0  50.3% / 22.88; 229s elapsed, ~65s left
+[fold 3] step 42/54: vol_32 jump p1int finish raster|0  76.5% / 18.14; 230s elapsed, ~66s left
+[fold 1] step 51/54: vol_37 jump p1all finish raster|0 100.0% / 16.20; 230s elapsed, ~14s left
+[fold 4] step 43/54: vol_36 jump p1all finish v3        99.9% / 17.36; 231s elapsed, ~59s left
+[fold 2] step 54/54: vol_35 jump p1int finish raster|0  91.8% / 18.38; 231s elapsed, ~0s left
+[fold 3] step 43/54: vol_34 jump p1all finish v3        86.4% / 17.80; 232s elapsed, ~59s left
+[fold 1] step 52/54: vol_37 jump p1int finish v3       100.0% / 21.56; 232s elapsed, ~9s left
+[fold 4] step 44/54: vol_36 jump p1all finish all|0     99.7% / 16.19; 232s elapsed, ~53s left
+[fold 3] step 44/54: vol_34 jump p1all finish all|0     86.0% / 16.33; 233s elapsed, ~53s left
+[fold 1] step 53/54: vol_37 jump p1int finish all|0    100.0% / 17.72; 234s elapsed, ~4s left
+[fold 4] step 45/54: vol_36 jump p1all finish raster|0  99.7% / 16.96; 234s elapsed, ~47s left
+[fold 3] step 45/54: vol_34 jump p1all finish raster|0  86.6% / 16.79; 235s elapsed, ~47s left
+[fold 1] step 54/54: vol_37 jump p1int finish raster|0 100.0% / 18.19; 236s elapsed, ~0s left
+[fold 4] step 46/54: vol_36 jump p1int finish v3        95.1% / 21.38; 236s elapsed, ~41s left
+[fold 3] step 46/54: vol_34 jump p1int finish v3        54.6% / 20.96; 237s elapsed, ~41s left
+[fold 4] step 47/54: vol_36 jump p1int finish all|0     94.9% / 17.70; 238s elapsed, ~35s left
+[fold 3] step 47/54: vol_34 jump p1int finish all|0     59.9% / 17.89; 239s elapsed, ~36s left
+[fold 4] step 48/54: vol_36 jump p1int finish raster|0  94.9% / 18.60; 240s elapsed, ~30s left
+[fold 4] step 49/54: vol_38 jump p1all finish v3        94.4% / 18.07; 241s elapsed, ~25s left
+[fold 3] step 48/54: vol_34 jump p1int finish raster|0  58.3% / 18.56; 241s elapsed, ~30s left
+[fold 3] step 49/54: vol_40 jump p1all finish v3       100.0% / 16.47; 242s elapsed, ~25s left
+[fold 4] step 50/54: vol_38 jump p1all finish all|0     97.3% / 16.35; 243s elapsed, ~19s left
+[fold 3] step 50/54: vol_40 jump p1all finish all|0    100.0% / 15.75; 244s elapsed, ~19s left
+[fold 4] step 51/54: vol_38 jump p1all finish raster|0  97.3% / 16.93; 244s elapsed, ~14s left
+[fold 3] step 51/54: vol_40 jump p1all finish raster|0 100.0% / 15.70; 245s elapsed, ~14s left
+[fold 4] step 52/54: vol_38 jump p1int finish v3        78.9% / 21.70; 246s elapsed, ~9s left
+[fold 3] step 52/54: vol_40 jump p1int finish v3        94.9% / 20.77; 247s elapsed, ~9s left
+[fold 4] step 53/54: vol_38 jump p1int finish all|0     82.7% / 18.07; 248s elapsed, ~5s left
+[fold 3] step 53/54: vol_40 jump p1int finish all|0     94.9% / 17.30; 248s elapsed, ~5s left
+[fold 3] step 54/54: vol_40 jump p1int finish raster|0  95.1% / 17.29; 250s elapsed, ~0s left
+[fold 4] step 54/54: vol_38 jump p1int finish raster|0  83.7% / 18.90; 251s elapsed, ~0s left
+
+ONE-STEP PROBES, folds [0, 1, 2, 3, 4], 40 volumes, 25346 episodes, 5-fold models, 50-image budget
+
+1. WHERE THE JUMP LANDS (before any finish)
+   jump                   starts                    n      exact   within 1   within 2   mean distance   longest jump predicted
+   2-step, every start    all starts                25346    31.3%     86.6%      96.7%         1.32           4.83
+   2-step, every start    inside the surface shell  11658    33.1%     87.6%      97.5%         1.27           4.40
+   2-step, every start    on the surface shell      13688    29.7%     85.8%      96.1%         1.37           4.83
+   2-step, margin-free    all starts                25346     8.2%     38.7%      74.9%         3.65           3.02
+   2-step, margin-free    inside the surface shell  11658    17.9%     72.0%      93.3%         2.16           3.02
+   2-step, margin-free    on the surface shell      13688     0.0%     10.4%      59.2%         4.91           2.82
+   1-step, every start    all starts                25346    16.5%     72.2%      91.3%         1.98           5.07
+   1-step, every start    inside the surface shell  11658    14.6%     72.5%      91.6%         2.10           4.25
+   1-step, every start    on the surface shell      13688    18.1%     72.0%      91.1%         1.88           5.07
+   1-step, margin-free    all starts                25346     8.7%     48.7%      80.9%         3.19           3.90
+   1-step, margin-free    inside the surface shell  11658    17.6%     74.8%      91.7%         1.98           3.90
+   1-step, margin-free    on the surface shell      13688     1.2%     26.4%      71.7%         4.22           3.86
+
+2. END TO END: exact success / mean images
+   jump                   finish     all 40          vol 01-13       vol 14-40       choosing days   scoring days    within 25   vs v3_clean, 95% over volumes: points, images
+   2-step, every start    v3          85.2% / 17.85    98.3% / 16.07    82.4% / 18.23    88.2% / 17.51    79.5% / 18.51    83.1%      reference
+   2-step, every start    all|0       87.2% / 16.55    98.4% / 15.66    84.8% / 16.74    90.7% / 16.15    80.3% / 17.33    87.1%       +2.0 ( +0.7 to  +3.6), -1.30 (-2.01 to -0.66)
+   2-step, every start    raster|0    87.2% / 16.78    98.2% / 15.68    84.9% / 17.01    91.0% / 16.37    79.8% / 17.57    87.1%       +2.0 ( +0.5 to  +4.1), -1.08 (-1.79 to -0.44)
+   2-step, margin-free    v3          66.0% / 23.72    94.4% / 20.71    59.9% / 24.37    65.2% / 23.37    67.5% / 24.41    43.5%      -19.2 (-26.5 to -12.5), +5.87 (+5.02 to +6.69)
+   2-step, margin-free    all|0       70.0% / 18.92    94.8% / 17.22    64.7% / 19.28    69.6% / 18.56    70.8% / 19.61    69.3%      -15.3 (-21.5 to  -9.4), +1.07 (+0.14 to +1.89)
+   2-step, margin-free    raster|0    69.4% / 19.47    94.7% / 17.30    64.0% / 19.93    69.4% / 18.99    69.5% / 20.39    67.4%      -15.8 (-22.3 to  -9.6), +1.62 (+0.68 to +2.48)
+   1-step, every start    v3          80.5% / 19.34    96.8% / 17.25    77.0% / 19.78    82.9% / 18.82    75.8% / 20.34    76.0%       -4.8 ( -7.2 to  -2.7), +1.48 (+1.16 to +1.78)
+   1-step, every start    all|0       83.1% / 17.24    96.7% / 16.26    80.2% / 17.45    85.8% / 16.79    77.8% / 18.10    82.9%       -2.2 ( -3.9 to  -0.6), -0.61 (-1.36 to +0.05)
+   1-step, every start    raster|0    82.8% / 17.59    96.5% / 16.29    79.9% / 17.87    85.9% / 17.11    76.9% / 18.52    82.5%       -2.4 ( -4.7 to  -0.4), -0.26 (-1.02 to +0.42)
+   1-step, margin-free    v3          70.7% / 21.99    95.1% / 19.11    65.5% / 22.61    70.9% / 21.46    70.1% / 23.03    55.4%      -14.6 (-20.2 to  -9.2), +4.14 (+3.45 to +4.79)
+   1-step, margin-free    all|0       74.3% / 18.38    95.4% / 16.86    69.8% / 18.71    74.7% / 17.98    73.5% / 19.17    73.8%      -10.9 (-15.6 to  -6.6), +0.53 (-0.36 to +1.31)
+   1-step, margin-free    raster|0    73.7% / 18.89    95.4% / 16.95    69.1% / 19.31    74.4% / 18.40    72.3% / 19.84    72.3%      -11.5 (-16.5 to  -6.7), +1.04 (+0.14 to +1.86)
+
+3. BY START DISTANCE (largest offset on any knob) AND BY SHELL: exact success / images
+                                              old#v3         old#all|0         int#all|0       p1all#all|0       p1int#all|0    p1int#raster|0
+   start 0 steps out             40    87.5% / 15.15    90.0% / 14.62    90.0% / 14.32    95.0% /  9.62    92.5% /  8.90    92.5% /  8.85
+   start 1 steps out           1040    91.1% / 16.12    91.5% / 15.61    92.3% / 15.26    88.8% / 15.55    90.3% / 15.13    89.7% / 15.38
+   start 2 steps out           3920    88.4% / 16.75    89.8% / 16.00    89.7% / 15.81    88.1% / 16.58    88.5% / 16.34    88.0% / 16.57
+   start 3 steps out           8720    88.6% / 17.05    90.1% / 16.22    81.3% / 18.10    84.4% / 17.18    84.6% / 17.43    84.2% / 17.79
+   start 4 steps out          10422    84.1% / 18.03    86.1% / 16.75    56.5% / 20.71    82.2% / 17.32    64.0% / 19.88    63.1% / 20.69
+   start 5 steps out           1204    55.1% / 27.25    63.4% / 19.92    19.8% / 22.81    59.1% / 20.81    27.3% / 22.13    28.9% / 22.20
+   inside the surface shell   11658    84.5% / 17.56    86.6% / 16.38    80.4% / 17.26    81.1% / 17.19    82.1% / 17.02    81.7% / 17.38
+   on the surface shell       13688    85.9% / 18.10    87.7% / 16.70    61.1% / 20.33    84.7% / 17.28    67.7% / 19.55    66.9% / 20.18
+
+4. PER VOLUME: exact success / images
+   volume  day    half n                 old#v3         old#all|0         int#all|0       p1all#all|0       p1int#all|0    p1int#raster|0
+   vol_01  03-29  3    343   100.0% / 15.31   100.0% / 15.22   100.0% / 16.63   100.0% / 15.67   100.0% / 16.11   100.0% / 16.16
+   vol_02  03-29  3    343    95.0% / 15.57    93.9% / 15.43    84.0% / 16.74    84.3% / 15.89    84.5% / 16.13    85.7% / 16.17
+   vol_03  03-29  3    343   100.0% / 15.01   100.0% / 14.95    89.2% / 16.32    98.5% / 15.14    93.6% / 15.62    94.8% / 15.66
+   vol_04  03-29  3    343   100.0% / 15.30   100.0% / 15.20   100.0% / 16.77   100.0% / 15.62   100.0% / 16.27   100.0% / 16.23
+   vol_05  03-29  3    343   100.0% / 15.03   100.0% / 15.01   100.0% / 16.68   100.0% / 15.50   100.0% / 16.01   100.0% / 16.01
+   vol_06  03-29  3    343   100.0% / 15.14   100.0% / 15.01    99.7% / 16.84   100.0% / 15.42   100.0% / 16.25   100.0% / 16.23
+   vol_07  03-29  3    343   100.0% / 15.12   100.0% / 15.05   100.0% / 16.99   100.0% / 15.45   100.0% / 16.29   100.0% / 16.13
+   vol_08  04-03  3    343   100.0% / 16.68   100.0% / 16.08    93.0% / 17.16    99.7% / 16.83    97.1% / 17.12    97.1% / 16.76
+   vol_09  04-03  3    343   100.0% / 17.19   100.0% / 16.32   100.0% / 17.37   100.0% / 17.05   100.0% / 17.09   100.0% / 16.94
+   vol_10  04-03  3    343    84.3% / 18.18    86.6% / 16.85    76.4% / 18.19    77.6% / 17.52    73.8% / 18.25    70.6% / 19.92
+   vol_11  04-03  3    343   100.0% / 16.30   100.0% / 15.57   100.0% / 16.89   100.0% / 15.68   100.0% / 16.22   100.0% / 16.46
+   vol_12  04-03  3    343    98.8% / 17.13    98.8% / 16.41    95.3% / 18.26    98.3% / 17.62    95.6% / 18.52    95.9% / 18.57
+   vol_13  04-03  3    343    99.7% / 16.94    99.7% / 16.43    94.5% / 19.09    98.8% / 17.96    95.3% / 19.25    95.9% / 19.09
+   vol_14  08-24  5   1331    19.5% / 25.82    34.7% / 19.66    20.5% / 22.18    24.6% / 20.98    18.2% / 21.67    21.9% / 21.72
+   vol_15  08-24  5   1331    98.3% / 23.00    99.3% / 17.87    63.8% / 19.44    96.5% / 18.32    73.6% / 18.86    73.1% / 19.06
+   vol_16  08-27  4    729     0.0% / 23.41     0.0% / 21.39     0.0% / 22.59     0.0% / 21.69     0.0% / 22.57     0.0% / 22.14
+   vol_17  08-27  4    729     0.0% / 29.63     0.0% / 24.59     0.0% / 23.43     0.0% / 22.96     0.0% / 22.98     0.0% / 24.94
+   vol_18  10-08  4    729   100.0% / 16.47   100.0% / 15.65    97.9% / 18.21   100.0% / 16.13    98.4% / 17.36    98.1% / 18.01
+   vol_19  10-08  4    729   100.0% / 16.28   100.0% / 15.60   100.0% / 17.90   100.0% / 15.83   100.0% / 17.02   100.0% / 17.66
+   vol_20  10-08  4    729    99.3% / 17.05    99.7% / 15.98    74.9% / 17.98    98.2% / 16.35    93.8% / 17.59    93.7% / 18.42
+   vol_21  10-08  4    729    52.8% / 19.75    60.6% / 17.58    15.2% / 20.81    39.6% / 18.75    17.7% / 20.18    18.5% / 21.22
+   vol_22  10-08  4    729    82.2% / 15.87    86.8% / 15.45    28.7% / 19.47    74.2% / 16.71    46.4% / 18.62    34.6% / 19.15
+   vol_23  10-08  4    729    96.3% / 15.30    99.2% / 15.20    55.1% / 18.54    97.8% / 15.58    74.5% / 17.32    73.1% / 17.81
+   vol_24  10-08  4    729    77.2% / 16.96    82.7% / 16.23    36.9% / 18.06    73.0% / 17.05    56.5% / 18.25    56.2% / 18.72
+   vol_25  10-29  4    729    93.6% / 16.97    95.6% / 16.10    87.1% / 18.53    94.4% / 17.20    88.1% / 18.21    88.2% / 19.03
+   vol_26  10-29  4    729   100.0% / 16.53   100.0% / 15.83   100.0% / 18.34   100.0% / 16.57   100.0% / 17.81   100.0% / 18.70
+   vol_27  10-29  4    729    86.3% / 16.24    91.2% / 15.77    83.0% / 18.21    89.2% / 16.57    83.5% / 17.80    77.1% / 18.39
+   vol_28  10-29  4    729   100.0% / 17.10   100.0% / 16.26    99.7% / 19.72   100.0% / 17.62   100.0% / 19.41    99.9% / 20.51
+   vol_29  10-29  4    729   100.0% / 16.41   100.0% / 15.73    98.9% / 18.56   100.0% / 16.56    99.7% / 17.87    99.7% / 19.16
+   vol_30  10-29  4    729    87.8% / 18.06    90.1% / 17.45    39.4% / 23.88    71.9% / 20.26    56.1% / 22.08    50.3% / 22.88
+   vol_31  10-29  4    729    97.7% / 16.32    97.4% / 15.88    65.4% / 18.21    94.4% / 16.33    76.8% / 17.86    76.5% / 18.18
+   vol_32  10-31  4    729    95.2% / 17.80    95.3% / 16.43    72.3% / 18.30    92.0% / 17.48    77.1% / 18.07    76.5% / 18.14
+   vol_33  10-31  4    729   100.0% / 15.39   100.0% / 15.24   100.0% / 18.33   100.0% / 15.70   100.0% / 17.19   100.0% / 17.78
+   vol_34  10-31  4    729    97.1% / 16.48    97.5% / 15.73    55.8% / 18.20    86.0% / 16.33    59.9% / 17.89    58.3% / 18.56
+   vol_35  10-31  4    729    97.3% / 15.90    97.4% / 15.49    91.6% / 18.52    94.1% / 16.09    91.1% / 17.77    91.8% / 18.38
+   vol_36  10-31  4    729    99.9% / 15.86    99.9% / 15.55    89.3% / 17.85    99.7% / 16.19    94.9% / 17.70    94.9% / 18.60
+   vol_37  10-31  4    729   100.0% / 15.65   100.0% / 15.42   100.0% / 18.42   100.0% / 15.94   100.0% / 17.72   100.0% / 18.19
+   vol_38  10-31  4    729    95.3% / 16.35    97.4% / 15.74    82.9% / 18.68    97.3% / 16.35    82.7% / 18.07    83.7% / 18.90
+   vol_39  10-31  4    729    89.0% / 15.96    94.0% / 15.64    32.5% / 17.58    73.7% / 16.12    39.8% / 17.45    39.2% / 18.02
+   vol_40  10-31  4    729    99.9% / 15.50    99.9% / 15.28    92.2% / 18.12   100.0% / 15.75    94.9% / 17.30    95.1% / 17.29
+
+Not final numbers: 5 folds only, replay only.
+
+done in 253s

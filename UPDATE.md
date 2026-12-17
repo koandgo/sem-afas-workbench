@@ -3,6 +3,22 @@
 All numbers are exact success / mean images over all 40 volumes and every start (25,346 episodes, 50-image
 budget), each volume scored by models that never saw it. Best baseline we were given: RL agent, 78.9%.
 
+## Later the same day (10:45 pm): `v4_reorder`, 88.0% in 16.5 images
+
+- **New best: `v4_reorder`, 88.0% / 16.46** on all 40 volumes, as a real controller (`python run.py v4_reorder`). It
+  matches its table replay on every volume. Official simulator, 200 episodes: 90.5% at 16.1 images.
+- It is the "reorder only" candidate below (87.2% / 16.55) plus two changes to the ranker found this evening:
+  training pairs weighted towards the optimum (+0.4 points) and a move forced when the ranker alone gives more than
+  0.97 (+0.5 points). Together +0.8 (95% over volumes: +0.4 to +1.4). No early stopping, no new inputs.
+- Still open for it: days held out, and settings chosen on the choosing days only.
+- Also measured this evening (details in [`finish/README.md`](finish/README.md)): probes one step out are worse (83.1%);
+  the only episodes that hold the optimum and then leave it are in `vol_16` and `vol_17`; the ranker threshold is flat
+  from 0.1 to 0.35; the ranker is right on 91% of single comparisons against 75% for sharpness.
+- Correction to the sweep notes below: with early stopping at 0.02, `vol_10` falls from 86.6% to 60.9% (the -26 in the
+  table), not "84% down to 40%"; 40% is the figure at threshold 0.10.
+
+The rest of this file is the 3:30 pm status, unchanged.
+
 ## The short version
 
 - **Main entry, `v3_clean`: 85.2% in 17.9 images.** Trustworthy (no brightness features, no acquisition context) and

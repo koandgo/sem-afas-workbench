@@ -1,0 +1,523 @@
+5 folds in parallel, 3 threads each. Each fold: no training, 8 volumes x 12 replays. Estimate 4 min in all.
+[fold 0] step 1/96: vol_01 P: sharper AND > 0.2                       100.0% / 15.22; 4s elapsed, ~392s left
+[fold 4] step 1/96: vol_03 P: sharper AND > 0.2                       100.0% / 14.95; 4s elapsed, ~392s left
+[fold 3] step 1/96: vol_07 P: sharper AND > 0.2                       100.0% / 15.05; 4s elapsed, ~396s left
+[fold 1] step 1/96: vol_11 P: sharper AND > 0.2                       100.0% / 15.57; 4s elapsed, ~399s left
+[fold 2] step 1/96: vol_04 P: sharper AND > 0.2                       100.0% / 15.20; 4s elapsed, ~399s left
+[fold 0] step 2/96: vol_01 Psym: sharper AND > 0.1                    100.0% / 15.22; 5s elapsed, ~230s left
+[fold 4] step 2/96: vol_03 Psym: sharper AND > 0.1                    100.0% / 14.95; 5s elapsed, ~230s left
+[fold 3] step 2/96: vol_07 Psym: sharper AND > 0.1                    100.0% / 15.05; 5s elapsed, ~233s left
+[fold 2] step 2/96: vol_04 Psym: sharper AND > 0.1                    100.0% / 15.20; 5s elapsed, ~234s left
+[fold 1] step 2/96: vol_11 Psym: sharper AND > 0.1                    100.0% / 15.57; 5s elapsed, ~237s left
+[fold 4] step 3/96: vol_03 Psym: sharper AND > 0.2                    100.0% / 14.95; 6s elapsed, ~174s left
+[fold 0] step 3/96: vol_01 Psym: sharper AND > 0.2                    100.0% / 15.22; 6s elapsed, ~175s left
+[fold 3] step 3/96: vol_07 Psym: sharper AND > 0.2                    100.0% / 15.04; 6s elapsed, ~176s left
+[fold 2] step 3/96: vol_04 Psym: sharper AND > 0.2                    100.0% / 15.20; 6s elapsed, ~177s left
+[fold 1] step 3/96: vol_11 Psym: sharper AND > 0.2                    100.0% / 15.57; 6s elapsed, ~182s left
+[fold 4] step 4/96: vol_03 Psym: sharper AND > 0.3                    100.0% / 14.95; 6s elapsed, ~145s left
+[fold 0] step 4/96: vol_01 Psym: sharper AND > 0.3                    100.0% / 15.22; 6s elapsed, ~146s left
+[fold 3] step 4/96: vol_07 Psym: sharper AND > 0.3                    100.0% / 15.04; 6s elapsed, ~147s left
+[fold 2] step 4/96: vol_04 Psym: sharper AND > 0.3                    100.0% / 15.20; 6s elapsed, ~148s left
+[fold 1] step 4/96: vol_11 Psym: sharper AND > 0.3                    100.0% / 15.57; 7s elapsed, ~153s left
+[fold 4] step 5/96: vol_03 Psym: sharper AND > 0.4                    100.0% / 14.95; 7s elapsed, ~127s left
+[fold 3] step 5/96: vol_07 Psym: sharper AND > 0.4                     97.4% / 15.03; 7s elapsed, ~128s left
+[fold 0] step 5/96: vol_01 Psym: sharper AND > 0.4                    100.0% / 15.22; 7s elapsed, ~129s left
+[fold 2] step 5/96: vol_04 Psym: sharper AND > 0.4                    100.0% / 15.20; 7s elapsed, ~131s left
+[fold 1] step 5/96: vol_11 Psym: sharper AND > 0.4                    100.0% / 15.57; 7s elapsed, ~136s left
+[fold 4] step 6/96: vol_03 Psym: sharper AND > 0.5                    100.0% / 14.95; 8s elapsed, ~115s left
+[fold 3] step 6/96: vol_07 Psym: sharper AND > 0.5                     97.4% / 15.03; 8s elapsed, ~117s left
+[fold 0] step 6/96: vol_01 Psym: sharper AND > 0.5                    100.0% / 15.22; 8s elapsed, ~118s left
+[fold 2] step 6/96: vol_04 Psym: sharper AND > 0.5                    100.0% / 15.20; 8s elapsed, ~119s left
+[fold 1] step 6/96: vol_11 Psym: sharper AND > 0.5                    100.0% / 15.57; 8s elapsed, ~123s left
+[fold 4] step 7/96: vol_03 Pmin: sharper AND > 0.1                    100.0% / 14.95; 8s elapsed, ~107s left
+[fold 3] step 7/96: vol_07 Pmin: sharper AND > 0.1                    100.0% / 15.05; 9s elapsed, ~108s left
+[fold 0] step 7/96: vol_01 Pmin: sharper AND > 0.1                    100.0% / 15.22; 9s elapsed, ~109s left
+[fold 2] step 7/96: vol_04 Pmin: sharper AND > 0.1                    100.0% / 15.20; 9s elapsed, ~110s left
+[fold 1] step 7/96: vol_11 Pmin: sharper AND > 0.1                    100.0% / 15.57; 9s elapsed, ~114s left
+[fold 4] step 8/96: vol_03 Pmin: sharper AND > 0.2                    100.0% / 14.95; 9s elapsed, ~100s left
+[fold 3] step 8/96: vol_07 Pmin: sharper AND > 0.2                    100.0% / 15.04; 9s elapsed, ~101s left
+[fold 0] step 8/96: vol_01 Pmin: sharper AND > 0.2                    100.0% / 15.22; 9s elapsed, ~102s left
+[fold 2] step 8/96: vol_04 Pmin: sharper AND > 0.2                    100.0% / 15.20; 9s elapsed, ~104s left
+[fold 1] step 8/96: vol_11 Pmin: sharper AND > 0.2                    100.0% / 15.57; 10s elapsed, ~107s left
+[fold 4] step 9/96: vol_03 Pmin: sharper AND > 0.3                    100.0% / 14.95; 10s elapsed, ~95s left
+[fold 3] step 9/96: vol_07 Pmin: sharper AND > 0.3                    100.0% / 15.04; 10s elapsed, ~96s left
+[fold 0] step 9/96: vol_01 Pmin: sharper AND > 0.3                    100.0% / 15.22; 10s elapsed, ~97s left
+[fold 2] step 9/96: vol_04 Pmin: sharper AND > 0.3                    100.0% / 15.20; 10s elapsed, ~98s left
+[fold 1] step 9/96: vol_11 Pmin: sharper AND > 0.3                    100.0% / 15.57; 11s elapsed, ~102s left
+[fold 4] step 10/96: vol_03 Psym: sharper AND > 0.2, OR > 0.95         100.0% / 14.95; 11s elapsed, ~90s left
+[fold 3] step 10/96: vol_07 Psym: sharper AND > 0.2, OR > 0.95         100.0% / 15.04; 11s elapsed, ~91s left
+[fold 0] step 10/96: vol_01 Psym: sharper AND > 0.2, OR > 0.95         100.0% / 15.22; 11s elapsed, ~93s left
+[fold 2] step 10/96: vol_04 Psym: sharper AND > 0.2, OR > 0.95         100.0% / 15.21; 11s elapsed, ~94s left
+[fold 4] step 11/96: vol_03 Psym: rating > 0.5 only                    100.0% / 14.95; 11s elapsed, ~86s left
+[fold 1] step 10/96: vol_11 Psym: sharper AND > 0.2, OR > 0.95         100.0% / 15.57; 11s elapsed, ~97s left
+[fold 3] step 11/96: vol_07 Psym: rating > 0.5 only                     95.3% / 15.02; 11s elapsed, ~88s left
+[fold 0] step 11/96: vol_01 Psym: rating > 0.5 only                    100.0% / 15.22; 12s elapsed, ~89s left
+[fold 2] step 11/96: vol_04 Psym: rating > 0.5 only                    100.0% / 15.21; 12s elapsed, ~90s left
+[fold 4] step 12/96: vol_03 Pmin: rating > 0.5 only                    100.0% / 14.95; 12s elapsed, ~83s left
+[fold 1] step 11/96: vol_11 Psym: rating > 0.5 only                    100.0% / 15.56; 12s elapsed, ~93s left
+[fold 3] step 12/96: vol_07 Pmin: rating > 0.5 only                     95.3% / 15.02; 12s elapsed, ~84s left
+[fold 0] step 12/96: vol_01 Pmin: rating > 0.5 only                    100.0% / 15.22; 12s elapsed, ~86s left
+[fold 2] step 12/96: vol_04 Pmin: rating > 0.5 only                    100.0% / 15.21; 12s elapsed, ~87s left
+[fold 4] step 13/96: vol_08 P: sharper AND > 0.2                       100.0% / 16.08; 13s elapsed, ~81s left
+[fold 1] step 12/96: vol_11 Pmin: rating > 0.5 only                    100.0% / 15.56; 13s elapsed, ~89s left
+[fold 0] step 13/96: vol_02 P: sharper AND > 0.2                        93.9% / 15.43; 13s elapsed, ~83s left
+[fold 3] step 13/96: vol_10 P: sharper AND > 0.2                        86.6% / 16.85; 13s elapsed, ~83s left
+[fold 2] step 13/96: vol_06 P: sharper AND > 0.2                       100.0% / 15.01; 13s elapsed, ~84s left
+[fold 4] step 14/96: vol_08 Psym: sharper AND > 0.1                    100.0% / 16.08; 14s elapsed, ~80s left
+[fold 1] step 13/96: vol_12 P: sharper AND > 0.2                        98.8% / 16.41; 14s elapsed, ~88s left
+[fold 0] step 14/96: vol_02 Psym: sharper AND > 0.1                     93.0% / 15.43; 14s elapsed, ~81s left
+[fold 2] step 14/96: vol_06 Psym: sharper AND > 0.1                    100.0% / 15.01; 14s elapsed, ~81s left
+[fold 3] step 14/96: vol_10 Psym: sharper AND > 0.1                     91.3% / 16.96; 14s elapsed, ~83s left
+[fold 4] step 15/96: vol_08 Psym: sharper AND > 0.2                    100.0% / 16.08; 15s elapsed, ~79s left
+[fold 2] step 15/96: vol_06 Psym: sharper AND > 0.2                    100.0% / 15.01; 15s elapsed, ~79s left
+[fold 0] step 15/96: vol_02 Psym: sharper AND > 0.2                     97.1% / 15.46; 15s elapsed, ~79s left
+[fold 1] step 14/96: vol_12 Psym: sharper AND > 0.1                     98.8% / 16.42; 15s elapsed, ~86s left
+[fold 3] step 15/96: vol_10 Psym: sharper AND > 0.2                     86.6% / 16.85; 15s elapsed, ~82s left
+[fold 2] step 16/96: vol_06 Psym: sharper AND > 0.3                    100.0% / 15.01; 15s elapsed, ~77s left
+[fold 0] step 16/96: vol_02 Psym: sharper AND > 0.3                     97.1% / 15.46; 15s elapsed, ~77s left
+[fold 4] step 16/96: vol_08 Psym: sharper AND > 0.3                    100.0% / 16.08; 16s elapsed, ~78s left
+[fold 1] step 15/96: vol_12 Psym: sharper AND > 0.2                     98.8% / 16.41; 16s elapsed, ~85s left
+[fold 2] step 17/96: vol_06 Psym: sharper AND > 0.4                    100.0% / 15.01; 16s elapsed, ~75s left
+[fold 3] step 16/96: vol_10 Psym: sharper AND > 0.3                     51.9% / 16.41; 16s elapsed, ~81s left
+[fold 0] step 17/96: vol_02 Psym: sharper AND > 0.4                     97.1% / 15.46; 16s elapsed, ~76s left
+[fold 4] step 17/96: vol_08 Psym: sharper AND > 0.4                    100.0% / 16.07; 16s elapsed, ~76s left
+[fold 1] step 16/96: vol_12 Psym: sharper AND > 0.3                     98.8% / 16.41; 17s elapsed, ~83s left
+[fold 2] step 18/96: vol_06 Psym: sharper AND > 0.5                    100.0% / 15.01; 17s elapsed, ~73s left
+[fold 3] step 17/96: vol_10 Psym: sharper AND > 0.4                     17.8% / 16.03; 17s elapsed, ~79s left
+[fold 0] step 18/96: vol_02 Psym: sharper AND > 0.5                     97.1% / 15.46; 17s elapsed, ~74s left
+[fold 4] step 18/96: vol_08 Psym: sharper AND > 0.5                    100.0% / 16.07; 17s elapsed, ~75s left
+[fold 1] step 17/96: vol_12 Psym: sharper AND > 0.4                     98.8% / 16.41; 17s elapsed, ~81s left
+[fold 2] step 19/96: vol_06 Pmin: sharper AND > 0.1                    100.0% / 15.01; 17s elapsed, ~71s left
+[fold 0] step 19/96: vol_02 Pmin: sharper AND > 0.1                     93.0% / 15.43; 18s elapsed, ~72s left
+[fold 3] step 18/96: vol_10 Psym: sharper AND > 0.5                     13.1% / 15.76; 18s elapsed, ~77s left
+[fold 2] step 20/96: vol_06 Pmin: sharper AND > 0.2                    100.0% / 15.01; 18s elapsed, ~69s left
+[fold 4] step 19/96: vol_08 Pmin: sharper AND > 0.1                    100.0% / 16.08; 18s elapsed, ~74s left
+[fold 1] step 18/96: vol_12 Psym: sharper AND > 0.5                     98.8% / 16.40; 18s elapsed, ~79s left
+[fold 0] step 20/96: vol_02 Pmin: sharper AND > 0.2                     97.1% / 15.46; 19s elapsed, ~70s left
+[fold 3] step 19/96: vol_10 Pmin: sharper AND > 0.1                     91.3% / 16.96; 19s elapsed, ~76s left
+[fold 2] step 21/96: vol_06 Pmin: sharper AND > 0.3                    100.0% / 15.01; 19s elapsed, ~67s left
+[fold 4] step 20/96: vol_08 Pmin: sharper AND > 0.2                    100.0% / 16.08; 19s elapsed, ~73s left
+[fold 0] step 21/96: vol_02 Pmin: sharper AND > 0.3                     97.1% / 15.46; 19s elapsed, ~69s left
+[fold 1] step 19/96: vol_12 Pmin: sharper AND > 0.1                     98.8% / 16.42; 19s elapsed, ~78s left
+[fold 2] step 22/96: vol_06 Psym: sharper AND > 0.2, OR > 0.95         100.0% / 15.01; 20s elapsed, ~66s left
+[fold 3] step 20/96: vol_10 Pmin: sharper AND > 0.2                     49.3% / 16.20; 20s elapsed, ~75s left
+[fold 4] step 21/96: vol_08 Pmin: sharper AND > 0.3                    100.0% / 16.07; 20s elapsed, ~71s left
+[fold 0] step 22/96: vol_02 Psym: sharper AND > 0.2, OR > 0.95         100.0% / 15.48; 20s elapsed, ~68s left
+[fold 1] step 20/96: vol_12 Pmin: sharper AND > 0.2                     98.8% / 16.41; 20s elapsed, ~77s left
+[fold 2] step 23/96: vol_06 Psym: rating > 0.5 only                    100.0% / 15.01; 20s elapsed, ~64s left
+[fold 3] step 21/96: vol_10 Pmin: sharper AND > 0.3                     17.5% / 16.12; 21s elapsed, ~74s left
+[fold 4] step 22/96: vol_08 Psym: sharper AND > 0.2, OR > 0.95         100.0% / 16.06; 21s elapsed, ~70s left
+[fold 0] step 23/96: vol_02 Psym: rating > 0.5 only                    100.0% / 15.48; 21s elapsed, ~66s left
+[fold 2] step 24/96: vol_06 Pmin: rating > 0.5 only                    100.0% / 15.01; 21s elapsed, ~63s left
+[fold 1] step 21/96: vol_12 Pmin: sharper AND > 0.3                     98.8% / 16.41; 21s elapsed, ~75s left
+[fold 0] step 24/96: vol_02 Pmin: rating > 0.5 only                    100.0% / 15.48; 22s elapsed, ~65s left
+[fold 4] step 23/96: vol_08 Psym: rating > 0.5 only                    100.0% / 16.04; 22s elapsed, ~69s left
+[fold 3] step 22/96: vol_10 Psym: sharper AND > 0.2, OR > 0.95          86.6% / 16.85; 22s elapsed, ~73s left
+[fold 1] step 22/96: vol_12 Psym: sharper AND > 0.2, OR > 0.95         100.0% / 16.43; 22s elapsed, ~74s left
+[fold 0] step 25/96: vol_05 P: sharper AND > 0.2                       100.0% / 15.01; 22s elapsed, ~64s left
+[fold 4] step 24/96: vol_08 Pmin: rating > 0.5 only                    100.0% / 16.04; 22s elapsed, ~67s left
+[fold 2] step 25/96: vol_18 P: sharper AND > 0.2                       100.0% / 15.65; 23s elapsed, ~64s left
+[fold 1] step 23/96: vol_12 Psym: rating > 0.5 only                    100.0% / 16.41; 23s elapsed, ~73s left
+[fold 0] step 26/96: vol_05 Psym: sharper AND > 0.1                    100.0% / 15.01; 23s elapsed, ~62s left
+[fold 3] step 23/96: vol_10 Psym: rating > 0.5 only                      0.0% / 21.13; 23s elapsed, ~74s left
+[fold 4] step 25/96: vol_13 P: sharper AND > 0.2                        99.7% / 16.43; 23s elapsed, ~66s left
+[fold 1] step 24/96: vol_12 Pmin: rating > 0.5 only                    100.0% / 16.41; 24s elapsed, ~71s left
+[fold 0] step 27/96: vol_05 Psym: sharper AND > 0.2                    100.0% / 15.01; 24s elapsed, ~61s left
+[fold 2] step 26/96: vol_18 Psym: sharper AND > 0.1                    100.0% / 15.66; 24s elapsed, ~65s left
+[fold 3] step 24/96: vol_10 Pmin: rating > 0.5 only                      0.0% / 17.46; 24s elapsed, ~73s left
+[fold 4] step 26/96: vol_13 Psym: sharper AND > 0.1                     99.7% / 16.43; 24s elapsed, ~65s left
+[fold 0] step 28/96: vol_05 Psym: sharper AND > 0.3                    100.0% / 15.01; 24s elapsed, ~59s left
+[fold 4] step 27/96: vol_13 Psym: sharper AND > 0.2                     99.7% / 16.43; 25s elapsed, ~64s left
+[fold 0] step 29/96: vol_05 Psym: sharper AND > 0.4                    100.0% / 15.01; 25s elapsed, ~58s left
+[fold 2] step 27/96: vol_18 Psym: sharper AND > 0.2                    100.0% / 15.65; 26s elapsed, ~65s left
+[fold 1] step 25/96: vol_21 P: sharper AND > 0.2                        60.6% / 17.58; 26s elapsed, ~74s left
+[fold 0] step 30/96: vol_05 Psym: sharper AND > 0.5                    100.0% / 15.01; 26s elapsed, ~57s left
+[fold 4] step 28/96: vol_13 Psym: sharper AND > 0.3                     99.7% / 16.43; 26s elapsed, ~63s left
+[fold 0] step 31/96: vol_05 Pmin: sharper AND > 0.1                    100.0% / 15.01; 27s elapsed, ~56s left
+[fold 4] step 29/96: vol_13 Psym: sharper AND > 0.4                     99.7% / 16.43; 27s elapsed, ~62s left
+[fold 2] step 28/96: vol_18 Psym: sharper AND > 0.3                    100.0% / 15.65; 27s elapsed, ~66s left
+[fold 0] step 32/96: vol_05 Pmin: sharper AND > 0.2                    100.0% / 15.01; 27s elapsed, ~55s left
+[fold 4] step 30/96: vol_13 Psym: sharper AND > 0.5                     99.7% / 16.43; 28s elapsed, ~61s left
+[fold 3] step 25/96: vol_15 P: sharper AND > 0.2                        99.3% / 17.87; 28s elapsed, ~79s left
+[fold 1] step 26/96: vol_21 Psym: sharper AND > 0.1                     59.7% / 17.54; 28s elapsed, ~75s left
+[fold 0] step 33/96: vol_05 Pmin: sharper AND > 0.3                    100.0% / 15.01; 28s elapsed, ~54s left
+[fold 2] step 29/96: vol_18 Psym: sharper AND > 0.4                    100.0% / 15.65; 29s elapsed, ~66s left
+[fold 4] step 31/96: vol_13 Pmin: sharper AND > 0.1                     99.7% / 16.43; 29s elapsed, ~60s left
+[fold 0] step 34/96: vol_05 Psym: sharper AND > 0.2, OR > 0.95         100.0% / 15.01; 29s elapsed, ~53s left
+[fold 0] step 35/96: vol_05 Psym: rating > 0.5 only                    100.0% / 15.01; 30s elapsed, ~51s left
+[fold 4] step 32/96: vol_13 Pmin: sharper AND > 0.2                     99.7% / 16.43; 30s elapsed, ~59s left
+[fold 2] step 30/96: vol_18 Psym: sharper AND > 0.5                    100.0% / 15.65; 30s elapsed, ~66s left
+[fold 1] step 27/96: vol_21 Psym: sharper AND > 0.2                     60.6% / 17.56; 30s elapsed, ~77s left
+[fold 0] step 36/96: vol_05 Pmin: rating > 0.5 only                    100.0% / 15.01; 30s elapsed, ~50s left
+[fold 4] step 33/96: vol_13 Pmin: sharper AND > 0.3                     99.7% / 16.43; 30s elapsed, ~58s left
+[fold 0] step 37/96: vol_09 P: sharper AND > 0.2                       100.0% / 16.32; 31s elapsed, ~50s left
+[fold 4] step 34/96: vol_13 Psym: sharper AND > 0.2, OR > 0.95         100.0% / 16.40; 31s elapsed, ~57s left
+[fold 3] step 26/96: vol_15 Psym: sharper AND > 0.1                     99.2% / 17.85; 31s elapsed, ~84s left
+[fold 2] step 31/96: vol_18 Pmin: sharper AND > 0.1                    100.0% / 15.66; 32s elapsed, ~66s left
+[fold 0] step 38/96: vol_09 Psym: sharper AND > 0.1                    100.0% / 16.31; 32s elapsed, ~49s left
+[fold 4] step 35/96: vol_13 Psym: rating > 0.5 only                    100.0% / 16.39; 32s elapsed, ~56s left
+[fold 1] step 28/96: vol_21 Psym: sharper AND > 0.3                     60.4% / 17.59; 32s elapsed, ~78s left
+[fold 0] step 39/96: vol_09 Psym: sharper AND > 0.2                    100.0% / 16.32; 33s elapsed, ~48s left
+[fold 2] step 32/96: vol_18 Pmin: sharper AND > 0.2                    100.0% / 15.65; 33s elapsed, ~66s left
+[fold 4] step 36/96: vol_13 Pmin: rating > 0.5 only                    100.0% / 16.39; 33s elapsed, ~55s left
+[fold 0] step 40/96: vol_09 Psym: sharper AND > 0.3                    100.0% / 16.32; 34s elapsed, ~47s left
+[fold 1] step 29/96: vol_21 Psym: sharper AND > 0.4                     60.6% / 17.67; 34s elapsed, ~80s left
+[fold 0] step 41/96: vol_09 Psym: sharper AND > 0.4                    100.0% / 16.32; 35s elapsed, ~46s left
+[fold 2] step 33/96: vol_18 Pmin: sharper AND > 0.3                    100.0% / 15.65; 35s elapsed, ~66s left
+[fold 3] step 27/96: vol_15 Psym: sharper AND > 0.2                     99.3% / 17.85; 35s elapsed, ~89s left
+[fold 0] step 42/96: vol_09 Psym: sharper AND > 0.5                    100.0% / 16.32; 35s elapsed, ~46s left
+[fold 2] step 34/96: vol_18 Psym: sharper AND > 0.2, OR > 0.95         100.0% / 15.65; 36s elapsed, ~66s left
+[fold 0] step 43/96: vol_09 Pmin: sharper AND > 0.1                    100.0% / 16.32; 36s elapsed, ~45s left
+[fold 1] step 30/96: vol_21 Psym: sharper AND > 0.5                     60.9% / 17.61; 36s elapsed, ~80s left
+[fold 0] step 44/96: vol_09 Pmin: sharper AND > 0.2                    100.0% / 16.32; 37s elapsed, ~44s left
+[fold 4] step 37/96: vol_14 P: sharper AND > 0.2                        34.7% / 19.66; 37s elapsed, ~60s left
+[fold 2] step 35/96: vol_18 Psym: rating > 0.5 only                    100.0% / 15.65; 38s elapsed, ~66s left
+[fold 0] step 45/96: vol_09 Pmin: sharper AND > 0.3                    100.0% / 16.32; 38s elapsed, ~43s left
+[fold 3] step 28/96: vol_15 Psym: sharper AND > 0.3                     99.3% / 17.85; 38s elapsed, ~93s left
+[fold 1] step 31/96: vol_21 Pmin: sharper AND > 0.1                     59.8% / 17.55; 38s elapsed, ~81s left
+[fold 0] step 46/96: vol_09 Psym: sharper AND > 0.2, OR > 0.95         100.0% / 16.30; 39s elapsed, ~42s left
+[fold 2] step 36/96: vol_18 Pmin: rating > 0.5 only                    100.0% / 15.65; 39s elapsed, ~65s left
+[fold 0] step 47/96: vol_09 Psym: rating > 0.5 only                    100.0% / 16.30; 40s elapsed, ~41s left
+[fold 1] step 32/96: vol_21 Pmin: sharper AND > 0.2                     60.4% / 17.59; 41s elapsed, ~81s left
+[fold 0] step 48/96: vol_09 Pmin: rating > 0.5 only                    100.0% / 16.30; 41s elapsed, ~41s left
+[fold 2] step 37/96: vol_19 P: sharper AND > 0.2                       100.0% / 15.60; 41s elapsed, ~65s left
+[fold 3] step 29/96: vol_15 Psym: sharper AND > 0.4                     99.3% / 17.85; 42s elapsed, ~96s left
+[fold 4] step 38/96: vol_14 Psym: sharper AND > 0.1                     34.6% / 19.80; 42s elapsed, ~64s left
+[fold 2] step 38/96: vol_19 Psym: sharper AND > 0.1                    100.0% / 15.60; 42s elapsed, ~64s left
+[fold 1] step 33/96: vol_21 Pmin: sharper AND > 0.3                     60.4% / 17.66; 43s elapsed, ~82s left
+[fold 0] step 49/96: vol_16 P: sharper AND > 0.2                         0.0% / 21.39; 44s elapsed, ~42s left
+[fold 2] step 39/96: vol_19 Psym: sharper AND > 0.2                    100.0% / 15.60; 44s elapsed, ~64s left
+[fold 1] step 34/96: vol_21 Psym: sharper AND > 0.2, OR > 0.95          62.3% / 17.52; 45s elapsed, ~82s left
+[fold 3] step 30/96: vol_15 Psym: sharper AND > 0.5                     98.8% / 17.88; 45s elapsed, ~99s left
+[fold 2] step 40/96: vol_19 Psym: sharper AND > 0.3                    100.0% / 15.60; 45s elapsed, ~64s left
+[fold 4] step 39/96: vol_14 Psym: sharper AND > 0.2                     34.7% / 19.60; 46s elapsed, ~68s left
+[fold 0] step 50/96: vol_16 Psym: sharper AND > 0.1                      0.0% / 21.83; 47s elapsed, ~43s left
+[fold 2] step 41/96: vol_19 Psym: sharper AND > 0.4                    100.0% / 15.60; 47s elapsed, ~63s left
+[fold 1] step 35/96: vol_21 Psym: rating > 0.5 only                     64.6% / 18.19; 47s elapsed, ~82s left
+[fold 2] step 42/96: vol_19 Psym: sharper AND > 0.5                    100.0% / 15.60; 48s elapsed, ~62s left
+[fold 3] step 31/96: vol_15 Pmin: sharper AND > 0.1                     99.3% / 17.85; 48s elapsed, ~102s left
+[fold 1] step 36/96: vol_21 Pmin: rating > 0.5 only                     64.5% / 18.19; 49s elapsed, ~82s left
+[fold 0] step 51/96: vol_16 Psym: sharper AND > 0.2                      0.0% / 21.39; 49s elapsed, ~44s left
+[fold 2] step 43/96: vol_19 Pmin: sharper AND > 0.1                    100.0% / 15.60; 50s elapsed, ~61s left
+[fold 4] step 40/96: vol_14 Psym: sharper AND > 0.3                     34.5% / 19.28; 50s elapsed, ~71s left
+[fold 1] step 37/96: vol_25 P: sharper AND > 0.2                        95.6% / 16.10; 51s elapsed, ~81s left
+[fold 2] step 44/96: vol_19 Pmin: sharper AND > 0.2                    100.0% / 15.60; 51s elapsed, ~61s left
+[fold 3] step 32/96: vol_15 Pmin: sharper AND > 0.2                     99.3% / 17.87; 52s elapsed, ~104s left
+[fold 0] step 52/96: vol_16 Psym: sharper AND > 0.3                      0.0% / 21.57; 52s elapsed, ~44s left
+[fold 1] step 38/96: vol_25 Psym: sharper AND > 0.1                     92.7% / 16.14; 53s elapsed, ~80s left
+[fold 2] step 45/96: vol_19 Pmin: sharper AND > 0.3                    100.0% / 15.60; 53s elapsed, ~60s left
+[fold 1] step 39/96: vol_25 Psym: sharper AND > 0.2                     94.2% / 16.13; 54s elapsed, ~80s left
+[fold 2] step 46/96: vol_19 Psym: sharper AND > 0.2, OR > 0.95         100.0% / 15.60; 54s elapsed, ~59s left
+[fold 0] step 53/96: vol_16 Psym: sharper AND > 0.4                     26.3% / 17.48; 55s elapsed, ~44s left
+[fold 4] step 41/96: vol_14 Psym: sharper AND > 0.4                     34.7% / 19.25; 55s elapsed, ~73s left
+[fold 3] step 33/96: vol_15 Pmin: sharper AND > 0.3                     99.3% / 17.88; 55s elapsed, ~106s left
+[fold 2] step 47/96: vol_19 Psym: rating > 0.5 only                    100.0% / 15.60; 56s elapsed, ~58s left
+[fold 1] step 40/96: vol_25 Psym: sharper AND > 0.3                     95.9% / 16.10; 56s elapsed, ~79s left
+[fold 0] step 54/96: vol_16 Psym: sharper AND > 0.5                     27.0% / 16.88; 57s elapsed, ~44s left
+[fold 2] step 48/96: vol_19 Pmin: rating > 0.5 only                    100.0% / 15.60; 57s elapsed, ~57s left
+[fold 1] step 41/96: vol_25 Psym: sharper AND > 0.4                     85.5% / 15.94; 58s elapsed, ~77s left
+[fold 4] step 42/96: vol_14 Psym: sharper AND > 0.5                     34.6% / 19.18; 59s elapsed, ~75s left
+[fold 3] step 34/96: vol_15 Psym: sharper AND > 0.2, OR > 0.95          99.2% / 17.76; 59s elapsed, ~107s left
+[fold 2] step 49/96: vol_22 P: sharper AND > 0.2                        86.8% / 15.45; 59s elapsed, ~57s left
+[fold 1] step 42/96: vol_25 Psym: sharper AND > 0.5                     85.5% / 15.92; 59s elapsed, ~76s left
+[fold 0] step 55/96: vol_16 Pmin: sharper AND > 0.1                      0.0% / 21.83; 60s elapsed, ~44s left
+[fold 2] step 50/96: vol_22 Psym: sharper AND > 0.1                     86.8% / 15.52; 61s elapsed, ~56s left
+[fold 1] step 43/96: vol_25 Pmin: sharper AND > 0.1                     92.7% / 16.14; 61s elapsed, ~75s left
+[fold 3] step 35/96: vol_15 Psym: rating > 0.5 only                     98.9% / 17.80; 62s elapsed, ~109s left
+[fold 0] step 56/96: vol_16 Pmin: sharper AND > 0.2                      0.0% / 21.39; 62s elapsed, ~45s left
+[fold 2] step 51/96: vol_22 Psym: sharper AND > 0.2                     86.8% / 15.45; 63s elapsed, ~55s left
+[fold 1] step 44/96: vol_25 Pmin: sharper AND > 0.2                     95.9% / 16.10; 63s elapsed, ~74s left
+[fold 4] step 43/96: vol_14 Pmin: sharper AND > 0.1                     34.9% / 19.75; 63s elapsed, ~78s left
+[fold 2] step 52/96: vol_22 Psym: sharper AND > 0.3                     86.8% / 15.44; 64s elapsed, ~54s left
+[fold 1] step 45/96: vol_25 Pmin: sharper AND > 0.3                     95.9% / 16.10; 64s elapsed, ~73s left
+[fold 0] step 57/96: vol_16 Pmin: sharper AND > 0.3                     24.1% / 18.86; 65s elapsed, ~44s left
+[fold 3] step 36/96: vol_15 Pmin: rating > 0.5 only                     98.2% / 17.84; 66s elapsed, ~109s left
+[fold 2] step 53/96: vol_22 Psym: sharper AND > 0.4                     87.0% / 15.43; 66s elapsed, ~53s left
+[fold 1] step 46/96: vol_25 Psym: sharper AND > 0.2, OR > 0.95          94.2% / 16.13; 66s elapsed, ~72s left
+[fold 2] step 54/96: vol_22 Psym: sharper AND > 0.5                     90.4% / 15.43; 67s elapsed, ~52s left
+[fold 4] step 44/96: vol_14 Pmin: sharper AND > 0.2                     34.8% / 19.59; 67s elapsed, ~80s left
+[fold 1] step 47/96: vol_25 Psym: rating > 0.5 only                     84.1% / 15.86; 68s elapsed, ~70s left
+[fold 0] step 58/96: vol_16 Psym: sharper AND > 0.2, OR > 0.95           0.0% / 21.39; 68s elapsed, ~44s left
+[fold 2] step 55/96: vol_22 Pmin: sharper AND > 0.1                     86.8% / 15.47; 69s elapsed, ~52s left
+[fold 3] step 37/96: vol_17 P: sharper AND > 0.2                         0.0% / 24.59; 69s elapsed, ~110s left
+[fold 1] step 48/96: vol_25 Pmin: rating > 0.5 only                     84.1% / 15.87; 69s elapsed, ~69s left
+[fold 0] step 59/96: vol_16 Psym: rating > 0.5 only                     53.8% / 17.60; 70s elapsed, ~44s left
+[fold 2] step 56/96: vol_22 Pmin: sharper AND > 0.2                     86.8% / 15.44; 71s elapsed, ~51s left
+[fold 1] step 49/96: vol_26 P: sharper AND > 0.2                       100.0% / 15.83; 71s elapsed, ~68s left
+[fold 4] step 45/96: vol_14 Pmin: sharper AND > 0.3                     34.7% / 19.26; 72s elapsed, ~81s left
+[fold 0] step 60/96: vol_16 Pmin: rating > 0.5 only                     58.6% / 17.39; 72s elapsed, ~43s left
+[fold 2] step 57/96: vol_22 Pmin: sharper AND > 0.3                     86.8% / 15.44; 72s elapsed, ~50s left
+[fold 1] step 50/96: vol_26 Psym: sharper AND > 0.1                    100.0% / 15.83; 72s elapsed, ~67s left
+[fold 0] step 61/96: vol_20 P: sharper AND > 0.2                        99.7% / 15.98; 74s elapsed, ~42s left
+[fold 1] step 51/96: vol_26 Psym: sharper AND > 0.2                    100.0% / 15.83; 74s elapsed, ~65s left
+[fold 2] step 58/96: vol_22 Psym: sharper AND > 0.2, OR > 0.95          87.5% / 15.45; 74s elapsed, ~49s left
+[fold 3] step 38/96: vol_17 Psym: sharper AND > 0.1                      0.0% / 35.67; 75s elapsed, ~114s left
+[fold 0] step 62/96: vol_20 Psym: sharper AND > 0.1                     99.7% / 15.98; 75s elapsed, ~41s left
+[fold 2] step 59/96: vol_22 Psym: rating > 0.5 only                     99.7% / 15.59; 76s elapsed, ~47s left
+[fold 1] step 52/96: vol_26 Psym: sharper AND > 0.3                    100.0% / 15.83; 76s elapsed, ~64s left
+[fold 4] step 46/96: vol_14 Psym: sharper AND > 0.2, OR > 0.95          36.4% / 19.53; 76s elapsed, ~83s left
+[fold 0] step 63/96: vol_20 Psym: sharper AND > 0.2                     99.7% / 15.98; 77s elapsed, ~40s left
+[fold 2] step 60/96: vol_22 Pmin: rating > 0.5 only                     99.7% / 15.59; 77s elapsed, ~46s left
+[fold 1] step 53/96: vol_26 Psym: sharper AND > 0.4                    100.0% / 15.83; 77s elapsed, ~63s left
+[fold 0] step 64/96: vol_20 Psym: sharper AND > 0.3                     99.7% / 15.98; 78s elapsed, ~39s left
+[fold 3] step 39/96: vol_17 Psym: sharper AND > 0.2                      0.0% / 25.02; 78s elapsed, ~115s left
+[fold 1] step 54/96: vol_26 Psym: sharper AND > 0.5                    100.0% / 15.82; 79s elapsed, ~61s left
+[fold 2] step 61/96: vol_24 P: sharper AND > 0.2                        82.7% / 16.23; 79s elapsed, ~45s left
+[fold 0] step 65/96: vol_20 Psym: sharper AND > 0.4                     99.7% / 15.98; 80s elapsed, ~38s left
+[fold 1] step 55/96: vol_26 Pmin: sharper AND > 0.1                    100.0% / 15.83; 81s elapsed, ~60s left
+[fold 4] step 47/96: vol_14 Psym: rating > 0.5 only                     37.2% / 20.31; 81s elapsed, ~84s left
+[fold 2] step 62/96: vol_24 Psym: sharper AND > 0.1                     82.7% / 16.71; 81s elapsed, ~44s left
+[fold 0] step 66/96: vol_20 Psym: sharper AND > 0.5                     99.9% / 15.98; 82s elapsed, ~37s left
+[fold 3] step 40/96: vol_17 Psym: sharper AND > 0.3                      0.0% / 25.10; 82s elapsed, ~115s left
+[fold 1] step 56/96: vol_26 Pmin: sharper AND > 0.2                    100.0% / 15.83; 82s elapsed, ~59s left
+[fold 2] step 63/96: vol_24 Psym: sharper AND > 0.2                     82.7% / 16.23; 83s elapsed, ~43s left
+[fold 0] step 67/96: vol_20 Pmin: sharper AND > 0.1                     99.7% / 15.98; 83s elapsed, ~36s left
+[fold 1] step 57/96: vol_26 Pmin: sharper AND > 0.3                    100.0% / 15.83; 84s elapsed, ~57s left
+[fold 2] step 64/96: vol_24 Psym: sharper AND > 0.3                     85.5% / 16.19; 84s elapsed, ~42s left
+[fold 0] step 68/96: vol_20 Pmin: sharper AND > 0.2                     99.7% / 15.98; 85s elapsed, ~35s left
+[fold 1] step 58/96: vol_26 Psym: sharper AND > 0.2, OR > 0.95         100.0% / 15.83; 85s elapsed, ~56s left
+[fold 4] step 48/96: vol_14 Pmin: rating > 0.5 only                     37.0% / 19.87; 85s elapsed, ~85s left
+[fold 3] step 41/96: vol_17 Psym: sharper AND > 0.4                      0.0% / 24.63; 86s elapsed, ~115s left
+[fold 2] step 65/96: vol_24 Psym: sharper AND > 0.4                     86.0% / 16.26; 86s elapsed, ~41s left
+[fold 0] step 69/96: vol_20 Pmin: sharper AND > 0.3                     99.7% / 15.98; 86s elapsed, ~34s left
+[fold 1] step 59/96: vol_26 Psym: rating > 0.5 only                    100.0% / 15.82; 87s elapsed, ~54s left
+[fold 4] step 49/96: vol_23 P: sharper AND > 0.2                        99.2% / 15.20; 87s elapsed, ~83s left
+[fold 0] step 70/96: vol_20 Psym: sharper AND > 0.2, OR > 0.95          99.7% / 15.97; 88s elapsed, ~33s left
+[fold 2] step 66/96: vol_24 Psym: sharper AND > 0.5                     69.0% / 17.59; 88s elapsed, ~40s left
+[fold 1] step 60/96: vol_26 Pmin: rating > 0.5 only                    100.0% / 15.82; 88s elapsed, ~53s left
+[fold 3] step 42/96: vol_17 Psym: sharper AND > 0.5                      0.0% / 21.49; 88s elapsed, ~114s left
+[fold 4] step 50/96: vol_23 Psym: sharper AND > 0.1                     99.2% / 15.20; 88s elapsed, ~81s left
+[fold 0] step 71/96: vol_20 Psym: rating > 0.5 only                     99.9% / 15.97; 90s elapsed, ~32s left
+[fold 1] step 61/96: vol_29 P: sharper AND > 0.2                       100.0% / 15.73; 90s elapsed, ~52s left
+[fold 2] step 67/96: vol_24 Pmin: sharper AND > 0.1                     82.7% / 16.71; 90s elapsed, ~39s left
+[fold 4] step 51/96: vol_23 Psym: sharper AND > 0.2                     99.2% / 15.20; 90s elapsed, ~79s left
+[fold 0] step 72/96: vol_20 Pmin: rating > 0.5 only                     99.9% / 15.97; 91s elapsed, ~30s left
+[fold 1] step 62/96: vol_29 Psym: sharper AND > 0.1                    100.0% / 15.73; 91s elapsed, ~50s left
+[fold 4] step 52/96: vol_23 Psym: sharper AND > 0.3                     99.2% / 15.19; 92s elapsed, ~78s left
+[fold 2] step 68/96: vol_24 Pmin: sharper AND > 0.2                     84.0% / 16.25; 92s elapsed, ~38s left
+[fold 1] step 63/96: vol_29 Psym: sharper AND > 0.2                    100.0% / 15.73; 93s elapsed, ~49s left
+[fold 0] step 73/96: vol_28 P: sharper AND > 0.2                       100.0% / 16.26; 93s elapsed, ~29s left
+[fold 4] step 53/96: vol_23 Psym: sharper AND > 0.4                     99.2% / 15.19; 93s elapsed, ~76s left
+[fold 2] step 69/96: vol_24 Pmin: sharper AND > 0.3                     86.0% / 16.28; 94s elapsed, ~37s left
+[fold 3] step 43/96: vol_17 Pmin: sharper AND > 0.1                      0.0% / 35.67; 94s elapsed, ~116s left
+[fold 1] step 64/96: vol_29 Psym: sharper AND > 0.3                    100.0% / 15.73; 95s elapsed, ~47s left
+[fold 4] step 54/96: vol_23 Psym: sharper AND > 0.5                     99.2% / 15.19; 95s elapsed, ~74s left
+[fold 0] step 74/96: vol_28 Psym: sharper AND > 0.1                    100.0% / 16.26; 95s elapsed, ~28s left
+[fold 2] step 70/96: vol_24 Psym: sharper AND > 0.2, OR > 0.95          82.7% / 16.38; 95s elapsed, ~35s left
+[fold 1] step 65/96: vol_29 Psym: sharper AND > 0.4                    100.0% / 15.73; 96s elapsed, ~46s left
+[fold 4] step 55/96: vol_23 Pmin: sharper AND > 0.1                     99.2% / 15.20; 96s elapsed, ~72s left
+[fold 0] step 75/96: vol_28 Psym: sharper AND > 0.2                    100.0% / 16.26; 97s elapsed, ~27s left
+[fold 3] step 44/96: vol_17 Pmin: sharper AND > 0.2                      0.0% / 24.59; 97s elapsed, ~115s left
+[fold 1] step 66/96: vol_29 Psym: sharper AND > 0.5                    100.0% / 15.73; 98s elapsed, ~44s left
+[fold 2] step 71/96: vol_24 Psym: rating > 0.5 only                     70.4% / 18.84; 98s elapsed, ~34s left
+[fold 4] step 56/96: vol_23 Pmin: sharper AND > 0.2                     99.2% / 15.19; 98s elapsed, ~70s left
+[fold 0] step 76/96: vol_28 Psym: sharper AND > 0.3                    100.0% / 16.26; 98s elapsed, ~26s left
+[fold 1] step 67/96: vol_29 Pmin: sharper AND > 0.1                    100.0% / 15.73; 99s elapsed, ~43s left
+[fold 4] step 57/96: vol_23 Pmin: sharper AND > 0.3                     99.2% / 15.19; 99s elapsed, ~68s left
+[fold 2] step 72/96: vol_24 Pmin: rating > 0.5 only                     70.6% / 16.84; 100s elapsed, ~33s left
+[fold 0] step 77/96: vol_28 Psym: sharper AND > 0.4                    100.0% / 16.27; 100s elapsed, ~25s left
+[fold 1] step 68/96: vol_29 Pmin: sharper AND > 0.2                    100.0% / 15.73; 101s elapsed, ~41s left
+[fold 4] step 58/96: vol_23 Psym: sharper AND > 0.2, OR > 0.95          99.2% / 15.20; 101s elapsed, ~66s left
+[fold 3] step 45/96: vol_17 Pmin: sharper AND > 0.3                      0.0% / 25.11; 101s elapsed, ~114s left
+[fold 2] step 73/96: vol_27 P: sharper AND > 0.2                        91.2% / 15.77; 101s elapsed, ~32s left
+[fold 0] step 78/96: vol_28 Psym: sharper AND > 0.5                    100.0% / 16.27; 102s elapsed, ~23s left
+[fold 1] step 69/96: vol_29 Pmin: sharper AND > 0.3                    100.0% / 15.73; 102s elapsed, ~40s left
+[fold 4] step 59/96: vol_23 Psym: rating > 0.5 only                     99.3% / 15.19; 102s elapsed, ~64s left
+[fold 2] step 74/96: vol_27 Psym: sharper AND > 0.1                     91.2% / 15.77; 103s elapsed, ~31s left
+[fold 0] step 79/96: vol_28 Pmin: sharper AND > 0.1                    100.0% / 16.26; 103s elapsed, ~22s left
+[fold 1] step 70/96: vol_29 Psym: sharper AND > 0.2, OR > 0.95         100.0% / 15.73; 104s elapsed, ~39s left
+[fold 4] step 60/96: vol_23 Pmin: rating > 0.5 only                     99.3% / 15.19; 104s elapsed, ~62s left
+[fold 3] step 46/96: vol_17 Psym: sharper AND > 0.2, OR > 0.95           0.0% / 25.02; 104s elapsed, ~113s left
+[fold 2] step 75/96: vol_27 Psym: sharper AND > 0.2                     91.2% / 15.77; 104s elapsed, ~29s left
+[fold 0] step 80/96: vol_28 Pmin: sharper AND > 0.2                    100.0% / 16.26; 105s elapsed, ~21s left
+[fold 1] step 71/96: vol_29 Psym: rating > 0.5 only                    100.0% / 15.73; 105s elapsed, ~37s left
+[fold 4] step 61/96: vol_30 P: sharper AND > 0.2                        90.1% / 17.45; 106s elapsed, ~61s left
+[fold 2] step 76/96: vol_27 Psym: sharper AND > 0.3                     93.6% / 15.80; 106s elapsed, ~28s left
+[fold 3] step 47/96: vol_17 Psym: rating > 0.5 only                      0.0% / 18.84; 107s elapsed, ~111s left
+[fold 1] step 72/96: vol_29 Pmin: rating > 0.5 only                    100.0% / 15.73; 107s elapsed, ~36s left
+[fold 0] step 81/96: vol_28 Pmin: sharper AND > 0.3                    100.0% / 16.27; 107s elapsed, ~20s left
+[fold 2] step 77/96: vol_27 Psym: sharper AND > 0.4                     93.6% / 15.80; 108s elapsed, ~27s left
+[fold 1] step 73/96: vol_33 P: sharper AND > 0.2                       100.0% / 15.24; 108s elapsed, ~34s left
+[fold 0] step 82/96: vol_28 Psym: sharper AND > 0.2, OR > 0.95         100.0% / 16.26; 109s elapsed, ~19s left
+[fold 4] step 62/96: vol_30 Psym: sharper AND > 0.1                     85.9% / 19.22; 109s elapsed, ~60s left
+[fold 3] step 48/96: vol_17 Pmin: rating > 0.5 only                      0.0% / 18.29; 109s elapsed, ~109s left
+[fold 2] step 78/96: vol_27 Psym: sharper AND > 0.5                     93.4% / 15.79; 109s elapsed, ~25s left
+[fold 1] step 74/96: vol_33 Psym: sharper AND > 0.1                    100.0% / 15.24; 110s elapsed, ~33s left
+[fold 0] step 83/96: vol_28 Psym: rating > 0.5 only                    100.0% / 16.29; 110s elapsed, ~17s left
+[fold 3] step 49/96: vol_31 P: sharper AND > 0.2                        97.4% / 15.88; 110s elapsed, ~106s left
+[fold 2] step 79/96: vol_27 Pmin: sharper AND > 0.1                     91.2% / 15.77; 111s elapsed, ~24s left
+[fold 4] step 63/96: vol_30 Psym: sharper AND > 0.2                     90.1% / 17.16; 111s elapsed, ~58s left
+[fold 1] step 75/96: vol_33 Psym: sharper AND > 0.2                    100.0% / 15.24; 111s elapsed, ~31s left
+[fold 3] step 50/96: vol_31 Psym: sharper AND > 0.1                     97.4% / 15.88; 112s elapsed, ~103s left
+[fold 0] step 84/96: vol_28 Pmin: rating > 0.5 only                    100.0% / 16.37; 112s elapsed, ~16s left
+[fold 2] step 80/96: vol_27 Pmin: sharper AND > 0.2                     91.2% / 15.77; 112s elapsed, ~22s left
+[fold 4] step 64/96: vol_30 Psym: sharper AND > 0.3                     90.3% / 15.88; 112s elapsed, ~56s left
+[fold 1] step 76/96: vol_33 Psym: sharper AND > 0.3                    100.0% / 15.24; 113s elapsed, ~30s left
+[fold 3] step 51/96: vol_31 Psym: sharper AND > 0.2                     97.4% / 15.88; 114s elapsed, ~100s left
+[fold 0] step 85/96: vol_39 P: sharper AND > 0.2                        94.0% / 15.64; 114s elapsed, ~15s left
+[fold 2] step 81/96: vol_27 Pmin: sharper AND > 0.3                     93.6% / 15.80; 114s elapsed, ~21s left
+[fold 1] step 77/96: vol_33 Psym: sharper AND > 0.4                    100.0% / 15.24; 114s elapsed, ~28s left
+[fold 4] step 65/96: vol_30 Psym: sharper AND > 0.4                     90.4% / 15.87; 114s elapsed, ~54s left
+[fold 3] step 52/96: vol_31 Psym: sharper AND > 0.3                     97.4% / 15.85; 115s elapsed, ~98s left
+[fold 1] step 78/96: vol_33 Psym: sharper AND > 0.5                    100.0% / 15.24; 115s elapsed, ~27s left
+[fold 0] step 86/96: vol_39 Psym: sharper AND > 0.1                     88.9% / 16.15; 116s elapsed, ~13s left
+[fold 2] step 82/96: vol_27 Psym: sharper AND > 0.2, OR > 0.95          91.2% / 15.77; 116s elapsed, ~20s left
+[fold 4] step 66/96: vol_30 Psym: sharper AND > 0.5                     91.1% / 15.71; 116s elapsed, ~53s left
+[fold 3] step 53/96: vol_31 Psym: sharper AND > 0.4                     97.7% / 15.86; 117s elapsed, ~95s left
+[fold 1] step 79/96: vol_33 Pmin: sharper AND > 0.1                    100.0% / 15.24; 117s elapsed, ~25s left
+[fold 0] step 87/96: vol_39 Psym: sharper AND > 0.2                     94.2% / 15.64; 117s elapsed, ~12s left
+[fold 2] step 83/96: vol_27 Psym: rating > 0.5 only                    100.0% / 15.98; 117s elapsed, ~18s left
+[fold 4] step 67/96: vol_30 Pmin: sharper AND > 0.1                     89.8% / 18.24; 118s elapsed, ~51s left
+[fold 1] step 80/96: vol_33 Pmin: sharper AND > 0.2                    100.0% / 15.24; 118s elapsed, ~24s left
+[fold 3] step 54/96: vol_31 Psym: sharper AND > 0.5                     97.7% / 15.85; 118s elapsed, ~92s left
+[fold 0] step 88/96: vol_39 Psym: sharper AND > 0.3                     94.2% / 15.60; 119s elapsed, ~11s left
+[fold 2] step 84/96: vol_27 Pmin: rating > 0.5 only                    100.0% / 15.96; 119s elapsed, ~17s left
+[fold 1] step 81/96: vol_33 Pmin: sharper AND > 0.3                    100.0% / 15.24; 120s elapsed, ~22s left
+[fold 3] step 55/96: vol_31 Pmin: sharper AND > 0.1                     97.4% / 15.88; 120s elapsed, ~89s left
+[fold 4] step 68/96: vol_30 Pmin: sharper AND > 0.2                     90.3% / 16.02; 120s elapsed, ~50s left
+[fold 0] step 89/96: vol_39 Psym: sharper AND > 0.4                     95.3% / 15.62; 120s elapsed, ~9s left
+[fold 2] step 85/96: vol_35 P: sharper AND > 0.2                        97.4% / 15.49; 121s elapsed, ~16s left
+[fold 1] step 82/96: vol_33 Psym: sharper AND > 0.2, OR > 0.95         100.0% / 15.24; 121s elapsed, ~21s left
+[fold 3] step 56/96: vol_31 Pmin: sharper AND > 0.2                     97.4% / 15.88; 122s elapsed, ~87s left
+[fold 0] step 90/96: vol_39 Psym: sharper AND > 0.5                     95.3% / 15.62; 122s elapsed, ~8s left
+[fold 4] step 69/96: vol_30 Pmin: sharper AND > 0.3                     90.4% / 15.87; 122s elapsed, ~48s left
+[fold 2] step 86/96: vol_35 Psym: sharper AND > 0.1                    100.0% / 15.50; 122s elapsed, ~14s left
+[fold 1] step 83/96: vol_33 Psym: rating > 0.5 only                    100.0% / 15.24; 123s elapsed, ~19s left
+[fold 3] step 57/96: vol_31 Pmin: sharper AND > 0.3                     97.7% / 15.86; 123s elapsed, ~84s left
+[fold 0] step 91/96: vol_39 Pmin: sharper AND > 0.1                     93.8% / 15.73; 123s elapsed, ~7s left
+[fold 2] step 87/96: vol_35 Psym: sharper AND > 0.2                    100.0% / 15.50; 124s elapsed, ~13s left
+[fold 4] step 70/96: vol_30 Psym: sharper AND > 0.2, OR > 0.95          91.9% / 17.02; 124s elapsed, ~46s left
+[fold 1] step 84/96: vol_33 Pmin: rating > 0.5 only                    100.0% / 15.24; 124s elapsed, ~18s left
+[fold 3] step 58/96: vol_31 Psym: sharper AND > 0.2, OR > 0.95          99.6% / 15.91; 125s elapsed, ~82s left
+[fold 0] step 92/96: vol_39 Pmin: sharper AND > 0.2                     94.2% / 15.60; 125s elapsed, ~5s left
+[fold 2] step 88/96: vol_35 Psym: sharper AND > 0.3                    100.0% / 15.50; 125s elapsed, ~11s left
+[fold 4] step 71/96: vol_30 Psym: rating > 0.5 only                     99.7% / 15.74; 126s elapsed, ~44s left
+[fold 1] step 85/96: vol_37 P: sharper AND > 0.2                       100.0% / 15.42; 126s elapsed, ~16s left
+[fold 3] step 59/96: vol_31 Psym: rating > 0.5 only                    100.0% / 15.89; 127s elapsed, ~79s left
+[fold 0] step 93/96: vol_39 Pmin: sharper AND > 0.3                     94.2% / 15.59; 127s elapsed, ~4s left
+[fold 2] step 89/96: vol_35 Psym: sharper AND > 0.4                     97.4% / 15.50; 127s elapsed, ~10s left
+[fold 1] step 86/96: vol_37 Psym: sharper AND > 0.1                    100.0% / 15.42; 127s elapsed, ~15s left
+[fold 4] step 72/96: vol_30 Pmin: rating > 0.5 only                     99.7% / 15.74; 127s elapsed, ~42s left
+[fold 0] step 94/96: vol_39 Psym: sharper AND > 0.2, OR > 0.95          94.9% / 15.64; 128s elapsed, ~3s left
+[fold 3] step 60/96: vol_31 Pmin: rating > 0.5 only                    100.0% / 15.90; 128s elapsed, ~77s left
+[fold 2] step 90/96: vol_35 Psym: sharper AND > 0.5                     97.4% / 15.49; 128s elapsed, ~9s left
+[fold 1] step 87/96: vol_37 Psym: sharper AND > 0.2                    100.0% / 15.43; 129s elapsed, ~13s left
+[fold 4] step 73/96: vol_36 P: sharper AND > 0.2                        99.9% / 15.55; 129s elapsed, ~41s left
+[fold 0] step 95/96: vol_39 Psym: rating > 0.5 only                    100.0% / 15.74; 130s elapsed, ~1s left
+[fold 3] step 61/96: vol_32 P: sharper AND > 0.2                        95.3% / 16.43; 130s elapsed, ~75s left
+[fold 2] step 91/96: vol_35 Pmin: sharper AND > 0.1                    100.0% / 15.50; 130s elapsed, ~7s left
+[fold 1] step 88/96: vol_37 Psym: sharper AND > 0.3                    100.0% / 15.43; 130s elapsed, ~12s left
+[fold 4] step 74/96: vol_36 Psym: sharper AND > 0.1                     99.9% / 15.55; 130s elapsed, ~39s left
+[fold 0] step 96/96: vol_39 Pmin: rating > 0.5 only                    100.0% / 15.74; 131s elapsed, ~0s left
+[fold 1] step 89/96: vol_37 Psym: sharper AND > 0.4                     62.4% / 15.11; 131s elapsed, ~10s left
+[fold 2] step 92/96: vol_35 Pmin: sharper AND > 0.2                     97.4% / 15.49; 132s elapsed, ~6s left
+[fold 3] step 62/96: vol_32 Psym: sharper AND > 0.1                     95.2% / 16.43; 132s elapsed, ~72s left
+[fold 4] step 75/96: vol_36 Psym: sharper AND > 0.2                     99.9% / 15.55; 132s elapsed, ~37s left
+[fold 1] step 90/96: vol_37 Psym: sharper AND > 0.5                     62.4% / 15.11; 133s elapsed, ~9s left
+[fold 2] step 93/96: vol_35 Pmin: sharper AND > 0.3                     97.4% / 15.49; 133s elapsed, ~4s left
+[fold 3] step 63/96: vol_32 Psym: sharper AND > 0.2                     95.3% / 16.43; 133s elapsed, ~70s left
+[fold 4] step 76/96: vol_36 Psym: sharper AND > 0.3                     99.9% / 15.55; 133s elapsed, ~35s left
+[fold 1] step 91/96: vol_37 Pmin: sharper AND > 0.1                    100.0% / 15.42; 134s elapsed, ~7s left
+[fold 2] step 94/96: vol_35 Psym: sharper AND > 0.2, OR > 0.95         100.0% / 15.50; 135s elapsed, ~3s left
+[fold 4] step 77/96: vol_36 Psym: sharper AND > 0.4                     99.9% / 15.55; 135s elapsed, ~33s left
+[fold 3] step 64/96: vol_32 Psym: sharper AND > 0.3                     95.3% / 16.43; 135s elapsed, ~68s left
+[fold 1] step 92/96: vol_37 Pmin: sharper AND > 0.2                    100.0% / 15.43; 136s elapsed, ~6s left
+[fold 2] step 95/96: vol_35 Psym: rating > 0.5 only                      0.0% / 17.12; 136s elapsed, ~1s left
+[fold 4] step 78/96: vol_36 Psym: sharper AND > 0.5                     99.9% / 15.55; 136s elapsed, ~31s left
+[fold 3] step 65/96: vol_32 Psym: sharper AND > 0.4                     95.3% / 16.42; 137s elapsed, ~65s left
+[fold 1] step 93/96: vol_37 Pmin: sharper AND > 0.3                     62.4% / 15.11; 137s elapsed, ~4s left
+[fold 4] step 79/96: vol_36 Pmin: sharper AND > 0.1                     99.9% / 15.55; 138s elapsed, ~30s left
+[fold 2] step 96/96: vol_35 Pmin: rating > 0.5 only                     97.3% / 15.49; 138s elapsed, ~0s left
+[fold 3] step 66/96: vol_32 Psym: sharper AND > 0.5                     95.3% / 16.42; 138s elapsed, ~63s left
+[fold 1] step 94/96: vol_37 Psym: sharper AND > 0.2, OR > 0.95         100.0% / 15.43; 139s elapsed, ~3s left
+[fold 4] step 80/96: vol_36 Pmin: sharper AND > 0.2                     99.9% / 15.55; 139s elapsed, ~28s left
+[fold 3] step 67/96: vol_32 Pmin: sharper AND > 0.1                     95.2% / 16.43; 140s elapsed, ~61s left
+[fold 1] step 95/96: vol_37 Psym: rating > 0.5 only                      0.0% / 15.74; 140s elapsed, ~1s left
+[fold 4] step 81/96: vol_36 Pmin: sharper AND > 0.3                     99.9% / 15.55; 141s elapsed, ~26s left
+[fold 1] step 96/96: vol_37 Pmin: rating > 0.5 only                      0.0% / 15.73; 142s elapsed, ~0s left
+[fold 3] step 68/96: vol_32 Pmin: sharper AND > 0.2                     95.3% / 16.43; 142s elapsed, ~58s left
+[fold 4] step 82/96: vol_36 Psym: sharper AND > 0.2, OR > 0.95         100.0% / 15.56; 142s elapsed, ~24s left
+[fold 3] step 69/96: vol_32 Pmin: sharper AND > 0.3                     95.3% / 16.42; 143s elapsed, ~56s left
+[fold 4] step 83/96: vol_36 Psym: rating > 0.5 only                    100.0% / 15.55; 144s elapsed, ~23s left
+[fold 3] step 70/96: vol_32 Psym: sharper AND > 0.2, OR > 0.95         100.0% / 16.45; 145s elapsed, ~54s left
+[fold 4] step 84/96: vol_36 Pmin: rating > 0.5 only                    100.0% / 15.55; 145s elapsed, ~21s left
+[fold 3] step 71/96: vol_32 Psym: rating > 0.5 only                    100.0% / 16.42; 146s elapsed, ~52s left
+[fold 4] step 85/96: vol_38 P: sharper AND > 0.2                        97.4% / 15.74; 147s elapsed, ~19s left
+[fold 3] step 72/96: vol_32 Pmin: rating > 0.5 only                    100.0% / 16.42; 148s elapsed, ~49s left
+[fold 4] step 86/96: vol_38 Psym: sharper AND > 0.1                     97.4% / 15.75; 148s elapsed, ~17s left
+[fold 3] step 73/96: vol_34 P: sharper AND > 0.2                        97.5% / 15.73; 149s elapsed, ~47s left
+[fold 4] step 87/96: vol_38 Psym: sharper AND > 0.2                     97.4% / 15.73; 150s elapsed, ~16s left
+[fold 3] step 74/96: vol_34 Psym: sharper AND > 0.1                     97.5% / 15.80; 151s elapsed, ~45s left
+[fold 4] step 88/96: vol_38 Psym: sharper AND > 0.3                     98.4% / 15.74; 151s elapsed, ~14s left
+[fold 3] step 75/96: vol_34 Psym: sharper AND > 0.2                     97.5% / 15.75; 153s elapsed, ~43s left
+[fold 4] step 89/96: vol_38 Psym: sharper AND > 0.4                     98.4% / 15.73; 153s elapsed, ~12s left
+[fold 3] step 76/96: vol_34 Psym: sharper AND > 0.3                     97.5% / 15.72; 154s elapsed, ~41s left
+[fold 4] step 90/96: vol_38 Psym: sharper AND > 0.5                     83.5% / 15.50; 154s elapsed, ~10s left
+[fold 3] step 77/96: vol_34 Psym: sharper AND > 0.4                     95.7% / 15.70; 156s elapsed, ~38s left
+[fold 4] step 91/96: vol_38 Pmin: sharper AND > 0.1                     97.4% / 15.75; 156s elapsed, ~9s left
+[fold 3] step 78/96: vol_34 Psym: sharper AND > 0.5                     95.7% / 15.70; 157s elapsed, ~36s left
+[fold 4] step 92/96: vol_38 Pmin: sharper AND > 0.2                     97.4% / 15.73; 157s elapsed, ~7s left
+[fold 4] step 93/96: vol_38 Pmin: sharper AND > 0.3                     98.4% / 15.74; 159s elapsed, ~5s left
+[fold 3] step 79/96: vol_34 Pmin: sharper AND > 0.1                     97.5% / 15.80; 159s elapsed, ~34s left
+[fold 4] step 94/96: vol_38 Psym: sharper AND > 0.2, OR > 0.95          97.4% / 15.73; 160s elapsed, ~3s left
+[fold 3] step 80/96: vol_34 Pmin: sharper AND > 0.2                     97.5% / 15.72; 160s elapsed, ~32s left
+[fold 4] step 95/96: vol_38 Psym: rating > 0.5 only                      0.0% / 16.76; 162s elapsed, ~2s left
+[fold 3] step 81/96: vol_34 Pmin: sharper AND > 0.3                     97.5% / 15.71; 162s elapsed, ~30s left
+[fold 3] step 82/96: vol_34 Psym: sharper AND > 0.2, OR > 0.95          97.5% / 15.75; 163s elapsed, ~28s left
+[fold 4] step 96/96: vol_38 Pmin: rating > 0.5 only                      0.0% / 16.76; 163s elapsed, ~0s left
+[fold 3] step 83/96: vol_34 Psym: rating > 0.5 only                     93.6% / 15.70; 165s elapsed, ~26s left
+[fold 3] step 84/96: vol_34 Pmin: rating > 0.5 only                     93.3% / 15.71; 166s elapsed, ~24s left
+[fold 3] step 85/96: vol_40 P: sharper AND > 0.2                        99.9% / 15.28; 167s elapsed, ~22s left
+[fold 3] step 86/96: vol_40 Psym: sharper AND > 0.1                     99.9% / 15.28; 168s elapsed, ~20s left
+[fold 3] step 87/96: vol_40 Psym: sharper AND > 0.2                     99.9% / 15.28; 169s elapsed, ~18s left
+[fold 3] step 88/96: vol_40 Psym: sharper AND > 0.3                     99.9% / 15.28; 171s elapsed, ~16s left
+[fold 3] step 89/96: vol_40 Psym: sharper AND > 0.4                     99.9% / 15.28; 172s elapsed, ~14s left
+[fold 3] step 90/96: vol_40 Psym: sharper AND > 0.5                     99.9% / 15.28; 173s elapsed, ~12s left
+[fold 3] step 91/96: vol_40 Pmin: sharper AND > 0.1                     99.9% / 15.28; 174s elapsed, ~10s left
+[fold 3] step 92/96: vol_40 Pmin: sharper AND > 0.2                     99.9% / 15.28; 176s elapsed, ~8s left
+[fold 3] step 93/96: vol_40 Pmin: sharper AND > 0.3                     99.9% / 15.28; 177s elapsed, ~6s left
+[fold 3] step 94/96: vol_40 Psym: sharper AND > 0.2, OR > 0.95         100.0% / 15.29; 178s elapsed, ~4s left
+[fold 3] step 95/96: vol_40 Psym: rating > 0.5 only                    100.0% / 15.29; 179s elapsed, ~2s left
+[fold 3] step 96/96: vol_40 Pmin: rating > 0.5 only                    100.0% / 15.29; 180s elapsed, ~0s left
+
+PART SYM, folds [0, 1, 2, 3, 4], 40 volumes, 5-fold models, 50-image budget
+
+1. THE RATING BY ITSELF, pairs within 2 steps of the optimum
+   rating             right (>0.5): all 40  vol 01-13  vol 14-40 | at the optimum, neighbours rated > 0.2: all 40  vol 01-13  vol 14-40 | one step away, the move to the optimum rated > 0.2: all 40  vol 01-13  vol 14-40 | volumes whose optimum holds (rating and sharpness)
+   P                                   91.3%     96.4%     88.9%  |                                         10.0%      7.7%     11.1%  |                                                      99.2%     98.7%     99.4%   |   38 of 40
+   Psym                                91.4%     96.3%     89.1%  |                                          9.6%      7.7%     10.5%  |                                                      99.6%     98.7%    100.0%   |   38 of 40
+   Pmin                                91.6%     96.5%     89.3%  |                                          9.2%      7.7%      9.9%  |                                                      98.3%     96.2%     99.4%   |   38 of 40
+
+2. END TO END (reorder finish): exact / images
+   rating: move if                                        all 40        vol 01-13        vol 14-40    choosing days     scoring days   without 16, 17   within 1  within 2   vs v3_clean's ranker, 95% over volumes: points, images
+   P: sharper AND > 0.2                            87.2% / 16.55    98.4% / 15.66    84.8% / 16.74    90.7% / 16.15    80.3% / 17.33    92.5% / 16.16     90.4%     93.7%    reference
+   Psym: sharper AND > 0.1                         86.9% / 16.98    98.7% / 15.67    84.4% / 17.26    90.5% / 16.21    79.9% / 18.47    92.2% / 16.26     90.1%     93.4%     -0.3 ( -0.7 to  +0.2), +0.42 (+0.03 to +1.13)
+   Psym: sharper AND > 0.2                         87.3% / 16.55    98.6% / 15.66    84.8% / 16.74    90.9% / 16.14    80.2% / 17.35    92.6% / 16.15     90.4%     93.7%     +0.1 ( -0.1 to  +0.3), +0.00 (-0.03 to +0.04)
+   Psym: sharper AND > 0.3                         87.0% / 16.50    96.0% / 15.62    85.1% / 16.68    91.0% / 16.11    79.2% / 17.24    92.3% / 16.08     90.7%     93.9%     -0.2 ( -1.3 to  +0.5), -0.05 (-0.17 to +0.03)
+   Psym: sharper AND > 0.4                         85.8% / 16.35    93.1% / 15.59    84.3% / 16.51    89.3% / 16.10    79.2% / 16.83    90.3% / 16.06     91.2%     94.8%     -1.3 ( -4.9 to  +1.5), -0.20 (-0.48 to -0.02)
+   Psym: sharper AND > 0.5                         85.0% / 16.26    92.8% / 15.57    83.3% / 16.41    88.0% / 16.15    79.1% / 16.48    89.3% / 16.08     91.4%     95.0%     -2.2 ( -6.0 to  +0.9), -0.29 (-0.66 to -0.02)
+   Pmin: sharper AND > 0.1                         87.2% / 16.93    98.7% / 15.67    84.7% / 17.20    90.8% / 16.18    80.2% / 18.38    92.5% / 16.21     90.4%     93.6%     +0.0 ( -0.2 to  +0.3), +0.38 (+0.02 to +1.07)
+   Pmin: sharper AND > 0.2                         86.8% / 16.50    95.8% / 15.61    84.9% / 16.69    90.8% / 16.14    78.9% / 17.19    92.1% / 16.10     90.6%     93.9%     -0.4 ( -1.6 to  +0.2), -0.05 (-0.15 to -0.00)
+   Pmin: sharper AND > 0.3                         86.1% / 16.41    93.3% / 15.60    84.6% / 16.58    89.3% / 16.11    79.9% / 17.00    90.6% / 16.07     90.7%     94.3%     -1.1 ( -4.5 to  +1.7), -0.14 (-0.34 to +0.00)
+   Psym: sharper AND > 0.2, OR > 0.95              87.8% / 16.55    99.0% / 15.66    85.4% / 16.74    91.5% / 16.14    80.6% / 17.34    93.1% / 16.14     90.7%     93.7%     +0.6 ( +0.2 to  +1.0), -0.01 (-0.05 to +0.03)
+   Psym: rating > 0.5 only                         79.8% / 16.50    91.9% / 15.98    77.3% / 16.61    78.6% / 16.47    82.3% / 16.55    83.1% / 16.39     93.5%     95.9%     -7.3 (-18.5 to  +1.7), -0.05 (-0.56 to +0.37)
+   Pmin: rating > 0.5 only                         82.7% / 16.30    91.9% / 15.70    80.8% / 16.43    82.7% / 16.28    82.7% / 16.35    86.0% / 16.21     93.5%     96.7%     -4.5 (-14.4 to  +3.4), -0.25 (-0.73 to +0.11)
+
+3. EXACT SUCCESS PER VOLUME
+   rating: move if                               vol_10  vol_14  vol_16  vol_17  vol_21  vol_22  vol_24  vol_30  vol_35  vol_38  vol_39
+   P: sharper AND > 0.2                           86.6%   34.7%    0.0%    0.0%   60.6%   86.8%   82.7%   90.1%   97.4%   97.4%   94.0%
+   Psym: sharper AND > 0.1                        91.3%   34.6%    0.0%    0.0%   59.7%   86.8%   82.7%   85.9%  100.0%   97.4%   88.9%
+   Psym: sharper AND > 0.2                        86.6%   34.7%    0.0%    0.0%   60.6%   86.8%   82.7%   90.1%  100.0%   97.4%   94.2%
+   Psym: sharper AND > 0.3                        51.9%   34.5%    0.0%    0.0%   60.4%   86.8%   85.5%   90.3%  100.0%   98.4%   94.2%
+   Psym: sharper AND > 0.4                        17.8%   34.7%   26.3%    0.0%   60.6%   87.0%   86.0%   90.4%   97.4%   98.4%   95.3%
+   Psym: sharper AND > 0.5                        13.1%   34.6%   27.0%    0.0%   60.9%   90.4%   69.0%   91.1%   97.4%   83.5%   95.3%
+   Pmin: sharper AND > 0.1                        91.3%   34.9%    0.0%    0.0%   59.8%   86.8%   82.7%   89.8%  100.0%   97.4%   93.8%
+   Pmin: sharper AND > 0.2                        49.3%   34.8%    0.0%    0.0%   60.4%   86.8%   84.0%   90.3%   97.4%   97.4%   94.2%
+   Pmin: sharper AND > 0.3                        17.5%   34.7%   24.1%    0.0%   60.4%   86.8%   86.0%   90.4%   97.4%   98.4%   94.2%
+   Psym: sharper AND > 0.2, OR > 0.95             86.6%   36.4%    0.0%    0.0%   62.3%   87.5%   82.7%   91.9%  100.0%   97.4%   94.9%
+   Psym: rating > 0.5 only                         0.0%   37.2%   53.8%    0.0%   64.6%   99.7%   70.4%   99.7%    0.0%    0.0%  100.0%
+   Pmin: rating > 0.5 only                         0.0%   37.0%   58.6%    0.0%   64.5%   99.7%   70.6%   99.7%   97.3%    0.0%  100.0%
+
+Not final numbers: 5 folds only, replay only. Pick a variant from the choosing-days column only.
+
+done in 182s

@@ -8,6 +8,11 @@ neighbours before stopping.
 17.9 images on average, without using brightness-level features, acquisition context or the lattice edge. With each
 acquisition day held out (no same-day sibling volumes in training) it gets 83.0%. Best baseline: RL agent, 78.9%.
 
+**Best result so far: `v4_reorder`, 88.0% exact success in 16.5 images** over all 40 volumes and every start (90.5% at
+16.1 images on 200 episodes through the official simulator). It is `v3_clean` with a guided final check and uses the
+same inputs. It has not yet been scored with each acquisition day held out, and its three settings were looked at on
+all 40 volumes, so `v3_clean` stays the fully checked entry.
+
 **Latest status, best candidates and the threshold sweep: [`UPDATE.md`](UPDATE.md).**
 
 `v3_clean` came out of the overnight survey in [`night/`](night/README.md), which has the full results, the scoring plan
@@ -43,6 +48,33 @@ evaluator, 25,346 episodes, 50-image budget). Reproduce with `python run.py v3_c
 - Official simulator, 5 starts per volume (200 episodes): 87.0% at 17.2 images, with every episode matching the
   table evaluator (J31).
 - The run reproduces the overnight live run (J31) volume by volume.
+
+### All 40 volumes (`v4_reorder`, best so far)
+
+Same protocol as above (25,346 episodes, 50-image budget, each volume scored by models that never saw it). Reproduce
+with `python run.py v4_reorder --folds 0 1 2 3 4 --starts all`, or one process per fold as below.
+
+| Fold | Exact success | Mean images | Within one step | Episodes |
+|---|---|---|---|---|
+| 0 | 82.0% | 16.6 | 92.4% | 4,288 |
+| 1 | 93.9% | 16.0 | 95.2% | 5,060 |
+| 2 | 94.8% | 15.6 | 97.8% | 5,060 |
+| 3 | 86.6% | 17.5 | 86.6% | 5,662 |
+| 4 | 82.2% | 16.6 | 83.3% | 5,276 |
+| **All 40** | **88.0%** | **16.5** | **90.9%** | **25,346** |
+
+- Against `v3_clean`: +2.8 points and 1.4 fewer images. Averaged per volume: 90.9%.
+- Wrong stop 12.0%, left the area 0.0%, ran out of images 0.0%.
+- All 13 raster-recorded volumes (`vol_01` to `vol_13`) score 100%. Weakest: `vol_16` 0%, `vol_17` 0%, `vol_14` 36%,
+  `vol_21` 62%, `vol_24` 86%, `vol_22` 87%. Without `vol_16` and `vol_17`, where the labelled optimum is not the
+  best-looking frame, it is 93.4%.
+- The controller matches the table replay it was developed on (`finish/fc13_combo.log`) on every volume, in success
+  and in images.
+- Official simulator, 5 starts per volume (200 episodes): 90.5% at 16.1 images (`v3_clean` on the same protocol: 87.0%
+  at 17.2). Not compared episode by episode with the table evaluator.
+- Not done: days held out; a 25-image budget. The ranker weighting and the two move thresholds were looked at on all
+  40 volumes (they agree between the choosing and the scoring days, see `finish/README.md`).
+- Per-volume numbers are in `results/v4_reorder_all40.json`.
 
 ### All 40 volumes (`v2_stencil`, older, not trustworthy)
 
@@ -168,6 +200,14 @@ All share stage 1: start image, 6 probes, jump (8 images).
   the optimum outward it only sees pairs from the same acquisition shell, so it cannot learn recording order. No
   features 134 to 136, no magnification or DAC step. Stops when all six neighbours of the best have been rejected.
   Single file: `ctrl.py`.
+- **`v4_reorder`** (best so far): `v3_clean` with three changes to the finish, none of which uses a new input.
+  (1) After the first neighbour check, a direction model (one classifier per direction) rates how likely the optimum
+  is on each untested side, from the neighbours already imaged, and the highest-rated side is imaged next. Nothing is
+  skipped; the search moves at the first neighbour that passes and never goes back, so checking the right side first
+  avoids wrong turns as well as wasted images. (2) The ranker is trained with each pair weighted 1/(1+d)², d being the
+  anchor's distance from the optimum, so the last step counts most. (3) A move is also made, without the sharpness
+  test, when the ranker alone gives more than 0.97. Single file: `ctrl.py` (it imports stage 1 from `v3_clean`).
+  How each piece was found and what it is worth: [`finish/README.md`](finish/README.md).
 - **`v2_stencil`** (uses brightness and context): keeps a current best position, images its six one-step neighbours one at a time (most likely
   direction first), and moves only if the neighbour is sharper *and* a small pair classifier agrees the step went
   toward the optimum. Stops when all six neighbours of the best have been rejected. Minimum 15 images.
@@ -211,7 +251,8 @@ printed per training stage and per volume, with an estimate of the time left. Ti
 
 Measured: the five folds run as five parallel processes with 2 threads each took 6.5 min to train and 5 to 6 min
 to evaluate per fold, about 12 min in all. The other rows are estimates from that. The older controllers train
-faster (about 1.5 min for fold 0).
+faster (about 1.5 min for fold 0). `v4_reorder` is slower: about 15 min to train and 10 min to evaluate per fold with
+3 threads, 27 min for all five folds as five parallel processes on 16 cores.
 
 Trained models are cached in `<controller>/cache/`, keyed by the list of training volumes. The key does not include
 the code, so delete the cache after changing a model or its features.
@@ -257,6 +298,8 @@ fold being scored. `env.py` documents the episode interface and the step-countin
     configs/            the 5-fold volume split, copied from SEM-FASTGym
     tables/             features for all 40 volumes (derived from the SEM-FASTGym dataset)
     v3_clean/           the main controller (one file)
+    v4_reorder/         best result so far: v3_clean with a guided final check (one file, imports v3_clean's stage 1)
+    finish/             experiments on the final check that led to v4_reorder
     v2_*/               older controllers (use brightness and context features)
     night/              overnight survey: experiments, report, quirks and cheat ledger
     results/            seeded results from this repo, and the development logs
@@ -266,7 +309,10 @@ fold being scored. `env.py` documents the episode interface and the step-countin
 1. The weak volumes (`vol_14`, `vol_16`, `vol_17`, `vol_21`): see night/REPORT.md for what is known so far.
 2. The stencil second opinion from the overnight survey adds about 3 points (88.1%), but part of its gain reads
    recording order ([`night/CHEATS.md`](night/CHEATS.md), row 6). Not in `v3_clean` until that is controlled.
-3. Cut images: `v3_clean` checks all six neighbours even when the jump was already exact.
+3. Cut images: `v4_reorder` still checks all six neighbours even when the jump was already exact. Stopping early
+   when the direction model rates every untested side below 0.02 saves about 2.4 more images for about 0.6 points
+   (`finish/README.md`), but breaks `vol_10`; the threshold has not been chosen fairly.
+4. `v4_reorder` with each acquisition day held out, and its settings chosen on the choosing days only.
 
 ## Credits
 

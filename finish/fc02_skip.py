@@ -90,30 +90,35 @@ def fit_dir_models(train_vols, tag, t0, prog):
     return ms
 
 
-def simulate(t, s, u, P, models, tau, pthr=0.2, max_steps=50, order="model", xform=None, cols=None, zfirst=None):
+def simulate(t, s, u, P, models, tau, pthr=0.2, max_steps=50, order="model", xform=None, cols=None, zfirst=None, init=None, info=None, phi=None, lvcol=LV):
     """All episodes of one volume in lockstep. Returns success, images, number of neighbour images skipped by the stop."""
     import ctrl as C
-    lv, F = t.F[:, LV], t.F
+    lv, F = t.F[:, lvcol], t.F                       # lvcol: the score compared between neighbours (default sharpness)
     n_ep = len(s)
     b = [tuple(s[i] - np.rint(u[i]).astype(int)) for i in range(n_ep)]
     seen = [{tuple(s[i])} | {tuple(s[i] + p) for p in C.CROSS} for i in range(n_ep)]
     n = np.full(n_ep, 7); ok = np.zeros(n_ep, int); here = list(b)
     hint = [(-u[i]) - (np.array(b[i]) - s[i]) for i in range(n_ep)]
+    if init is not None:                             # fc09: another stage 1 supplies landing, images seen, count, hint, position
+        b, seen, n, hint, here = list(init[0]), [set(q) for q in init[1]], np.array(init[2]), [np.array(h, float) for h in init[3]], list(init[4])
     rej = [set() for _ in range(n_ep)]
+    held = [{q} for q in b]                          # every position that was the current best (for info)
     first = np.ones(n_ep, bool)
     pend = np.ones(n_ep, bool)                       # zfirst: focus pair of the current best still to image
     act = []
     for i in range(n_ep):
+        if b[i] is None:                             # only with init: the episode ended in stage 1
+            continue
         if b[i] not in seen[i]:
-            n[i] += 1; seen[i].add(b[i])
+            n[i] += 1; seen[i].add(b[i]); here[i] = b[i]
         if t.in_area([b[i]])[0]:
             act.append(i)
     row = lambda p: t.rows([p])[0]
 
     def test(i, d, p):                               # v3 rule on an imaged neighbour p of b[i]
         rb, rp = row(b[i]), row(p)
-        if lv[rp] > lv[rb] and P[rb, d] > pthr:
-            rej[i].add(b[i]); hint[i] = hint[i] - DIRS[d]; b[i] = p
+        if (lv[rp] > lv[rb] and P[rb, d] > pthr) or (phi is not None and P[rb, d] > phi):   # phi (fc12): ranker alone forces a move
+            rej[i].add(b[i]); hint[i] = hint[i] - DIRS[d]; b[i] = p; held[i].add(p)
         else:
             rej[i].add(p)
 
@@ -185,6 +190,8 @@ def simulate(t, s, u, P, models, tau, pthr=0.2, max_steps=50, order="model", xfo
         if here[i] != b[i]:
             n[i] += 1
         ok[i] = int(b[i] == (0, 0, 0))
+    if info is not None:                             # fc10: final position, images taken, positions held
+        info.update(b=list(b), seen=seen, held=held)
     return ok, n
 
 

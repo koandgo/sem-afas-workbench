@@ -5,7 +5,8 @@
     python run.py v3_clean --folds 0 1 2 3 4      all 40 volumes, each scored by a model that never saw it
     python run.py v3_clean --official             same episodes through the real SEM-FASTGym simulator (needs the dataset)
 
-Controllers: v3_clean (the main entry: no brightness, no acquisition context).  Older, kept for comparison:
+Controllers: v3_clean (the main entry: no brightness, no acquisition context) and v4_reorder (v3_clean with a guided
+final check: best result so far, same inputs; its models take 10-15 min to train per fold).  Older, kept for comparison:
 v2_stencil, v2_climb, v2_stage1 (use brightness and context features; see night/CHEATS.md), v2_local (a negative result).
 The first run of a fold trains its models (a few minutes) and caches them in <controller>/cache/; later runs reuse them.
 """
@@ -16,7 +17,7 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-NAMES = ["v3_clean", "v2_stencil", "v2_climb", "v2_stage1", "v2_local"]
+NAMES = ["v3_clean", "v4_reorder", "v2_stencil", "v2_climb", "v2_stage1", "v2_local"]
 
 
 def main():

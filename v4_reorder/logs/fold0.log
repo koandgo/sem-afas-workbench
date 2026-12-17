@@ -1,0 +1,30 @@
+[fold 0: 1 of 1] training on 32 volumes (cached after the first run) ...
+[v4_reorder] training on 32 volumes: 3 jump models, the ranker, 6 direction models (about 10-15 min on 8 cores; 10 parts)
+[v4_reorder] part 1/10: jump model for knob 1 ready (21058 starts); 31s elapsed, ~474s left
+[v4_reorder] part 2/10: jump model for knob 2 ready (21058 starts); 61s elapsed, ~444s left
+[v4_reorder] part 3/10: jump model for knob 3 ready (21058 starts); 91s elapsed, ~408s left
+[v4_reorder] part 4/10: ranker ready (104100 pairs); 167s elapsed, ~444s left
+[v4_reorder] part 5/10: direction model 1/6 ready (47935 states); 311s elapsed, ~479s left
+[v4_reorder] part 6/10: direction model 2/6 ready (47694 states); 456s elapsed, ~429s left
+[v4_reorder] part 7/10: direction model 3/6 ready (47728 states); 600s elapsed, ~343s left
+[v4_reorder] part 8/10: direction model 4/6 ready (47706 states); 744s elapsed, ~238s left
+[v4_reorder] part 9/10: direction model 5/6 ready (47717 states); 889s elapsed, ~123s left
+[v4_reorder] part 10/10: direction model 6/6 ready (47724 states); 1034s elapsed, ~0s left
+[fold 0] models ready in 1038s; evaluating 8 held-out volumes
+  vol_01: exact 100.0%  images 15.22  n=343   [343/4288 episodes, 24s elapsed, ~276s left]
+  vol_02: exact 100.0%  images 15.48  n=343   [686/4288 episodes, 49s elapsed, ~258s left]
+  vol_05: exact 100.0%  images 15.01  n=343   [1029/4288 episodes, 72s elapsed, ~228s left]
+  vol_09: exact 100.0%  images 16.32  n=343   [1372/4288 episodes, 101s elapsed, ~215s left]
+  vol_16: exact   0.0%  images 20.39  n=729   [2101/4288 episodes, 216s elapsed, ~224s left]
+  vol_20: exact  99.7%  images 15.97  n=729   [2830/4288 episodes, 275s elapsed, ~142s left]
+  vol_28: exact 100.0%  images 16.26  n=729   [3559/4288 episodes, 338s elapsed, ~69s left]
+  vol_39: exact  94.5%  images 15.59  n=729   [4288/4288 episodes, 395s elapsed, ~0s left]
+fold 0: exact 82.0%  macro 86.8%  within1 92.4%  steps 16.56  wrong 18.0%  left 0.0%  n=4288
+
+v4_reorder, folds [0], 4288 episodes, 50-image budget   [1433s]
+  exact success      82.0%   (average over volumes: 86.8%)
+  within one step    92.4%
+  mean images        16.56
+  wrong stop 18.0%   left area 0.0%   ran out of images 0.0%
+  weakest volumes    vol_16: 0%  vol_39: 95%  vol_20: 100%  vol_01: 100%  vol_02: 100%
+written to v4_reorder\logs\fold0.json

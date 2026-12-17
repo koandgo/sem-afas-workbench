@@ -1,0 +1,539 @@
+5 folds in parallel, 3 threads each. Each fold: 3 ranker fits (up to 75 s each, cached ones are instant), then 8 volumes x 12 replays. Estimate 8 min in all at most.
+[fold 0] step 1/99: ranker 'all near' loaded from cache; 3s elapsed, ~198s left
+[fold 2] step 1/99: ranker 'all near' loaded from cache; 3s elapsed, ~198s left
+[fold 4] step 1/99: ranker 'all near' loaded from cache; 3s elapsed, ~198s left
+[fold 1] step 1/99: ranker 'all near' loaded from cache; 3s elapsed, ~198s left
+[fold 3] step 1/99: ranker 'all near' loaded from cache; 3s elapsed, ~198s left
+[fold 0] step 2/99: ranker 'all near1' trained on 104100 pairs from 32 volumes; 79s elapsed, ~232s left
+[fold 2] step 2/99: ranker 'all near1' trained on 107436 pairs from 32 volumes; 80s elapsed, ~232s left
+[fold 3] step 2/99: ranker 'all near1' trained on 107436 pairs from 32 volumes; 81s elapsed, ~233s left
+[fold 1] step 2/99: ranker 'all near1' trained on 107436 pairs from 32 volumes; 86s elapsed, ~235s left
+[fold 4] step 2/99: ranker 'all near1' trained on 105768 pairs from 32 volumes; 87s elapsed, ~235s left
+[fold 0] step 3/99: ranker 'all near3' trained on 104100 pairs from 32 volumes; 153s elapsed, ~192s left
+[fold 2] step 3/99: ranker 'all near3' trained on 107436 pairs from 32 volumes; 155s elapsed, ~192s left
+[fold 0] step 4/99: vol_01 P: sharper AND > 0.2                       100.0% / 15.22; 155s elapsed, ~146s left
+[fold 0] step 5/99: vol_01 P: sharper AND > 0.2, OR > 0.95            100.0% / 15.22; 156s elapsed, ~113s left
+[fold 2] step 4/99: vol_04 P: sharper AND > 0.2                       100.0% / 15.20; 156s elapsed, ~125s left
+[fold 3] step 3/99: ranker 'all near3' trained on 107436 pairs from 32 volumes; 156s elapsed, ~192s left
+[fold 0] step 6/99: vol_01 P: sharper AND > 0.2, OR > 0.97            100.0% / 15.22; 156s elapsed, ~99s left
+[fold 2] step 5/99: vol_04 P: sharper AND > 0.2, OR > 0.95            100.0% / 15.21; 157s elapsed, ~98s left
+[fold 0] step 7/99: vol_01 P: sharper AND > 0.2, OR > 0.99            100.0% / 15.22; 157s elapsed, ~92s left
+[fold 3] step 4/99: vol_07 P: sharper AND > 0.2                       100.0% / 15.05; 158s elapsed, ~116s left
+[fold 2] step 6/99: vol_04 P: sharper AND > 0.2, OR > 0.97            100.0% / 15.21; 158s elapsed, ~89s left
+[fold 0] step 8/99: vol_01 all near: sharper AND > 0.2                100.0% / 15.22; 158s elapsed, ~87s left
+[fold 3] step 5/99: vol_07 P: sharper AND > 0.2, OR > 0.95            100.0% / 15.05; 158s elapsed, ~95s left
+[fold 2] step 7/99: vol_04 P: sharper AND > 0.2, OR > 0.99            100.0% / 15.21; 158s elapsed, ~84s left
+[fold 0] step 9/99: vol_01 all near: sharper AND > 0.2, OR > 0.95     100.0% / 15.22; 159s elapsed, ~83s left
+[fold 3] step 6/99: vol_07 P: sharper AND > 0.2, OR > 0.97            100.0% / 15.05; 159s elapsed, ~87s left
+[fold 2] step 8/99: vol_04 all near: sharper AND > 0.2                100.0% / 15.20; 159s elapsed, ~81s left
+[fold 0] step 10/99: vol_01 all near: sharper AND > 0.2, OR > 0.97     100.0% / 15.22; 160s elapsed, ~81s left
+[fold 3] step 7/99: vol_07 P: sharper AND > 0.2, OR > 0.99            100.0% / 15.05; 160s elapsed, ~82s left
+[fold 2] step 9/99: vol_04 all near: sharper AND > 0.2, OR > 0.95     100.0% / 15.21; 160s elapsed, ~79s left
+[fold 0] step 11/99: vol_01 all near: sharper AND > 0.2, OR > 0.99     100.0% / 15.22; 160s elapsed, ~79s left
+[fold 4] step 3/99: ranker 'all near3' trained on 105768 pairs from 32 volumes; 161s elapsed, ~192s left
+[fold 3] step 8/99: vol_07 all near: sharper AND > 0.2                100.0% / 15.04; 161s elapsed, ~78s left
+[fold 2] step 10/99: vol_04 all near: sharper AND > 0.2, OR > 0.97     100.0% / 15.21; 161s elapsed, ~77s left
+[fold 0] step 12/99: vol_01 all near1: sharper AND > 0.2               100.0% / 15.22; 161s elapsed, ~76s left
+[fold 1] step 3/99: ranker 'all near3' trained on 107436 pairs from 32 volumes; 161s elapsed, ~192s left
+[fold 3] step 9/99: vol_07 all near: sharper AND > 0.2, OR > 0.95     100.0% / 15.04; 161s elapsed, ~76s left
+[fold 2] step 11/99: vol_04 all near: sharper AND > 0.2, OR > 0.99     100.0% / 15.20; 162s elapsed, ~75s left
+[fold 4] step 4/99: vol_03 P: sharper AND > 0.2                       100.0% / 14.95; 162s elapsed, ~108s left
+[fold 0] step 13/99: vol_01 all near1: sharper AND > 0.2, OR > 0.95    100.0% / 15.22; 162s elapsed, ~74s left
+[fold 3] step 10/99: vol_07 all near: sharper AND > 0.2, OR > 0.97     100.0% / 15.04; 162s elapsed, ~73s left
+[fold 2] step 12/99: vol_04 all near1: sharper AND > 0.2               100.0% / 15.20; 162s elapsed, ~73s left
+[fold 4] step 5/99: vol_03 P: sharper AND > 0.2, OR > 0.95            100.0% / 14.95; 162s elapsed, ~86s left
+[fold 1] step 4/99: vol_11 P: sharper AND > 0.2                       100.0% / 15.57; 162s elapsed, ~112s left
+[fold 0] step 14/99: vol_01 all near3: sharper AND > 0.2               100.0% / 15.22; 163s elapsed, ~72s left
+[fold 3] step 11/99: vol_07 all near: sharper AND > 0.2, OR > 0.99     100.0% / 15.04; 163s elapsed, ~72s left
+[fold 4] step 6/99: vol_03 P: sharper AND > 0.2, OR > 0.97            100.0% / 14.95; 163s elapsed, ~79s left
+[fold 2] step 13/99: vol_04 all near1: sharper AND > 0.2, OR > 0.95    100.0% / 15.21; 163s elapsed, ~72s left
+[fold 1] step 5/99: vol_11 P: sharper AND > 0.2, OR > 0.95            100.0% / 15.57; 163s elapsed, ~91s left
+[fold 0] step 15/99: vol_01 all near3: sharper AND > 0.2, OR > 0.95    100.0% / 15.22; 163s elapsed, ~71s left
+[fold 3] step 12/99: vol_07 all near1: sharper AND > 0.2               100.0% / 15.04; 164s elapsed, ~70s left
+[fold 4] step 7/99: vol_03 P: sharper AND > 0.2, OR > 0.99            100.0% / 14.95; 164s elapsed, ~75s left
+[fold 2] step 14/99: vol_04 all near3: sharper AND > 0.2               100.0% / 15.20; 164s elapsed, ~70s left
+[fold 1] step 6/99: vol_11 P: sharper AND > 0.2, OR > 0.97            100.0% / 15.57; 164s elapsed, ~84s left
+[fold 3] step 13/99: vol_07 all near1: sharper AND > 0.2, OR > 0.95    100.0% / 15.04; 164s elapsed, ~69s left
+[fold 0] step 16/99: vol_02 P: sharper AND > 0.2                        93.9% / 15.43; 164s elapsed, ~72s left
+[fold 4] step 8/99: vol_03 all near: sharper AND > 0.2                100.0% / 14.95; 165s elapsed, ~73s left
+[fold 2] step 15/99: vol_04 all near3: sharper AND > 0.2, OR > 0.95    100.0% / 15.21; 165s elapsed, ~70s left
+[fold 1] step 7/99: vol_11 P: sharper AND > 0.2, OR > 0.99            100.0% / 15.57; 165s elapsed, ~81s left
+[fold 3] step 14/99: vol_07 all near3: sharper AND > 0.2               100.0% / 15.04; 165s elapsed, ~68s left
+[fold 0] step 17/99: vol_02 P: sharper AND > 0.2, OR > 0.95            100.0% / 15.48; 165s elapsed, ~70s left
+[fold 4] step 9/99: vol_03 all near: sharper AND > 0.2, OR > 0.95     100.0% / 14.95; 165s elapsed, ~72s left
+[fold 1] step 8/99: vol_11 all near: sharper AND > 0.2                100.0% / 15.57; 166s elapsed, ~78s left
+[fold 2] step 16/99: vol_06 P: sharper AND > 0.2                       100.0% / 15.01; 166s elapsed, ~70s left
+[fold 3] step 15/99: vol_07 all near3: sharper AND > 0.2, OR > 0.95    100.0% / 15.04; 166s elapsed, ~66s left
+[fold 4] step 10/99: vol_03 all near: sharper AND > 0.2, OR > 0.97     100.0% / 14.95; 166s elapsed, ~69s left
+[fold 0] step 18/99: vol_02 P: sharper AND > 0.2, OR > 0.97            100.0% / 15.48; 166s elapsed, ~69s left
+[fold 1] step 9/99: vol_11 all near: sharper AND > 0.2, OR > 0.95     100.0% / 15.56; 166s elapsed, ~75s left
+[fold 2] step 17/99: vol_06 P: sharper AND > 0.2, OR > 0.95            100.0% / 15.01; 166s elapsed, ~68s left
+[fold 4] step 11/99: vol_03 all near: sharper AND > 0.2, OR > 0.99     100.0% / 14.95; 167s elapsed, ~68s left
+[fold 0] step 19/99: vol_02 P: sharper AND > 0.2, OR > 0.99             93.9% / 15.43; 167s elapsed, ~68s left
+[fold 1] step 10/99: vol_11 all near: sharper AND > 0.2, OR > 0.97     100.0% / 15.57; 167s elapsed, ~74s left
+[fold 2] step 18/99: vol_06 P: sharper AND > 0.2, OR > 0.97            100.0% / 15.01; 167s elapsed, ~67s left
+[fold 3] step 16/99: vol_10 P: sharper AND > 0.2                        86.6% / 16.85; 167s elapsed, ~69s left
+[fold 4] step 12/99: vol_03 all near1: sharper AND > 0.2               100.0% / 14.95; 167s elapsed, ~66s left
+[fold 0] step 20/99: vol_02 all near: sharper AND > 0.2                 97.1% / 15.46; 168s elapsed, ~67s left
+[fold 2] step 19/99: vol_06 P: sharper AND > 0.2, OR > 0.99            100.0% / 15.01; 168s elapsed, ~65s left
+[fold 1] step 11/99: vol_11 all near: sharper AND > 0.2, OR > 0.99     100.0% / 15.57; 168s elapsed, ~73s left
+[fold 4] step 13/99: vol_03 all near1: sharper AND > 0.2, OR > 0.95    100.0% / 14.95; 168s elapsed, ~65s left
+[fold 3] step 17/99: vol_10 P: sharper AND > 0.2, OR > 0.95             86.6% / 16.85; 168s elapsed, ~69s left
+[fold 0] step 21/99: vol_02 all near: sharper AND > 0.2, OR > 0.95     100.0% / 15.48; 168s elapsed, ~65s left
+[fold 2] step 20/99: vol_06 all near: sharper AND > 0.2                100.0% / 15.01; 168s elapsed, ~64s left
+[fold 1] step 12/99: vol_11 all near1: sharper AND > 0.2               100.0% / 15.57; 169s elapsed, ~71s left
+[fold 4] step 14/99: vol_03 all near3: sharper AND > 0.2               100.0% / 14.95; 169s elapsed, ~64s left
+[fold 3] step 18/99: vol_10 P: sharper AND > 0.2, OR > 0.97             86.6% / 16.85; 169s elapsed, ~69s left
+[fold 0] step 22/99: vol_02 all near: sharper AND > 0.2, OR > 0.97     100.0% / 15.48; 169s elapsed, ~65s left
+[fold 2] step 21/99: vol_06 all near: sharper AND > 0.2, OR > 0.95     100.0% / 15.01; 169s elapsed, ~62s left
+[fold 1] step 13/99: vol_11 all near1: sharper AND > 0.2, OR > 0.95    100.0% / 15.57; 169s elapsed, ~70s left
+[fold 4] step 15/99: vol_03 all near3: sharper AND > 0.2, OR > 0.95    100.0% / 14.95; 169s elapsed, ~63s left
+[fold 2] step 22/99: vol_06 all near: sharper AND > 0.2, OR > 0.97     100.0% / 15.01; 170s elapsed, ~61s left
+[fold 0] step 23/99: vol_02 all near: sharper AND > 0.2, OR > 0.99      97.1% / 15.46; 170s elapsed, ~64s left
+[fold 3] step 19/99: vol_10 P: sharper AND > 0.2, OR > 0.99             86.6% / 16.85; 170s elapsed, ~68s left
+[fold 1] step 14/99: vol_11 all near3: sharper AND > 0.2               100.0% / 15.57; 170s elapsed, ~69s left
+[fold 2] step 23/99: vol_06 all near: sharper AND > 0.2, OR > 0.99     100.0% / 15.01; 171s elapsed, ~60s left
+[fold 4] step 16/99: vol_08 P: sharper AND > 0.2                       100.0% / 16.08; 171s elapsed, ~65s left
+[fold 0] step 24/99: vol_02 all near1: sharper AND > 0.2                97.1% / 15.46; 171s elapsed, ~62s left
+[fold 1] step 15/99: vol_11 all near3: sharper AND > 0.2, OR > 0.95    100.0% / 15.57; 171s elapsed, ~68s left
+[fold 3] step 20/99: vol_10 all near: sharper AND > 0.2                100.0% / 17.02; 171s elapsed, ~68s left
+[fold 2] step 24/99: vol_06 all near1: sharper AND > 0.2               100.0% / 15.01; 171s elapsed, ~59s left
+[fold 0] step 25/99: vol_02 all near1: sharper AND > 0.2, OR > 0.95    100.0% / 15.48; 172s elapsed, ~62s left
+[fold 4] step 17/99: vol_08 P: sharper AND > 0.2, OR > 0.95            100.0% / 16.06; 172s elapsed, ~65s left
+[fold 3] step 21/99: vol_10 all near: sharper AND > 0.2, OR > 0.95     100.0% / 17.02; 172s elapsed, ~68s left
+[fold 2] step 25/99: vol_06 all near1: sharper AND > 0.2, OR > 0.95    100.0% / 15.01; 172s elapsed, ~58s left
+[fold 1] step 16/99: vol_12 P: sharper AND > 0.2                        98.8% / 16.41; 172s elapsed, ~69s left
+[fold 0] step 26/99: vol_02 all near3: sharper AND > 0.2                97.1% / 15.46; 172s elapsed, ~61s left
+[fold 4] step 18/99: vol_08 P: sharper AND > 0.2, OR > 0.97            100.0% / 16.06; 172s elapsed, ~65s left
+[fold 2] step 26/99: vol_06 all near3: sharper AND > 0.2               100.0% / 15.01; 173s elapsed, ~57s left
+[fold 3] step 22/99: vol_10 all near: sharper AND > 0.2, OR > 0.97     100.0% / 17.02; 173s elapsed, ~67s left
+[fold 1] step 17/99: vol_12 P: sharper AND > 0.2, OR > 0.95            100.0% / 16.43; 173s elapsed, ~69s left
+[fold 0] step 27/99: vol_02 all near3: sharper AND > 0.2, OR > 0.95    100.0% / 15.48; 173s elapsed, ~60s left
+[fold 4] step 19/99: vol_08 P: sharper AND > 0.2, OR > 0.99            100.0% / 16.06; 173s elapsed, ~64s left
+[fold 2] step 27/99: vol_06 all near3: sharper AND > 0.2, OR > 0.95    100.0% / 15.01; 173s elapsed, ~56s left
+[fold 1] step 18/99: vol_12 P: sharper AND > 0.2, OR > 0.97            100.0% / 16.43; 174s elapsed, ~68s left
+[fold 3] step 23/99: vol_10 all near: sharper AND > 0.2, OR > 0.99     100.0% / 17.02; 174s elapsed, ~67s left
+[fold 0] step 28/99: vol_05 P: sharper AND > 0.2                       100.0% / 15.01; 174s elapsed, ~59s left
+[fold 4] step 20/99: vol_08 all near: sharper AND > 0.2                100.0% / 16.07; 174s elapsed, ~64s left
+[fold 1] step 19/99: vol_12 P: sharper AND > 0.2, OR > 0.99            100.0% / 16.45; 175s elapsed, ~68s left
+[fold 0] step 29/99: vol_05 P: sharper AND > 0.2, OR > 0.95            100.0% / 15.01; 175s elapsed, ~58s left
+[fold 3] step 24/99: vol_10 all near1: sharper AND > 0.2                91.3% / 16.96; 175s elapsed, ~66s left
+[fold 4] step 21/99: vol_08 all near: sharper AND > 0.2, OR > 0.95     100.0% / 16.04; 175s elapsed, ~63s left
+[fold 2] step 28/99: vol_18 P: sharper AND > 0.2                       100.0% / 15.65; 176s elapsed, ~59s left
+[fold 0] step 30/99: vol_05 P: sharper AND > 0.2, OR > 0.97            100.0% / 15.01; 176s elapsed, ~57s left
+[fold 1] step 20/99: vol_12 all near: sharper AND > 0.2                 98.8% / 16.42; 176s elapsed, ~67s left
+[fold 3] step 25/99: vol_10 all near1: sharper AND > 0.2, OR > 0.95     91.3% / 16.96; 176s elapsed, ~66s left
+[fold 4] step 22/99: vol_08 all near: sharper AND > 0.2, OR > 0.97     100.0% / 16.04; 176s elapsed, ~63s left
+[fold 0] step 31/99: vol_05 P: sharper AND > 0.2, OR > 0.99            100.0% / 15.01; 176s elapsed, ~56s left
+[fold 1] step 21/99: vol_12 all near: sharper AND > 0.2, OR > 0.95     100.0% / 16.45; 177s elapsed, ~67s left
+[fold 4] step 23/99: vol_08 all near: sharper AND > 0.2, OR > 0.99     100.0% / 16.06; 177s elapsed, ~62s left
+[fold 3] step 26/99: vol_10 all near3: sharper AND > 0.2                81.9% / 16.73; 177s elapsed, ~65s left
+[fold 0] step 32/99: vol_05 all near: sharper AND > 0.2                100.0% / 15.01; 177s elapsed, ~55s left
+[fold 2] step 29/99: vol_18 P: sharper AND > 0.2, OR > 0.95            100.0% / 15.65; 177s elapsed, ~60s left
+[fold 1] step 22/99: vol_12 all near: sharper AND > 0.2, OR > 0.97     100.0% / 16.45; 178s elapsed, ~66s left
+[fold 0] step 33/99: vol_05 all near: sharper AND > 0.2, OR > 0.95     100.0% / 15.01; 178s elapsed, ~54s left
+[fold 4] step 24/99: vol_08 all near1: sharper AND > 0.2               100.0% / 16.07; 178s elapsed, ~62s left
+[fold 3] step 27/99: vol_10 all near3: sharper AND > 0.2, OR > 0.95     81.9% / 16.73; 178s elapsed, ~64s left
+[fold 1] step 23/99: vol_12 all near: sharper AND > 0.2, OR > 0.99      98.8% / 16.42; 178s elapsed, ~65s left
+[fold 0] step 34/99: vol_05 all near: sharper AND > 0.2, OR > 0.97     100.0% / 15.01; 178s elapsed, ~53s left
+[fold 4] step 25/99: vol_08 all near1: sharper AND > 0.2, OR > 0.95    100.0% / 16.04; 179s elapsed, ~61s left
+[fold 2] step 30/99: vol_18 P: sharper AND > 0.2, OR > 0.97            100.0% / 15.65; 179s elapsed, ~61s left
+[fold 0] step 35/99: vol_05 all near: sharper AND > 0.2, OR > 0.99     100.0% / 15.01; 179s elapsed, ~52s left
+[fold 1] step 24/99: vol_12 all near1: sharper AND > 0.2                98.8% / 16.41; 179s elapsed, ~64s left
+[fold 4] step 26/99: vol_08 all near3: sharper AND > 0.2               100.0% / 16.08; 179s elapsed, ~60s left
+[fold 0] step 36/99: vol_05 all near1: sharper AND > 0.2               100.0% / 15.01; 180s elapsed, ~51s left
+[fold 1] step 25/99: vol_12 all near1: sharper AND > 0.2, OR > 0.95    100.0% / 16.43; 180s elapsed, ~63s left
+[fold 2] step 31/99: vol_18 P: sharper AND > 0.2, OR > 0.99            100.0% / 15.65; 180s elapsed, ~62s left
+[fold 4] step 27/99: vol_08 all near3: sharper AND > 0.2, OR > 0.95    100.0% / 16.06; 180s elapsed, ~59s left
+[fold 0] step 37/99: vol_05 all near1: sharper AND > 0.2, OR > 0.95    100.0% / 15.01; 181s elapsed, ~50s left
+[fold 1] step 26/99: vol_12 all near3: sharper AND > 0.2                98.8% / 16.41; 181s elapsed, ~63s left
+[fold 0] step 38/99: vol_05 all near3: sharper AND > 0.2               100.0% / 15.01; 181s elapsed, ~49s left
+[fold 4] step 28/99: vol_13 P: sharper AND > 0.2                        99.7% / 16.43; 181s elapsed, ~59s left
+[fold 2] step 32/99: vol_18 all near: sharper AND > 0.2                100.0% / 15.65; 182s elapsed, ~62s left
+[fold 1] step 27/99: vol_12 all near3: sharper AND > 0.2, OR > 0.95     98.8% / 16.41; 182s elapsed, ~62s left
+[fold 3] step 28/99: vol_15 P: sharper AND > 0.2                        99.3% / 17.87; 182s elapsed, ~73s left
+[fold 0] step 39/99: vol_05 all near3: sharper AND > 0.2, OR > 0.95    100.0% / 15.01; 182s elapsed, ~48s left
+[fold 4] step 29/99: vol_13 P: sharper AND > 0.2, OR > 0.95            100.0% / 16.40; 182s elapsed, ~59s left
+[fold 2] step 33/99: vol_18 all near: sharper AND > 0.2, OR > 0.95     100.0% / 15.65; 183s elapsed, ~63s left
+[fold 4] step 30/99: vol_13 P: sharper AND > 0.2, OR > 0.97            100.0% / 16.40; 183s elapsed, ~58s left
+[fold 0] step 40/99: vol_09 P: sharper AND > 0.2                       100.0% / 16.32; 183s elapsed, ~48s left
+[fold 0] step 41/99: vol_09 P: sharper AND > 0.2, OR > 0.95            100.0% / 16.30; 184s elapsed, ~47s left
+[fold 4] step 31/99: vol_13 P: sharper AND > 0.2, OR > 0.99             99.7% / 16.41; 184s elapsed, ~57s left
+[fold 1] step 28/99: vol_21 P: sharper AND > 0.2                        60.6% / 17.58; 185s elapsed, ~66s left
+[fold 2] step 34/99: vol_18 all near: sharper AND > 0.2, OR > 0.97     100.0% / 15.65; 185s elapsed, ~63s left
+[fold 0] step 42/99: vol_09 P: sharper AND > 0.2, OR > 0.97            100.0% / 16.31; 185s elapsed, ~46s left
+[fold 4] step 32/99: vol_13 all near: sharper AND > 0.2                 99.7% / 16.43; 185s elapsed, ~56s left
+[fold 3] step 29/99: vol_15 P: sharper AND > 0.2, OR > 0.95             99.2% / 17.79; 185s elapsed, ~78s left
+[fold 0] step 43/99: vol_09 P: sharper AND > 0.2, OR > 0.99            100.0% / 16.32; 186s elapsed, ~45s left
+[fold 4] step 33/99: vol_13 all near: sharper AND > 0.2, OR > 0.95     100.0% / 16.40; 186s elapsed, ~56s left
+[fold 2] step 35/99: vol_18 all near: sharper AND > 0.2, OR > 0.99     100.0% / 15.65; 186s elapsed, ~63s left
+[fold 1] step 29/99: vol_21 P: sharper AND > 0.2, OR > 0.95             62.3% / 17.54; 187s elapsed, ~68s left
+[fold 0] step 44/99: vol_09 all near: sharper AND > 0.2                100.0% / 16.32; 187s elapsed, ~45s left
+[fold 4] step 34/99: vol_13 all near: sharper AND > 0.2, OR > 0.97     100.0% / 16.43; 187s elapsed, ~55s left
+[fold 0] step 45/99: vol_09 all near: sharper AND > 0.2, OR > 0.95     100.0% / 16.30; 187s elapsed, ~44s left
+[fold 4] step 35/99: vol_13 all near: sharper AND > 0.2, OR > 0.99      99.7% / 16.43; 188s elapsed, ~54s left
+[fold 2] step 36/99: vol_18 all near1: sharper AND > 0.2               100.0% / 15.65; 188s elapsed, ~63s left
+[fold 0] step 46/99: vol_09 all near: sharper AND > 0.2, OR > 0.97     100.0% / 16.32; 188s elapsed, ~43s left
+[fold 4] step 36/99: vol_13 all near1: sharper AND > 0.2                99.7% / 16.43; 188s elapsed, ~53s left
+[fold 3] step 30/99: vol_15 P: sharper AND > 0.2, OR > 0.97             99.2% / 17.79; 189s elapsed, ~83s left
+[fold 1] step 30/99: vol_21 P: sharper AND > 0.2, OR > 0.97             61.6% / 17.55; 189s elapsed, ~70s left
+[fold 2] step 37/99: vol_18 all near1: sharper AND > 0.2, OR > 0.95    100.0% / 15.65; 189s elapsed, ~63s left
+[fold 0] step 47/99: vol_09 all near: sharper AND > 0.2, OR > 0.99     100.0% / 16.32; 189s elapsed, ~43s left
+[fold 4] step 37/99: vol_13 all near1: sharper AND > 0.2, OR > 0.95    100.0% / 16.40; 189s elapsed, ~53s left
+[fold 0] step 48/99: vol_09 all near1: sharper AND > 0.2               100.0% / 16.32; 190s elapsed, ~42s left
+[fold 4] step 38/99: vol_13 all near3: sharper AND > 0.2                99.7% / 16.43; 190s elapsed, ~52s left
+[fold 2] step 38/99: vol_18 all near3: sharper AND > 0.2               100.0% / 15.65; 191s elapsed, ~63s left
+[fold 1] step 31/99: vol_21 P: sharper AND > 0.2, OR > 0.99             60.6% / 17.57; 191s elapsed, ~72s left
+[fold 0] step 49/99: vol_09 all near1: sharper AND > 0.2, OR > 0.95    100.0% / 16.31; 191s elapsed, ~41s left
+[fold 4] step 39/99: vol_13 all near3: sharper AND > 0.2, OR > 0.95     99.7% / 16.43; 191s elapsed, ~51s left
+[fold 0] step 50/99: vol_09 all near3: sharper AND > 0.2               100.0% / 16.31; 192s elapsed, ~40s left
+[fold 3] step 31/99: vol_15 P: sharper AND > 0.2, OR > 0.99             99.2% / 17.80; 192s elapsed, ~86s left
+[fold 2] step 39/99: vol_18 all near3: sharper AND > 0.2, OR > 0.95    100.0% / 15.65; 192s elapsed, ~63s left
+[fold 0] step 51/99: vol_09 all near3: sharper AND > 0.2, OR > 0.95    100.0% / 16.30; 193s elapsed, ~39s left
+[fold 1] step 32/99: vol_21 all near: sharper AND > 0.2                 60.9% / 17.59; 193s elapsed, ~73s left
+[fold 2] step 40/99: vol_19 P: sharper AND > 0.2                       100.0% / 15.60; 194s elapsed, ~63s left
+[fold 1] step 33/99: vol_21 all near: sharper AND > 0.2, OR > 0.95      61.9% / 17.55; 195s elapsed, ~74s left
+[fold 3] step 32/99: vol_15 all near: sharper AND > 0.2                 99.2% / 17.85; 195s elapsed, ~90s left
+[fold 2] step 41/99: vol_19 P: sharper AND > 0.2, OR > 0.95            100.0% / 15.60; 196s elapsed, ~63s left
+[fold 0] step 52/99: vol_16 P: sharper AND > 0.2                         0.0% / 21.39; 196s elapsed, ~41s left
+[fold 4] step 40/99: vol_14 P: sharper AND > 0.2                        34.7% / 19.66; 196s elapsed, ~57s left
+[fold 1] step 34/99: vol_21 all near: sharper AND > 0.2, OR > 0.97      61.6% / 17.54; 197s elapsed, ~75s left
+[fold 2] step 42/99: vol_19 P: sharper AND > 0.2, OR > 0.97            100.0% / 15.60; 197s elapsed, ~62s left
+[fold 3] step 33/99: vol_15 all near: sharper AND > 0.2, OR > 0.95      99.2% / 17.77; 198s elapsed, ~93s left
+[fold 2] step 43/99: vol_19 P: sharper AND > 0.2, OR > 0.99            100.0% / 15.60; 199s elapsed, ~62s left
+[fold 0] step 53/99: vol_16 P: sharper AND > 0.2, OR > 0.95              0.0% / 21.39; 199s elapsed, ~42s left
+[fold 1] step 35/99: vol_21 all near: sharper AND > 0.2, OR > 0.99      60.9% / 17.58; 199s elapsed, ~75s left
+[fold 2] step 44/99: vol_19 all near: sharper AND > 0.2                100.0% / 15.60; 200s elapsed, ~61s left
+[fold 4] step 41/99: vol_14 P: sharper AND > 0.2, OR > 0.95             36.6% / 19.58; 201s elapsed, ~61s left
+[fold 1] step 36/99: vol_21 all near1: sharper AND > 0.2                61.2% / 17.60; 201s elapsed, ~76s left
+[fold 3] step 34/99: vol_15 all near: sharper AND > 0.2, OR > 0.97      99.2% / 17.78; 202s elapsed, ~95s left
+[fold 2] step 45/99: vol_19 all near: sharper AND > 0.2, OR > 0.95     100.0% / 15.60; 202s elapsed, ~60s left
+[fold 0] step 54/99: vol_16 P: sharper AND > 0.2, OR > 0.97              0.0% / 21.39; 202s elapsed, ~43s left
+[fold 1] step 37/99: vol_21 all near1: sharper AND > 0.2, OR > 0.95     61.9% / 18.40; 203s elapsed, ~76s left
+[fold 2] step 46/99: vol_19 all near: sharper AND > 0.2, OR > 0.97     100.0% / 15.60; 203s elapsed, ~60s left
+[fold 0] step 55/99: vol_16 P: sharper AND > 0.2, OR > 0.99              0.0% / 21.39; 205s elapsed, ~43s left
+[fold 2] step 47/99: vol_19 all near: sharper AND > 0.2, OR > 0.99     100.0% / 15.60; 205s elapsed, ~59s left
+[fold 3] step 35/99: vol_15 all near: sharper AND > 0.2, OR > 0.99      99.2% / 17.79; 205s elapsed, ~97s left
+[fold 4] step 42/99: vol_14 P: sharper AND > 0.2, OR > 0.97             36.4% / 19.59; 205s elapsed, ~65s left
+[fold 1] step 38/99: vol_21 all near3: sharper AND > 0.2                59.9% / 17.67; 205s elapsed, ~77s left
+[fold 2] step 48/99: vol_19 all near1: sharper AND > 0.2               100.0% / 15.60; 206s elapsed, ~58s left
+[fold 1] step 39/99: vol_21 all near3: sharper AND > 0.2, OR > 0.95     59.9% / 17.67; 207s elapsed, ~77s left
+[fold 0] step 56/99: vol_16 all near: sharper AND > 0.2                  0.0% / 20.39; 207s elapsed, ~44s left
+[fold 2] step 49/99: vol_19 all near1: sharper AND > 0.2, OR > 0.95    100.0% / 15.60; 208s elapsed, ~57s left
+[fold 3] step 36/99: vol_15 all near1: sharper AND > 0.2                99.3% / 17.85; 208s elapsed, ~99s left
+[fold 4] step 43/99: vol_14 P: sharper AND > 0.2, OR > 0.99             35.8% / 19.54; 209s elapsed, ~68s left
+[fold 2] step 50/99: vol_19 all near3: sharper AND > 0.2               100.0% / 15.60; 209s elapsed, ~57s left
+[fold 1] step 40/99: vol_25 P: sharper AND > 0.2                        95.6% / 16.10; 209s elapsed, ~77s left
+[fold 0] step 57/99: vol_16 all near: sharper AND > 0.2, OR > 0.95       0.0% / 20.39; 210s elapsed, ~44s left
+[fold 2] step 51/99: vol_19 all near3: sharper AND > 0.2, OR > 0.95    100.0% / 15.60; 211s elapsed, ~56s left
+[fold 1] step 41/99: vol_25 P: sharper AND > 0.2, OR > 0.95             95.6% / 16.10; 211s elapsed, ~76s left
+[fold 3] step 37/99: vol_15 all near1: sharper AND > 0.2, OR > 0.95     99.2% / 17.76; 212s elapsed, ~101s left
+[fold 1] step 42/99: vol_25 P: sharper AND > 0.2, OR > 0.97             95.6% / 16.10; 213s elapsed, ~75s left
+[fold 0] step 58/99: vol_16 all near: sharper AND > 0.2, OR > 0.97       0.0% / 20.39; 213s elapsed, ~44s left
+[fold 2] step 52/99: vol_22 P: sharper AND > 0.2                        86.8% / 15.45; 213s elapsed, ~56s left
+[fold 4] step 44/99: vol_14 all near: sharper AND > 0.2                 34.3% / 19.42; 213s elapsed, ~71s left
+[fold 1] step 43/99: vol_25 P: sharper AND > 0.2, OR > 0.99             95.6% / 16.10; 214s elapsed, ~74s left
+[fold 2] step 53/99: vol_22 P: sharper AND > 0.2, OR > 0.95             87.5% / 15.44; 214s elapsed, ~55s left
+[fold 3] step 38/99: vol_15 all near3: sharper AND > 0.2                99.1% / 17.84; 215s elapsed, ~102s left
+[fold 0] step 59/99: vol_16 all near: sharper AND > 0.2, OR > 0.99       0.0% / 20.39; 215s elapsed, ~44s left
+[fold 1] step 44/99: vol_25 all near: sharper AND > 0.2                 96.3% / 16.11; 216s elapsed, ~73s left
+[fold 2] step 54/99: vol_22 P: sharper AND > 0.2, OR > 0.97             87.5% / 15.44; 216s elapsed, ~54s left
+[fold 4] step 45/99: vol_14 all near: sharper AND > 0.2, OR > 0.95      36.1% / 19.28; 217s elapsed, ~73s left
+[fold 1] step 45/99: vol_25 all near: sharper AND > 0.2, OR > 0.95      96.3% / 16.11; 217s elapsed, ~72s left
+[fold 2] step 55/99: vol_22 P: sharper AND > 0.2, OR > 0.99             86.8% / 15.45; 217s elapsed, ~53s left
+[fold 0] step 60/99: vol_16 all near1: sharper AND > 0.2                 0.0% / 22.41; 218s elapsed, ~45s left
+[fold 3] step 39/99: vol_15 all near3: sharper AND > 0.2, OR > 0.95     99.1% / 17.77; 218s elapsed, ~103s left
+[fold 2] step 56/99: vol_22 all near: sharper AND > 0.2                 87.0% / 15.44; 219s elapsed, ~52s left
+[fold 1] step 46/99: vol_25 all near: sharper AND > 0.2, OR > 0.97      96.3% / 16.11; 219s elapsed, ~71s left
+[fold 2] step 57/99: vol_22 all near: sharper AND > 0.2, OR > 0.95      87.0% / 15.44; 221s elapsed, ~51s left
+[fold 1] step 47/99: vol_25 all near: sharper AND > 0.2, OR > 0.99      96.3% / 16.11; 221s elapsed, ~70s left
+[fold 4] step 46/99: vol_14 all near: sharper AND > 0.2, OR > 0.97      36.0% / 19.25; 221s elapsed, ~75s left
+[fold 0] step 61/99: vol_16 all near1: sharper AND > 0.2, OR > 0.95      0.0% / 22.43; 221s elapsed, ~45s left
+[fold 2] step 58/99: vol_22 all near: sharper AND > 0.2, OR > 0.97      87.0% / 15.44; 222s elapsed, ~50s left
+[fold 1] step 48/99: vol_25 all near1: sharper AND > 0.2                95.9% / 16.10; 222s elapsed, ~69s left
+[fold 3] step 40/99: vol_17 P: sharper AND > 0.2                         0.0% / 24.59; 222s elapsed, ~105s left
+[fold 2] step 59/99: vol_22 all near: sharper AND > 0.2, OR > 0.99      87.0% / 15.44; 224s elapsed, ~49s left
+[fold 1] step 49/99: vol_25 all near1: sharper AND > 0.2, OR > 0.95     95.9% / 16.10; 224s elapsed, ~68s left
+[fold 0] step 62/99: vol_16 all near3: sharper AND > 0.2                 0.0% / 21.52; 224s elapsed, ~44s left
+[fold 2] step 60/99: vol_22 all near1: sharper AND > 0.2                86.8% / 15.44; 225s elapsed, ~48s left
+[fold 4] step 47/99: vol_14 all near: sharper AND > 0.2, OR > 0.99      34.5% / 19.32; 225s elapsed, ~77s left
+[fold 3] step 41/99: vol_17 P: sharper AND > 0.2, OR > 0.95              0.0% / 24.60; 226s elapsed, ~106s left
+[fold 1] step 50/99: vol_25 all near3: sharper AND > 0.2                95.9% / 16.09; 226s elapsed, ~67s left
+[fold 2] step 61/99: vol_22 all near1: sharper AND > 0.2, OR > 0.95     86.8% / 15.45; 227s elapsed, ~47s left
+[fold 0] step 63/99: vol_16 all near3: sharper AND > 0.2, OR > 0.95      0.0% / 21.52; 227s elapsed, ~44s left
+[fold 1] step 51/99: vol_25 all near3: sharper AND > 0.2, OR > 0.95     95.9% / 16.09; 227s elapsed, ~66s left
+[fold 2] step 62/99: vol_22 all near3: sharper AND > 0.2                90.4% / 15.43; 228s elapsed, ~46s left
+[fold 3] step 42/99: vol_17 P: sharper AND > 0.2, OR > 0.97              0.0% / 24.60; 229s elapsed, ~106s left
+[fold 0] step 64/99: vol_20 P: sharper AND > 0.2                        99.7% / 15.98; 229s elapsed, ~44s left
+[fold 1] step 52/99: vol_26 P: sharper AND > 0.2                       100.0% / 15.83; 229s elapsed, ~65s left
+[fold 2] step 63/99: vol_22 all near3: sharper AND > 0.2, OR > 0.95     90.4% / 15.43; 230s elapsed, ~45s left
+[fold 4] step 48/99: vol_14 all near1: sharper AND > 0.2                34.4% / 19.70; 230s elapsed, ~78s left
+[fold 0] step 65/99: vol_20 P: sharper AND > 0.2, OR > 0.95             99.7% / 15.97; 231s elapsed, ~42s left
+[fold 1] step 53/99: vol_26 P: sharper AND > 0.2, OR > 0.95            100.0% / 15.83; 231s elapsed, ~64s left
+[fold 2] step 64/99: vol_24 P: sharper AND > 0.2                        82.7% / 16.23; 232s elapsed, ~44s left
+[fold 0] step 66/99: vol_20 P: sharper AND > 0.2, OR > 0.97             99.7% / 15.97; 232s elapsed, ~41s left
+[fold 3] step 43/99: vol_17 P: sharper AND > 0.2, OR > 0.99              0.0% / 24.59; 232s elapsed, ~106s left
+[fold 1] step 54/99: vol_26 P: sharper AND > 0.2, OR > 0.97            100.0% / 15.83; 232s elapsed, ~63s left
+[fold 0] step 67/99: vol_20 P: sharper AND > 0.2, OR > 0.99             99.7% / 15.97; 234s elapsed, ~40s left
+[fold 2] step 65/99: vol_24 P: sharper AND > 0.2, OR > 0.95             82.7% / 16.38; 234s elapsed, ~43s left
+[fold 4] step 49/99: vol_14 all near1: sharper AND > 0.2, OR > 0.95     36.6% / 19.58; 234s elapsed, ~80s left
+[fold 1] step 55/99: vol_26 P: sharper AND > 0.2, OR > 0.99            100.0% / 15.83; 234s elapsed, ~61s left
+[fold 0] step 68/99: vol_20 all near: sharper AND > 0.2                 99.7% / 15.98; 235s elapsed, ~39s left
+[fold 1] step 56/99: vol_26 all near: sharper AND > 0.2                100.0% / 15.83; 235s elapsed, ~60s left
+[fold 2] step 66/99: vol_24 P: sharper AND > 0.2, OR > 0.97             82.7% / 16.38; 236s elapsed, ~42s left
+[fold 3] step 44/99: vol_17 all near: sharper AND > 0.2                  0.0% / 25.09; 236s elapsed, ~107s left
+[fold 0] step 69/99: vol_20 all near: sharper AND > 0.2, OR > 0.95      99.7% / 15.97; 237s elapsed, ~38s left
+[fold 1] step 57/99: vol_26 all near: sharper AND > 0.2, OR > 0.95     100.0% / 15.83; 237s elapsed, ~59s left
+[fold 2] step 67/99: vol_24 P: sharper AND > 0.2, OR > 0.99             82.7% / 16.24; 237s elapsed, ~41s left
+[fold 4] step 50/99: vol_14 all near3: sharper AND > 0.2                34.7% / 19.35; 238s elapsed, ~81s left
+[fold 0] step 70/99: vol_20 all near: sharper AND > 0.2, OR > 0.97      99.7% / 15.97; 239s elapsed, ~37s left
+[fold 1] step 58/99: vol_26 all near: sharper AND > 0.2, OR > 0.97     100.0% / 15.83; 239s elapsed, ~58s left
+[fold 2] step 68/99: vol_24 all near: sharper AND > 0.2                 86.0% / 15.89; 239s elapsed, ~40s left
+[fold 3] step 45/99: vol_17 all near: sharper AND > 0.2, OR > 0.95       0.0% / 25.09; 239s elapsed, ~107s left
+[fold 0] step 71/99: vol_20 all near: sharper AND > 0.2, OR > 0.99      99.7% / 15.97; 240s elapsed, ~36s left
+[fold 1] step 59/99: vol_26 all near: sharper AND > 0.2, OR > 0.99     100.0% / 15.83; 240s elapsed, ~56s left
+[fold 2] step 69/99: vol_24 all near: sharper AND > 0.2, OR > 0.95      86.0% / 15.90; 241s elapsed, ~39s left
+[fold 0] step 72/99: vol_20 all near1: sharper AND > 0.2                99.7% / 15.98; 242s elapsed, ~35s left
+[fold 1] step 60/99: vol_26 all near1: sharper AND > 0.2               100.0% / 15.83; 242s elapsed, ~55s left
+[fold 4] step 51/99: vol_14 all near3: sharper AND > 0.2, OR > 0.95     35.2% / 19.26; 242s elapsed, ~82s left
+[fold 2] step 70/99: vol_24 all near: sharper AND > 0.2, OR > 0.97      86.0% / 15.90; 242s elapsed, ~38s left
+[fold 3] step 46/99: vol_17 all near: sharper AND > 0.2, OR > 0.97       0.0% / 25.09; 243s elapsed, ~107s left
+[fold 0] step 73/99: vol_20 all near1: sharper AND > 0.2, OR > 0.95     99.7% / 15.97; 243s elapsed, ~33s left
+[fold 1] step 61/99: vol_26 all near1: sharper AND > 0.2, OR > 0.95    100.0% / 15.83; 243s elapsed, ~54s left
+[fold 2] step 71/99: vol_24 all near: sharper AND > 0.2, OR > 0.99      86.0% / 15.89; 244s elapsed, ~37s left
+[fold 4] step 52/99: vol_23 P: sharper AND > 0.2                        99.2% / 15.20; 244s elapsed, ~80s left
+[fold 0] step 74/99: vol_20 all near3: sharper AND > 0.2                99.7% / 15.98; 245s elapsed, ~32s left
+[fold 1] step 62/99: vol_26 all near3: sharper AND > 0.2               100.0% / 15.83; 245s elapsed, ~52s left
+[fold 2] step 72/99: vol_24 all near1: sharper AND > 0.2                84.1% / 16.18; 245s elapsed, ~35s left
+[fold 4] step 53/99: vol_23 P: sharper AND > 0.2, OR > 0.95             99.2% / 15.20; 246s elapsed, ~78s left
+[fold 3] step 47/99: vol_17 all near: sharper AND > 0.2, OR > 0.99       0.0% / 25.09; 246s elapsed, ~106s left
+[fold 0] step 75/99: vol_20 all near3: sharper AND > 0.2, OR > 0.95     99.7% / 15.97; 246s elapsed, ~31s left
+[fold 1] step 63/99: vol_26 all near3: sharper AND > 0.2, OR > 0.95    100.0% / 15.83; 247s elapsed, ~51s left
+[fold 2] step 73/99: vol_24 all near1: sharper AND > 0.2, OR > 0.95     84.1% / 16.26; 247s elapsed, ~34s left
+[fold 4] step 54/99: vol_23 P: sharper AND > 0.2, OR > 0.97             99.2% / 15.20; 247s elapsed, ~77s left
+[fold 1] step 64/99: vol_29 P: sharper AND > 0.2                       100.0% / 15.73; 249s elapsed, ~50s left
+[fold 0] step 76/99: vol_28 P: sharper AND > 0.2                       100.0% / 16.26; 249s elapsed, ~30s left
+[fold 2] step 74/99: vol_24 all near3: sharper AND > 0.2                88.6% / 15.95; 249s elapsed, ~33s left
+[fold 4] step 55/99: vol_23 P: sharper AND > 0.2, OR > 0.99             99.2% / 15.20; 249s elapsed, ~75s left
+[fold 3] step 48/99: vol_17 all near1: sharper AND > 0.2                 0.0% / 25.14; 250s elapsed, ~106s left
+[fold 1] step 65/99: vol_29 P: sharper AND > 0.2, OR > 0.95            100.0% / 15.73; 250s elapsed, ~49s left
+[fold 2] step 75/99: vol_24 all near3: sharper AND > 0.2, OR > 0.95     88.6% / 15.94; 250s elapsed, ~32s left
+[fold 0] step 77/99: vol_28 P: sharper AND > 0.2, OR > 0.95            100.0% / 16.26; 250s elapsed, ~29s left
+[fold 4] step 56/99: vol_23 all near: sharper AND > 0.2                 99.2% / 15.20; 251s elapsed, ~73s left
+[fold 1] step 66/99: vol_29 P: sharper AND > 0.2, OR > 0.97            100.0% / 15.73; 252s elapsed, ~47s left
+[fold 4] step 57/99: vol_23 all near: sharper AND > 0.2, OR > 0.95      99.2% / 15.20; 252s elapsed, ~71s left
+[fold 0] step 78/99: vol_28 P: sharper AND > 0.2, OR > 0.97            100.0% / 16.26; 252s elapsed, ~28s left
+[fold 2] step 76/99: vol_27 P: sharper AND > 0.2                        91.2% / 15.77; 252s elapsed, ~31s left
+[fold 1] step 67/99: vol_29 P: sharper AND > 0.2, OR > 0.99            100.0% / 15.73; 253s elapsed, ~46s left
+[fold 3] step 49/99: vol_17 all near1: sharper AND > 0.2, OR > 0.95      0.0% / 25.15; 253s elapsed, ~105s left
+[fold 4] step 58/99: vol_23 all near: sharper AND > 0.2, OR > 0.97      99.2% / 15.20; 254s elapsed, ~69s left
+[fold 0] step 79/99: vol_28 P: sharper AND > 0.2, OR > 0.99            100.0% / 16.26; 254s elapsed, ~26s left
+[fold 2] step 77/99: vol_27 P: sharper AND > 0.2, OR > 0.95             91.2% / 15.77; 254s elapsed, ~29s left
+[fold 1] step 68/99: vol_29 all near: sharper AND > 0.2                100.0% / 15.73; 255s elapsed, ~45s left
+[fold 4] step 59/99: vol_23 all near: sharper AND > 0.2, OR > 0.99      99.2% / 15.20; 255s elapsed, ~68s left
+[fold 0] step 80/99: vol_28 all near: sharper AND > 0.2                100.0% / 16.26; 255s elapsed, ~25s left
+[fold 2] step 78/99: vol_27 P: sharper AND > 0.2, OR > 0.97             91.2% / 15.77; 256s elapsed, ~28s left
+[fold 1] step 69/99: vol_29 all near: sharper AND > 0.2, OR > 0.95     100.0% / 15.73; 256s elapsed, ~43s left
+[fold 4] step 60/99: vol_23 all near1: sharper AND > 0.2                99.2% / 15.20; 257s elapsed, ~66s left
+[fold 3] step 50/99: vol_17 all near3: sharper AND > 0.2                 0.0% / 26.56; 257s elapsed, ~105s left
+[fold 2] step 79/99: vol_27 P: sharper AND > 0.2, OR > 0.99             91.2% / 15.77; 257s elapsed, ~27s left
+[fold 0] step 81/99: vol_28 all near: sharper AND > 0.2, OR > 0.95     100.0% / 16.26; 257s elapsed, ~24s left
+[fold 1] step 70/99: vol_29 all near: sharper AND > 0.2, OR > 0.97     100.0% / 15.73; 258s elapsed, ~42s left
+[fold 4] step 61/99: vol_23 all near1: sharper AND > 0.2, OR > 0.95     99.2% / 15.20; 258s elapsed, ~64s left
+[fold 2] step 80/99: vol_27 all near: sharper AND > 0.2                 91.2% / 15.77; 259s elapsed, ~26s left
+[fold 0] step 82/99: vol_28 all near: sharper AND > 0.2, OR > 0.97     100.0% / 16.26; 259s elapsed, ~23s left
+[fold 1] step 71/99: vol_29 all near: sharper AND > 0.2, OR > 0.99     100.0% / 15.73; 259s elapsed, ~40s left
+[fold 4] step 62/99: vol_23 all near3: sharper AND > 0.2                99.2% / 15.18; 260s elapsed, ~62s left
+[fold 2] step 81/99: vol_27 all near: sharper AND > 0.2, OR > 0.95      91.2% / 15.77; 260s elapsed, ~24s left
+[fold 0] step 83/99: vol_28 all near: sharper AND > 0.2, OR > 0.99     100.0% / 16.26; 261s elapsed, ~21s left
+[fold 1] step 72/99: vol_29 all near1: sharper AND > 0.2               100.0% / 15.73; 261s elapsed, ~39s left
+[fold 3] step 51/99: vol_17 all near3: sharper AND > 0.2, OR > 0.95      0.0% / 26.56; 261s elapsed, ~105s left
+[fold 4] step 63/99: vol_23 all near3: sharper AND > 0.2, OR > 0.95     99.2% / 15.18; 261s elapsed, ~60s left
+[fold 2] step 82/99: vol_27 all near: sharper AND > 0.2, OR > 0.97      91.2% / 15.77; 262s elapsed, ~23s left
+[fold 0] step 84/99: vol_28 all near1: sharper AND > 0.2               100.0% / 16.26; 262s elapsed, ~20s left
+[fold 1] step 73/99: vol_29 all near1: sharper AND > 0.2, OR > 0.95    100.0% / 15.73; 262s elapsed, ~38s left
+[fold 3] step 52/99: vol_31 P: sharper AND > 0.2                        97.4% / 15.88; 263s elapsed, ~102s left
+[fold 2] step 83/99: vol_27 all near: sharper AND > 0.2, OR > 0.99      91.2% / 15.77; 263s elapsed, ~22s left
+[fold 4] step 64/99: vol_30 P: sharper AND > 0.2                        90.1% / 17.45; 264s elapsed, ~59s left
+[fold 1] step 74/99: vol_29 all near3: sharper AND > 0.2               100.0% / 15.73; 264s elapsed, ~36s left
+[fold 0] step 85/99: vol_28 all near1: sharper AND > 0.2, OR > 0.95    100.0% / 16.26; 264s elapsed, ~19s left
+[fold 3] step 53/99: vol_31 P: sharper AND > 0.2, OR > 0.95             99.6% / 15.91; 264s elapsed, ~99s left
+[fold 2] step 84/99: vol_27 all near1: sharper AND > 0.2                91.2% / 15.77; 265s elapsed, ~20s left
+[fold 1] step 75/99: vol_29 all near3: sharper AND > 0.2, OR > 0.95    100.0% / 15.73; 265s elapsed, ~35s left
+[fold 0] step 86/99: vol_28 all near3: sharper AND > 0.2               100.0% / 16.26; 266s elapsed, ~18s left
+[fold 4] step 65/99: vol_30 P: sharper AND > 0.2, OR > 0.95             90.5% / 17.42; 266s elapsed, ~58s left
+[fold 3] step 54/99: vol_31 P: sharper AND > 0.2, OR > 0.97             98.6% / 15.88; 266s elapsed, ~97s left
+[fold 2] step 85/99: vol_27 all near1: sharper AND > 0.2, OR > 0.95     91.2% / 15.77; 267s elapsed, ~19s left
+[fold 1] step 76/99: vol_33 P: sharper AND > 0.2                       100.0% / 15.24; 267s elapsed, ~33s left
+[fold 0] step 87/99: vol_28 all near3: sharper AND > 0.2, OR > 0.95    100.0% / 16.26; 267s elapsed, ~16s left
+[fold 3] step 55/99: vol_31 P: sharper AND > 0.2, OR > 0.99             98.6% / 15.88; 268s elapsed, ~94s left
+[fold 2] step 86/99: vol_27 all near3: sharper AND > 0.2                91.2% / 15.77; 268s elapsed, ~18s left
+[fold 4] step 66/99: vol_30 P: sharper AND > 0.2, OR > 0.97             90.5% / 17.45; 268s elapsed, ~56s left
+[fold 1] step 77/99: vol_33 P: sharper AND > 0.2, OR > 0.95            100.0% / 15.24; 269s elapsed, ~32s left
+[fold 3] step 56/99: vol_31 all near: sharper AND > 0.2                 97.7% / 15.85; 269s elapsed, ~92s left
+[fold 0] step 88/99: vol_39 P: sharper AND > 0.2                        94.0% / 15.64; 269s elapsed, ~15s left
+[fold 2] step 87/99: vol_27 all near3: sharper AND > 0.2, OR > 0.95     91.2% / 15.77; 270s elapsed, ~16s left
+[fold 1] step 78/99: vol_33 P: sharper AND > 0.2, OR > 0.97            100.0% / 15.24; 270s elapsed, ~30s left
+[fold 4] step 67/99: vol_30 P: sharper AND > 0.2, OR > 0.99             90.1% / 17.45; 270s elapsed, ~55s left
+[fold 3] step 57/99: vol_31 all near: sharper AND > 0.2, OR > 0.95     100.0% / 15.91; 271s elapsed, ~89s left
+[fold 0] step 89/99: vol_39 P: sharper AND > 0.2, OR > 0.95             94.7% / 15.64; 271s elapsed, ~14s left
+[fold 1] step 79/99: vol_33 P: sharper AND > 0.2, OR > 0.99            100.0% / 15.24; 271s elapsed, ~29s left
+[fold 2] step 88/99: vol_35 P: sharper AND > 0.2                        97.4% / 15.49; 272s elapsed, ~15s left
+[fold 4] step 68/99: vol_30 all near: sharper AND > 0.2                 90.3% / 15.88; 272s elapsed, ~53s left
+[fold 3] step 58/99: vol_31 all near: sharper AND > 0.2, OR > 0.97     100.0% / 15.91; 272s elapsed, ~86s left
+[fold 0] step 90/99: vol_39 P: sharper AND > 0.2, OR > 0.97             94.5% / 15.64; 272s elapsed, ~12s left
+[fold 1] step 80/99: vol_33 all near: sharper AND > 0.2                100.0% / 15.24; 273s elapsed, ~28s left
+[fold 2] step 89/99: vol_35 P: sharper AND > 0.2, OR > 0.95             97.3% / 15.49; 273s elapsed, ~14s left
+[fold 4] step 69/99: vol_30 all near: sharper AND > 0.2, OR > 0.95      90.3% / 15.88; 274s elapsed, ~51s left
+[fold 3] step 59/99: vol_31 all near: sharper AND > 0.2, OR > 0.99      97.7% / 15.85; 274s elapsed, ~84s left
+[fold 0] step 91/99: vol_39 P: sharper AND > 0.2, OR > 0.99             94.0% / 15.64; 274s elapsed, ~11s left
+[fold 1] step 81/99: vol_33 all near: sharper AND > 0.2, OR > 0.95     100.0% / 15.24; 274s elapsed, ~26s left
+[fold 2] step 90/99: vol_35 P: sharper AND > 0.2, OR > 0.97             97.3% / 15.49; 275s elapsed, ~12s left
+[fold 0] step 92/99: vol_39 all near: sharper AND > 0.2                 94.2% / 15.59; 275s elapsed, ~10s left
+[fold 3] step 60/99: vol_31 all near1: sharper AND > 0.2                97.7% / 15.86; 275s elapsed, ~81s left
+[fold 4] step 70/99: vol_30 all near: sharper AND > 0.2, OR > 0.97      90.3% / 15.88; 275s elapsed, ~50s left
+[fold 1] step 82/99: vol_33 all near: sharper AND > 0.2, OR > 0.97     100.0% / 15.24; 276s elapsed, ~25s left
+[fold 2] step 91/99: vol_35 P: sharper AND > 0.2, OR > 0.99             97.4% / 15.49; 276s elapsed, ~11s left
+[fold 0] step 93/99: vol_39 all near: sharper AND > 0.2, OR > 0.95      94.5% / 15.59; 277s elapsed, ~8s left
+[fold 3] step 61/99: vol_31 all near1: sharper AND > 0.2, OR > 0.95    100.0% / 15.91; 277s elapsed, ~79s left
+[fold 4] step 71/99: vol_30 all near: sharper AND > 0.2, OR > 0.99      90.3% / 15.88; 277s elapsed, ~48s left
+[fold 1] step 83/99: vol_33 all near: sharper AND > 0.2, OR > 0.99     100.0% / 15.24; 277s elapsed, ~23s left
+[fold 2] step 92/99: vol_35 all near: sharper AND > 0.2                100.0% / 15.50; 278s elapsed, ~10s left
+[fold 0] step 94/99: vol_39 all near: sharper AND > 0.2, OR > 0.97      94.5% / 15.59; 278s elapsed, ~7s left
+[fold 3] step 62/99: vol_31 all near3: sharper AND > 0.2                97.7% / 15.86; 278s elapsed, ~77s left
+[fold 1] step 84/99: vol_33 all near1: sharper AND > 0.2               100.0% / 15.24; 279s elapsed, ~22s left
+[fold 4] step 72/99: vol_30 all near1: sharper AND > 0.2                90.3% / 15.94; 279s elapsed, ~46s left
+[fold 2] step 93/99: vol_35 all near: sharper AND > 0.2, OR > 0.95     100.0% / 15.50; 279s elapsed, ~8s left
+[fold 0] step 95/99: vol_39 all near: sharper AND > 0.2, OR > 0.99      94.2% / 15.59; 280s elapsed, ~5s left
+[fold 3] step 63/99: vol_31 all near3: sharper AND > 0.2, OR > 0.95    100.0% / 15.91; 280s elapsed, ~74s left
+[fold 1] step 85/99: vol_33 all near1: sharper AND > 0.2, OR > 0.95    100.0% / 15.24; 280s elapsed, ~20s left
+[fold 4] step 73/99: vol_30 all near1: sharper AND > 0.2, OR > 0.95     90.4% / 15.94; 280s elapsed, ~45s left
+[fold 2] step 94/99: vol_35 all near: sharper AND > 0.2, OR > 0.97     100.0% / 15.50; 281s elapsed, ~7s left
+[fold 0] step 96/99: vol_39 all near1: sharper AND > 0.2                94.2% / 15.63; 281s elapsed, ~4s left
+[fold 1] step 86/99: vol_33 all near3: sharper AND > 0.2               100.0% / 15.24; 281s elapsed, ~19s left
+[fold 3] step 64/99: vol_32 P: sharper AND > 0.2                        95.3% / 16.43; 282s elapsed, ~72s left
+[fold 4] step 74/99: vol_30 all near3: sharper AND > 0.2                90.3% / 15.97; 282s elapsed, ~43s left
+[fold 2] step 95/99: vol_35 all near: sharper AND > 0.2, OR > 0.99     100.0% / 15.50; 282s elapsed, ~6s left
+[fold 1] step 87/99: vol_33 all near3: sharper AND > 0.2, OR > 0.95    100.0% / 15.24; 283s elapsed, ~17s left
+[fold 0] step 97/99: vol_39 all near1: sharper AND > 0.2, OR > 0.95     95.3% / 15.65; 283s elapsed, ~3s left
+[fold 3] step 65/99: vol_32 P: sharper AND > 0.2, OR > 0.95            100.0% / 16.45; 284s elapsed, ~70s left
+[fold 2] step 96/99: vol_35 all near1: sharper AND > 0.2               100.0% / 15.50; 284s elapsed, ~4s left
+[fold 4] step 75/99: vol_30 all near3: sharper AND > 0.2, OR > 0.95     90.3% / 15.97; 284s elapsed, ~41s left
+[fold 0] step 98/99: vol_39 all near3: sharper AND > 0.2                95.3% / 15.62; 284s elapsed, ~1s left
+[fold 1] step 88/99: vol_37 P: sharper AND > 0.2                       100.0% / 15.42; 285s elapsed, ~16s left
+[fold 3] step 66/99: vol_32 P: sharper AND > 0.2, OR > 0.97            100.0% / 16.47; 285s elapsed, ~68s left
+[fold 2] step 97/99: vol_35 all near1: sharper AND > 0.2, OR > 0.95    100.0% / 15.50; 285s elapsed, ~3s left
+[fold 0] step 99/99: vol_39 all near3: sharper AND > 0.2, OR > 0.95     95.6% / 15.62; 286s elapsed, ~0s left
+[fold 4] step 76/99: vol_36 P: sharper AND > 0.2                        99.9% / 15.55; 286s elapsed, ~40s left
+[fold 1] step 89/99: vol_37 P: sharper AND > 0.2, OR > 0.95            100.0% / 15.42; 286s elapsed, ~15s left
+[fold 2] step 98/99: vol_35 all near3: sharper AND > 0.2               100.0% / 15.50; 287s elapsed, ~1s left
+[fold 3] step 67/99: vol_32 P: sharper AND > 0.2, OR > 0.99             99.7% / 16.48; 287s elapsed, ~65s left
+[fold 4] step 77/99: vol_36 P: sharper AND > 0.2, OR > 0.95            100.0% / 15.55; 288s elapsed, ~38s left
+[fold 1] step 90/99: vol_37 P: sharper AND > 0.2, OR > 0.97            100.0% / 15.42; 288s elapsed, ~13s left
+[fold 2] step 99/99: vol_35 all near3: sharper AND > 0.2, OR > 0.95    100.0% / 15.50; 289s elapsed, ~0s left
+[fold 3] step 68/99: vol_32 all near: sharper AND > 0.2                 95.3% / 16.43; 289s elapsed, ~63s left
+[fold 4] step 78/99: vol_36 P: sharper AND > 0.2, OR > 0.97            100.0% / 15.56; 289s elapsed, ~36s left
+[fold 1] step 91/99: vol_37 P: sharper AND > 0.2, OR > 0.99            100.0% / 15.42; 289s elapsed, ~12s left
+[fold 3] step 69/99: vol_32 all near: sharper AND > 0.2, OR > 0.95     100.0% / 16.47; 290s elapsed, ~61s left
+[fold 4] step 79/99: vol_36 P: sharper AND > 0.2, OR > 0.99            100.0% / 15.56; 290s elapsed, ~34s left
+[fold 1] step 92/99: vol_37 all near: sharper AND > 0.2                100.0% / 15.43; 291s elapsed, ~10s left
+[fold 3] step 70/99: vol_32 all near: sharper AND > 0.2, OR > 0.97      99.7% / 16.48; 292s elapsed, ~59s left
+[fold 4] step 80/99: vol_36 all near: sharper AND > 0.2                 99.9% / 15.55; 292s elapsed, ~32s left
+[fold 1] step 93/99: vol_37 all near: sharper AND > 0.2, OR > 0.95     100.0% / 15.43; 292s elapsed, ~9s left
+[fold 3] step 71/99: vol_32 all near: sharper AND > 0.2, OR > 0.99      97.5% / 16.48; 293s elapsed, ~56s left
+[fold 1] step 94/99: vol_37 all near: sharper AND > 0.2, OR > 0.97     100.0% / 15.43; 293s elapsed, ~7s left
+[fold 4] step 81/99: vol_36 all near: sharper AND > 0.2, OR > 0.95     100.0% / 15.56; 293s elapsed, ~31s left
+[fold 1] step 95/99: vol_37 all near: sharper AND > 0.2, OR > 0.99     100.0% / 15.43; 295s elapsed, ~6s left
+[fold 3] step 72/99: vol_32 all near1: sharper AND > 0.2                95.3% / 16.43; 295s elapsed, ~54s left
+[fold 4] step 82/99: vol_36 all near: sharper AND > 0.2, OR > 0.97     100.0% / 15.56; 295s elapsed, ~29s left
+[fold 1] step 96/99: vol_37 all near1: sharper AND > 0.2               100.0% / 15.42; 296s elapsed, ~4s left
+[fold 4] step 83/99: vol_36 all near: sharper AND > 0.2, OR > 0.99     100.0% / 15.56; 296s elapsed, ~27s left
+[fold 3] step 73/99: vol_32 all near1: sharper AND > 0.2, OR > 0.95    100.0% / 16.45; 296s elapsed, ~52s left
+[fold 1] step 97/99: vol_37 all near1: sharper AND > 0.2, OR > 0.95    100.0% / 15.42; 298s elapsed, ~3s left
+[fold 4] step 84/99: vol_36 all near1: sharper AND > 0.2                99.9% / 15.55; 298s elapsed, ~25s left
+[fold 3] step 74/99: vol_32 all near3: sharper AND > 0.2                95.3% / 16.43; 298s elapsed, ~50s left
+[fold 1] step 98/99: vol_37 all near3: sharper AND > 0.2                63.1% / 15.11; 299s elapsed, ~1s left
+[fold 4] step 85/99: vol_36 all near1: sharper AND > 0.2, OR > 0.95    100.0% / 15.56; 299s elapsed, ~24s left
+[fold 3] step 75/99: vol_32 all near3: sharper AND > 0.2, OR > 0.95     99.7% / 16.53; 300s elapsed, ~48s left
+[fold 1] step 99/99: vol_37 all near3: sharper AND > 0.2, OR > 0.95     63.1% / 15.11; 300s elapsed, ~0s left
+[fold 4] step 86/99: vol_36 all near3: sharper AND > 0.2                99.9% / 15.55; 301s elapsed, ~22s left
+[fold 3] step 76/99: vol_34 P: sharper AND > 0.2                        97.5% / 15.73; 302s elapsed, ~46s left
+[fold 4] step 87/99: vol_36 all near3: sharper AND > 0.2, OR > 0.95    100.0% / 15.56; 302s elapsed, ~20s left
+[fold 3] step 77/99: vol_34 P: sharper AND > 0.2, OR > 0.95             97.5% / 15.73; 303s elapsed, ~44s left
+[fold 3] step 78/99: vol_34 P: sharper AND > 0.2, OR > 0.97             97.5% / 15.73; 304s elapsed, ~41s left
+[fold 4] step 88/99: vol_38 P: sharper AND > 0.2                        97.4% / 15.74; 304s elapsed, ~19s left
+[fold 3] step 79/99: vol_34 P: sharper AND > 0.2, OR > 0.99             97.5% / 15.73; 306s elapsed, ~39s left
+[fold 4] step 89/99: vol_38 P: sharper AND > 0.2, OR > 0.95             97.4% / 15.73; 306s elapsed, ~17s left
+[fold 3] step 80/99: vol_34 all near: sharper AND > 0.2                 97.5% / 15.73; 307s elapsed, ~37s left
+[fold 4] step 90/99: vol_38 P: sharper AND > 0.2, OR > 0.97             97.4% / 15.73; 307s elapsed, ~15s left
+[fold 3] step 81/99: vol_34 all near: sharper AND > 0.2, OR > 0.95      97.5% / 15.73; 309s elapsed, ~35s left
+[fold 4] step 91/99: vol_38 P: sharper AND > 0.2, OR > 0.99             97.4% / 15.74; 309s elapsed, ~13s left
+[fold 4] step 92/99: vol_38 all near: sharper AND > 0.2                 98.4% / 15.73; 310s elapsed, ~12s left
+[fold 3] step 82/99: vol_34 all near: sharper AND > 0.2, OR > 0.97      97.5% / 15.73; 310s elapsed, ~33s left
+[fold 4] step 93/99: vol_38 all near: sharper AND > 0.2, OR > 0.95      98.4% / 15.73; 311s elapsed, ~10s left
+[fold 3] step 83/99: vol_34 all near: sharper AND > 0.2, OR > 0.99      97.5% / 15.73; 311s elapsed, ~31s left
+[fold 4] step 94/99: vol_38 all near: sharper AND > 0.2, OR > 0.97      98.4% / 15.73; 313s elapsed, ~8s left
+[fold 3] step 84/99: vol_34 all near1: sharper AND > 0.2                97.5% / 15.73; 313s elapsed, ~29s left
+[fold 4] step 95/99: vol_38 all near: sharper AND > 0.2, OR > 0.99      98.4% / 15.73; 314s elapsed, ~7s left
+[fold 3] step 85/99: vol_34 all near1: sharper AND > 0.2, OR > 0.95     97.5% / 15.73; 314s elapsed, ~27s left
+[fold 4] step 96/99: vol_38 all near1: sharper AND > 0.2                98.4% / 15.74; 316s elapsed, ~5s left
+[fold 3] step 86/99: vol_34 all near3: sharper AND > 0.2                97.5% / 15.70; 316s elapsed, ~25s left
+[fold 4] step 97/99: vol_38 all near1: sharper AND > 0.2, OR > 0.95     98.4% / 15.73; 317s elapsed, ~3s left
+[fold 3] step 87/99: vol_34 all near3: sharper AND > 0.2, OR > 0.95     97.5% / 15.70; 317s elapsed, ~23s left
+[fold 4] step 98/99: vol_38 all near3: sharper AND > 0.2                50.1% / 15.20; 318s elapsed, ~2s left
+[fold 3] step 88/99: vol_40 P: sharper AND > 0.2                        99.9% / 15.28; 319s elapsed, ~21s left
+[fold 4] step 99/99: vol_38 all near3: sharper AND > 0.2, OR > 0.95     49.9% / 15.19; 320s elapsed, ~0s left
+[fold 3] step 89/99: vol_40 P: sharper AND > 0.2, OR > 0.95            100.0% / 15.29; 320s elapsed, ~19s left
+[fold 3] step 90/99: vol_40 P: sharper AND > 0.2, OR > 0.97            100.0% / 15.29; 322s elapsed, ~17s left
+[fold 3] step 91/99: vol_40 P: sharper AND > 0.2, OR > 0.99            100.0% / 15.29; 323s elapsed, ~15s left
+[fold 3] step 92/99: vol_40 all near: sharper AND > 0.2                 99.9% / 15.28; 324s elapsed, ~13s left
+[fold 3] step 93/99: vol_40 all near: sharper AND > 0.2, OR > 0.95     100.0% / 15.29; 325s elapsed, ~11s left
+[fold 3] step 94/99: vol_40 all near: sharper AND > 0.2, OR > 0.97     100.0% / 15.29; 326s elapsed, ~9s left
+[fold 3] step 95/99: vol_40 all near: sharper AND > 0.2, OR > 0.99     100.0% / 15.29; 327s elapsed, ~7s left
+[fold 3] step 96/99: vol_40 all near1: sharper AND > 0.2                99.9% / 15.28; 328s elapsed, ~6s left
+[fold 3] step 97/99: vol_40 all near1: sharper AND > 0.2, OR > 0.95    100.0% / 15.29; 330s elapsed, ~4s left
+[fold 3] step 98/99: vol_40 all near3: sharper AND > 0.2                99.9% / 15.28; 331s elapsed, ~2s left
+[fold 3] step 99/99: vol_40 all near3: sharper AND > 0.2, OR > 0.95    100.0% / 15.29; 332s elapsed, ~0s left
+
+PART COMBO, folds [0, 1, 2, 3, 4], 40 volumes, 5-fold models, 50-image budget
+
+1. THE RATING BY ITSELF, pairs within 2 steps of the optimum
+   rating             right (>0.5): all 40  vol 01-13  vol 14-40 | at the optimum, neighbours rated > 0.2: all 40  vol 01-13  vol 14-40 | one step away, the move to the optimum rated > 0.2: all 40  vol 01-13  vol 14-40 | volumes whose optimum holds (rating and sharpness)
+   P                                   91.3%     96.4%     88.9%  |                                         10.0%      7.7%     11.1%  |                                                      99.2%     98.7%     99.4%   |   38 of 40
+   all near                            91.5%     96.1%     89.3%  |                                          7.5%      5.1%      8.6%  |                                                      99.2%    100.0%     98.8%   |   38 of 40
+   all near1                           91.4%     96.2%     89.1%  |                                          7.1%      5.1%      8.0%  |                                                      99.6%     98.7%    100.0%   |   38 of 40
+   all near3                           91.4%     95.4%     89.4%  |                                          7.1%      5.1%      8.0%  |                                                      97.5%     98.7%     96.9%   |   38 of 40
+
+2. END TO END (reorder finish): exact / images
+   rating: move if                                        all 40        vol 01-13        vol 14-40    choosing days     scoring days   without 16, 17   within 1  within 2   vs v3_clean's ranker, 95% over volumes: points, images
+   P: sharper AND > 0.2                            87.2% / 16.55    98.4% / 15.66    84.8% / 16.74    90.7% / 16.15    80.3% / 17.33    92.5% / 16.16     90.4%     93.7%    reference
+   P: sharper AND > 0.2, OR > 0.95                 87.7% / 16.55    99.0% / 15.66    85.3% / 16.74    91.3% / 16.14    80.6% / 17.33    93.0% / 16.15     90.6%     93.7%     +0.5 ( +0.2 to  +0.9), -0.01 (-0.02 to +0.01)
+   P: sharper AND > 0.2, OR > 0.97                 87.6% / 16.55    99.0% / 15.66    85.2% / 16.74    91.3% / 16.14    80.5% / 17.33    93.0% / 16.16     90.6%     93.7%     +0.4 ( +0.1 to  +0.8), -0.00 (-0.02 to +0.01)
+   P: sharper AND > 0.2, OR > 0.99                 87.4% / 16.54    98.5% / 15.66    85.1% / 16.73    91.0% / 16.14    80.5% / 17.33    92.8% / 16.15     90.5%     93.7%     +0.2 ( +0.0 to  +0.5), -0.01 (-0.02 to +0.00)
+   all near: sharper AND > 0.2                     87.6% / 16.47    99.7% / 15.67    85.1% / 16.64    91.1% / 16.11    80.9% / 17.17    93.0% / 16.09     90.7%     94.1%     +0.4 ( +0.1 to  +1.0), -0.08 (-0.21 to +0.01)
+   all near: sharper AND > 0.2, OR > 0.95          88.0% / 16.46   100.0% / 15.67    85.5% / 16.63    91.5% / 16.10    81.2% / 17.17    93.4% / 16.08     90.9%     94.1%     +0.8 ( +0.4 to  +1.5), -0.09 (-0.22 to +0.01)
+   all near: sharper AND > 0.2, OR > 0.97          88.0% / 16.46   100.0% / 15.67    85.5% / 16.63    91.5% / 16.09    81.2% / 17.17    93.4% / 16.08     90.9%     94.1%     +0.8 ( +0.4 to  +1.4), -0.09 (-0.22 to +0.01)
+   all near: sharper AND > 0.2, OR > 0.99          87.7% / 16.46    99.7% / 15.67    85.2% / 16.63    91.2% / 16.10    80.9% / 17.16    93.1% / 16.08     90.7%     94.1%     +0.5 ( +0.2 to  +1.1), -0.09 (-0.21 to +0.01)
+   all near1: sharper AND > 0.2                    87.5% / 16.56    99.0% / 15.67    85.0% / 16.75    91.0% / 16.15    80.6% / 17.34    92.8% / 16.11     90.7%     93.9%     +0.3 ( +0.1 to  +0.5), +0.00 (-0.12 to +0.10)
+   all near1: sharper AND > 0.2, OR > 0.95         87.9% / 16.57    99.3% / 15.66    85.5% / 16.77    91.5% / 16.17    80.8% / 17.35    93.3% / 16.13     90.9%     93.4%     +0.7 ( +0.3 to  +1.1), +0.02 (-0.11 to +0.14)
+   all near3: sharper AND > 0.2                    85.1% / 16.52    98.3% / 15.65    82.3% / 16.70    87.7% / 16.07    80.2% / 17.38    90.3% / 16.06     90.8%     94.3%     -2.1 ( -5.9 to  +0.6), -0.04 (-0.17 to +0.13)
+   all near3: sharper AND > 0.2, OR > 0.95         85.4% / 16.51    98.5% / 15.65    82.6% / 16.70    88.0% / 16.07    80.4% / 17.38    90.6% / 16.05     90.9%     94.3%     -1.8 ( -5.6 to  +0.9), -0.04 (-0.18 to +0.12)
+
+3. EXACT SUCCESS PER VOLUME
+   rating: move if                               vol_10  vol_14  vol_16  vol_17  vol_21  vol_22  vol_24  vol_30  vol_35  vol_38  vol_39
+   P: sharper AND > 0.2                           86.6%   34.7%    0.0%    0.0%   60.6%   86.8%   82.7%   90.1%   97.4%   97.4%   94.0%
+   P: sharper AND > 0.2, OR > 0.95                86.6%   36.6%    0.0%    0.0%   62.3%   87.5%   82.7%   90.5%   97.3%   97.4%   94.7%
+   P: sharper AND > 0.2, OR > 0.97                86.6%   36.4%    0.0%    0.0%   61.6%   87.5%   82.7%   90.5%   97.3%   97.4%   94.5%
+   P: sharper AND > 0.2, OR > 0.99                86.6%   35.8%    0.0%    0.0%   60.6%   86.8%   82.7%   90.1%   97.4%   97.4%   94.0%
+   all near: sharper AND > 0.2                   100.0%   34.3%    0.0%    0.0%   60.9%   87.0%   86.0%   90.3%  100.0%   98.4%   94.2%
+   all near: sharper AND > 0.2, OR > 0.95        100.0%   36.1%    0.0%    0.0%   61.9%   87.0%   86.0%   90.3%  100.0%   98.4%   94.5%
+   all near: sharper AND > 0.2, OR > 0.97        100.0%   36.0%    0.0%    0.0%   61.6%   87.0%   86.0%   90.3%  100.0%   98.4%   94.5%
+   all near: sharper AND > 0.2, OR > 0.99        100.0%   34.5%    0.0%    0.0%   60.9%   87.0%   86.0%   90.3%  100.0%   98.4%   94.2%
+   all near1: sharper AND > 0.2                   91.3%   34.4%    0.0%    0.0%   61.2%   86.8%   84.1%   90.3%  100.0%   98.4%   94.2%
+   all near1: sharper AND > 0.2, OR > 0.95        91.3%   36.6%    0.0%    0.0%   61.9%   86.8%   84.1%   90.4%  100.0%   98.4%   95.3%
+   all near3: sharper AND > 0.2                   81.9%   34.7%    0.0%    0.0%   59.9%   90.4%   88.6%   90.3%  100.0%   50.1%   95.3%
+   all near3: sharper AND > 0.2, OR > 0.95        81.9%   35.2%    0.0%    0.0%   59.9%   90.4%   88.6%   90.3%  100.0%   49.9%   95.6%
+
+Not final numbers: 5 folds only, replay only. Pick a variant from the choosing-days column only.
+
+done in 334s

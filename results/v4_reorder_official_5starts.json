@@ -1,0 +1,61 @@
+{
+ "controller": "v4_reorder",
+ "backend": "official",
+ "folds": {
+  "0": {
+   "n_volumes": 8,
+   "n_episodes": 40,
+   "exact_success": 0.875,
+   "macro_success": 0.875,
+   "wrong_stop": 0.125,
+   "truncated": 0.0,
+   "left_area": 0.0,
+   "mean_steps": 16.4,
+   "failure_distance": 4.6
+  },
+  "1": {
+   "n_volumes": 8,
+   "n_episodes": 40,
+   "exact_success": 0.95,
+   "macro_success": 0.95,
+   "wrong_stop": 0.05,
+   "truncated": 0.0,
+   "left_area": 0.0,
+   "mean_steps": 15.95,
+   "failure_distance": 5.0
+  },
+  "2": {
+   "n_volumes": 8,
+   "n_episodes": 40,
+   "exact_success": 0.95,
+   "macro_success": 0.95,
+   "wrong_stop": 0.05,
+   "truncated": 0.0,
+   "left_area": 0.0,
+   "mean_steps": 15.5,
+   "failure_distance": 3.0
+  },
+  "3": {
+   "n_volumes": 8,
+   "n_episodes": 40,
+   "exact_success": 0.875,
+   "macro_success": 0.875,
+   "wrong_stop": 0.125,
+   "truncated": 0.0,
+   "left_area": 0.0,
+   "mean_steps": 16.625,
+   "failure_distance": 5.2
+  },
+  "4": {
+   "n_volumes": 8,
+   "n_episodes": 40,
+   "exact_success": 0.875,
+   "macro_success": 0.875,
+   "wrong_stop": 0.125,
+   "truncated": 0.0,
+   "left_area": 0.0,
+   "mean_steps": 16.05,
+   "failure_distance": 4.0
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "controller": "v4_reorder",
+ "backend": "table",
+ "folds": [
+  4
+ ],
+ "n_episodes": 5276,
+ "exact_success": 0.8216451857467779,
+ "macro_success": 0.9047243427026102,
+ "within1": 0.8328278999241849,
+ "mean_steps": 16.5562926459439,
+ "wrong_stop": 0.17835481425322214,
+ "left_area": 0.0,
+ "truncated": 0.0,
+ "failure_distance": 3.9415515409139212,
+ "per_volume": {
+  "vol_03": {
+   "exact_success": 1.0,
+   "mean_steps": 14.947521865889213,
+   "n": 343
+  },
+  "vol_08": {
+   "exact_success": 1.0,
+   "mean_steps": 16.043731778425656,
+   "n": 343
+  },
+  "vol_13": {
+   "exact_success": 1.0,
+   "mean_steps": 16.434402332361515,
+   "n": 343
+  },
+  "vol_14": {
+   "exact_success": 0.35987978963185574,
+   "mean_steps": 19.24868519909842,
+   "n": 1331
+  },
+  "vol_23": {
+   "exact_success": 0.9917695473251029,
+   "mean_steps": 15.200274348422496,
+   "n": 729
+  },
+  "vol_30": {
+   "exact_success": 0.9026063100137174,
+   "mean_steps": 15.880658436213992,
+   "n": 729
+  },
+  "vol_36": {
+   "exact_success": 1.0,
+   "mean_steps": 15.555555555555555,
+   "n": 729
+  },
+  "vol_38": {
+   "exact_success": 0.9835390946502057,
+   "mean_steps": 15.728395061728396,
+   "n": 729
+  }
+ }
+}

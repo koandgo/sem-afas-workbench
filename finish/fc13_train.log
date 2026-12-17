@@ -1,0 +1,1103 @@
+5 folds in parallel, 3 threads each. Each fold: 6 ranker fits (about 4 min), then 8 volumes x 25 replays. Estimate 12-15 min in all.
+[fold 4] step 1/206: ranker 'cur -1617' trained on 100200 pairs from 30 volumes; 76s elapsed, ~15574s left
+[fold 2] step 1/206: ranker 'cur -1617' trained on 101868 pairs from 30 volumes; 78s elapsed, ~15922s left
+[fold 1] step 1/206: ranker 'cur -1617' trained on 101868 pairs from 30 volumes; 78s elapsed, ~16086s left
+[fold 0] step 1/206: ranker 'cur -1617' trained on 101316 pairs from 31 volumes; 80s elapsed, ~16310s left
+[fold 3] step 1/206: ranker 'cur -1617' trained on 104652 pairs from 31 volumes; 80s elapsed, ~16448s left
+[fold 4] step 2/206: ranker 'all near' trained on 105768 pairs from 32 volumes; 151s elapsed, ~15364s left
+[fold 2] step 2/206: ranker 'all near' trained on 107436 pairs from 32 volumes; 152s elapsed, ~15547s left
+[fold 0] step 2/206: ranker 'all near' trained on 104100 pairs from 32 volumes; 154s elapsed, ~15660s left
+[fold 1] step 2/206: ranker 'all near' trained on 107436 pairs from 32 volumes; 154s elapsed, ~15666s left
+[fold 3] step 2/206: ranker 'all near' trained on 107436 pairs from 32 volumes; 155s elapsed, ~15824s left
+[fold 4] step 3/206: ranker 'axis' trained on 47208 pairs from 32 volumes; 192s elapsed, ~12969s left
+[fold 2] step 3/206: ranker 'axis' trained on 47628 pairs from 32 volumes; 193s elapsed, ~13072s left
+[fold 0] step 3/206: ranker 'axis' trained on 46788 pairs from 32 volumes; 194s elapsed, ~13126s left
+[fold 1] step 3/206: ranker 'axis' trained on 47628 pairs from 32 volumes; 194s elapsed, ~13159s left
+[fold 3] step 3/206: ranker 'axis' trained on 47628 pairs from 32 volumes; 196s elapsed, ~13250s left
+[fold 4] step 4/206: ranker 'axis near' trained on 47208 pairs from 32 volumes; 232s elapsed, ~11736s left
+[fold 2] step 4/206: ranker 'axis near' trained on 47628 pairs from 32 volumes; 234s elapsed, ~11817s left
+[fold 0] step 4/206: ranker 'axis near' trained on 46788 pairs from 32 volumes; 235s elapsed, ~11857s left
+[fold 1] step 4/206: ranker 'axis near' trained on 47628 pairs from 32 volumes; 236s elapsed, ~11895s left
+[fold 3] step 4/206: ranker 'axis near' trained on 47628 pairs from 32 volumes; 237s elapsed, ~11965s left
+[fold 4] step 5/206: ranker 'axis landing' trained on 47208 pairs from 32 volumes; 273s elapsed, ~10978s left
+[fold 2] step 5/206: ranker 'axis landing' trained on 47628 pairs from 32 volumes; 275s elapsed, ~11052s left
+[fold 0] step 5/206: ranker 'axis landing' trained on 46788 pairs from 32 volumes; 275s elapsed, ~11075s left
+[fold 1] step 5/206: ranker 'axis landing' trained on 47628 pairs from 32 volumes; 277s elapsed, ~11116s left
+[fold 3] step 5/206: ranker 'axis landing' trained on 47628 pairs from 32 volumes; 278s elapsed, ~11170s left
+[fold 4] step 6/206: ranker 'axis near -1617' trained on 44520 pairs from 30 volumes; 314s elapsed, ~10461s left
+[fold 4] step 7/206: vol_03 P: sharper AND > 0.2                       100.0% / 14.95; 315s elapsed, ~8967s left
+[fold 2] step 6/206: ranker 'axis near -1617' trained on 44940 pairs from 30 volumes; 316s elapsed, ~10528s left
+[fold 4] step 8/206: vol_03 cur -1617: sharper AND > 0.2               100.0% / 14.95; 316s elapsed, ~7825s left
+[fold 0] step 6/206: ranker 'axis near -1617' trained on 45444 pairs from 31 volumes; 316s elapsed, ~10546s left
+[fold 4] step 9/206: vol_03 cur -1617: sharper AND > 0.1               100.0% / 14.95; 317s elapsed, ~6937s left
+[fold 1] step 6/206: ranker 'axis near -1617' trained on 44940 pairs from 30 volumes; 317s elapsed, ~10569s left
+[fold 2] step 7/206: vol_04 P: sharper AND > 0.2                       100.0% / 15.20; 317s elapsed, ~9020s left
+[fold 4] step 10/206: vol_03 cur -1617: sharper AND > 0.3               100.0% / 14.95; 318s elapsed, ~6226s left
+[fold 0] step 7/206: vol_01 P: sharper AND > 0.2                       100.0% / 15.22; 318s elapsed, ~9036s left
+[fold 2] step 8/206: vol_04 cur -1617: sharper AND > 0.2               100.0% / 15.20; 318s elapsed, ~7872s left
+[fold 4] step 11/206: vol_03 cur -1617: rating > 0.5 only               100.0% / 14.95; 318s elapsed, ~5644s left
+[fold 3] step 6/206: ranker 'axis near -1617' trained on 46284 pairs from 31 volumes; 318s elapsed, ~10615s left
+[fold 1] step 7/206: vol_11 P: sharper AND > 0.2                       100.0% / 15.57; 319s elapsed, ~9055s left
+[fold 0] step 8/206: vol_01 cur -1617: sharper AND > 0.2               100.0% / 15.22; 319s elapsed, ~7886s left
+[fold 2] step 9/206: vol_04 cur -1617: sharper AND > 0.1               100.0% / 15.20; 319s elapsed, ~6978s left
+[fold 4] step 12/206: vol_03 all near: sharper AND > 0.2                100.0% / 14.95; 319s elapsed, ~5158s left
+[fold 1] step 8/206: vol_11 cur -1617: sharper AND > 0.2               100.0% / 15.57; 319s elapsed, ~7902s left
+[fold 0] step 9/206: vol_01 cur -1617: sharper AND > 0.1               100.0% / 15.22; 319s elapsed, ~6990s left
+[fold 2] step 10/206: vol_04 cur -1617: sharper AND > 0.3               100.0% / 15.20; 320s elapsed, ~6263s left
+[fold 4] step 13/206: vol_03 all near: sharper AND > 0.1                100.0% / 14.95; 320s elapsed, ~4748s left
+[fold 3] step 7/206: vol_07 P: sharper AND > 0.2                       100.0% / 15.05; 320s elapsed, ~9093s left
+[fold 0] step 10/206: vol_01 cur -1617: sharper AND > 0.3               100.0% / 15.22; 320s elapsed, ~6274s left
+[fold 1] step 9/206: vol_11 cur -1617: sharper AND > 0.1               100.0% / 15.57; 320s elapsed, ~7007s left
+[fold 2] step 11/206: vol_04 cur -1617: rating > 0.5 only               100.0% / 15.21; 320s elapsed, ~5679s left
+[fold 4] step 14/206: vol_03 all near: sharper AND > 0.3                100.0% / 14.95; 321s elapsed, ~4397s left
+[fold 3] step 8/206: vol_07 cur -1617: sharper AND > 0.2               100.0% / 15.04; 321s elapsed, ~7935s left
+[fold 0] step 11/206: vol_01 cur -1617: rating > 0.5 only               100.0% / 15.22; 321s elapsed, ~5688s left
+[fold 1] step 10/206: vol_11 cur -1617: sharper AND > 0.3               100.0% / 15.57; 321s elapsed, ~6290s left
+[fold 2] step 12/206: vol_04 all near: sharper AND > 0.2                100.0% / 15.20; 321s elapsed, ~5191s left
+[fold 4] step 15/206: vol_03 all near: rating > 0.5 only                100.0% / 14.95; 321s elapsed, ~4092s left
+[fold 3] step 9/206: vol_07 cur -1617: sharper AND > 0.1               100.0% / 15.05; 321s elapsed, ~7034s left
+[fold 0] step 12/206: vol_01 all near: sharper AND > 0.2                100.0% / 15.22; 322s elapsed, ~5200s left
+[fold 1] step 11/206: vol_11 cur -1617: rating > 0.5 only               100.0% / 15.56; 322s elapsed, ~5703s left
+[fold 2] step 13/206: vol_04 all near: sharper AND > 0.1                100.0% / 15.20; 322s elapsed, ~4778s left
+[fold 4] step 16/206: vol_03 axis: sharper AND > 0.2                    100.0% / 14.95; 322s elapsed, ~3825s left
+[fold 3] step 10/206: vol_07 cur -1617: sharper AND > 0.3               100.0% / 15.04; 322s elapsed, ~6314s left
+[fold 0] step 13/206: vol_01 all near: sharper AND > 0.1                100.0% / 15.22; 322s elapsed, ~4787s left
+[fold 1] step 12/206: vol_11 all near: sharper AND > 0.2                100.0% / 15.57; 323s elapsed, ~5215s left
+[fold 2] step 14/206: vol_04 all near: sharper AND > 0.3                100.0% / 15.20; 323s elapsed, ~4425s left
+[fold 4] step 17/206: vol_03 axis: sharper AND > 0.1                    100.0% / 14.95; 323s elapsed, ~3589s left
+[fold 3] step 11/206: vol_07 cur -1617: rating > 0.5 only                96.2% / 15.02; 323s elapsed, ~5724s left
+[fold 0] step 14/206: vol_01 all near: sharper AND > 0.3                100.0% / 15.22; 323s elapsed, ~4434s left
+[fold 1] step 13/206: vol_11 all near: sharper AND > 0.1                100.0% / 15.57; 323s elapsed, ~4801s left
+[fold 2] step 15/206: vol_04 all near: rating > 0.5 only                100.0% / 15.21; 323s elapsed, ~4119s left
+[fold 4] step 18/206: vol_03 axis: sharper AND > 0.3                    100.0% / 14.95; 324s elapsed, ~3380s left
+[fold 3] step 12/206: vol_07 all near: sharper AND > 0.2                100.0% / 15.04; 324s elapsed, ~5232s left
+[fold 0] step 15/206: vol_01 all near: rating > 0.5 only                100.0% / 15.22; 324s elapsed, ~4127s left
+[fold 1] step 14/206: vol_11 all near: sharper AND > 0.3                100.0% / 15.57; 324s elapsed, ~4446s left
+[fold 2] step 16/206: vol_04 axis: sharper AND > 0.2                    100.0% / 15.20; 324s elapsed, ~3851s left
+[fold 4] step 19/206: vol_03 axis: rating > 0.5 only                    100.0% / 14.95; 324s elapsed, ~3192s left
+[fold 3] step 13/206: vol_07 all near: sharper AND > 0.1                100.0% / 15.04; 324s elapsed, ~4816s left
+[fold 0] step 16/206: vol_01 axis: sharper AND > 0.2                    100.0% / 15.22; 325s elapsed, ~3859s left
+[fold 1] step 15/206: vol_11 all near: rating > 0.5 only                100.0% / 15.56; 325s elapsed, ~4140s left
+[fold 4] step 20/206: vol_03 axis near: sharper AND > 0.2               100.0% / 14.95; 325s elapsed, ~3024s left
+[fold 2] step 17/206: vol_04 axis: sharper AND > 0.1                    100.0% / 15.20; 325s elapsed, ~3615s left
+[fold 3] step 14/206: vol_07 all near: sharper AND > 0.3                100.0% / 15.04; 325s elapsed, ~4460s left
+[fold 0] step 17/206: vol_01 axis: sharper AND > 0.1                    100.0% / 15.22; 326s elapsed, ~3622s left
+[fold 4] step 21/206: vol_03 axis near: sharper AND > 0.1               100.0% / 14.95; 326s elapsed, ~2871s left
+[fold 2] step 18/206: vol_04 axis: sharper AND > 0.3                    100.0% / 15.20; 326s elapsed, ~3404s left
+[fold 1] step 16/206: vol_11 axis: sharper AND > 0.2                    100.0% / 15.57; 326s elapsed, ~3871s left
+[fold 3] step 15/206: vol_07 all near: rating > 0.5 only                 97.4% / 15.03; 326s elapsed, ~4151s left
+[fold 0] step 18/206: vol_01 axis: sharper AND > 0.3                    100.0% / 15.22; 327s elapsed, ~3411s left
+[fold 4] step 22/206: vol_03 axis near: sharper AND > 0.3               100.0% / 14.95; 327s elapsed, ~2732s left
+[fold 2] step 19/206: vol_04 axis: rating > 0.5 only                    100.0% / 15.21; 327s elapsed, ~3216s left
+[fold 3] step 16/206: vol_07 axis: sharper AND > 0.2                    100.0% / 15.05; 327s elapsed, ~3881s left
+[fold 1] step 17/206: vol_11 axis: sharper AND > 0.1                    100.0% / 15.57; 327s elapsed, ~3634s left
+[fold 0] step 19/206: vol_01 axis: rating > 0.5 only                    100.0% / 15.22; 327s elapsed, ~3223s left
+[fold 4] step 23/206: vol_03 axis near: rating > 0.5 only               100.0% / 14.95; 327s elapsed, ~2606s left
+[fold 2] step 20/206: vol_04 axis near: sharper AND > 0.2               100.0% / 15.20; 328s elapsed, ~3047s left
+[fold 3] step 17/206: vol_07 axis: sharper AND > 0.1                    100.0% / 15.05; 328s elapsed, ~3644s left
+[fold 1] step 18/206: vol_11 axis: sharper AND > 0.3                    100.0% / 15.57; 328s elapsed, ~3424s left
+[fold 0] step 20/206: vol_01 axis near: sharper AND > 0.2               100.0% / 15.22; 328s elapsed, ~3054s left
+[fold 4] step 24/206: vol_03 axis landing: sharper AND > 0.2            100.0% / 14.95; 328s elapsed, ~2490s left
+[fold 2] step 21/206: vol_04 axis near: sharper AND > 0.1               100.0% / 15.20; 329s elapsed, ~2895s left
+[fold 3] step 18/206: vol_07 axis: sharper AND > 0.3                    100.0% / 15.04; 329s elapsed, ~3433s left
+[fold 1] step 19/206: vol_11 axis: rating > 0.5 only                    100.0% / 15.56; 329s elapsed, ~3236s left
+[fold 4] step 25/206: vol_03 axis landing: sharper AND > 0.1            100.0% / 14.95; 329s elapsed, ~2384s left
+[fold 0] step 21/206: vol_01 axis near: sharper AND > 0.1               100.0% / 15.22; 329s elapsed, ~2902s left
+[fold 2] step 22/206: vol_04 axis near: sharper AND > 0.3               100.0% / 15.20; 330s elapsed, ~2756s left
+[fold 3] step 19/206: vol_07 axis: rating > 0.5 only                    100.0% / 15.05; 330s elapsed, ~3244s left
+[fold 1] step 20/206: vol_11 axis near: sharper AND > 0.2               100.0% / 15.57; 330s elapsed, ~3067s left
+[fold 4] step 26/206: vol_03 axis landing: sharper AND > 0.3            100.0% / 14.95; 330s elapsed, ~2286s left
+[fold 0] step 22/206: vol_01 axis near: sharper AND > 0.3               100.0% / 15.22; 330s elapsed, ~2763s left
+[fold 3] step 20/206: vol_07 axis near: sharper AND > 0.2               100.0% / 15.04; 330s elapsed, ~3073s left
+[fold 2] step 23/206: vol_04 axis near: rating > 0.5 only               100.0% / 15.21; 330s elapsed, ~2630s left
+[fold 1] step 21/206: vol_11 axis near: sharper AND > 0.1               100.0% / 15.57; 331s elapsed, ~2914s left
+[fold 4] step 27/206: vol_03 axis landing: rating > 0.5 only            100.0% / 14.95; 331s elapsed, ~2195s left
+[fold 0] step 23/206: vol_01 axis near: rating > 0.5 only               100.0% / 15.22; 331s elapsed, ~2635s left
+[fold 3] step 21/206: vol_07 axis near: sharper AND > 0.1               100.0% / 15.04; 331s elapsed, ~2918s left
+[fold 2] step 24/206: vol_04 axis landing: sharper AND > 0.2            100.0% / 15.20; 331s elapsed, ~2513s left
+[fold 1] step 22/206: vol_11 axis near: sharper AND > 0.3               100.0% / 15.57; 332s elapsed, ~2774s left
+[fold 4] step 28/206: vol_03 axis near -1617: sharper AND > 0.2         100.0% / 14.95; 332s elapsed, ~2110s left
+[fold 0] step 24/206: vol_01 axis landing: sharper AND > 0.2            100.0% / 15.22; 332s elapsed, ~2519s left
+[fold 3] step 22/206: vol_07 axis near: sharper AND > 0.3                97.4% / 15.03; 332s elapsed, ~2778s left
+[fold 2] step 25/206: vol_04 axis landing: sharper AND > 0.1            100.0% / 15.20; 332s elapsed, ~2405s left
+[fold 1] step 23/206: vol_11 axis near: rating > 0.5 only               100.0% / 15.56; 333s elapsed, ~2647s left
+[fold 4] step 29/206: vol_03 axis near -1617: sharper AND > 0.1         100.0% / 14.95; 333s elapsed, ~2031s left
+[fold 3] step 23/206: vol_07 axis near: rating > 0.5 only                95.3% / 15.02; 333s elapsed, ~2649s left
+[fold 0] step 25/206: vol_01 axis landing: sharper AND > 0.1            100.0% / 15.22; 333s elapsed, ~2411s left
+[fold 2] step 26/206: vol_04 axis landing: sharper AND > 0.3            100.0% / 15.20; 333s elapsed, ~2306s left
+[fold 1] step 24/206: vol_11 axis landing: sharper AND > 0.2            100.0% / 15.57; 333s elapsed, ~2529s left
+[fold 4] step 30/206: vol_03 axis near -1617: sharper AND > 0.3         100.0% / 14.95; 334s elapsed, ~1957s left
+[fold 3] step 24/206: vol_07 axis landing: sharper AND > 0.2            100.0% / 15.04; 334s elapsed, ~2531s left
+[fold 0] step 26/206: vol_01 axis landing: sharper AND > 0.3            100.0% / 15.22; 334s elapsed, ~2311s left
+[fold 2] step 27/206: vol_04 axis landing: rating > 0.5 only            100.0% / 15.21; 334s elapsed, ~2213s left
+[fold 4] step 31/206: vol_03 axis near -1617: rating > 0.5 only         100.0% / 14.95; 334s elapsed, ~1887s left
+[fold 1] step 25/206: vol_11 axis landing: sharper AND > 0.1            100.0% / 15.58; 334s elapsed, ~2420s left
+[fold 3] step 25/206: vol_07 axis landing: sharper AND > 0.1            100.0% / 15.04; 334s elapsed, ~2421s left
+[fold 0] step 27/206: vol_01 axis landing: rating > 0.5 only            100.0% / 15.22; 335s elapsed, ~2218s left
+[fold 2] step 28/206: vol_04 axis near -1617: sharper AND > 0.2         100.0% / 15.20; 335s elapsed, ~2127s left
+[fold 1] step 26/206: vol_11 axis landing: sharper AND > 0.3            100.0% / 15.57; 335s elapsed, ~2320s left
+[fold 3] step 26/206: vol_07 axis landing: sharper AND > 0.3             86.0% / 15.00; 335s elapsed, ~2321s left
+[fold 0] step 28/206: vol_01 axis near -1617: sharper AND > 0.2         100.0% / 15.22; 335s elapsed, ~2132s left
+[fold 2] step 29/206: vol_04 axis near -1617: sharper AND > 0.1         100.0% / 15.20; 335s elapsed, ~2047s left
+[fold 4] step 32/206: vol_08 P: sharper AND > 0.2                       100.0% / 16.08; 336s elapsed, ~1826s left
+[fold 1] step 27/206: vol_11 axis landing: rating > 0.5 only            100.0% / 15.57; 336s elapsed, ~2227s left
+[fold 3] step 27/206: vol_07 axis landing: rating > 0.5 only             68.8% / 14.97; 336s elapsed, ~2228s left
+[fold 0] step 29/206: vol_01 axis near -1617: sharper AND > 0.1         100.0% / 15.22; 336s elapsed, ~2053s left
+[fold 2] step 30/206: vol_04 axis near -1617: sharper AND > 0.3         100.0% / 15.20; 336s elapsed, ~1973s left
+[fold 3] step 28/206: vol_07 axis near -1617: sharper AND > 0.2         100.0% / 15.04; 337s elapsed, ~2141s left
+[fold 4] step 33/206: vol_08 cur -1617: sharper AND > 0.2               100.0% / 16.08; 337s elapsed, ~1766s left
+[fold 1] step 28/206: vol_11 axis near -1617: sharper AND > 0.2         100.0% / 15.57; 337s elapsed, ~2142s left
+[fold 0] step 30/206: vol_01 axis near -1617: sharper AND > 0.3         100.0% / 15.22; 337s elapsed, ~1978s left
+[fold 2] step 31/206: vol_04 axis near -1617: rating > 0.5 only         100.0% / 15.21; 337s elapsed, ~1903s left
+[fold 3] step 29/206: vol_07 axis near -1617: sharper AND > 0.1         100.0% / 15.04; 338s elapsed, ~2061s left
+[fold 1] step 29/206: vol_11 axis near -1617: sharper AND > 0.1         100.0% / 15.57; 338s elapsed, ~2062s left
+[fold 4] step 34/206: vol_08 cur -1617: sharper AND > 0.1               100.0% / 16.08; 338s elapsed, ~1709s left
+[fold 0] step 31/206: vol_01 axis near -1617: rating > 0.5 only         100.0% / 15.22; 338s elapsed, ~1908s left
+[fold 3] step 30/206: vol_07 axis near -1617: sharper AND > 0.3         100.0% / 15.04; 338s elapsed, ~1986s left
+[fold 2] step 32/206: vol_06 P: sharper AND > 0.2                       100.0% / 15.01; 339s elapsed, ~1841s left
+[fold 1] step 30/206: vol_11 axis near -1617: sharper AND > 0.3         100.0% / 15.57; 339s elapsed, ~1987s left
+[fold 4] step 35/206: vol_08 cur -1617: sharper AND > 0.3               100.0% / 16.08; 339s elapsed, ~1656s left
+[fold 3] step 31/206: vol_07 axis near -1617: rating > 0.5 only          96.2% / 15.02; 339s elapsed, ~1915s left
+[fold 2] step 33/206: vol_06 cur -1617: sharper AND > 0.2               100.0% / 15.01; 339s elapsed, ~1780s left
+[fold 0] step 32/206: vol_02 P: sharper AND > 0.2                        93.9% / 15.43; 340s elapsed, ~1847s left
+[fold 1] step 31/206: vol_11 axis near -1617: rating > 0.5 only         100.0% / 15.56; 340s elapsed, ~1917s left
+[fold 4] step 36/206: vol_08 cur -1617: rating > 0.5 only               100.0% / 16.04; 340s elapsed, ~1604s left
+[fold 2] step 34/206: vol_06 cur -1617: sharper AND > 0.1               100.0% / 15.01; 340s elapsed, ~1721s left
+[fold 0] step 33/206: vol_02 cur -1617: sharper AND > 0.2                96.2% / 15.46; 340s elapsed, ~1784s left
+[fold 4] step 37/206: vol_08 all near: sharper AND > 0.2                100.0% / 16.07; 341s elapsed, ~1556s left
+[fold 3] step 32/206: vol_10 P: sharper AND > 0.2                        86.6% / 16.85; 341s elapsed, ~1854s left
+[fold 2] step 35/206: vol_06 cur -1617: sharper AND > 0.3               100.0% / 15.01; 341s elapsed, ~1666s left
+[fold 1] step 32/206: vol_12 P: sharper AND > 0.2                        98.8% / 16.41; 341s elapsed, ~1855s left
+[fold 0] step 34/206: vol_02 cur -1617: sharper AND > 0.1                93.0% / 15.43; 341s elapsed, ~1726s left
+[fold 4] step 38/206: vol_08 all near: sharper AND > 0.1                100.0% / 16.07; 342s elapsed, ~1510s left
+[fold 2] step 36/206: vol_06 cur -1617: rating > 0.5 only               100.0% / 15.01; 342s elapsed, ~1613s left
+[fold 0] step 35/206: vol_02 cur -1617: sharper AND > 0.3                97.1% / 15.46; 342s elapsed, ~1670s left
+[fold 3] step 33/206: vol_10 cur -1617: sharper AND > 0.2                64.1% / 16.58; 342s elapsed, ~1793s left
+[fold 1] step 33/206: vol_12 cur -1617: sharper AND > 0.2                98.8% / 16.41; 342s elapsed, ~1793s left
+[fold 2] step 37/206: vol_06 all near: sharper AND > 0.2                100.0% / 15.01; 342s elapsed, ~1564s left
+[fold 4] step 39/206: vol_08 all near: sharper AND > 0.3                100.0% / 16.07; 342s elapsed, ~1466s left
+[fold 0] step 36/206: vol_02 cur -1617: rating > 0.5 only               100.0% / 15.48; 343s elapsed, ~1618s left
+[fold 1] step 34/206: vol_12 cur -1617: sharper AND > 0.1                98.8% / 16.41; 343s elapsed, ~1735s left
+[fold 3] step 34/206: vol_10 cur -1617: sharper AND > 0.1                91.3% / 16.96; 343s elapsed, ~1735s left
+[fold 2] step 38/206: vol_06 all near: sharper AND > 0.1                100.0% / 15.01; 343s elapsed, ~1517s left
+[fold 4] step 40/206: vol_08 all near: rating > 0.5 only                100.0% / 16.03; 343s elapsed, ~1424s left
+[fold 0] step 37/206: vol_02 all near: sharper AND > 0.2                 97.1% / 15.46; 344s elapsed, ~1569s left
+[fold 1] step 35/206: vol_12 cur -1617: sharper AND > 0.3                98.8% / 16.41; 344s elapsed, ~1680s left
+[fold 2] step 39/206: vol_06 all near: sharper AND > 0.3                100.0% / 15.01; 344s elapsed, ~1472s left
+[fold 3] step 35/206: vol_10 cur -1617: sharper AND > 0.3                43.1% / 16.45; 344s elapsed, ~1680s left
+[fold 4] step 41/206: vol_08 axis: sharper AND > 0.2                    100.0% / 16.08; 344s elapsed, ~1385s left
+[fold 0] step 38/206: vol_02 all near: sharper AND > 0.1                 93.9% / 15.43; 344s elapsed, ~1522s left
+[fold 2] step 40/206: vol_06 all near: rating > 0.5 only                100.0% / 15.01; 345s elapsed, ~1430s left
+[fold 1] step 36/206: vol_12 cur -1617: rating > 0.5 only               100.0% / 16.41; 345s elapsed, ~1627s left
+[fold 4] step 42/206: vol_08 axis: sharper AND > 0.1                    100.0% / 16.08; 345s elapsed, ~1347s left
+[fold 0] step 39/206: vol_02 all near: sharper AND > 0.3                 97.1% / 15.46; 345s elapsed, ~1478s left
+[fold 3] step 36/206: vol_10 cur -1617: rating > 0.5 only                 0.0% / 17.65; 345s elapsed, ~1630s left
+[fold 2] step 41/206: vol_06 axis: sharper AND > 0.2                    100.0% / 15.01; 345s elapsed, ~1389s left
+[fold 1] step 37/206: vol_12 all near: sharper AND > 0.2                 98.8% / 16.42; 346s elapsed, ~1578s left
+[fold 0] step 40/206: vol_02 all near: rating > 0.5 only                100.0% / 15.48; 346s elapsed, ~1436s left
+[fold 4] step 43/206: vol_08 axis: sharper AND > 0.3                    100.0% / 16.07; 346s elapsed, ~1311s left
+[fold 2] step 42/206: vol_06 axis: sharper AND > 0.1                    100.0% / 15.02; 346s elapsed, ~1351s left
+[fold 3] step 37/206: vol_10 all near: sharper AND > 0.2                100.0% / 17.02; 346s elapsed, ~1581s left
+[fold 1] step 38/206: vol_12 all near: sharper AND > 0.1                 98.5% / 16.41; 346s elapsed, ~1532s left
+[fold 2] step 43/206: vol_06 axis: sharper AND > 0.3                    100.0% / 15.01; 347s elapsed, ~1314s left
+[fold 0] step 41/206: vol_02 axis: sharper AND > 0.2                     93.0% / 15.43; 347s elapsed, ~1395s left
+[fold 4] step 44/206: vol_08 axis: rating > 0.5 only                    100.0% / 16.05; 347s elapsed, ~1277s left
+[fold 3] step 38/206: vol_10 all near: sharper AND > 0.1                100.0% / 17.07; 347s elapsed, ~1535s left
+[fold 1] step 39/206: vol_12 all near: sharper AND > 0.3                 98.8% / 16.41; 347s elapsed, ~1487s left
+[fold 2] step 44/206: vol_06 axis: rating > 0.5 only                    100.0% / 15.01; 347s elapsed, ~1279s left
+[fold 0] step 42/206: vol_02 axis: sharper AND > 0.1                     93.0% / 15.43; 347s elapsed, ~1357s left
+[fold 4] step 45/206: vol_08 axis near: sharper AND > 0.2               100.0% / 16.07; 348s elapsed, ~1244s left
+[fold 2] step 45/206: vol_06 axis near: sharper AND > 0.2               100.0% / 15.01; 348s elapsed, ~1245s left
+[fold 3] step 39/206: vol_10 all near: sharper AND > 0.3                 78.7% / 16.69; 348s elapsed, ~1491s left
+[fold 0] step 43/206: vol_02 axis: sharper AND > 0.3                     93.9% / 15.43; 348s elapsed, ~1320s left
+[fold 1] step 40/206: vol_12 all near: rating > 0.5 only                100.0% / 16.41; 348s elapsed, ~1446s left
+[fold 4] step 46/206: vol_08 axis near: sharper AND > 0.1               100.0% / 16.08; 349s elapsed, ~1213s left
+[fold 2] step 46/206: vol_06 axis near: sharper AND > 0.1               100.0% / 15.02; 349s elapsed, ~1213s left
+[fold 0] step 44/206: vol_02 axis: rating > 0.5 only                    100.0% / 15.48; 349s elapsed, ~1285s left
+[fold 3] step 40/206: vol_10 all near: rating > 0.5 only                  0.0% / 16.95; 349s elapsed, ~1449s left
+[fold 1] step 41/206: vol_12 axis: sharper AND > 0.2                     98.5% / 16.40; 349s elapsed, ~1406s left
+[fold 4] step 47/206: vol_08 axis near: sharper AND > 0.3               100.0% / 16.07; 349s elapsed, ~1182s left
+[fold 2] step 47/206: vol_06 axis near: sharper AND > 0.3               100.0% / 15.01; 350s elapsed, ~1183s left
+[fold 0] step 45/206: vol_02 axis near: sharper AND > 0.2                97.1% / 15.46; 350s elapsed, ~1252s left
+[fold 3] step 41/206: vol_10 axis: sharper AND > 0.2                     58.6% / 16.20; 350s elapsed, ~1409s left
+[fold 1] step 42/206: vol_12 axis: sharper AND > 0.1                     98.5% / 16.41; 350s elapsed, ~1367s left
+[fold 2] step 48/206: vol_06 axis near: rating > 0.5 only               100.0% / 15.01; 350s elapsed, ~1153s left
+[fold 4] step 48/206: vol_08 axis near: rating > 0.5 only               100.0% / 16.06; 350s elapsed, ~1153s left
+[fold 0] step 46/206: vol_02 axis near: sharper AND > 0.1                93.9% / 15.43; 351s elapsed, ~1220s left
+[fold 2] step 49/206: vol_06 axis landing: sharper AND > 0.2            100.0% / 15.02; 351s elapsed, ~1125s left
+[fold 3] step 42/206: vol_10 axis: sharper AND > 0.1                     91.3% / 16.96; 351s elapsed, ~1371s left
+[fold 1] step 43/206: vol_12 axis: sharper AND > 0.3                     98.5% / 16.40; 351s elapsed, ~1331s left
+[fold 4] step 49/206: vol_08 axis landing: sharper AND > 0.2            100.0% / 16.08; 351s elapsed, ~1125s left
+[fold 0] step 47/206: vol_02 axis near: sharper AND > 0.3                97.1% / 15.46; 351s elapsed, ~1189s left
+[fold 2] step 50/206: vol_06 axis landing: sharper AND > 0.1            100.0% / 15.02; 352s elapsed, ~1097s left
+[fold 3] step 43/206: vol_10 axis: sharper AND > 0.3                     17.8% / 15.99; 352s elapsed, ~1334s left
+[fold 1] step 44/206: vol_12 axis: rating > 0.5 only                    100.0% / 16.41; 352s elapsed, ~1296s left
+[fold 4] step 50/206: vol_08 axis landing: sharper AND > 0.1            100.0% / 16.10; 352s elapsed, ~1098s left
+[fold 0] step 48/206: vol_02 axis near: rating > 0.5 only               100.0% / 15.48; 352s elapsed, ~1159s left
+[fold 2] step 51/206: vol_06 axis landing: sharper AND > 0.3            100.0% / 15.02; 352s elapsed, ~1071s left
+[fold 1] step 45/206: vol_12 axis near: sharper AND > 0.2                98.5% / 16.40; 353s elapsed, ~1262s left
+[fold 0] step 49/206: vol_02 axis landing: sharper AND > 0.2             93.9% / 15.43; 353s elapsed, ~1131s left
+[fold 4] step 51/206: vol_08 axis landing: sharper AND > 0.3            100.0% / 16.08; 353s elapsed, ~1073s left
+[fold 3] step 44/206: vol_10 axis: rating > 0.5 only                      0.0% / 19.14; 353s elapsed, ~1300s left
+[fold 2] step 52/206: vol_06 axis landing: rating > 0.5 only            100.0% / 15.01; 353s elapsed, ~1046s left
+[fold 1] step 46/206: vol_12 axis near: sharper AND > 0.1                98.5% / 16.40; 354s elapsed, ~1230s left
+[fold 0] step 50/206: vol_02 axis landing: sharper AND > 0.1             93.9% / 15.43; 354s elapsed, ~1104s left
+[fold 4] step 52/206: vol_08 axis landing: rating > 0.5 only            100.0% / 16.04; 354s elapsed, ~1048s left
+[fold 2] step 53/206: vol_06 axis near -1617: sharper AND > 0.2         100.0% / 15.02; 354s elapsed, ~1022s left
+[fold 3] step 45/206: vol_10 axis near: sharper AND > 0.2                35.9% / 16.05; 354s elapsed, ~1266s left
+[fold 2] step 54/206: vol_06 axis near -1617: sharper AND > 0.1         100.0% / 15.02; 355s elapsed, ~998s left
+[fold 0] step 51/206: vol_02 axis landing: sharper AND > 0.3             97.1% / 15.46; 355s elapsed, ~1078s left
+[fold 1] step 47/206: vol_12 axis near: sharper AND > 0.3                98.5% / 16.40; 355s elapsed, ~1200s left
+[fold 4] step 53/206: vol_08 axis near -1617: sharper AND > 0.2         100.0% / 16.08; 355s elapsed, ~1024s left
+[fold 3] step 46/206: vol_10 axis near: sharper AND > 0.1               100.0% / 17.08; 355s elapsed, ~1235s left
+[fold 2] step 55/206: vol_06 axis near -1617: sharper AND > 0.3         100.0% / 15.01; 355s elapsed, ~975s left
+[fold 0] step 52/206: vol_02 axis landing: rating > 0.5 only            100.0% / 15.48; 355s elapsed, ~1053s left
+[fold 4] step 54/206: vol_08 axis near -1617: sharper AND > 0.1         100.0% / 16.08; 356s elapsed, ~1001s left
+[fold 1] step 48/206: vol_12 axis near: rating > 0.5 only               100.0% / 16.41; 356s elapsed, ~1170s left
+[fold 3] step 47/206: vol_10 axis near: sharper AND > 0.3                17.5% / 15.99; 356s elapsed, ~1204s left
+[fold 2] step 56/206: vol_06 axis near -1617: rating > 0.5 only         100.0% / 15.01; 356s elapsed, ~954s left
+[fold 0] step 53/206: vol_02 axis near -1617: sharper AND > 0.2          97.1% / 15.46; 356s elapsed, ~1028s left
+[fold 4] step 55/206: vol_08 axis near -1617: sharper AND > 0.3         100.0% / 16.07; 356s elapsed, ~978s left
+[fold 1] step 49/206: vol_12 axis landing: sharper AND > 0.2             98.5% / 16.42; 356s elapsed, ~1142s left
+[fold 0] step 54/206: vol_02 axis near -1617: sharper AND > 0.1          93.9% / 15.43; 357s elapsed, ~1005s left
+[fold 3] step 48/206: vol_10 axis near: rating > 0.5 only                 0.0% / 17.41; 357s elapsed, ~1175s left
+[fold 4] step 56/206: vol_08 axis near -1617: rating > 0.5 only         100.0% / 16.05; 357s elapsed, ~957s left
+[fold 1] step 50/206: vol_12 axis landing: sharper AND > 0.1             97.7% / 16.39; 357s elapsed, ~1115s left
+[fold 0] step 55/206: vol_02 axis near -1617: sharper AND > 0.3          97.1% / 15.46; 358s elapsed, ~982s left
+[fold 3] step 49/206: vol_10 axis landing: sharper AND > 0.2             91.3% / 16.88; 358s elapsed, ~1147s left
+[fold 1] step 51/206: vol_12 axis landing: sharper AND > 0.3             98.5% / 16.40; 358s elapsed, ~1089s left
+[fold 0] step 56/206: vol_02 axis near -1617: rating > 0.5 only         100.0% / 15.48; 358s elapsed, ~960s left
+[fold 2] step 57/206: vol_18 P: sharper AND > 0.2                       100.0% / 15.65; 358s elapsed, ~937s left
+[fold 4] step 57/206: vol_13 P: sharper AND > 0.2                        99.7% / 16.43; 359s elapsed, ~937s left
+[fold 3] step 50/206: vol_10 axis landing: sharper AND > 0.1            100.0% / 17.03; 359s elapsed, ~1119s left
+[fold 1] step 52/206: vol_12 axis landing: rating > 0.5 only             99.4% / 16.43; 359s elapsed, ~1063s left
+[fold 4] step 58/206: vol_13 cur -1617: sharper AND > 0.2                99.7% / 16.43; 360s elapsed, ~918s left
+[fold 0] step 57/206: vol_05 P: sharper AND > 0.2                       100.0% / 15.01; 360s elapsed, ~940s left
+[fold 3] step 51/206: vol_10 axis landing: sharper AND > 0.3             44.6% / 16.44; 360s elapsed, ~1094s left
+[fold 1] step 53/206: vol_12 axis near -1617: sharper AND > 0.2          98.5% / 16.40; 360s elapsed, ~1039s left
+[fold 2] step 58/206: vol_18 cur -1617: sharper AND > 0.2               100.0% / 15.66; 360s elapsed, ~919s left
+[fold 0] step 58/206: vol_05 cur -1617: sharper AND > 0.2               100.0% / 15.01; 361s elapsed, ~920s left
+[fold 4] step 59/206: vol_13 cur -1617: sharper AND > 0.1                99.7% / 16.44; 361s elapsed, ~898s left
+[fold 3] step 52/206: vol_10 axis landing: rating > 0.5 only              0.0% / 16.46; 361s elapsed, ~1068s left
+[fold 1] step 54/206: vol_12 axis near -1617: sharper AND > 0.1          98.5% / 16.40; 361s elapsed, ~1016s left
+[fold 0] step 59/206: vol_05 cur -1617: sharper AND > 0.1               100.0% / 15.01; 361s elapsed, ~900s left
+[fold 4] step 60/206: vol_13 cur -1617: sharper AND > 0.3                99.7% / 16.43; 361s elapsed, ~879s left
+[fold 2] step 59/206: vol_18 cur -1617: sharper AND > 0.1               100.0% / 15.66; 362s elapsed, ~901s left
+[fold 3] step 53/206: vol_10 axis near -1617: sharper AND > 0.2          49.3% / 16.17; 362s elapsed, ~1044s left
+[fold 1] step 55/206: vol_12 axis near -1617: sharper AND > 0.3          98.5% / 16.40; 362s elapsed, ~993s left
+[fold 0] step 60/206: vol_05 cur -1617: sharper AND > 0.3               100.0% / 15.01; 362s elapsed, ~881s left
+[fold 4] step 61/206: vol_13 cur -1617: rating > 0.5 only               100.0% / 16.39; 362s elapsed, ~861s left
+[fold 3] step 54/206: vol_10 axis near -1617: sharper AND > 0.1          76.7% / 16.54; 362s elapsed, ~1020s left
+[fold 1] step 56/206: vol_12 axis near -1617: rating > 0.5 only         100.0% / 16.41; 363s elapsed, ~971s left
+[fold 0] step 61/206: vol_05 cur -1617: rating > 0.5 only               100.0% / 15.01; 363s elapsed, ~862s left
+[fold 2] step 60/206: vol_18 cur -1617: sharper AND > 0.3               100.0% / 15.65; 363s elapsed, ~883s left
+[fold 4] step 62/206: vol_13 all near: sharper AND > 0.2                 99.7% / 16.43; 363s elapsed, ~844s left
+[fold 0] step 62/206: vol_05 all near: sharper AND > 0.2                100.0% / 15.01; 363s elapsed, ~844s left
+[fold 3] step 55/206: vol_10 axis near -1617: sharper AND > 0.3          44.6% / 16.17; 363s elapsed, ~998s left
+[fold 4] step 63/206: vol_13 all near: sharper AND > 0.1                 99.7% / 16.45; 364s elapsed, ~826s left
+[fold 0] step 63/206: vol_05 all near: sharper AND > 0.1                100.0% / 15.01; 364s elapsed, ~826s left
+[fold 3] step 56/206: vol_10 axis near -1617: rating > 0.5 only           0.0% / 15.85; 364s elapsed, ~976s left
+[fold 2] step 61/206: vol_18 cur -1617: rating > 0.5 only               100.0% / 15.65; 365s elapsed, ~867s left
+[fold 0] step 64/206: vol_05 all near: sharper AND > 0.3                100.0% / 15.01; 365s elapsed, ~809s left
+[fold 4] step 64/206: vol_13 all near: sharper AND > 0.3                 99.7% / 16.43; 365s elapsed, ~810s left
+[fold 0] step 65/206: vol_05 all near: rating > 0.5 only                100.0% / 15.01; 365s elapsed, ~793s left
+[fold 1] step 57/206: vol_21 P: sharper AND > 0.2                        60.6% / 17.58; 366s elapsed, ~956s left
+[fold 4] step 65/206: vol_13 all near: rating > 0.5 only                100.0% / 16.41; 366s elapsed, ~794s left
+[fold 2] step 62/206: vol_18 all near: sharper AND > 0.2                100.0% / 15.65; 366s elapsed, ~850s left
+[fold 0] step 66/206: vol_05 axis: sharper AND > 0.2                    100.0% / 15.01; 366s elapsed, ~777s left
+[fold 4] step 66/206: vol_13 axis: sharper AND > 0.2                     99.7% / 16.43; 367s elapsed, ~778s left
+[fold 0] step 67/206: vol_05 axis: sharper AND > 0.1                    100.0% / 15.01; 367s elapsed, ~761s left
+[fold 0] step 68/206: vol_05 axis: sharper AND > 0.3                    100.0% / 15.01; 368s elapsed, ~746s left
+[fold 2] step 63/206: vol_18 all near: sharper AND > 0.1                100.0% / 15.65; 368s elapsed, ~835s left
+[fold 4] step 67/206: vol_13 axis: sharper AND > 0.1                     99.7% / 16.44; 368s elapsed, ~763s left
+[fold 1] step 58/206: vol_21 cur -1617: sharper AND > 0.2                60.4% / 17.57; 368s elapsed, ~938s left
+[fold 0] step 69/206: vol_05 axis: rating > 0.5 only                    100.0% / 15.01; 368s elapsed, ~731s left
+[fold 4] step 68/206: vol_13 axis: sharper AND > 0.3                     99.7% / 16.43; 369s elapsed, ~748s left
+[fold 0] step 70/206: vol_05 axis near: sharper AND > 0.2               100.0% / 15.01; 369s elapsed, ~717s left
+[fold 3] step 57/206: vol_15 P: sharper AND > 0.2                        99.3% / 17.87; 369s elapsed, ~965s left
+[fold 2] step 64/206: vol_18 all near: sharper AND > 0.3                100.0% / 15.65; 369s elapsed, ~819s left
+[fold 4] step 69/206: vol_13 axis: rating > 0.5 only                    100.0% / 16.38; 369s elapsed, ~733s left
+[fold 0] step 71/206: vol_05 axis near: sharper AND > 0.1               100.0% / 15.01; 370s elapsed, ~703s left
+[fold 1] step 59/206: vol_21 cur -1617: sharper AND > 0.1                59.8% / 17.57; 370s elapsed, ~921s left
+[fold 4] step 70/206: vol_13 axis near: sharper AND > 0.2                99.7% / 16.44; 370s elapsed, ~719s left
+[fold 0] step 72/206: vol_05 axis near: sharper AND > 0.3               100.0% / 15.01; 370s elapsed, ~689s left
+[fold 2] step 65/206: vol_18 all near: rating > 0.5 only                100.0% / 15.65; 371s elapsed, ~804s left
+[fold 0] step 73/206: vol_05 axis near: rating > 0.5 only               100.0% / 15.01; 371s elapsed, ~676s left
+[fold 4] step 71/206: vol_13 axis near: sharper AND > 0.1                99.4% / 16.44; 371s elapsed, ~706s left
+[fold 1] step 60/206: vol_21 cur -1617: sharper AND > 0.3                60.8% / 17.57; 372s elapsed, ~905s left
+[fold 0] step 74/206: vol_05 axis landing: sharper AND > 0.2            100.0% / 15.01; 372s elapsed, ~663s left
+[fold 4] step 72/206: vol_13 axis near: sharper AND > 0.3                99.7% / 16.43; 372s elapsed, ~692s left
+[fold 2] step 66/206: vol_18 axis: sharper AND > 0.2                    100.0% / 15.65; 372s elapsed, ~789s left
+[fold 3] step 58/206: vol_15 cur -1617: sharper AND > 0.2                99.3% / 17.85; 372s elapsed, ~950s left
+[fold 0] step 75/206: vol_05 axis landing: sharper AND > 0.1            100.0% / 15.01; 373s elapsed, ~651s left
+[fold 4] step 73/206: vol_13 axis near: rating > 0.5 only                99.7% / 16.38; 373s elapsed, ~679s left
+[fold 0] step 76/206: vol_05 axis landing: sharper AND > 0.3            100.0% / 15.01; 373s elapsed, ~639s left
+[fold 2] step 67/206: vol_18 axis: sharper AND > 0.1                    100.0% / 15.66; 374s elapsed, ~775s left
+[fold 4] step 74/206: vol_13 axis landing: sharper AND > 0.2             98.8% / 16.45; 374s elapsed, ~667s left
+[fold 1] step 61/206: vol_21 cur -1617: rating > 0.5 only                70.4% / 18.21; 374s elapsed, ~889s left
+[fold 0] step 77/206: vol_05 axis landing: rating > 0.5 only            100.0% / 15.01; 374s elapsed, ~627s left
+[fold 4] step 75/206: vol_13 axis landing: sharper AND > 0.1             98.8% / 16.47; 375s elapsed, ~654s left
+[fold 0] step 78/206: vol_05 axis near -1617: sharper AND > 0.2         100.0% / 15.01; 375s elapsed, ~615s left
+[fold 2] step 68/206: vol_18 axis: sharper AND > 0.3                    100.0% / 15.65; 375s elapsed, ~762s left
+[fold 0] step 79/206: vol_05 axis near -1617: sharper AND > 0.1         100.0% / 15.01; 375s elapsed, ~604s left
+[fold 4] step 76/206: vol_13 axis landing: sharper AND > 0.3             99.4% / 16.44; 376s elapsed, ~643s left
+[fold 3] step 59/206: vol_15 cur -1617: sharper AND > 0.1                99.2% / 17.85; 376s elapsed, ~936s left
+[fold 1] step 62/206: vol_21 all near: sharper AND > 0.2                 60.9% / 17.59; 376s elapsed, ~873s left
+[fold 0] step 80/206: vol_05 axis near -1617: sharper AND > 0.3         100.0% / 15.01; 376s elapsed, ~592s left
+[fold 4] step 77/206: vol_13 axis landing: rating > 0.5 only             98.3% / 16.41; 377s elapsed, ~631s left
+[fold 2] step 69/206: vol_18 axis: rating > 0.5 only                    100.0% / 15.65; 377s elapsed, ~748s left
+[fold 0] step 81/206: vol_05 axis near -1617: rating > 0.5 only         100.0% / 15.01; 377s elapsed, ~582s left
+[fold 4] step 78/206: vol_13 axis near -1617: sharper AND > 0.2          99.7% / 16.43; 377s elapsed, ~619s left
+[fold 1] step 63/206: vol_21 all near: sharper AND > 0.1                 59.9% / 17.63; 378s elapsed, ~858s left
+[fold 0] step 82/206: vol_09 P: sharper AND > 0.2                       100.0% / 16.32; 378s elapsed, ~572s left
+[fold 4] step 79/206: vol_13 axis near -1617: sharper AND > 0.1          99.4% / 16.44; 378s elapsed, ~608s left
+[fold 2] step 70/206: vol_18 axis near: sharper AND > 0.2               100.0% / 15.65; 378s elapsed, ~735s left
+[fold 0] step 83/206: vol_09 cur -1617: sharper AND > 0.2               100.0% / 16.32; 379s elapsed, ~562s left
+[fold 3] step 60/206: vol_15 cur -1617: sharper AND > 0.3                98.7% / 17.84; 379s elapsed, ~923s left
+[fold 4] step 80/206: vol_13 axis near -1617: sharper AND > 0.3          99.7% / 16.43; 379s elapsed, ~597s left
+[fold 2] step 71/206: vol_18 axis near: sharper AND > 0.1               100.0% / 15.65; 380s elapsed, ~722s left
+[fold 0] step 84/206: vol_09 cur -1617: sharper AND > 0.1               100.0% / 16.31; 380s elapsed, ~552s left
+[fold 4] step 81/206: vol_13 axis near -1617: rating > 0.5 only         100.0% / 16.39; 380s elapsed, ~587s left
+[fold 1] step 64/206: vol_21 all near: sharper AND > 0.3                 61.0% / 17.62; 380s elapsed, ~843s left
+[fold 0] step 85/206: vol_09 cur -1617: sharper AND > 0.3               100.0% / 16.32; 381s elapsed, ~542s left
+[fold 2] step 72/206: vol_18 axis near: sharper AND > 0.3               100.0% / 15.65; 381s elapsed, ~710s left
+[fold 0] step 86/206: vol_09 cur -1617: rating > 0.5 only               100.0% / 16.30; 382s elapsed, ~533s left
+[fold 1] step 65/206: vol_21 all near: rating > 0.5 only                 70.2% / 18.21; 382s elapsed, ~829s left
+[fold 3] step 61/206: vol_15 cur -1617: rating > 0.5 only                98.0% / 17.88; 382s elapsed, ~909s left
+[fold 0] step 87/206: vol_09 all near: sharper AND > 0.2                100.0% / 16.32; 383s elapsed, ~523s left
+[fold 2] step 73/206: vol_18 axis near: rating > 0.5 only               100.0% / 15.65; 383s elapsed, ~698s left
+[fold 0] step 88/206: vol_09 all near: sharper AND > 0.1                100.0% / 16.31; 384s elapsed, ~514s left
+[fold 1] step 66/206: vol_21 axis: sharper AND > 0.2                     59.9% / 17.59; 384s elapsed, ~815s left
+[fold 0] step 89/206: vol_09 all near: sharper AND > 0.3                100.0% / 16.32; 384s elapsed, ~505s left
+[fold 2] step 74/206: vol_18 axis landing: sharper AND > 0.2            100.0% / 15.65; 384s elapsed, ~686s left
+[fold 0] step 90/206: vol_09 all near: rating > 0.5 only                100.0% / 16.30; 385s elapsed, ~497s left
+[fold 3] step 62/206: vol_15 all near: sharper AND > 0.2                 99.2% / 17.85; 386s elapsed, ~896s left
+[fold 4] step 82/206: vol_14 P: sharper AND > 0.2                        34.7% / 19.66; 386s elapsed, ~584s left
+[fold 2] step 75/206: vol_18 axis landing: sharper AND > 0.1            100.0% / 15.65; 386s elapsed, ~674s left
+[fold 0] step 91/206: vol_09 axis: sharper AND > 0.2                    100.0% / 16.32; 386s elapsed, ~488s left
+[fold 1] step 67/206: vol_21 axis: sharper AND > 0.1                     58.7% / 17.50; 386s elapsed, ~802s left
+[fold 0] step 92/206: vol_09 axis: sharper AND > 0.1                    100.0% / 16.31; 387s elapsed, ~480s left
+[fold 2] step 76/206: vol_18 axis landing: sharper AND > 0.3            100.0% / 15.65; 388s elapsed, ~663s left
+[fold 0] step 93/206: vol_09 axis: sharper AND > 0.3                    100.0% / 16.32; 388s elapsed, ~471s left
+[fold 1] step 68/206: vol_21 axis: sharper AND > 0.3                     60.5% / 17.58; 389s elapsed, ~789s left
+[fold 0] step 94/206: vol_09 axis: rating > 0.5 only                    100.0% / 16.30; 389s elapsed, ~463s left
+[fold 2] step 77/206: vol_18 axis landing: rating > 0.5 only            100.0% / 15.65; 389s elapsed, ~652s left
+[fold 3] step 63/206: vol_15 all near: sharper AND > 0.1                 99.0% / 17.84; 389s elapsed, ~883s left
+[fold 0] step 95/206: vol_09 axis near: sharper AND > 0.2               100.0% / 16.32; 390s elapsed, ~455s left
+[fold 4] step 83/206: vol_14 cur -1617: sharper AND > 0.2                34.4% / 19.47; 390s elapsed, ~578s left
+[fold 0] step 96/206: vol_09 axis near: sharper AND > 0.1               100.0% / 16.31; 390s elapsed, ~447s left
+[fold 2] step 78/206: vol_18 axis near -1617: sharper AND > 0.2         100.0% / 15.65; 391s elapsed, ~641s left
+[fold 1] step 69/206: vol_21 axis: rating > 0.5 only                     64.3% / 18.22; 391s elapsed, ~776s left
+[fold 0] step 97/206: vol_09 axis near: sharper AND > 0.3               100.0% / 16.32; 391s elapsed, ~440s left
+[fold 2] step 79/206: vol_18 axis near -1617: sharper AND > 0.1         100.0% / 15.65; 392s elapsed, ~630s left
+[fold 0] step 98/206: vol_09 axis near: rating > 0.5 only               100.0% / 16.30; 392s elapsed, ~432s left
+[fold 3] step 64/206: vol_15 all near: sharper AND > 0.3                 99.3% / 17.85; 393s elapsed, ~871s left
+[fold 1] step 70/206: vol_21 axis near: sharper AND > 0.2                60.1% / 17.64; 393s elapsed, ~763s left
+[fold 0] step 99/206: vol_09 axis landing: sharper AND > 0.2            100.0% / 16.31; 393s elapsed, ~425s left
+[fold 2] step 80/206: vol_18 axis near -1617: sharper AND > 0.3         100.0% / 15.65; 394s elapsed, ~620s left
+[fold 0] step 100/206: vol_09 axis landing: sharper AND > 0.1            100.0% / 16.32; 394s elapsed, ~418s left
+[fold 4] step 84/206: vol_14 cur -1617: sharper AND > 0.1                34.0% / 19.72; 394s elapsed, ~573s left
+[fold 0] step 101/206: vol_09 axis landing: sharper AND > 0.3            100.0% / 16.31; 395s elapsed, ~410s left
+[fold 1] step 71/206: vol_21 axis near: sharper AND > 0.1                58.8% / 17.50; 395s elapsed, ~751s left
+[fold 2] step 81/206: vol_18 axis near -1617: rating > 0.5 only         100.0% / 15.65; 395s elapsed, ~610s left
+[fold 0] step 102/206: vol_09 axis landing: rating > 0.5 only            100.0% / 16.30; 396s elapsed, ~403s left
+[fold 3] step 65/206: vol_15 all near: rating > 0.5 only                 98.6% / 17.78; 396s elapsed, ~859s left
+[fold 0] step 103/206: vol_09 axis near -1617: sharper AND > 0.2         100.0% / 16.32; 397s elapsed, ~397s left
+[fold 1] step 72/206: vol_21 axis near: sharper AND > 0.3                60.8% / 17.62; 397s elapsed, ~739s left
+[fold 0] step 104/206: vol_09 axis near -1617: sharper AND > 0.1         100.0% / 16.31; 397s elapsed, ~390s left
+[fold 2] step 82/206: vol_19 P: sharper AND > 0.2                       100.0% / 15.60; 398s elapsed, ~601s left
+[fold 0] step 105/206: vol_09 axis near -1617: sharper AND > 0.3         100.0% / 16.32; 398s elapsed, ~383s left
+[fold 4] step 85/206: vol_14 cur -1617: sharper AND > 0.3                34.6% / 19.28; 398s elapsed, ~567s left
+[fold 0] step 106/206: vol_09 axis near -1617: rating > 0.5 only         100.0% / 16.30; 399s elapsed, ~376s left
+[fold 1] step 73/206: vol_21 axis near: rating > 0.5 only                64.9% / 18.19; 399s elapsed, ~727s left
+[fold 2] step 83/206: vol_19 cur -1617: sharper AND > 0.2               100.0% / 15.60; 399s elapsed, ~591s left
+[fold 3] step 66/206: vol_15 axis: sharper AND > 0.2                     99.0% / 17.84; 399s elapsed, ~847s left
+[fold 2] step 84/206: vol_19 cur -1617: sharper AND > 0.1               100.0% / 15.60; 401s elapsed, ~582s left
+[fold 1] step 74/206: vol_21 axis landing: sharper AND > 0.2             60.5% / 17.50; 401s elapsed, ~715s left
+[fold 2] step 85/206: vol_19 cur -1617: sharper AND > 0.3               100.0% / 15.60; 402s elapsed, ~572s left
+[fold 3] step 67/206: vol_15 axis: sharper AND > 0.1                     99.0% / 17.84; 403s elapsed, ~836s left
+[fold 4] step 86/206: vol_14 cur -1617: rating > 0.5 only                37.5% / 20.13; 403s elapsed, ~562s left
+[fold 0] step 107/206: vol_16 P: sharper AND > 0.2                         0.0% / 21.39; 403s elapsed, ~373s left
+[fold 1] step 75/206: vol_21 axis landing: sharper AND > 0.1             59.4% / 17.50; 403s elapsed, ~704s left
+[fold 2] step 86/206: vol_19 cur -1617: rating > 0.5 only               100.0% / 15.60; 404s elapsed, ~563s left
+[fold 2] step 87/206: vol_19 all near: sharper AND > 0.2                100.0% / 15.60; 405s elapsed, ~554s left
+[fold 1] step 76/206: vol_21 axis landing: sharper AND > 0.3             61.3% / 17.61; 405s elapsed, ~693s left
+[fold 0] step 108/206: vol_16 cur -1617: sharper AND > 0.2                 0.0% / 22.23; 406s elapsed, ~369s left
+[fold 3] step 68/206: vol_15 axis: sharper AND > 0.3                     99.3% / 17.85; 406s elapsed, ~824s left
+[fold 2] step 88/206: vol_19 all near: sharper AND > 0.1                100.0% / 15.60; 407s elapsed, ~545s left
+[fold 4] step 87/206: vol_14 all near: sharper AND > 0.2                 34.3% / 19.42; 407s elapsed, ~557s left
+[fold 1] step 77/206: vol_21 axis landing: rating > 0.5 only             68.3% / 18.24; 407s elapsed, ~682s left
+[fold 2] step 89/206: vol_19 all near: sharper AND > 0.3                100.0% / 15.60; 408s elapsed, ~537s left
+[fold 0] step 109/206: vol_16 cur -1617: sharper AND > 0.1                 0.0% / 21.84; 409s elapsed, ~364s left
+[fold 1] step 78/206: vol_21 axis near -1617: sharper AND > 0.2          60.5% / 17.55; 409s elapsed, ~672s left
+[fold 3] step 69/206: vol_15 axis: rating > 0.5 only                     98.6% / 17.79; 410s elapsed, ~813s left
+[fold 2] step 90/206: vol_19 all near: rating > 0.5 only                100.0% / 15.60; 410s elapsed, ~528s left
+[fold 2] step 91/206: vol_19 axis: sharper AND > 0.2                    100.0% / 15.60; 411s elapsed, ~520s left
+[fold 4] step 88/206: vol_14 all near: sharper AND > 0.1                 34.6% / 19.56; 411s elapsed, ~552s left
+[fold 1] step 79/206: vol_21 axis near -1617: sharper AND > 0.1          59.5% / 17.55; 411s elapsed, ~661s left
+[fold 0] step 110/206: vol_16 cur -1617: sharper AND > 0.3                 0.0% / 20.99; 412s elapsed, ~360s left
+[fold 2] step 92/206: vol_19 axis: sharper AND > 0.1                    100.0% / 15.60; 413s elapsed, ~511s left
+[fold 3] step 70/206: vol_15 axis near: sharper AND > 0.2                99.0% / 17.84; 413s elapsed, ~802s left
+[fold 1] step 80/206: vol_21 axis near -1617: sharper AND > 0.3          60.6% / 17.65; 414s elapsed, ~651s left
+[fold 2] step 93/206: vol_19 axis: sharper AND > 0.3                    100.0% / 15.60; 414s elapsed, ~503s left
+[fold 0] step 111/206: vol_16 cur -1617: rating > 0.5 only                37.4% / 17.51; 414s elapsed, ~355s left
+[fold 4] step 89/206: vol_14 all near: sharper AND > 0.3                 34.4% / 19.20; 416s elapsed, ~546s left
+[fold 2] step 94/206: vol_19 axis: rating > 0.5 only                    100.0% / 15.60; 416s elapsed, ~495s left
+[fold 1] step 81/206: vol_21 axis near -1617: rating > 0.5 only          70.8% / 18.16; 416s elapsed, ~642s left
+[fold 3] step 71/206: vol_15 axis near: sharper AND > 0.1                99.0% / 17.84; 416s elapsed, ~792s left
+[fold 0] step 112/206: vol_16 all near: sharper AND > 0.2                  0.0% / 20.39; 417s elapsed, ~350s left
+[fold 2] step 95/206: vol_19 axis near: sharper AND > 0.2               100.0% / 15.60; 417s elapsed, ~487s left
+[fold 1] step 82/206: vol_25 P: sharper AND > 0.2                        95.6% / 16.10; 418s elapsed, ~633s left
+[fold 2] step 96/206: vol_19 axis near: sharper AND > 0.1               100.0% / 15.60; 419s elapsed, ~480s left
+[fold 3] step 72/206: vol_15 axis near: sharper AND > 0.3                99.0% / 17.84; 420s elapsed, ~781s left
+[fold 4] step 90/206: vol_14 all near: rating > 0.5 only                 37.3% / 19.63; 420s elapsed, ~541s left
+[fold 2] step 97/206: vol_19 axis near: sharper AND > 0.3               100.0% / 15.60; 420s elapsed, ~472s left
+[fold 1] step 83/206: vol_25 cur -1617: sharper AND > 0.2                93.0% / 16.15; 420s elapsed, ~623s left
+[fold 0] step 113/206: vol_16 all near: sharper AND > 0.1                  0.0% / 21.82; 420s elapsed, ~346s left
+[fold 2] step 98/206: vol_19 axis near: rating > 0.5 only               100.0% / 15.60; 422s elapsed, ~465s left
+[fold 1] step 84/206: vol_25 cur -1617: sharper AND > 0.1                92.7% / 16.14; 422s elapsed, ~613s left
+[fold 0] step 114/206: vol_16 all near: sharper AND > 0.3                  0.0% / 17.92; 422s elapsed, ~341s left
+[fold 3] step 73/206: vol_15 axis near: rating > 0.5 only                99.2% / 17.76; 423s elapsed, ~771s left
+[fold 2] step 99/206: vol_19 axis landing: sharper AND > 0.2            100.0% / 15.60; 423s elapsed, ~457s left
+[fold 1] step 85/206: vol_25 cur -1617: sharper AND > 0.3                94.2% / 16.11; 423s elapsed, ~603s left
+[fold 4] step 91/206: vol_14 axis: sharper AND > 0.2                     34.8% / 19.54; 424s elapsed, ~536s left
+[fold 0] step 115/206: vol_16 all near: rating > 0.5 only                  0.0% / 17.75; 425s elapsed, ~336s left
+[fold 2] step 100/206: vol_19 axis landing: sharper AND > 0.1            100.0% / 15.60; 425s elapsed, ~450s left
+[fold 1] step 86/206: vol_25 cur -1617: rating > 0.5 only               100.0% / 16.11; 425s elapsed, ~593s left
+[fold 2] step 101/206: vol_19 axis landing: sharper AND > 0.3            100.0% / 15.60; 426s elapsed, ~443s left
+[fold 3] step 74/206: vol_15 axis landing: sharper AND > 0.2             99.5% / 17.84; 426s elapsed, ~761s left
+[fold 1] step 87/206: vol_25 all near: sharper AND > 0.2                 96.3% / 16.11; 427s elapsed, ~584s left
+[fold 2] step 102/206: vol_19 axis landing: rating > 0.5 only            100.0% / 15.60; 428s elapsed, ~436s left
+[fold 0] step 116/206: vol_16 axis: sharper AND > 0.2                      0.0% / 22.37; 428s elapsed, ~332s left
+[fold 1] step 88/206: vol_25 all near: sharper AND > 0.1                 95.9% / 16.10; 428s elapsed, ~574s left
+[fold 4] step 92/206: vol_14 axis: sharper AND > 0.1                     34.5% / 19.73; 428s elapsed, ~531s left
+[fold 2] step 103/206: vol_19 axis near -1617: sharper AND > 0.2         100.0% / 15.60; 429s elapsed, ~429s left
+[fold 3] step 75/206: vol_15 axis landing: sharper AND > 0.1             98.9% / 17.83; 430s elapsed, ~751s left
+[fold 1] step 89/206: vol_25 all near: sharper AND > 0.3                 96.3% / 16.14; 430s elapsed, ~565s left
+[fold 2] step 104/206: vol_19 axis near -1617: sharper AND > 0.1         100.0% / 15.60; 431s elapsed, ~422s left
+[fold 0] step 117/206: vol_16 axis: sharper AND > 0.1                      0.0% / 21.88; 431s elapsed, ~328s left
+[fold 1] step 90/206: vol_25 all near: rating > 0.5 only                 88.8% / 15.91; 432s elapsed, ~557s left
+[fold 2] step 105/206: vol_19 axis near -1617: sharper AND > 0.3         100.0% / 15.60; 432s elapsed, ~416s left
+[fold 4] step 93/206: vol_14 axis: sharper AND > 0.3                     34.7% / 19.14; 433s elapsed, ~526s left
+[fold 3] step 76/206: vol_15 axis landing: sharper AND > 0.3             99.6% / 17.87; 433s elapsed, ~741s left
+[fold 1] step 91/206: vol_25 axis: sharper AND > 0.2                     95.6% / 16.11; 433s elapsed, ~548s left
+[fold 0] step 118/206: vol_16 axis: sharper AND > 0.3                     24.3% / 20.80; 434s elapsed, ~323s left
+[fold 2] step 106/206: vol_19 axis near -1617: rating > 0.5 only         100.0% / 15.60; 434s elapsed, ~409s left
+[fold 1] step 92/206: vol_25 axis: sharper AND > 0.1                     94.0% / 16.13; 435s elapsed, ~539s left
+[fold 0] step 119/206: vol_16 axis: rating > 0.5 only                     46.5% / 18.15; 436s elapsed, ~319s left
+[fold 2] step 107/206: vol_22 P: sharper AND > 0.2                        86.8% / 15.45; 436s elapsed, ~404s left
+[fold 3] step 77/206: vol_15 axis landing: rating > 0.5 only             99.8% / 17.78; 437s elapsed, ~731s left
+[fold 1] step 93/206: vol_25 axis: sharper AND > 0.3                     95.9% / 16.09; 437s elapsed, ~531s left
+[fold 4] step 94/206: vol_14 axis: rating > 0.5 only                     37.6% / 19.73; 437s elapsed, ~521s left
+[fold 2] step 108/206: vol_22 cur -1617: sharper AND > 0.2                86.7% / 15.46; 438s elapsed, ~397s left
+[fold 1] step 94/206: vol_25 axis: rating > 0.5 only                     96.8% / 16.10; 438s elapsed, ~522s left
+[fold 0] step 120/206: vol_16 axis near: sharper AND > 0.2                 0.0% / 21.88; 439s elapsed, ~315s left
+[fold 2] step 109/206: vol_22 cur -1617: sharper AND > 0.1                86.7% / 16.04; 440s elapsed, ~391s left
+[fold 3] step 78/206: vol_15 axis near -1617: sharper AND > 0.2          99.0% / 17.84; 440s elapsed, ~722s left
+[fold 1] step 95/206: vol_25 axis near: sharper AND > 0.2                95.9% / 16.11; 440s elapsed, ~514s left
+[fold 4] step 95/206: vol_14 axis near: sharper AND > 0.2                34.9% / 19.60; 441s elapsed, ~516s left
+[fold 2] step 110/206: vol_22 cur -1617: sharper AND > 0.3                86.7% / 15.45; 441s elapsed, ~385s left
+[fold 1] step 96/206: vol_25 axis near: sharper AND > 0.1                94.9% / 16.12; 442s elapsed, ~506s left
+[fold 0] step 121/206: vol_16 axis near: sharper AND > 0.1                 0.0% / 21.87; 442s elapsed, ~310s left
+[fold 2] step 111/206: vol_22 cur -1617: rating > 0.5 only                88.2% / 15.43; 443s elapsed, ~379s left
+[fold 1] step 97/206: vol_25 axis near: sharper AND > 0.3                96.3% / 16.16; 443s elapsed, ~498s left
+[fold 3] step 79/206: vol_15 axis near -1617: sharper AND > 0.1          99.0% / 17.84; 444s elapsed, ~713s left
+[fold 2] step 112/206: vol_22 all near: sharper AND > 0.2                 87.0% / 15.44; 444s elapsed, ~373s left
+[fold 0] step 122/206: vol_16 axis near: sharper AND > 0.3                 0.0% / 22.04; 445s elapsed, ~306s left
+[fold 1] step 98/206: vol_25 axis near: rating > 0.5 only               100.0% / 16.13; 445s elapsed, ~491s left
+[fold 4] step 96/206: vol_14 axis near: sharper AND > 0.1                34.5% / 19.74; 446s elapsed, ~511s left
+[fold 2] step 113/206: vol_22 all near: sharper AND > 0.1                 86.8% / 15.49; 446s elapsed, ~367s left
+[fold 1] step 99/206: vol_25 axis landing: sharper AND > 0.2             95.9% / 16.11; 447s elapsed, ~483s left
+[fold 3] step 80/206: vol_15 axis near -1617: sharper AND > 0.3          99.0% / 17.84; 447s elapsed, ~704s left
+[fold 0] step 123/206: vol_16 axis near: rating > 0.5 only                 0.0% / 19.69; 448s elapsed, ~302s left
+[fold 2] step 114/206: vol_22 all near: sharper AND > 0.3                 90.5% / 15.44; 448s elapsed, ~361s left
+[fold 1] step 100/206: vol_25 axis landing: sharper AND > 0.1             94.9% / 16.12; 448s elapsed, ~475s left
+[fold 2] step 115/206: vol_22 all near: rating > 0.5 only                 91.8% / 15.42; 449s elapsed, ~356s left
+[fold 4] step 97/206: vol_14 axis near: sharper AND > 0.3                34.4% / 19.49; 450s elapsed, ~506s left
+[fold 1] step 101/206: vol_25 axis landing: sharper AND > 0.3             95.9% / 16.09; 450s elapsed, ~468s left
+[fold 3] step 81/206: vol_15 axis near -1617: rating > 0.5 only          98.7% / 17.82; 450s elapsed, ~695s left
+[fold 0] step 124/206: vol_16 axis landing: sharper AND > 0.2              0.0% / 21.33; 451s elapsed, ~298s left
+[fold 2] step 116/206: vol_22 axis: sharper AND > 0.2                     86.8% / 15.46; 451s elapsed, ~350s left
+[fold 1] step 102/206: vol_25 axis landing: rating > 0.5 only            100.0% / 16.09; 452s elapsed, ~460s left
+[fold 2] step 117/206: vol_22 axis: sharper AND > 0.1                     86.6% / 15.62; 453s elapsed, ~344s left
+[fold 1] step 103/206: vol_25 axis near -1617: sharper AND > 0.2          95.9% / 16.09; 453s elapsed, ~453s left
+[fold 0] step 125/206: vol_16 axis landing: sharper AND > 0.1              0.0% / 21.82; 453s elapsed, ~294s left
+[fold 4] step 98/206: vol_14 axis near: rating > 0.5 only                37.0% / 19.34; 454s elapsed, ~500s left
+[fold 2] step 118/206: vol_22 axis: sharper AND > 0.3                     86.8% / 15.45; 454s elapsed, ~339s left
+[fold 3] step 82/206: vol_17 P: sharper AND > 0.2                         0.0% / 24.59; 455s elapsed, ~688s left
+[fold 1] step 104/206: vol_25 axis near -1617: sharper AND > 0.1          94.9% / 16.12; 455s elapsed, ~446s left
+[fold 2] step 119/206: vol_22 axis: rating > 0.5 only                     90.3% / 15.41; 456s elapsed, ~333s left
+[fold 0] step 126/206: vol_16 axis landing: sharper AND > 0.3              0.0% / 21.43; 456s elapsed, ~290s left
+[fold 1] step 105/206: vol_25 axis near -1617: sharper AND > 0.3          96.3% / 16.11; 457s elapsed, ~439s left
+[fold 2] step 120/206: vol_22 axis near: sharper AND > 0.2                86.8% / 15.45; 458s elapsed, ~328s left
+[fold 1] step 106/206: vol_25 axis near -1617: rating > 0.5 only         100.0% / 16.13; 458s elapsed, ~432s left
+[fold 4] step 99/206: vol_14 axis landing: sharper AND > 0.2             34.0% / 19.86; 458s elapsed, ~495s left
+[fold 0] step 127/206: vol_16 axis landing: rating > 0.5 only              0.0% / 17.72; 459s elapsed, ~285s left
+[fold 3] step 83/206: vol_17 cur -1617: sharper AND > 0.2                 0.0% / 29.66; 459s elapsed, ~681s left
+[fold 2] step 121/206: vol_22 axis near: sharper AND > 0.1                86.6% / 15.51; 459s elapsed, ~323s left
+[fold 1] step 107/206: vol_26 P: sharper AND > 0.2                       100.0% / 15.83; 461s elapsed, ~426s left
+[fold 2] step 122/206: vol_22 axis near: sharper AND > 0.3                89.2% / 15.42; 461s elapsed, ~317s left
+[fold 0] step 128/206: vol_16 axis near -1617: sharper AND > 0.2           0.0% / 21.86; 462s elapsed, ~281s left
+[fold 1] step 108/206: vol_26 cur -1617: sharper AND > 0.2               100.0% / 15.83; 462s elapsed, ~420s left
+[fold 2] step 123/206: vol_22 axis near: rating > 0.5 only                91.6% / 15.42; 462s elapsed, ~312s left
+[fold 4] step 100/206: vol_14 axis landing: sharper AND > 0.1             33.7% / 20.40; 463s elapsed, ~491s left
+[fold 2] step 124/206: vol_22 axis landing: sharper AND > 0.2             88.3% / 15.45; 464s elapsed, ~307s left
+[fold 1] step 109/206: vol_26 cur -1617: sharper AND > 0.1               100.0% / 15.83; 464s elapsed, ~413s left
+[fold 0] step 129/206: vol_16 axis near -1617: sharper AND > 0.1           0.0% / 21.88; 465s elapsed, ~277s left
+[fold 3] step 84/206: vol_17 cur -1617: sharper AND > 0.1                 0.0% / 36.65; 465s elapsed, ~675s left
+[fold 1] step 110/206: vol_26 cur -1617: sharper AND > 0.3               100.0% / 15.83; 466s elapsed, ~406s left
+[fold 2] step 125/206: vol_22 axis landing: sharper AND > 0.1             88.3% / 15.70; 466s elapsed, ~302s left
+[fold 1] step 111/206: vol_26 cur -1617: rating > 0.5 only               100.0% / 15.82; 467s elapsed, ~400s left
+[fold 4] step 101/206: vol_14 axis landing: sharper AND > 0.3             34.1% / 20.04; 467s elapsed, ~486s left
+[fold 2] step 126/206: vol_22 axis landing: sharper AND > 0.3             88.3% / 15.45; 468s elapsed, ~297s left
+[fold 0] step 130/206: vol_16 axis near -1617: sharper AND > 0.3           0.0% / 22.38; 468s elapsed, ~273s left
+[fold 1] step 112/206: vol_26 all near: sharper AND > 0.2                100.0% / 15.83; 469s elapsed, ~393s left
+[fold 3] step 85/206: vol_17 cur -1617: sharper AND > 0.3                 0.0% / 27.52; 469s elapsed, ~668s left
+[fold 2] step 127/206: vol_22 axis landing: rating > 0.5 only             91.9% / 15.41; 469s elapsed, ~292s left
+[fold 1] step 113/206: vol_26 all near: sharper AND > 0.1                100.0% / 15.83; 470s elapsed, ~387s left
+[fold 0] step 131/206: vol_16 axis near -1617: rating > 0.5 only           0.0% / 22.60; 471s elapsed, ~269s left
+[fold 2] step 128/206: vol_22 axis near -1617: sharper AND > 0.2          87.0% / 15.45; 471s elapsed, ~287s left
+[fold 3] step 86/206: vol_17 cur -1617: rating > 0.5 only                 0.0% / 17.71; 471s elapsed, ~657s left
+[fold 4] step 102/206: vol_14 axis landing: rating > 0.5 only             35.5% / 19.07; 471s elapsed, ~481s left
+[fold 1] step 114/206: vol_26 all near: sharper AND > 0.3                100.0% / 15.83; 472s elapsed, ~381s left
+[fold 2] step 129/206: vol_22 axis near -1617: sharper AND > 0.1          86.6% / 16.03; 472s elapsed, ~282s left
+[fold 0] step 132/206: vol_20 P: sharper AND > 0.2                        99.7% / 15.98; 473s elapsed, ~265s left
+[fold 1] step 115/206: vol_26 all near: rating > 0.5 only                100.0% / 15.84; 473s elapsed, ~375s left
+[fold 2] step 130/206: vol_22 axis near -1617: sharper AND > 0.3          88.5% / 15.45; 474s elapsed, ~277s left
+[fold 3] step 87/206: vol_17 all near: sharper AND > 0.2                  0.0% / 25.09; 474s elapsed, ~649s left
+[fold 0] step 133/206: vol_20 cur -1617: sharper AND > 0.2                99.7% / 15.98; 475s elapsed, ~261s left
+[fold 1] step 116/206: vol_26 axis: sharper AND > 0.2                    100.0% / 15.83; 475s elapsed, ~369s left
+[fold 2] step 131/206: vol_22 axis near -1617: rating > 0.5 only          91.5% / 15.42; 476s elapsed, ~272s left
+[fold 4] step 103/206: vol_14 axis near -1617: sharper AND > 0.2          34.4% / 19.73; 476s elapsed, ~476s left
+[fold 0] step 134/206: vol_20 cur -1617: sharper AND > 0.1                99.7% / 15.98; 476s elapsed, ~256s left
+[fold 1] step 117/206: vol_26 axis: sharper AND > 0.1                    100.0% / 15.83; 477s elapsed, ~363s left
+[fold 0] step 135/206: vol_20 cur -1617: sharper AND > 0.3                99.7% / 15.98; 478s elapsed, ~251s left
+[fold 1] step 118/206: vol_26 axis: sharper AND > 0.3                    100.0% / 15.83; 478s elapsed, ~357s left
+[fold 2] step 132/206: vol_24 P: sharper AND > 0.2                        82.7% / 16.23; 478s elapsed, ~268s left
+[fold 1] step 119/206: vol_26 axis: rating > 0.5 only                    100.0% / 15.81; 480s elapsed, ~351s left
+[fold 0] step 136/206: vol_20 cur -1617: rating > 0.5 only                99.7% / 15.97; 480s elapsed, ~247s left
+[fold 4] step 104/206: vol_14 axis near -1617: sharper AND > 0.1          34.6% / 19.79; 480s elapsed, ~471s left
+[fold 2] step 133/206: vol_24 cur -1617: sharper AND > 0.2                82.7% / 16.23; 480s elapsed, ~264s left
+[fold 3] step 88/206: vol_17 all near: sharper AND > 0.1                  0.0% / 36.13; 480s elapsed, ~644s left
+[fold 1] step 120/206: vol_26 axis near: sharper AND > 0.2               100.0% / 15.83; 481s elapsed, ~345s left
+[fold 0] step 137/206: vol_20 all near: sharper AND > 0.2                 99.7% / 15.98; 481s elapsed, ~242s left
+[fold 2] step 134/206: vol_24 cur -1617: sharper AND > 0.1                82.7% / 16.77; 482s elapsed, ~259s left
+[fold 1] step 121/206: vol_26 axis near: sharper AND > 0.1               100.0% / 15.83; 483s elapsed, ~339s left
+[fold 0] step 138/206: vol_20 all near: sharper AND > 0.1                 99.7% / 15.98; 483s elapsed, ~238s left
+[fold 3] step 89/206: vol_17 all near: sharper AND > 0.3                  0.0% / 20.73; 483s elapsed, ~635s left
+[fold 2] step 135/206: vol_24 cur -1617: sharper AND > 0.3                82.9% / 16.23; 484s elapsed, ~254s left
+[fold 4] step 105/206: vol_14 axis near -1617: sharper AND > 0.3          34.5% / 19.20; 484s elapsed, ~466s left
+[fold 1] step 122/206: vol_26 axis near: sharper AND > 0.3               100.0% / 15.83; 484s elapsed, ~333s left
+[fold 0] step 139/206: vol_20 all near: sharper AND > 0.3                 99.7% / 15.98; 485s elapsed, ~234s left
+[fold 3] step 90/206: vol_17 all near: rating > 0.5 only                 49.8% / 16.84; 485s elapsed, ~625s left
+[fold 1] step 123/206: vol_26 axis near: rating > 0.5 only               100.0% / 15.83; 486s elapsed, ~328s left
+[fold 2] step 136/206: vol_24 cur -1617: rating > 0.5 only                70.6% / 18.85; 486s elapsed, ~250s left
+[fold 0] step 140/206: vol_20 all near: rating > 0.5 only                 99.7% / 15.97; 486s elapsed, ~229s left
+[fold 1] step 124/206: vol_26 axis landing: sharper AND > 0.2            100.0% / 15.83; 487s elapsed, ~322s left
+[fold 2] step 137/206: vol_24 all near: sharper AND > 0.2                 86.0% / 15.89; 488s elapsed, ~246s left
+[fold 0] step 141/206: vol_20 axis: sharper AND > 0.2                     99.7% / 15.98; 488s elapsed, ~225s left
+[fold 4] step 106/206: vol_14 axis near -1617: rating > 0.5 only          37.0% / 19.29; 488s elapsed, ~461s left
+[fold 3] step 91/206: vol_17 axis: sharper AND > 0.2                      0.0% / 25.79; 489s elapsed, ~617s left
+[fold 1] step 125/206: vol_26 axis landing: sharper AND > 0.1            100.0% / 15.83; 489s elapsed, ~317s left
+[fold 0] step 142/206: vol_20 axis: sharper AND > 0.1                     99.7% / 15.98; 490s elapsed, ~221s left
+[fold 2] step 138/206: vol_24 all near: sharper AND > 0.1                 84.1% / 16.05; 490s elapsed, ~241s left
+[fold 1] step 126/206: vol_26 axis landing: sharper AND > 0.3            100.0% / 15.83; 491s elapsed, ~311s left
+[fold 4] step 107/206: vol_23 P: sharper AND > 0.2                        99.2% / 15.20; 491s elapsed, ~454s left
+[fold 0] step 143/206: vol_20 axis: sharper AND > 0.3                     99.7% / 15.98; 491s elapsed, ~216s left
+[fold 2] step 139/206: vol_24 all near: sharper AND > 0.3                 86.7% / 15.91; 491s elapsed, ~237s left
+[fold 1] step 127/206: vol_26 axis landing: rating > 0.5 only            100.0% / 15.82; 492s elapsed, ~306s left
+[fold 4] step 108/206: vol_23 cur -1617: sharper AND > 0.2                99.2% / 15.20; 492s elapsed, ~447s left
+[fold 0] step 144/206: vol_20 axis: rating > 0.5 only                     99.7% / 15.97; 493s elapsed, ~212s left
+[fold 2] step 140/206: vol_24 all near: rating > 0.5 only                 97.7% / 16.25; 493s elapsed, ~232s left
+[fold 1] step 128/206: vol_26 axis near -1617: sharper AND > 0.2         100.0% / 15.83; 494s elapsed, ~301s left
+[fold 4] step 109/206: vol_23 cur -1617: sharper AND > 0.1                99.2% / 15.20; 494s elapsed, ~440s left
+[fold 3] step 92/206: vol_17 axis: sharper AND > 0.1                      0.0% / 35.73; 494s elapsed, ~612s left
+[fold 0] step 145/206: vol_20 axis near: sharper AND > 0.2                99.7% / 15.98; 494s elapsed, ~208s left
+[fold 2] step 141/206: vol_24 axis: sharper AND > 0.2                     82.7% / 16.05; 495s elapsed, ~228s left
+[fold 1] step 129/206: vol_26 axis near -1617: sharper AND > 0.1         100.0% / 15.83; 495s elapsed, ~295s left
+[fold 4] step 110/206: vol_23 cur -1617: sharper AND > 0.3                99.3% / 15.19; 495s elapsed, ~432s left
+[fold 0] step 146/206: vol_20 axis near: sharper AND > 0.1                99.7% / 15.98; 496s elapsed, ~204s left
+[fold 2] step 142/206: vol_24 axis: sharper AND > 0.1                     82.7% / 16.29; 496s elapsed, ~224s left
+[fold 1] step 130/206: vol_26 axis near -1617: sharper AND > 0.3         100.0% / 15.83; 497s elapsed, ~290s left
+[fold 4] step 111/206: vol_23 cur -1617: rating > 0.5 only                99.3% / 15.19; 497s elapsed, ~425s left
+[fold 0] step 147/206: vol_20 axis near: sharper AND > 0.3                99.7% / 15.98; 498s elapsed, ~200s left
+[fold 3] step 93/206: vol_17 axis: sharper AND > 0.3                      0.0% / 25.89; 498s elapsed, ~605s left
+[fold 2] step 143/206: vol_24 axis: sharper AND > 0.3                     84.1% / 15.84; 498s elapsed, ~219s left
+[fold 1] step 131/206: vol_26 axis near -1617: rating > 0.5 only         100.0% / 15.82; 498s elapsed, ~285s left
+[fold 4] step 112/206: vol_23 all near: sharper AND > 0.2                 99.2% / 15.20; 498s elapsed, ~418s left
+[fold 0] step 148/206: vol_20 axis near: rating > 0.5 only                99.7% / 15.97; 499s elapsed, ~196s left
+[fold 2] step 144/206: vol_24 axis: rating > 0.5 only                     99.9% / 16.38; 500s elapsed, ~215s left
+[fold 4] step 113/206: vol_23 all near: sharper AND > 0.1                 99.2% / 15.20; 500s elapsed, ~411s left
+[fold 0] step 149/206: vol_20 axis landing: sharper AND > 0.2             99.7% / 15.98; 501s elapsed, ~192s left
+[fold 1] step 132/206: vol_29 P: sharper AND > 0.2                       100.0% / 15.73; 501s elapsed, ~281s left
+[fold 3] step 94/206: vol_17 axis: rating > 0.5 only                      0.0% / 24.52; 501s elapsed, ~597s left
+[fold 2] step 145/206: vol_24 axis near: sharper AND > 0.2                86.1% / 15.89; 501s elapsed, ~211s left
+[fold 4] step 114/206: vol_23 all near: sharper AND > 0.3                 99.2% / 15.20; 502s elapsed, ~405s left
+[fold 0] step 150/206: vol_20 axis landing: sharper AND > 0.1             99.7% / 15.98; 502s elapsed, ~188s left
+[fold 1] step 133/206: vol_29 cur -1617: sharper AND > 0.2               100.0% / 15.73; 502s elapsed, ~276s left
+[fold 2] step 146/206: vol_24 axis near: sharper AND > 0.1                83.4% / 16.05; 503s elapsed, ~207s left
+[fold 4] step 115/206: vol_23 all near: rating > 0.5 only                 99.9% / 15.19; 503s elapsed, ~398s left
+[fold 1] step 134/206: vol_29 cur -1617: sharper AND > 0.1               100.0% / 15.73; 504s elapsed, ~271s left
+[fold 0] step 151/206: vol_20 axis landing: sharper AND > 0.3             99.7% / 15.98; 504s elapsed, ~184s left
+[fold 3] step 95/206: vol_17 axis near: sharper AND > 0.2                 0.0% / 25.53; 505s elapsed, ~590s left
+[fold 4] step 116/206: vol_23 axis: sharper AND > 0.2                     99.2% / 15.19; 505s elapsed, ~392s left
+[fold 2] step 147/206: vol_24 axis near: sharper AND > 0.3                87.9% / 15.90; 505s elapsed, ~203s left
+[fold 1] step 135/206: vol_29 cur -1617: sharper AND > 0.3               100.0% / 15.73; 505s elapsed, ~266s left
+[fold 0] step 152/206: vol_20 axis landing: rating > 0.5 only             99.9% / 15.97; 506s elapsed, ~180s left
+[fold 4] step 117/206: vol_23 axis: sharper AND > 0.1                     99.2% / 15.20; 506s elapsed, ~385s left
+[fold 2] step 148/206: vol_24 axis near: rating > 0.5 only                99.6% / 16.29; 506s elapsed, ~198s left
+[fold 1] step 136/206: vol_29 cur -1617: rating > 0.5 only               100.0% / 15.73; 507s elapsed, ~261s left
+[fold 0] step 153/206: vol_20 axis near -1617: sharper AND > 0.2          99.7% / 15.98; 507s elapsed, ~176s left
+[fold 4] step 118/206: vol_23 axis: sharper AND > 0.3                     99.2% / 15.19; 508s elapsed, ~379s left
+[fold 3] step 96/206: vol_17 axis near: sharper AND > 0.1                 0.0% / 25.10; 508s elapsed, ~582s left
+[fold 2] step 149/206: vol_24 axis landing: sharper AND > 0.2             86.1% / 16.34; 508s elapsed, ~194s left
+[fold 1] step 137/206: vol_29 all near: sharper AND > 0.2                100.0% / 15.73; 509s elapsed, ~256s left
+[fold 0] step 154/206: vol_20 axis near -1617: sharper AND > 0.1          99.7% / 15.98; 509s elapsed, ~172s left
+[fold 4] step 119/206: vol_23 axis: rating > 0.5 only                     99.3% / 15.19; 509s elapsed, ~372s left
+[fold 2] step 150/206: vol_24 axis landing: sharper AND > 0.1             82.7% / 16.52; 510s elapsed, ~190s left
+[fold 1] step 138/206: vol_29 all near: sharper AND > 0.1                100.0% / 15.73; 510s elapsed, ~251s left
+[fold 0] step 155/206: vol_20 axis near -1617: sharper AND > 0.3          99.7% / 15.98; 510s elapsed, ~168s left
+[fold 4] step 120/206: vol_23 axis near: sharper AND > 0.2                99.2% / 15.19; 511s elapsed, ~366s left
+[fold 1] step 139/206: vol_29 all near: sharper AND > 0.3                100.0% / 15.73; 512s elapsed, ~247s left
+[fold 3] step 97/206: vol_17 axis near: sharper AND > 0.3                 0.0% / 25.95; 512s elapsed, ~575s left
+[fold 2] step 151/206: vol_24 axis landing: sharper AND > 0.3             87.1% / 15.99; 512s elapsed, ~186s left
+[fold 0] step 156/206: vol_20 axis near -1617: rating > 0.5 only          99.7% / 15.97; 512s elapsed, ~164s left
+[fold 4] step 121/206: vol_23 axis near: sharper AND > 0.1                99.2% / 15.20; 512s elapsed, ~360s left
+[fold 1] step 140/206: vol_29 all near: rating > 0.5 only                100.0% / 15.73; 513s elapsed, ~242s left
+[fold 2] step 152/206: vol_24 axis landing: rating > 0.5 only             89.0% / 15.94; 513s elapsed, ~182s left
+[fold 4] step 122/206: vol_23 axis near: sharper AND > 0.3                99.2% / 15.19; 514s elapsed, ~354s left
+[fold 3] step 98/206: vol_17 axis near: rating > 0.5 only                 0.0% / 20.94; 514s elapsed, ~567s left
+[fold 0] step 157/206: vol_28 P: sharper AND > 0.2                       100.0% / 16.26; 515s elapsed, ~161s left
+[fold 1] step 141/206: vol_29 axis: sharper AND > 0.2                    100.0% / 15.73; 515s elapsed, ~237s left
+[fold 2] step 153/206: vol_24 axis near -1617: sharper AND > 0.2          85.2% / 15.87; 515s elapsed, ~178s left
+[fold 4] step 123/206: vol_23 axis near: rating > 0.5 only                99.9% / 15.19; 515s elapsed, ~348s left
+[fold 1] step 142/206: vol_29 axis: sharper AND > 0.1                    100.0% / 15.74; 516s elapsed, ~233s left
+[fold 0] step 158/206: vol_28 cur -1617: sharper AND > 0.2               100.0% / 16.26; 516s elapsed, ~157s left
+[fold 2] step 154/206: vol_24 axis near -1617: sharper AND > 0.1          83.3% / 16.05; 517s elapsed, ~175s left
+[fold 4] step 124/206: vol_23 axis landing: sharper AND > 0.2             99.2% / 15.18; 517s elapsed, ~342s left
+[fold 3] step 99/206: vol_17 axis landing: sharper AND > 0.2              0.0% / 21.47; 517s elapsed, ~559s left
+[fold 1] step 143/206: vol_29 axis: sharper AND > 0.3                    100.0% / 15.73; 518s elapsed, ~228s left
+[fold 0] step 159/206: vol_28 cur -1617: sharper AND > 0.1               100.0% / 16.26; 518s elapsed, ~153s left
+[fold 4] step 125/206: vol_23 axis landing: sharper AND > 0.1             99.2% / 15.20; 518s elapsed, ~336s left
+[fold 2] step 155/206: vol_24 axis near -1617: sharper AND > 0.3          86.4% / 15.87; 518s elapsed, ~171s left
+[fold 1] step 144/206: vol_29 axis: rating > 0.5 only                    100.0% / 15.73; 520s elapsed, ~224s left
+[fold 0] step 160/206: vol_28 cur -1617: sharper AND > 0.3               100.0% / 16.27; 520s elapsed, ~149s left
+[fold 4] step 126/206: vol_23 axis landing: sharper AND > 0.3             99.3% / 15.18; 520s elapsed, ~330s left
+[fold 2] step 156/206: vol_24 axis near -1617: rating > 0.5 only          91.1% / 16.13; 520s elapsed, ~167s left
+[fold 1] step 145/206: vol_29 axis near: sharper AND > 0.2               100.0% / 15.73; 521s elapsed, ~219s left
+[fold 4] step 127/206: vol_23 axis landing: rating > 0.5 only             99.9% / 15.19; 521s elapsed, ~324s left
+[fold 0] step 161/206: vol_28 cur -1617: rating > 0.5 only               100.0% / 16.32; 522s elapsed, ~146s left
+[fold 2] step 157/206: vol_27 P: sharper AND > 0.2                        91.2% / 15.77; 522s elapsed, ~163s left
+[fold 1] step 146/206: vol_29 axis near: sharper AND > 0.1               100.0% / 15.73; 523s elapsed, ~215s left
+[fold 3] step 100/206: vol_17 axis landing: sharper AND > 0.1              0.0% / 35.49; 523s elapsed, ~554s left
+[fold 4] step 128/206: vol_23 axis near -1617: sharper AND > 0.2          99.2% / 15.20; 523s elapsed, ~319s left
+[fold 0] step 162/206: vol_28 all near: sharper AND > 0.2                100.0% / 16.26; 523s elapsed, ~142s left
+[fold 1] step 147/206: vol_29 axis near: sharper AND > 0.3               100.0% / 15.73; 524s elapsed, ~210s left
+[fold 2] step 158/206: vol_27 cur -1617: sharper AND > 0.2                91.2% / 15.77; 524s elapsed, ~159s left
+[fold 4] step 129/206: vol_23 axis near -1617: sharper AND > 0.1          99.2% / 15.20; 524s elapsed, ~313s left
+[fold 0] step 163/206: vol_28 all near: sharper AND > 0.1                100.0% / 16.26; 525s elapsed, ~139s left
+[fold 3] step 101/206: vol_17 axis landing: sharper AND > 0.3              0.0% / 21.04; 525s elapsed, ~546s left
+[fold 1] step 148/206: vol_29 axis near: rating > 0.5 only               100.0% / 15.73; 526s elapsed, ~206s left
+[fold 2] step 159/206: vol_27 cur -1617: sharper AND > 0.1                91.2% / 15.77; 526s elapsed, ~155s left
+[fold 4] step 130/206: vol_23 axis near -1617: sharper AND > 0.3          99.3% / 15.19; 526s elapsed, ~307s left
+[fold 0] step 164/206: vol_28 all near: sharper AND > 0.3                100.0% / 16.26; 527s elapsed, ~135s left
+[fold 1] step 149/206: vol_29 axis landing: sharper AND > 0.2            100.0% / 15.73; 527s elapsed, ~202s left
+[fold 2] step 160/206: vol_27 cur -1617: sharper AND > 0.3                91.2% / 15.77; 527s elapsed, ~152s left
+[fold 4] step 131/206: vol_23 axis near -1617: rating > 0.5 only          99.3% / 15.19; 527s elapsed, ~302s left
+[fold 3] step 102/206: vol_17 axis landing: rating > 0.5 only              0.0% / 18.26; 528s elapsed, ~538s left
+[fold 0] step 165/206: vol_28 all near: rating > 0.5 only                100.0% / 16.32; 528s elapsed, ~131s left
+[fold 1] step 150/206: vol_29 axis landing: sharper AND > 0.1            100.0% / 15.74; 529s elapsed, ~197s left
+[fold 2] step 161/206: vol_27 cur -1617: rating > 0.5 only               100.0% / 15.96; 529s elapsed, ~148s left
+[fold 0] step 166/206: vol_28 axis: sharper AND > 0.2                    100.0% / 16.26; 530s elapsed, ~128s left
+[fold 1] step 151/206: vol_29 axis landing: sharper AND > 0.3            100.0% / 15.73; 530s elapsed, ~193s left
+[fold 2] step 162/206: vol_27 all near: sharper AND > 0.2                 91.2% / 15.77; 530s elapsed, ~144s left
+[fold 4] step 132/206: vol_30 P: sharper AND > 0.2                        90.1% / 17.45; 531s elapsed, ~297s left
+[fold 3] step 103/206: vol_17 axis near -1617: sharper AND > 0.2           0.0% / 24.06; 531s elapsed, ~531s left
+[fold 1] step 152/206: vol_29 axis landing: rating > 0.5 only            100.0% / 15.73; 532s elapsed, ~189s left
+[fold 0] step 167/206: vol_28 axis: sharper AND > 0.1                    100.0% / 16.26; 532s elapsed, ~124s left
+[fold 2] step 163/206: vol_27 all near: sharper AND > 0.1                 91.2% / 15.77; 532s elapsed, ~140s left
+[fold 4] step 133/206: vol_30 cur -1617: sharper AND > 0.2                88.5% / 16.02; 532s elapsed, ~292s left
+[fold 1] step 153/206: vol_29 axis near -1617: sharper AND > 0.2         100.0% / 15.73; 533s elapsed, ~185s left
+[fold 0] step 168/206: vol_28 axis: sharper AND > 0.3                    100.0% / 16.26; 534s elapsed, ~121s left
+[fold 2] step 164/206: vol_27 all near: sharper AND > 0.3                 93.4% / 15.80; 534s elapsed, ~137s left
+[fold 3] step 104/206: vol_17 axis near -1617: sharper AND > 0.1           0.0% / 25.54; 535s elapsed, ~524s left
+[fold 1] step 154/206: vol_29 axis near -1617: sharper AND > 0.1         100.0% / 15.73; 535s elapsed, ~181s left
+[fold 4] step 134/206: vol_30 cur -1617: sharper AND > 0.1                87.8% / 18.69; 535s elapsed, ~287s left
+[fold 2] step 165/206: vol_27 all near: rating > 0.5 only                100.0% / 15.96; 535s elapsed, ~133s left
+[fold 0] step 169/206: vol_28 axis: rating > 0.5 only                    100.0% / 16.33; 535s elapsed, ~117s left
+[fold 1] step 155/206: vol_29 axis near -1617: sharper AND > 0.3         100.0% / 15.73; 536s elapsed, ~176s left
+[fold 4] step 135/206: vol_30 cur -1617: sharper AND > 0.3                90.9% / 15.94; 537s elapsed, ~282s left
+[fold 2] step 166/206: vol_27 axis: sharper AND > 0.2                     91.2% / 15.77; 537s elapsed, ~129s left
+[fold 0] step 170/206: vol_28 axis near: sharper AND > 0.2               100.0% / 16.26; 537s elapsed, ~114s left
+[fold 1] step 156/206: vol_29 axis near -1617: rating > 0.5 only         100.0% / 15.73; 538s elapsed, ~172s left
+[fold 4] step 136/206: vol_30 cur -1617: rating > 0.5 only                99.3% / 15.73; 538s elapsed, ~277s left
+[fold 2] step 167/206: vol_27 axis: sharper AND > 0.1                     91.2% / 15.77; 539s elapsed, ~126s left
+[fold 0] step 171/206: vol_28 axis near: sharper AND > 0.1               100.0% / 16.26; 539s elapsed, ~110s left
+[fold 3] step 105/206: vol_17 axis near -1617: sharper AND > 0.3           0.0% / 30.36; 539s elapsed, ~519s left
+[fold 4] step 137/206: vol_30 all near: sharper AND > 0.2                 90.3% / 15.88; 540s elapsed, ~272s left
+[fold 2] step 168/206: vol_27 axis: sharper AND > 0.3                     91.2% / 15.77; 540s elapsed, ~122s left
+[fold 1] step 157/206: vol_33 P: sharper AND > 0.2                       100.0% / 15.24; 540s elapsed, ~169s left
+[fold 0] step 172/206: vol_28 axis near: sharper AND > 0.3               100.0% / 16.26; 541s elapsed, ~107s left
+[fold 1] step 158/206: vol_33 cur -1617: sharper AND > 0.2               100.0% / 15.24; 542s elapsed, ~165s left
+[fold 4] step 138/206: vol_30 all near: sharper AND > 0.1                 89.7% / 16.02; 542s elapsed, ~267s left
+[fold 2] step 169/206: vol_27 axis: rating > 0.5 only                    100.0% / 15.98; 542s elapsed, ~119s left
+[fold 3] step 106/206: vol_17 axis near -1617: rating > 0.5 only           0.0% / 22.41; 542s elapsed, ~511s left
+[fold 0] step 173/206: vol_28 axis near: rating > 0.5 only                99.9% / 16.27; 542s elapsed, ~103s left
+[fold 1] step 159/206: vol_33 cur -1617: sharper AND > 0.1               100.0% / 15.24; 543s elapsed, ~161s left
+[fold 2] step 170/206: vol_27 axis near: sharper AND > 0.2                91.2% / 15.77; 543s elapsed, ~115s left
+[fold 4] step 139/206: vol_30 all near: sharper AND > 0.3                 90.3% / 15.87; 543s elapsed, ~262s left
+[fold 0] step 174/206: vol_28 axis landing: sharper AND > 0.2            100.0% / 16.26; 544s elapsed, ~100s left
+[fold 3] step 107/206: vol_31 P: sharper AND > 0.2                        97.4% / 15.88; 545s elapsed, ~504s left
+[fold 1] step 160/206: vol_33 cur -1617: sharper AND > 0.3               100.0% / 15.24; 545s elapsed, ~157s left
+[fold 2] step 171/206: vol_27 axis near: sharper AND > 0.1                91.2% / 15.77; 545s elapsed, ~112s left
+[fold 4] step 140/206: vol_30 all near: rating > 0.5 only                 99.5% / 15.74; 545s elapsed, ~257s left
+[fold 0] step 175/206: vol_28 axis landing: sharper AND > 0.1            100.0% / 16.26; 546s elapsed, ~97s left
+[fold 1] step 161/206: vol_33 cur -1617: rating > 0.5 only               100.0% / 15.24; 546s elapsed, ~153s left
+[fold 3] step 108/206: vol_31 cur -1617: sharper AND > 0.2                97.7% / 15.88; 546s elapsed, ~496s left
+[fold 2] step 172/206: vol_27 axis near: sharper AND > 0.3                91.2% / 15.77; 547s elapsed, ~108s left
+[fold 4] step 141/206: vol_30 axis: sharper AND > 0.2                     90.3% / 17.33; 547s elapsed, ~252s left
+[fold 0] step 176/206: vol_28 axis landing: sharper AND > 0.3            100.0% / 16.26; 547s elapsed, ~93s left
+[fold 1] step 162/206: vol_33 all near: sharper AND > 0.2                100.0% / 15.24; 548s elapsed, ~149s left
+[fold 3] step 109/206: vol_31 cur -1617: sharper AND > 0.1                97.4% / 15.88; 548s elapsed, ~487s left
+[fold 2] step 173/206: vol_27 axis near: rating > 0.5 only               100.0% / 15.97; 548s elapsed, ~105s left
+[fold 1] step 163/206: vol_33 all near: sharper AND > 0.1                100.0% / 15.24; 549s elapsed, ~145s left
+[fold 0] step 177/206: vol_28 axis landing: rating > 0.5 only             99.9% / 16.25; 549s elapsed, ~90s left
+[fold 3] step 110/206: vol_31 cur -1617: sharper AND > 0.3                97.7% / 15.86; 549s elapsed, ~479s left
+[fold 2] step 174/206: vol_27 axis landing: sharper AND > 0.2             93.6% / 15.80; 550s elapsed, ~101s left
+[fold 4] step 142/206: vol_30 axis: sharper AND > 0.1                     88.6% / 18.77; 550s elapsed, ~248s left
+[fold 1] step 164/206: vol_33 all near: sharper AND > 0.3                100.0% / 15.24; 550s elapsed, ~141s left
+[fold 3] step 111/206: vol_31 cur -1617: rating > 0.5 only               100.0% / 15.90; 551s elapsed, ~471s left
+[fold 0] step 178/206: vol_28 axis near -1617: sharper AND > 0.2         100.0% / 16.26; 551s elapsed, ~87s left
+[fold 2] step 175/206: vol_27 axis landing: sharper AND > 0.1             91.2% / 15.77; 551s elapsed, ~98s left
+[fold 4] step 143/206: vol_30 axis: sharper AND > 0.3                     90.3% / 15.93; 551s elapsed, ~243s left
+[fold 1] step 165/206: vol_33 all near: rating > 0.5 only                100.0% / 15.24; 552s elapsed, ~137s left
+[fold 3] step 112/206: vol_31 all near: sharper AND > 0.2                 97.7% / 15.85; 552s elapsed, ~464s left
+[fold 0] step 179/206: vol_28 axis near -1617: sharper AND > 0.1         100.0% / 16.26; 552s elapsed, ~83s left
+[fold 2] step 176/206: vol_27 axis landing: sharper AND > 0.3             93.6% / 15.79; 553s elapsed, ~94s left
+[fold 4] step 144/206: vol_30 axis: rating > 0.5 only                     99.5% / 15.73; 553s elapsed, ~238s left
+[fold 1] step 166/206: vol_33 axis: sharper AND > 0.2                    100.0% / 15.24; 553s elapsed, ~133s left
+[fold 3] step 113/206: vol_31 all near: sharper AND > 0.1                 97.7% / 15.88; 554s elapsed, ~456s left
+[fold 0] step 180/206: vol_28 axis near -1617: sharper AND > 0.3         100.0% / 16.26; 554s elapsed, ~80s left
+[fold 2] step 177/206: vol_27 axis landing: rating > 0.5 only             94.5% / 15.80; 554s elapsed, ~91s left
+[fold 1] step 167/206: vol_33 axis: sharper AND > 0.1                    100.0% / 15.24; 555s elapsed, ~130s left
+[fold 4] step 145/206: vol_30 axis near: sharper AND > 0.2                90.4% / 15.94; 555s elapsed, ~233s left
+[fold 3] step 114/206: vol_31 all near: sharper AND > 0.3                 97.7% / 15.86; 555s elapsed, ~448s left
+[fold 2] step 178/206: vol_27 axis near -1617: sharper AND > 0.2          91.2% / 15.77; 556s elapsed, ~87s left
+[fold 0] step 181/206: vol_28 axis near -1617: rating > 0.5 only          99.9% / 16.31; 556s elapsed, ~77s left
+[fold 1] step 168/206: vol_33 axis: sharper AND > 0.3                    100.0% / 15.24; 556s elapsed, ~126s left
+[fold 3] step 115/206: vol_31 all near: rating > 0.5 only                100.0% / 15.93; 557s elapsed, ~441s left
+[fold 4] step 146/206: vol_30 axis near: sharper AND > 0.1                84.0% / 18.22; 557s elapsed, ~229s left
+[fold 2] step 179/206: vol_27 axis near -1617: sharper AND > 0.1          91.2% / 15.77; 558s elapsed, ~84s left
+[fold 1] step 169/206: vol_33 axis: rating > 0.5 only                    100.0% / 15.24; 558s elapsed, ~122s left
+[fold 0] step 182/206: vol_39 P: sharper AND > 0.2                        94.0% / 15.64; 559s elapsed, ~74s left
+[fold 3] step 116/206: vol_31 axis: sharper AND > 0.2                     97.4% / 15.88; 559s elapsed, ~433s left
+[fold 4] step 147/206: vol_30 axis near: sharper AND > 0.3                91.1% / 15.84; 559s elapsed, ~224s left
+[fold 2] step 180/206: vol_27 axis near -1617: sharper AND > 0.3          91.2% / 15.77; 559s elapsed, ~81s left
+[fold 1] step 170/206: vol_33 axis near: sharper AND > 0.2               100.0% / 15.24; 559s elapsed, ~118s left
+[fold 0] step 183/206: vol_39 cur -1617: sharper AND > 0.2                94.2% / 15.60; 560s elapsed, ~70s left
+[fold 3] step 117/206: vol_31 axis: sharper AND > 0.1                     97.4% / 15.88; 560s elapsed, ~426s left
+[fold 4] step 148/206: vol_30 axis near: rating > 0.5 only                99.6% / 15.73; 560s elapsed, ~220s left
+[fold 1] step 171/206: vol_33 axis near: sharper AND > 0.1               100.0% / 15.24; 560s elapsed, ~115s left
+[fold 2] step 181/206: vol_27 axis near -1617: rating > 0.5 only          97.8% / 15.92; 561s elapsed, ~77s left
+[fold 3] step 118/206: vol_31 axis: sharper AND > 0.3                     97.7% / 15.88; 562s elapsed, ~419s left
+[fold 0] step 184/206: vol_39 cur -1617: sharper AND > 0.1                88.3% / 16.17; 562s elapsed, ~67s left
+[fold 1] step 172/206: vol_33 axis near: sharper AND > 0.3               100.0% / 15.24; 562s elapsed, ~111s left
+[fold 4] step 149/206: vol_30 axis landing: sharper AND > 0.2             90.1% / 15.89; 562s elapsed, ~215s left
+[fold 1] step 173/206: vol_33 axis near: rating > 0.5 only               100.0% / 15.24; 563s elapsed, ~107s left
+[fold 2] step 182/206: vol_35 P: sharper AND > 0.2                        97.4% / 15.49; 563s elapsed, ~74s left
+[fold 0] step 185/206: vol_39 cur -1617: sharper AND > 0.3                95.3% / 15.62; 563s elapsed, ~64s left
+[fold 3] step 119/206: vol_31 axis: rating > 0.5 only                    100.0% / 15.90; 563s elapsed, ~412s left
+[fold 1] step 174/206: vol_33 axis landing: sharper AND > 0.2            100.0% / 15.24; 565s elapsed, ~104s left
+[fold 2] step 183/206: vol_35 cur -1617: sharper AND > 0.2               100.0% / 15.50; 565s elapsed, ~71s left
+[fold 0] step 186/206: vol_39 cur -1617: rating > 0.5 only               100.0% / 15.74; 565s elapsed, ~61s left
+[fold 3] step 120/206: vol_31 axis near: sharper AND > 0.2                97.7% / 15.88; 565s elapsed, ~405s left
+[fold 4] step 150/206: vol_30 axis landing: sharper AND > 0.1             88.5% / 18.98; 565s elapsed, ~211s left
+[fold 1] step 175/206: vol_33 axis landing: sharper AND > 0.1            100.0% / 15.24; 566s elapsed, ~100s left
+[fold 2] step 184/206: vol_35 cur -1617: sharper AND > 0.1               100.0% / 15.50; 566s elapsed, ~68s left
+[fold 0] step 187/206: vol_39 all near: sharper AND > 0.2                 94.2% / 15.59; 566s elapsed, ~58s left
+[fold 3] step 121/206: vol_31 axis near: sharper AND > 0.1                97.4% / 15.88; 566s elapsed, ~398s left
+[fold 4] step 151/206: vol_30 axis landing: sharper AND > 0.3             90.3% / 15.69; 567s elapsed, ~206s left
+[fold 1] step 176/206: vol_33 axis landing: sharper AND > 0.3            100.0% / 15.24; 567s elapsed, ~97s left
+[fold 2] step 185/206: vol_35 cur -1617: sharper AND > 0.3               100.0% / 15.50; 568s elapsed, ~64s left
+[fold 0] step 188/206: vol_39 all near: sharper AND > 0.1                 93.3% / 15.67; 568s elapsed, ~54s left
+[fold 3] step 122/206: vol_31 axis near: sharper AND > 0.3                97.7% / 15.86; 568s elapsed, ~391s left
+[fold 4] step 152/206: vol_30 axis landing: rating > 0.5 only             99.3% / 15.75; 568s elapsed, ~202s left
+[fold 1] step 177/206: vol_33 axis landing: rating > 0.5 only            100.0% / 15.24; 569s elapsed, ~93s left
+[fold 0] step 189/206: vol_39 all near: sharper AND > 0.3                 95.3% / 15.62; 570s elapsed, ~51s left
+[fold 3] step 123/206: vol_31 axis near: rating > 0.5 only               100.0% / 15.90; 570s elapsed, ~384s left
+[fold 2] step 186/206: vol_35 cur -1617: rating > 0.5 only                 6.7% / 17.10; 570s elapsed, ~61s left
+[fold 1] step 178/206: vol_33 axis near -1617: sharper AND > 0.2         100.0% / 15.24; 570s elapsed, ~90s left
+[fold 4] step 153/206: vol_30 axis near -1617: sharper AND > 0.2          86.0% / 16.47; 570s elapsed, ~198s left
+[fold 0] step 190/206: vol_39 all near: rating > 0.5 only                100.0% / 15.73; 571s elapsed, ~48s left
+[fold 3] step 124/206: vol_31 axis landing: sharper AND > 0.2             97.4% / 15.85; 571s elapsed, ~378s left
+[fold 2] step 187/206: vol_35 all near: sharper AND > 0.2                100.0% / 15.50; 571s elapsed, ~58s left
+[fold 1] step 179/206: vol_33 axis near -1617: sharper AND > 0.1         100.0% / 15.24; 572s elapsed, ~86s left
+[fold 0] step 191/206: vol_39 axis: sharper AND > 0.2                     94.1% / 15.62; 573s elapsed, ~45s left
+[fold 3] step 125/206: vol_31 axis landing: sharper AND > 0.1             97.3% / 15.87; 573s elapsed, ~371s left
+[fold 2] step 188/206: vol_35 all near: sharper AND > 0.1                100.0% / 15.50; 573s elapsed, ~55s left
+[fold 1] step 180/206: vol_33 axis near -1617: sharper AND > 0.3         100.0% / 15.24; 573s elapsed, ~83s left
+[fold 4] step 154/206: vol_30 axis near -1617: sharper AND > 0.1          84.1% / 19.26; 573s elapsed, ~194s left
+[fold 0] step 192/206: vol_39 axis: sharper AND > 0.1                     92.9% / 15.74; 574s elapsed, ~42s left
+[fold 3] step 126/206: vol_31 axis landing: sharper AND > 0.3             97.4% / 15.85; 574s elapsed, ~365s left
+[fold 2] step 189/206: vol_35 all near: sharper AND > 0.3                100.0% / 15.50; 574s elapsed, ~52s left
+[fold 1] step 181/206: vol_33 axis near -1617: rating > 0.5 only         100.0% / 15.24; 574s elapsed, ~79s left
+[fold 4] step 155/206: vol_30 axis near -1617: sharper AND > 0.3          90.9% / 15.82; 575s elapsed, ~189s left
+[fold 0] step 193/206: vol_39 axis: sharper AND > 0.3                     94.1% / 15.59; 576s elapsed, ~39s left
+[fold 3] step 127/206: vol_31 axis landing: rating > 0.5 only            100.0% / 15.93; 576s elapsed, ~358s left
+[fold 2] step 190/206: vol_35 all near: rating > 0.5 only                100.0% / 15.50; 576s elapsed, ~48s left
+[fold 4] step 156/206: vol_30 axis near -1617: rating > 0.5 only          99.9% / 15.75; 576s elapsed, ~185s left
+[fold 1] step 182/206: vol_37 P: sharper AND > 0.2                       100.0% / 15.42; 577s elapsed, ~76s left
+[fold 0] step 194/206: vol_39 axis: rating > 0.5 only                    100.0% / 15.74; 577s elapsed, ~36s left
+[fold 2] step 191/206: vol_35 axis: sharper AND > 0.2                    100.0% / 15.50; 577s elapsed, ~45s left
+[fold 3] step 128/206: vol_31 axis near -1617: sharper AND > 0.2          97.7% / 15.86; 578s elapsed, ~352s left
+[fold 1] step 183/206: vol_37 cur -1617: sharper AND > 0.2               100.0% / 15.42; 578s elapsed, ~73s left
+[fold 0] step 195/206: vol_39 axis near: sharper AND > 0.2                94.1% / 15.59; 579s elapsed, ~33s left
+[fold 4] step 157/206: vol_36 P: sharper AND > 0.2                        99.9% / 15.55; 579s elapsed, ~181s left
+[fold 2] step 192/206: vol_35 axis: sharper AND > 0.1                    100.0% / 15.50; 579s elapsed, ~42s left
+[fold 3] step 129/206: vol_31 axis near -1617: sharper AND > 0.1          97.7% / 15.88; 579s elapsed, ~346s left
+[fold 1] step 184/206: vol_37 cur -1617: sharper AND > 0.1               100.0% / 15.42; 580s elapsed, ~69s left
+[fold 4] step 158/206: vol_36 cur -1617: sharper AND > 0.2                99.9% / 15.55; 580s elapsed, ~176s left
+[fold 2] step 193/206: vol_35 axis: sharper AND > 0.3                     77.4% / 15.35; 581s elapsed, ~39s left
+[fold 0] step 196/206: vol_39 axis near: sharper AND > 0.1                90.4% / 15.95; 581s elapsed, ~30s left
+[fold 3] step 130/206: vol_31 axis near -1617: sharper AND > 0.3          97.7% / 15.86; 581s elapsed, ~339s left
+[fold 1] step 185/206: vol_37 cur -1617: sharper AND > 0.3               100.0% / 15.43; 581s elapsed, ~66s left
+[fold 4] step 159/206: vol_36 cur -1617: sharper AND > 0.1                99.9% / 15.55; 582s elapsed, ~172s left
+[fold 2] step 194/206: vol_35 axis: rating > 0.5 only                     71.5% / 15.35; 582s elapsed, ~36s left
+[fold 0] step 197/206: vol_39 axis near: sharper AND > 0.3                95.3% / 15.63; 582s elapsed, ~27s left
+[fold 3] step 131/206: vol_31 axis near -1617: rating > 0.5 only         100.0% / 15.90; 582s elapsed, ~333s left
+[fold 1] step 186/206: vol_37 cur -1617: rating > 0.5 only                 0.0% / 15.75; 583s elapsed, ~63s left
+[fold 4] step 160/206: vol_36 cur -1617: sharper AND > 0.3                99.9% / 15.55; 583s elapsed, ~168s left
+[fold 2] step 195/206: vol_35 axis near: sharper AND > 0.2               100.0% / 15.50; 583s elapsed, ~33s left
+[fold 0] step 198/206: vol_39 axis near: rating > 0.5 only               100.0% / 15.73; 584s elapsed, ~24s left
+[fold 1] step 187/206: vol_37 all near: sharper AND > 0.2                100.0% / 15.43; 584s elapsed, ~59s left
+[fold 3] step 132/206: vol_32 P: sharper AND > 0.2                        95.3% / 16.43; 585s elapsed, ~328s left
+[fold 4] step 161/206: vol_36 cur -1617: rating > 0.5 only                93.7% / 15.46; 585s elapsed, ~163s left
+[fold 2] step 196/206: vol_35 axis near: sharper AND > 0.1               100.0% / 15.50; 585s elapsed, ~30s left
+[fold 0] step 199/206: vol_39 axis landing: sharper AND > 0.2             94.0% / 15.59; 585s elapsed, ~21s left
+[fold 1] step 188/206: vol_37 all near: sharper AND > 0.1                100.0% / 15.42; 586s elapsed, ~56s left
+[fold 4] step 162/206: vol_36 all near: sharper AND > 0.2                 99.9% / 15.55; 586s elapsed, ~159s left
+[fold 3] step 133/206: vol_32 cur -1617: sharper AND > 0.2                95.3% / 16.43; 587s elapsed, ~322s left
+[fold 2] step 197/206: vol_35 axis near: sharper AND > 0.3               100.0% / 15.50; 587s elapsed, ~27s left
+[fold 0] step 200/206: vol_39 axis landing: sharper AND > 0.1             93.7% / 15.61; 587s elapsed, ~18s left
+[fold 1] step 189/206: vol_37 all near: sharper AND > 0.3                 62.4% / 15.11; 587s elapsed, ~53s left
+[fold 4] step 163/206: vol_36 all near: sharper AND > 0.1                 99.9% / 15.55; 588s elapsed, ~155s left
+[fold 2] step 198/206: vol_35 axis near: rating > 0.5 only               100.0% / 15.50; 588s elapsed, ~24s left
+[fold 0] step 201/206: vol_39 axis landing: sharper AND > 0.3             94.2% / 15.58; 588s elapsed, ~15s left
+[fold 3] step 134/206: vol_32 cur -1617: sharper AND > 0.1                95.2% / 16.43; 588s elapsed, ~316s left
+[fold 1] step 190/206: vol_37 all near: rating > 0.5 only                  0.0% / 15.73; 589s elapsed, ~50s left
+[fold 4] step 164/206: vol_36 all near: sharper AND > 0.3                 99.9% / 15.55; 589s elapsed, ~151s left
+[fold 2] step 199/206: vol_35 axis landing: sharper AND > 0.2            100.0% / 15.50; 590s elapsed, ~21s left
+[fold 0] step 202/206: vol_39 axis landing: rating > 0.5 only             96.8% / 15.65; 590s elapsed, ~12s left
+[fold 3] step 135/206: vol_32 cur -1617: sharper AND > 0.3                95.3% / 16.42; 590s elapsed, ~310s left
+[fold 1] step 191/206: vol_37 axis: sharper AND > 0.2                     63.1% / 15.11; 590s elapsed, ~46s left
+[fold 4] step 165/206: vol_36 all near: rating > 0.5 only                100.0% / 15.55; 591s elapsed, ~147s left
+[fold 0] step 203/206: vol_39 axis near -1617: sharper AND > 0.2          93.6% / 15.58; 591s elapsed, ~9s left
+[fold 2] step 200/206: vol_35 axis landing: sharper AND > 0.1            100.0% / 15.50; 591s elapsed, ~18s left
+[fold 1] step 192/206: vol_37 axis: sharper AND > 0.1                    100.0% / 15.42; 591s elapsed, ~43s left
+[fold 3] step 136/206: vol_32 cur -1617: rating > 0.5 only               100.0% / 16.42; 592s elapsed, ~305s left
+[fold 4] step 166/206: vol_36 axis: sharper AND > 0.2                     99.9% / 15.55; 592s elapsed, ~143s left
+[fold 2] step 201/206: vol_35 axis landing: sharper AND > 0.3            100.0% / 15.50; 593s elapsed, ~15s left
+[fold 0] step 204/206: vol_39 axis near -1617: sharper AND > 0.1          93.1% / 15.58; 593s elapsed, ~6s left
+[fold 1] step 193/206: vol_37 axis: sharper AND > 0.3                     62.4% / 15.11; 593s elapsed, ~40s left
+[fold 3] step 137/206: vol_32 all near: sharper AND > 0.2                 95.3% / 16.43; 593s elapsed, ~299s left
+[fold 4] step 167/206: vol_36 axis: sharper AND > 0.1                     99.9% / 15.55; 594s elapsed, ~139s left
+[fold 2] step 202/206: vol_35 axis landing: rating > 0.5 only             92.5% / 15.48; 594s elapsed, ~12s left
+[fold 0] step 205/206: vol_39 axis near -1617: sharper AND > 0.3          95.3% / 15.62; 594s elapsed, ~3s left
+[fold 1] step 194/206: vol_37 axis: rating > 0.5 only                      0.0% / 15.73; 594s elapsed, ~37s left
+[fold 3] step 138/206: vol_32 all near: sharper AND > 0.1                 95.3% / 16.44; 595s elapsed, ~293s left
+[fold 4] step 168/206: vol_36 axis: sharper AND > 0.3                     99.9% / 15.55; 595s elapsed, ~135s left
+[fold 2] step 203/206: vol_35 axis near -1617: sharper AND > 0.2         100.0% / 15.50; 596s elapsed, ~9s left
+[fold 0] step 206/206: vol_39 axis near -1617: rating > 0.5 only          99.7% / 15.72; 596s elapsed, ~0s left
+[fold 1] step 195/206: vol_37 axis near: sharper AND > 0.2                63.1% / 15.11; 596s elapsed, ~34s left
+[fold 3] step 139/206: vol_32 all near: sharper AND > 0.3                 95.3% / 16.43; 597s elapsed, ~288s left
+[fold 4] step 169/206: vol_36 axis: rating > 0.5 only                    100.0% / 15.55; 597s elapsed, ~131s left
+[fold 2] step 204/206: vol_35 axis near -1617: sharper AND > 0.1         100.0% / 15.50; 597s elapsed, ~6s left
+[fold 1] step 196/206: vol_37 axis near: sharper AND > 0.1               100.0% / 15.42; 597s elapsed, ~30s left
+[fold 4] step 170/206: vol_36 axis near: sharper AND > 0.2                99.9% / 15.55; 598s elapsed, ~127s left
+[fold 3] step 140/206: vol_32 all near: rating > 0.5 only                100.0% / 16.42; 598s elapsed, ~282s left
+[fold 1] step 197/206: vol_37 axis near: sharper AND > 0.3                62.4% / 15.11; 599s elapsed, ~27s left
+[fold 2] step 205/206: vol_35 axis near -1617: sharper AND > 0.3         100.0% / 15.50; 599s elapsed, ~3s left
+[fold 4] step 171/206: vol_36 axis near: sharper AND > 0.1                99.9% / 15.55; 600s elapsed, ~123s left
+[fold 3] step 141/206: vol_32 axis: sharper AND > 0.2                     95.3% / 16.44; 600s elapsed, ~277s left
+[fold 1] step 198/206: vol_37 axis near: rating > 0.5 only                 0.0% / 15.74; 600s elapsed, ~24s left
+[fold 2] step 206/206: vol_35 axis near -1617: rating > 0.5 only         100.0% / 15.50; 600s elapsed, ~0s left
+[fold 4] step 172/206: vol_36 axis near: sharper AND > 0.3                99.9% / 15.55; 601s elapsed, ~119s left
+[fold 1] step 199/206: vol_37 axis landing: sharper AND > 0.2            100.0% / 15.43; 602s elapsed, ~21s left
+[fold 3] step 142/206: vol_32 axis: sharper AND > 0.1                     95.3% / 16.46; 602s elapsed, ~271s left
+[fold 4] step 173/206: vol_36 axis near: rating > 0.5 only               100.0% / 15.55; 603s elapsed, ~115s left
+[fold 1] step 200/206: vol_37 axis landing: sharper AND > 0.1            100.0% / 15.42; 603s elapsed, ~18s left
+[fold 3] step 143/206: vol_32 axis: sharper AND > 0.3                     95.3% / 16.43; 603s elapsed, ~266s left
+[fold 4] step 174/206: vol_36 axis landing: sharper AND > 0.2             99.9% / 15.55; 604s elapsed, ~111s left
+[fold 1] step 201/206: vol_37 axis landing: sharper AND > 0.3             62.4% / 15.11; 604s elapsed, ~15s left
+[fold 3] step 144/206: vol_32 axis: rating > 0.5 only                    100.0% / 16.42; 605s elapsed, ~260s left
+[fold 4] step 175/206: vol_36 axis landing: sharper AND > 0.1             99.9% / 15.55; 606s elapsed, ~107s left
+[fold 1] step 202/206: vol_37 axis landing: rating > 0.5 only              0.0% / 15.73; 606s elapsed, ~12s left
+[fold 3] step 145/206: vol_32 axis near: sharper AND > 0.2                95.3% / 16.43; 607s elapsed, ~255s left
+[fold 4] step 176/206: vol_36 axis landing: sharper AND > 0.3             99.9% / 15.55; 607s elapsed, ~104s left
+[fold 1] step 203/206: vol_37 axis near -1617: sharper AND > 0.2         100.0% / 15.42; 607s elapsed, ~9s left
+[fold 3] step 146/206: vol_32 axis near: sharper AND > 0.1                95.3% / 16.45; 608s elapsed, ~250s left
+[fold 4] step 177/206: vol_36 axis landing: rating > 0.5 only            100.0% / 15.55; 609s elapsed, ~100s left
+[fold 1] step 204/206: vol_37 axis near -1617: sharper AND > 0.1         100.0% / 15.42; 609s elapsed, ~6s left
+[fold 3] step 147/206: vol_32 axis near: sharper AND > 0.3                95.3% / 16.43; 610s elapsed, ~245s left
+[fold 4] step 178/206: vol_36 axis near -1617: sharper AND > 0.2          99.9% / 15.55; 610s elapsed, ~96s left
+[fold 1] step 205/206: vol_37 axis near -1617: sharper AND > 0.3         100.0% / 15.42; 610s elapsed, ~3s left
+[fold 3] step 148/206: vol_32 axis near: rating > 0.5 only               100.0% / 16.42; 611s elapsed, ~240s left
+[fold 4] step 179/206: vol_36 axis near -1617: sharper AND > 0.1          99.9% / 15.55; 612s elapsed, ~92s left
+[fold 1] step 206/206: vol_37 axis near -1617: rating > 0.5 only           0.0% / 15.73; 612s elapsed, ~0s left
+[fold 3] step 149/206: vol_32 axis landing: sharper AND > 0.2             94.9% / 16.47; 613s elapsed, ~234s left
+[fold 4] step 180/206: vol_36 axis near -1617: sharper AND > 0.3          99.9% / 15.55; 613s elapsed, ~89s left
+[fold 4] step 181/206: vol_36 axis near -1617: rating > 0.5 only         100.0% / 15.55; 614s elapsed, ~85s left
+[fold 3] step 150/206: vol_32 axis landing: sharper AND > 0.1             94.8% / 16.55; 615s elapsed, ~229s left
+[fold 3] step 151/206: vol_32 axis landing: sharper AND > 0.3             95.1% / 16.44; 616s elapsed, ~224s left
+[fold 4] step 182/206: vol_38 P: sharper AND > 0.2                        97.4% / 15.74; 617s elapsed, ~81s left
+[fold 3] step 152/206: vol_32 axis landing: rating > 0.5 only            100.0% / 16.45; 618s elapsed, ~219s left
+[fold 4] step 183/206: vol_38 cur -1617: sharper AND > 0.2                97.4% / 15.73; 619s elapsed, ~78s left
+[fold 3] step 153/206: vol_32 axis near -1617: sharper AND > 0.2          95.3% / 16.44; 619s elapsed, ~214s left
+[fold 4] step 184/206: vol_38 cur -1617: sharper AND > 0.1                97.0% / 15.72; 620s elapsed, ~74s left
+[fold 3] step 154/206: vol_32 axis near -1617: sharper AND > 0.1          95.3% / 16.45; 621s elapsed, ~210s left
+[fold 4] step 185/206: vol_38 cur -1617: sharper AND > 0.3                53.4% / 15.38; 621s elapsed, ~71s left
+[fold 3] step 155/206: vol_32 axis near -1617: sharper AND > 0.3          95.3% / 16.43; 622s elapsed, ~205s left
+[fold 4] step 186/206: vol_38 cur -1617: rating > 0.5 only                 0.0% / 15.61; 623s elapsed, ~67s left
+[fold 3] step 156/206: vol_32 axis near -1617: rating > 0.5 only         100.0% / 16.42; 624s elapsed, ~200s left
+[fold 4] step 187/206: vol_38 all near: sharper AND > 0.2                 98.4% / 15.73; 624s elapsed, ~63s left
+[fold 4] step 188/206: vol_38 all near: sharper AND > 0.1                 97.4% / 15.72; 626s elapsed, ~60s left
+[fold 3] step 157/206: vol_34 P: sharper AND > 0.2                        97.5% / 15.73; 626s elapsed, ~195s left
+[fold 4] step 189/206: vol_38 all near: sharper AND > 0.3                 95.6% / 15.84; 627s elapsed, ~56s left
+[fold 3] step 158/206: vol_34 cur -1617: sharper AND > 0.2                97.5% / 15.74; 628s elapsed, ~191s left
+[fold 4] step 190/206: vol_38 all near: rating > 0.5 only                 33.3% / 15.45; 629s elapsed, ~53s left
+[fold 3] step 159/206: vol_34 cur -1617: sharper AND > 0.1                97.5% / 15.78; 629s elapsed, ~186s left
+[fold 4] step 191/206: vol_38 axis: sharper AND > 0.2                     97.4% / 15.73; 630s elapsed, ~49s left
+[fold 3] step 160/206: vol_34 cur -1617: sharper AND > 0.3                97.5% / 15.73; 631s elapsed, ~181s left
+[fold 4] step 192/206: vol_38 axis: sharper AND > 0.1                     97.3% / 15.75; 632s elapsed, ~46s left
+[fold 3] step 161/206: vol_34 cur -1617: rating > 0.5 only                83.0% / 15.63; 632s elapsed, ~177s left
+[fold 4] step 193/206: vol_38 axis: sharper AND > 0.3                     98.4% / 15.74; 633s elapsed, ~43s left
+[fold 3] step 162/206: vol_34 all near: sharper AND > 0.2                 97.5% / 15.73; 634s elapsed, ~172s left
+[fold 3] step 163/206: vol_34 all near: sharper AND > 0.1                 97.5% / 15.75; 635s elapsed, ~168s left
+[fold 4] step 194/206: vol_38 axis: rating > 0.5 only                      2.9% / 21.29; 636s elapsed, ~39s left
+[fold 3] step 164/206: vol_34 all near: sharper AND > 0.3                 97.5% / 15.71; 637s elapsed, ~163s left
+[fold 4] step 195/206: vol_38 axis near: sharper AND > 0.2                82.4% / 15.50; 637s elapsed, ~36s left
+[fold 3] step 165/206: vol_34 all near: rating > 0.5 only                 96.7% / 15.71; 638s elapsed, ~159s left
+[fold 4] step 196/206: vol_38 axis near: sharper AND > 0.1                97.4% / 15.73; 639s elapsed, ~33s left
+[fold 3] step 166/206: vol_34 axis: sharper AND > 0.2                     97.5% / 15.74; 640s elapsed, ~154s left
+[fold 4] step 197/206: vol_38 axis near: sharper AND > 0.3                49.9% / 15.18; 640s elapsed, ~29s left
+[fold 4] step 198/206: vol_38 axis near: rating > 0.5 only                 0.0% / 15.39; 641s elapsed, ~26s left
+[fold 3] step 167/206: vol_34 axis: sharper AND > 0.1                     97.5% / 15.77; 641s elapsed, ~150s left
+[fold 3] step 168/206: vol_34 axis: sharper AND > 0.3                     97.5% / 15.73; 643s elapsed, ~145s left
+[fold 4] step 199/206: vol_38 axis landing: sharper AND > 0.2             36.1% / 15.24; 643s elapsed, ~23s left
+[fold 4] step 200/206: vol_38 axis landing: sharper AND > 0.1             36.1% / 15.24; 644s elapsed, ~19s left
+[fold 3] step 169/206: vol_34 axis: rating > 0.5 only                     97.8% / 15.72; 644s elapsed, ~141s left
+[fold 4] step 201/206: vol_38 axis landing: sharper AND > 0.3             33.3% / 15.44; 646s elapsed, ~16s left
+[fold 3] step 170/206: vol_34 axis near: sharper AND > 0.2                97.5% / 15.74; 646s elapsed, ~137s left
+[fold 4] step 202/206: vol_38 axis landing: rating > 0.5 only             33.3% / 15.17; 647s elapsed, ~13s left
+[fold 3] step 171/206: vol_34 axis near: sharper AND > 0.1                97.5% / 15.77; 647s elapsed, ~133s left
+[fold 4] step 203/206: vol_38 axis near -1617: sharper AND > 0.2          97.3% / 15.72; 649s elapsed, ~10s left
+[fold 3] step 172/206: vol_34 axis near: sharper AND > 0.3                97.5% / 15.72; 649s elapsed, ~128s left
+[fold 4] step 204/206: vol_38 axis near -1617: sharper AND > 0.1          97.0% / 15.72; 650s elapsed, ~6s left
+[fold 3] step 173/206: vol_34 axis near: rating > 0.5 only                97.5% / 15.70; 650s elapsed, ~124s left
+[fold 4] step 205/206: vol_38 axis near -1617: sharper AND > 0.3          83.4% / 15.51; 652s elapsed, ~3s left
+[fold 3] step 174/206: vol_34 axis landing: sharper AND > 0.2             97.5% / 15.71; 652s elapsed, ~120s left
+[fold 4] step 206/206: vol_38 axis near -1617: rating > 0.5 only           0.0% / 15.38; 653s elapsed, ~0s left
+[fold 3] step 175/206: vol_34 axis landing: sharper AND > 0.1             97.5% / 15.75; 653s elapsed, ~116s left
+[fold 3] step 176/206: vol_34 axis landing: sharper AND > 0.3             96.0% / 15.66; 655s elapsed, ~112s left
+[fold 3] step 177/206: vol_34 axis landing: rating > 0.5 only             92.0% / 15.61; 656s elapsed, ~107s left
+[fold 3] step 178/206: vol_34 axis near -1617: sharper AND > 0.2          97.5% / 15.73; 657s elapsed, ~103s left
+[fold 3] step 179/206: vol_34 axis near -1617: sharper AND > 0.1          97.5% / 15.76; 659s elapsed, ~99s left
+[fold 3] step 180/206: vol_34 axis near -1617: sharper AND > 0.3          97.5% / 15.71; 660s elapsed, ~95s left
+[fold 3] step 181/206: vol_34 axis near -1617: rating > 0.5 only          97.4% / 15.70; 661s elapsed, ~91s left
+[fold 3] step 182/206: vol_40 P: sharper AND > 0.2                        99.9% / 15.28; 663s elapsed, ~87s left
+[fold 3] step 183/206: vol_40 cur -1617: sharper AND > 0.2                99.9% / 15.28; 665s elapsed, ~84s left
+[fold 3] step 184/206: vol_40 cur -1617: sharper AND > 0.1                99.9% / 15.28; 666s elapsed, ~80s left
+[fold 3] step 185/206: vol_40 cur -1617: sharper AND > 0.3                99.9% / 15.28; 667s elapsed, ~76s left
+[fold 3] step 186/206: vol_40 cur -1617: rating > 0.5 only               100.0% / 15.29; 668s elapsed, ~72s left
+[fold 3] step 187/206: vol_40 all near: sharper AND > 0.2                 99.9% / 15.28; 669s elapsed, ~68s left
+[fold 3] step 188/206: vol_40 all near: sharper AND > 0.1                 99.9% / 15.28; 671s elapsed, ~64s left
+[fold 3] step 189/206: vol_40 all near: sharper AND > 0.3                 99.9% / 15.28; 672s elapsed, ~60s left
+[fold 3] step 190/206: vol_40 all near: rating > 0.5 only                100.0% / 15.29; 673s elapsed, ~57s left
+[fold 3] step 191/206: vol_40 axis: sharper AND > 0.2                     99.9% / 15.28; 674s elapsed, ~53s left
+[fold 3] step 192/206: vol_40 axis: sharper AND > 0.1                     99.9% / 15.28; 675s elapsed, ~49s left
+[fold 3] step 193/206: vol_40 axis: sharper AND > 0.3                     99.9% / 15.28; 677s elapsed, ~46s left
+[fold 3] step 194/206: vol_40 axis: rating > 0.5 only                    100.0% / 15.29; 678s elapsed, ~42s left
+[fold 3] step 195/206: vol_40 axis near: sharper AND > 0.2                99.9% / 15.28; 679s elapsed, ~38s left
+[fold 3] step 196/206: vol_40 axis near: sharper AND > 0.1                99.9% / 15.28; 681s elapsed, ~35s left
+[fold 3] step 197/206: vol_40 axis near: sharper AND > 0.3                99.9% / 15.28; 682s elapsed, ~31s left
+[fold 3] step 198/206: vol_40 axis near: rating > 0.5 only               100.0% / 15.29; 683s elapsed, ~28s left
+[fold 3] step 199/206: vol_40 axis landing: sharper AND > 0.2             99.9% / 15.28; 684s elapsed, ~24s left
+[fold 3] step 200/206: vol_40 axis landing: sharper AND > 0.1             99.9% / 15.28; 685s elapsed, ~21s left
+[fold 3] step 201/206: vol_40 axis landing: sharper AND > 0.3             99.9% / 15.28; 687s elapsed, ~17s left
+[fold 3] step 202/206: vol_40 axis landing: rating > 0.5 only            100.0% / 15.29; 688s elapsed, ~14s left
+[fold 3] step 203/206: vol_40 axis near -1617: sharper AND > 0.2          99.9% / 15.28; 689s elapsed, ~10s left
+[fold 3] step 204/206: vol_40 axis near -1617: sharper AND > 0.1          99.9% / 15.28; 690s elapsed, ~7s left
+[fold 3] step 205/206: vol_40 axis near -1617: sharper AND > 0.3          99.9% / 15.28; 692s elapsed, ~3s left
+[fold 3] step 206/206: vol_40 axis near -1617: rating > 0.5 only         100.0% / 15.29; 693s elapsed, ~0s left
+
+PART TRAIN, folds [0, 1, 2, 3, 4], 40 volumes, 5-fold models, 50-image budget
+
+1. THE RATING BY ITSELF, pairs within 2 steps of the optimum
+   rating             right (>0.5): all 40  vol 01-13  vol 14-40 | at the optimum, neighbours rated > 0.2: all 40  vol 01-13  vol 14-40 | one step away, the move to the optimum rated > 0.2: all 40  vol 01-13  vol 14-40 | volumes whose optimum holds (rating and sharpness)
+   P                                   91.3%     96.4%     88.9%  |                                         10.0%      7.7%     11.1%  |                                                      99.2%     98.7%     99.4%   |   38 of 40
+   cur -1617                           90.9%     96.1%     88.4%  |                                         10.8%      9.0%     11.7%  |                                                      99.2%     97.4%    100.0%   |   38 of 40
+   all near                            91.5%     96.1%     89.3%  |                                          7.5%      5.1%      8.6%  |                                                      99.2%    100.0%     98.8%   |   38 of 40
+   axis                                90.8%     96.0%     88.3%  |                                         11.7%      7.7%     13.6%  |                                                      98.3%     96.2%     99.4%   |   38 of 40
+   axis near                           91.6%     96.0%     89.4%  |                                          7.9%      6.4%      8.6%  |                                                      97.5%     96.2%     98.1%   |   38 of 40
+   axis landing                        89.8%     93.6%     87.9%  |                                          6.2%      3.8%      7.4%  |                                                      95.8%     98.7%     94.4%   |   38 of 40
+   axis near -1617                     91.4%     96.1%     89.1%  |                                          8.8%      6.4%      9.9%  |                                                      98.8%     96.2%    100.0%   |   38 of 40
+
+2. END TO END (reorder finish): exact / images
+   rating: move if                                        all 40        vol 01-13        vol 14-40    choosing days     scoring days   without 16, 17   within 1  within 2   vs v3_clean's ranker, 95% over volumes: points, images
+   P: sharper AND > 0.2                            87.2% / 16.55    98.4% / 15.66    84.8% / 16.74    90.7% / 16.15    80.3% / 17.33    92.5% / 16.16     90.4%     93.7%    reference
+   cur -1617: sharper AND > 0.2                    86.9% / 16.67    96.8% / 15.64    84.7% / 16.89    90.9% / 16.13    79.1% / 17.71    92.2% / 16.10     90.5%     93.9%     -0.3 ( -1.1 to  +0.1), +0.12 (-0.11 to +0.47)
+   cur -1617: sharper AND > 0.1                    86.9% / 17.00    98.7% / 15.67    84.4% / 17.29    90.4% / 16.23    80.1% / 18.51    92.2% / 16.25     89.8%     93.4%     -0.3 ( -0.7 to  +0.1), +0.45 (+0.04 to +1.21)
+   cur -1617: sharper AND > 0.3                    85.4% / 16.54    95.3% / 15.63    83.3% / 16.74    89.0% / 16.10    78.6% / 17.40    90.7% / 16.07     90.6%     94.2%     -1.7 ( -5.0 to  +0.2), -0.01 (-0.17 to +0.21)
+   cur -1617: rating > 0.5 only                    79.3% / 16.38    92.0% / 15.71    76.6% / 16.52    77.9% / 16.40    82.2% / 16.33    83.0% / 16.30     93.4%     96.0%     -7.8 (-18.6 to  +0.7), -0.18 (-0.72 to +0.25)
+   all near: sharper AND > 0.2                     87.6% / 16.47    99.7% / 15.67    85.1% / 16.64    91.1% / 16.11    80.9% / 17.17    93.0% / 16.09     90.7%     94.1%     +0.4 ( +0.1 to  +1.0), -0.08 (-0.21 to +0.01)
+   all near: sharper AND > 0.1                     87.4% / 16.85    99.4% / 15.67    84.9% / 17.10    90.8% / 16.14    80.9% / 18.23    92.8% / 16.11     90.6%     93.9%     +0.2 ( -0.1 to  +0.7), +0.30 (-0.11 to +1.05)
+   all near: sharper AND > 0.3                     86.4% / 16.25    98.0% / 15.65    83.9% / 16.38    89.6% / 16.09    80.3% / 16.58    91.7% / 16.07     90.8%     95.7%     -0.8 ( -3.2 to  +0.6), -0.30 (-0.63 to -0.05)
+   all near: rating > 0.5 only                     84.5% / 16.19    92.1% / 15.66    82.9% / 16.31    85.7% / 16.17    82.3% / 16.24    88.2% / 16.13     93.6%     96.8%     -2.7 (-11.3 to  +4.3), -0.36 (-0.91 to +0.02)
+   axis: sharper AND > 0.2                         85.8% / 16.58    96.1% / 15.61    83.6% / 16.79    89.2% / 16.12    79.2% / 17.48    91.0% / 16.12     90.4%     93.8%     -1.4 ( -4.0 to  +0.1), +0.03 (-0.05 to +0.13)
+   axis: sharper AND > 0.1                         87.1% / 16.94    98.7% / 15.67    84.6% / 17.21    90.6% / 16.17    80.2% / 18.44    92.4% / 16.21     90.2%     93.6%     -0.1 ( -0.3 to  +0.2), +0.39 (+0.02 to +1.09)
+   axis: sharper AND > 0.3                         85.4% / 16.46    93.1% / 15.59    83.7% / 16.65    88.3% / 16.07    79.7% / 17.23    89.8% / 16.04     90.3%     93.8%     -1.8 ( -5.4 to  +1.0), -0.09 (-0.22 to +0.04)
+   axis: rating > 0.5 only                         82.9% / 16.63    92.3% / 15.83    80.9% / 16.81    83.0% / 16.43    82.7% / 17.02    86.5% / 16.35     90.9%     96.4%     -4.3 (-14.1 to  +3.2), +0.08 (-0.27 to +0.50)
+   axis near: sharper AND > 0.2                    85.2% / 16.51    94.7% / 15.60    83.2% / 16.70    88.8% / 16.10    78.4% / 17.30    90.4% / 16.07     90.7%     94.2%     -2.0 ( -4.9 to  +0.2), -0.04 (-0.16 to +0.06)
+   axis near: sharper AND > 0.1                    87.1% / 16.61    99.4% / 15.67    84.4% / 16.81    90.6% / 16.16    80.3% / 17.49    92.4% / 16.19     90.1%     93.5%     -0.1 ( -0.7 to  +0.5), +0.06 (+0.01 to +0.13)
+   axis near: sharper AND > 0.3                    84.2% / 16.51    93.1% / 15.59    82.3% / 16.70    87.5% / 16.08    77.7% / 17.34    89.3% / 16.05     90.8%     94.2%     -3.0 ( -7.3 to  +0.4), -0.05 (-0.18 to +0.09)
+   axis near: rating > 0.5 only                    82.4% / 16.36    91.9% / 15.70    80.3% / 16.50    84.1% / 16.14    79.0% / 16.78    87.4% / 16.12     91.9%     96.3%     -4.8 (-14.2 to  +2.2), -0.19 (-0.47 to +0.01)
+   axis landing: sharper AND > 0.2                 85.7% / 16.41    98.7% / 15.66    83.0% / 16.57    88.3% / 16.14    80.7% / 16.94    90.9% / 16.11     90.8%     95.4%     -1.5 ( -5.3 to  +0.6), -0.14 (-0.37 to +0.01)
+   axis landing: sharper AND > 0.1                 85.5% / 16.96    99.3% / 15.67    82.5% / 17.24    88.0% / 16.21    80.6% / 18.43    90.7% / 16.25     90.3%     93.6%     -1.7 ( -5.5 to  +0.4), +0.41 (+0.02 to +1.10)
+   axis landing: sharper AND > 0.3                 83.8% / 16.39    94.3% / 15.62    81.6% / 16.55    86.4% / 16.14    78.9% / 16.87    88.9% / 16.09     91.1%     96.5%     -3.4 ( -8.2 to  +0.1), -0.17 (-0.42 to +0.01)
+   axis landing: rating > 0.5 only                 82.1% / 16.17    89.7% / 15.62    80.4% / 16.29    83.9% / 16.09    78.5% / 16.33    87.1% / 16.06     92.8%     97.1%     -5.1 (-13.2 to  +0.8), -0.38 (-0.85 to -0.04)
+   axis near -1617: sharper AND > 0.2              86.7% / 16.50    95.7% / 15.61    84.8% / 16.69    90.9% / 16.13    78.5% / 17.22    92.0% / 16.11     90.5%     94.1%     -0.5 ( -1.7 to  +0.3), -0.05 (-0.13 to +0.01)
+   axis near -1617: sharper AND > 0.1              86.9% / 16.66    97.6% / 15.63    84.6% / 16.88    90.7% / 16.17    79.4% / 17.60    92.2% / 16.23     89.9%     93.6%     -0.3 ( -0.8 to  +0.1), +0.11 (+0.01 to +0.24)
+   axis near -1617: sharper AND > 0.3              86.6% / 16.65    95.4% / 15.60    84.7% / 16.87    90.5% / 16.09    78.8% / 17.74    91.8% / 16.05     90.7%     94.2%     -0.6 ( -2.3 to  +0.5), +0.10 (-0.16 to +0.50)
+   axis near -1617: rating > 0.5 only              82.2% / 16.46    92.0% / 15.57    80.1% / 16.65    83.9% / 16.14    78.9% / 17.09    87.2% / 16.09     90.8%     96.0%     -5.0 (-14.2 to  +2.0), -0.09 (-0.28 to +0.07)
+
+3. EXACT SUCCESS PER VOLUME
+   rating: move if                               vol_10  vol_14  vol_16  vol_17  vol_21  vol_22  vol_24  vol_30  vol_35  vol_38  vol_39
+   P: sharper AND > 0.2                           86.6%   34.7%    0.0%    0.0%   60.6%   86.8%   82.7%   90.1%   97.4%   97.4%   94.0%
+   cur -1617: sharper AND > 0.2                   64.1%   34.4%    0.0%    0.0%   60.4%   86.7%   82.7%   88.5%  100.0%   97.4%   94.2%
+   cur -1617: sharper AND > 0.1                   91.3%   34.0%    0.0%    0.0%   59.8%   86.7%   82.7%   87.8%  100.0%   97.0%   88.3%
+   cur -1617: sharper AND > 0.3                   43.1%   34.6%    0.0%    0.0%   60.8%   86.7%   82.9%   90.9%  100.0%   53.4%   95.3%
+   cur -1617: rating > 0.5 only                    0.0%   37.5%   37.4%    0.0%   70.4%   88.2%   70.6%   99.3%    6.7%    0.0%  100.0%
+   all near: sharper AND > 0.2                   100.0%   34.3%    0.0%    0.0%   60.9%   87.0%   86.0%   90.3%  100.0%   98.4%   94.2%
+   all near: sharper AND > 0.1                   100.0%   34.6%    0.0%    0.0%   59.9%   86.8%   84.1%   89.7%  100.0%   97.4%   93.3%
+   all near: sharper AND > 0.3                    78.7%   34.4%    0.0%    0.0%   61.0%   90.5%   86.7%   90.3%  100.0%   95.6%   95.3%
+   all near: rating > 0.5 only                     0.0%   37.3%    0.0%   49.8%   70.2%   91.8%   97.7%   99.5%  100.0%   33.3%  100.0%
+   axis: sharper AND > 0.2                        58.6%   34.8%    0.0%    0.0%   59.9%   86.8%   82.7%   90.3%  100.0%   97.4%   94.1%
+   axis: sharper AND > 0.1                        91.3%   34.5%    0.0%    0.0%   58.7%   86.6%   82.7%   88.6%  100.0%   97.3%   92.9%
+   axis: sharper AND > 0.3                        17.8%   34.7%   24.3%    0.0%   60.5%   86.8%   84.1%   90.3%   77.4%   98.4%   94.1%
+   axis: rating > 0.5 only                         0.0%   37.6%   46.5%    0.0%   64.3%   90.3%   99.9%   99.5%   71.5%    2.9%  100.0%
+   axis near: sharper AND > 0.2                   35.9%   34.9%    0.0%    0.0%   60.1%   86.8%   86.1%   90.4%  100.0%   82.4%   94.1%
+   axis near: sharper AND > 0.1                  100.0%   34.5%    0.0%    0.0%   58.8%   86.6%   83.4%   84.0%  100.0%   97.4%   90.4%
+   axis near: sharper AND > 0.3                   17.5%   34.4%    0.0%    0.0%   60.8%   89.2%   87.9%   91.1%  100.0%   49.9%   95.3%
+   axis near: rating > 0.5 only                    0.0%   37.0%    0.0%    0.0%   64.9%   91.6%   99.6%   99.6%  100.0%    0.0%  100.0%
+   axis landing: sharper AND > 0.2                91.3%   34.0%    0.0%    0.0%   60.5%   88.3%   86.1%   90.1%  100.0%   36.1%   94.0%
+   axis landing: sharper AND > 0.1               100.0%   33.7%    0.0%    0.0%   59.4%   88.3%   82.7%   88.5%  100.0%   36.1%   93.7%
+   axis landing: sharper AND > 0.3                44.6%   34.1%    0.0%    0.0%   61.3%   88.3%   87.1%   90.3%  100.0%   33.3%   94.2%
+   axis landing: rating > 0.5 only                 0.0%   35.5%    0.0%    0.0%   68.3%   91.9%   89.0%   99.3%   92.5%   33.3%   96.8%
+   axis near -1617: sharper AND > 0.2             49.3%   34.4%    0.0%    0.0%   60.5%   87.0%   85.2%   86.0%  100.0%   97.3%   93.6%
+   axis near -1617: sharper AND > 0.1             76.7%   34.6%    0.0%    0.0%   59.5%   86.6%   83.3%   84.1%  100.0%   97.0%   93.1%
+   axis near -1617: sharper AND > 0.3             44.6%   34.5%    0.0%    0.0%   60.6%   88.5%   86.4%   90.9%  100.0%   83.4%   95.3%
+   axis near -1617: rating > 0.5 only              0.0%   37.0%    0.0%    0.0%   70.8%   91.5%   91.1%   99.9%  100.0%    0.0%   99.7%
+
+Not final numbers: 5 folds only, replay only. Pick a variant from the choosing-days column only.
+
+done in 696s

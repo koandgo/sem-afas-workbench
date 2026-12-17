@@ -1,0 +1,147 @@
+5 folds in parallel, 3 threads each. Each fold: 8 volumes x 2 replays, no training. Estimate 1 min in all.
+[fold 4] step 1/16: vol_03 v3     ranker>0.35  100.0% / 15.01; 4s elapsed, ~57s left
+[fold 3] step 1/16: vol_07 v3     ranker>0.35  100.0% / 15.11; 4s elapsed, ~58s left
+[fold 2] step 1/16: vol_04 v3     ranker>0.35  100.0% / 15.30; 4s elapsed, ~59s left
+[fold 0] step 1/16: vol_01 v3     ranker>0.35  100.0% / 15.31; 4s elapsed, ~59s left
+[fold 1] step 1/16: vol_11 v3     ranker>0.35  100.0% / 16.30; 4s elapsed, ~59s left
+[fold 3] step 2/16: vol_07 all|0  ranker>0.35  100.0% / 15.04; 5s elapsed, ~32s left
+[fold 4] step 2/16: vol_03 all|0  ranker>0.35  100.0% / 14.95; 5s elapsed, ~32s left
+[fold 2] step 2/16: vol_04 all|0  ranker>0.35  100.0% / 15.20; 5s elapsed, ~33s left
+[fold 0] step 2/16: vol_01 all|0  ranker>0.35  100.0% / 15.22; 5s elapsed, ~33s left
+[fold 1] step 2/16: vol_11 all|0  ranker>0.35  100.0% / 15.57; 5s elapsed, ~34s left
+[fold 0] step 3/16: vol_02 v3     ranker>0.35   97.1% / 15.62; 5s elapsed, ~23s left
+[fold 3] step 3/16: vol_10 v3     ranker>0.35   47.5% / 17.22; 5s elapsed, ~23s left
+[fold 4] step 3/16: vol_08 v3     ranker>0.35  100.0% / 16.67; 5s elapsed, ~23s left
+[fold 2] step 3/16: vol_06 v3     ranker>0.35  100.0% / 15.14; 5s elapsed, ~23s left
+[fold 1] step 3/16: vol_12 v3     ranker>0.35   98.8% / 17.13; 5s elapsed, ~23s left
+[fold 0] step 4/16: vol_02 all|0  ranker>0.35   97.1% / 15.46; 6s elapsed, ~18s left
+[fold 2] step 4/16: vol_06 all|0  ranker>0.35  100.0% / 15.01; 6s elapsed, ~18s left
+[fold 4] step 4/16: vol_08 all|0  ranker>0.35  100.0% / 16.07; 6s elapsed, ~19s left
+[fold 3] step 4/16: vol_10 all|0  ranker>0.35   49.9% / 16.32; 6s elapsed, ~19s left
+[fold 1] step 4/16: vol_12 all|0  ranker>0.35   98.8% / 16.41; 6s elapsed, ~19s left
+[fold 0] step 5/16: vol_05 v3     ranker>0.35  100.0% / 15.03; 7s elapsed, ~14s left
+[fold 4] step 5/16: vol_13 v3     ranker>0.35   99.7% / 16.94; 7s elapsed, ~15s left
+[fold 2] step 5/16: vol_18 v3     ranker>0.35  100.0% / 16.47; 7s elapsed, ~16s left
+[fold 0] step 6/16: vol_05 all|0  ranker>0.35  100.0% / 15.01; 7s elapsed, ~12s left
+[fold 4] step 6/16: vol_13 all|0  ranker>0.35   99.7% / 16.43; 8s elapsed, ~13s left
+[fold 0] step 7/16: vol_09 v3     ranker>0.35  100.0% / 17.19; 8s elapsed, ~10s left
+[fold 1] step 5/16: vol_21 v3     ranker>0.35   56.4% / 19.55; 8s elapsed, ~18s left
+[fold 0] step 8/16: vol_09 all|0  ranker>0.35  100.0% / 16.32; 9s elapsed, ~9s left
+[fold 2] step 6/16: vol_18 all|0  ranker>0.35  100.0% / 15.65; 9s elapsed, ~15s left
+[fold 2] step 7/16: vol_19 v3     ranker>0.35  100.0% / 16.28; 10s elapsed, ~13s left
+[fold 1] step 6/16: vol_21 all|0  ranker>0.35   60.4% / 17.67; 10s elapsed, ~17s left
+[fold 3] step 5/16: vol_15 v3     ranker>0.35   98.3% / 23.02; 11s elapsed, ~23s left
+[fold 0] step 9/16: vol_16 v3     ranker>0.35   28.4% / 20.18; 11s elapsed, ~8s left
+[fold 2] step 8/16: vol_19 all|0  ranker>0.35  100.0% / 15.60; 11s elapsed, ~11s left
+[fold 1] step 7/16: vol_25 v3     ranker>0.35   87.2% / 16.59; 12s elapsed, ~15s left
+[fold 2] step 9/16: vol_22 v3     ranker>0.35   82.2% / 15.74; 13s elapsed, ~10s left
+[fold 4] step 7/16: vol_14 v3     ranker>0.35   19.4% / 25.46; 13s elapsed, ~17s left
+[fold 0] step 10/16: vol_16 all|0  ranker>0.35   25.1% / 19.09; 13s elapsed, ~8s left
+[fold 1] step 8/16: vol_25 all|0  ranker>0.35   85.5% / 15.94; 13s elapsed, ~13s left
+[fold 3] step 6/16: vol_15 all|0  ranker>0.35   98.6% / 17.86; 14s elapsed, ~23s left
+[fold 2] step 10/16: vol_22 all|0  ranker>0.35   86.8% / 15.44; 14s elapsed, ~9s left
+[fold 0] step 11/16: vol_20 v3     ranker>0.35   99.3% / 17.04; 15s elapsed, ~7s left
+[fold 1] step 9/16: vol_26 v3     ranker>0.35  100.0% / 16.52; 15s elapsed, ~11s left
+[fold 2] step 11/16: vol_24 v3     ranker>0.35   77.2% / 16.97; 16s elapsed, ~7s left
+[fold 1] step 10/16: vol_26 all|0  ranker>0.35  100.0% / 15.83; 16s elapsed, ~10s left
+[fold 0] step 12/16: vol_20 all|0  ranker>0.35   99.7% / 15.98; 16s elapsed, ~5s left
+[fold 3] step 7/16: vol_17 v3     ranker>0.35    0.0% / 27.40; 17s elapsed, ~22s left
+[fold 4] step 8/16: vol_14 all|0  ranker>0.35   34.7% / 19.26; 17s elapsed, ~17s left
+[fold 2] step 12/16: vol_24 all|0  ranker>0.35   84.1% / 16.18; 17s elapsed, ~6s left
+[fold 1] step 11/16: vol_29 v3     ranker>0.35  100.0% / 16.41; 18s elapsed, ~8s left
+[fold 0] step 13/16: vol_28 v3     ranker>0.35  100.0% / 17.08; 18s elapsed, ~4s left
+[fold 4] step 9/16: vol_23 v3     ranker>0.35   96.3% / 15.30; 18s elapsed, ~14s left
+[fold 2] step 13/16: vol_27 v3     ranker>0.35   90.3% / 16.32; 19s elapsed, ~4s left
+[fold 1] step 12/16: vol_29 all|0  ranker>0.35  100.0% / 15.73; 19s elapsed, ~6s left
+[fold 0] step 14/16: vol_28 all|0  ranker>0.35  100.0% / 16.27; 20s elapsed, ~3s left
+[fold 4] step 10/16: vol_23 all|0  ranker>0.35   99.2% / 15.19; 20s elapsed, ~12s left
+[fold 2] step 14/16: vol_27 all|0  ranker>0.35   93.6% / 15.80; 20s elapsed, ~3s left
+[fold 1] step 13/16: vol_33 v3     ranker>0.35  100.0% / 15.39; 20s elapsed, ~5s left
+[fold 0] step 15/16: vol_39 v3     ranker>0.35   89.3% / 15.89; 21s elapsed, ~1s left
+[fold 3] step 8/16: vol_17 all|0  ranker>0.35    0.0% / 25.35; 21s elapsed, ~21s left
+[fold 4] step 11/16: vol_30 v3     ranker>0.35   88.1% / 16.18; 21s elapsed, ~10s left
+[fold 2] step 15/16: vol_35 v3     ranker>0.35   97.3% / 15.90; 22s elapsed, ~1s left
+[fold 3] step 9/16: vol_31 v3     ranker>0.35   97.7% / 16.28; 22s elapsed, ~17s left
+[fold 1] step 14/16: vol_33 all|0  ranker>0.35  100.0% / 15.24; 22s elapsed, ~3s left
+[fold 0] step 16/16: vol_39 all|0  ranker>0.35   94.2% / 15.59; 22s elapsed, ~0s left
+[fold 4] step 12/16: vol_30 all|0  ranker>0.35   90.4% / 15.86; 23s elapsed, ~8s left
+[fold 2] step 16/16: vol_35 all|0  ranker>0.35   97.4% / 15.49; 23s elapsed, ~0s left
+[fold 1] step 15/16: vol_37 v3     ranker>0.35  100.0% / 15.65; 23s elapsed, ~2s left
+[fold 3] step 10/16: vol_31 all|0  ranker>0.35   97.7% / 15.86; 23s elapsed, ~14s left
+[fold 4] step 13/16: vol_36 v3     ranker>0.35   99.9% / 15.86; 24s elapsed, ~6s left
+[fold 1] step 16/16: vol_37 all|0  ranker>0.35  100.0% / 15.43; 25s elapsed, ~0s left
+[fold 3] step 11/16: vol_32 v3     ranker>0.35   95.3% / 17.76; 25s elapsed, ~11s left
+[fold 4] step 14/16: vol_36 all|0  ranker>0.35   99.9% / 15.55; 25s elapsed, ~4s left
+[fold 3] step 12/16: vol_32 all|0  ranker>0.35   95.3% / 16.42; 26s elapsed, ~9s left
+[fold 4] step 15/16: vol_38 v3     ranker>0.35   98.2% / 16.49; 27s elapsed, ~2s left
+[fold 3] step 13/16: vol_34 v3     ranker>0.35   97.1% / 16.43; 27s elapsed, ~6s left
+[fold 4] step 16/16: vol_38 all|0  ranker>0.35   98.6% / 15.74; 28s elapsed, ~0s left
+[fold 3] step 14/16: vol_34 all|0  ranker>0.35   97.5% / 15.71; 29s elapsed, ~4s left
+[fold 3] step 15/16: vol_40 v3     ranker>0.35   99.9% / 15.50; 30s elapsed, ~2s left
+[fold 3] step 16/16: vol_40 all|0  ranker>0.35   99.9% / 15.28; 31s elapsed, ~0s left
+
+RANKER THRESHOLD SWEEP, folds [0, 1, 2, 3, 4], 40 volumes, 5-fold models, 50-image budget. v3_clean uses 0.2.
+
+v3_clean order: exact / images
+   ranker >              all 40        vol 01-13        vol 14-40    choosing days     scoring days   without 16, 17   within 1  within 2  held then left   vs 0.2, 95% over volumes: points, images
+   0.00           83.6% / 18.45    98.6% / 16.13    80.4% / 18.95    86.7% / 18.08    77.7% / 19.16    88.7% / 17.86     87.2%     92.0%       1.8%          -1.6 ( -2.7 to  -0.4), +0.60 (+0.20 to +1.06)
+   0.05           84.8% / 18.14    99.4% / 16.12    81.7% / 18.58    87.7% / 17.69    79.3% / 19.02    90.0% / 17.53     88.5%     92.9%       1.8%          -0.4 ( -1.1 to  +0.3), +0.29 (+0.08 to +0.56)
+   0.10           85.1% / 18.07    99.4% / 16.11    82.1% / 18.48    88.1% / 17.64    79.4% / 18.90    90.3% / 17.46     88.9%     93.1%       1.8%          -0.1 ( -0.6 to  +0.6), +0.21 (+0.05 to +0.43)
+   0.20           85.2% / 17.85    98.3% / 16.07    82.4% / 18.23    88.2% / 17.51    79.5% / 18.51    90.4% / 17.32     89.0%     93.4%       1.8%         reference
+   0.25           85.4% / 17.76    97.3% / 16.04    82.8% / 18.13    88.5% / 17.50    79.3% / 18.27    90.6% / 17.29     89.0%     93.7%       1.8%          +0.2 ( -0.4 to  +0.6), -0.09 (-0.20 to -0.01)
+   0.30           85.9% / 17.66    95.6% / 15.98    83.8% / 18.01    88.5% / 17.49    80.8% / 17.98    90.3% / 17.27     89.1%     93.8%       1.1%          +0.7 ( -1.1 to  +2.8), -0.19 (-0.43 to -0.03)
+   0.35           85.7% / 17.59    95.6% / 16.00    83.6% / 17.93    88.5% / 17.47    80.2% / 17.82    90.1% / 17.21     89.2%     93.9%       1.1%          +0.5 ( -1.3 to  +2.7), -0.26 (-0.53 to -0.06)
+   0.40           84.3% / 17.49    93.2% / 15.94    82.4% / 17.83    87.0% / 17.44    79.0% / 17.59    88.6% / 17.18     89.6%     94.1%       1.2%          -0.9 ( -4.5 to  +2.1), -0.36 (-0.73 to -0.09)
+   0.50           84.2% / 17.28    93.0% / 15.94    82.3% / 17.57    86.5% / 17.40    79.7% / 17.05    88.2% / 17.15     90.9%     95.8%       1.2%          -1.0 ( -4.9 to  +2.4), -0.57 (-1.22 to -0.12)
+   0.60           82.7% / 17.05    93.5% / 15.89    80.4% / 17.30    84.1% / 17.25    80.0% / 16.65    86.7% / 17.03     92.4%     97.0%       1.1%          -2.5 ( -7.0 to  +1.4), -0.80 (-1.66 to -0.22)
+   0.70           81.5% / 16.97    92.7% / 15.87    79.1% / 17.21    82.5% / 17.19    79.4% / 16.54    85.5% / 16.98     92.4%     97.3%       1.1%          -3.8 ( -9.3 to  +0.8), -0.88 (-1.77 to -0.26)
+   0.80           81.7% / 16.89    92.5% / 15.86    79.4% / 17.11    81.7% / 17.15    81.7% / 16.38    84.8% / 16.94     92.5%     97.5%       0.0%          -3.5 ( -9.5 to  +1.8), -0.96 (-1.95 to -0.29)
+
+v3_clean order: exact success per volume (volumes that move)
+   ranker >     vol_10  vol_14  vol_16  vol_17  vol_21  vol_22  vol_24  vol_30  vol_35  vol_36  vol_38  vol_39
+   0.00         100.0%   18.0%    0.0%    0.0%   47.2%   81.3%   76.5%   77.1%   99.2%   99.7%   95.1%   81.3%
+   0.05         100.0%   18.9%    0.0%    0.0%   50.1%   81.6%   76.5%   85.0%  100.0%   99.7%   95.1%   82.6%
+   0.10         100.0%   19.2%    0.0%    0.0%   51.0%   81.6%   76.5%   86.0%  100.0%   99.9%   95.3%   88.5%
+   0.20          84.3%   19.5%    0.0%    0.0%   52.8%   82.2%   77.2%   87.8%   97.3%   99.9%   95.3%   89.0%
+   0.25          68.8%   19.5%    0.0%    0.0%   56.5%   82.2%   77.2%   87.8%   97.3%   99.9%   97.0%   89.3%
+   0.30          46.9%   19.5%   27.6%    0.0%   56.4%   82.2%   77.2%   87.9%   97.3%   99.9%   97.0%   89.3%
+   0.35          47.5%   19.4%   28.4%    0.0%   56.4%   82.2%   77.2%   88.1%   97.3%   99.9%   98.2%   89.3%
+   0.40          16.6%   19.8%   28.9%    0.0%   55.8%   81.6%   78.1%   88.1%   97.3%   99.9%   98.2%   95.1%
+   0.50          16.6%   19.8%   35.4%    0.0%   56.4%   85.2%   80.0%   88.5%   97.1%   99.9%   83.5%   95.1%
+   0.60          22.2%   25.0%   35.5%    0.0%   57.1%   87.0%   67.9%   88.5%   76.1%   99.9%   63.8%   95.3%
+   0.70          12.5%   25.1%   29.2%    0.0%   54.2%   87.5%   69.8%   92.5%   76.1%   99.9%   33.3%   93.0%
+   0.80           9.6%   25.2%   29.5%   31.7%   54.9%   87.5%   69.7%   92.3%   60.4%   99.9%   33.3%   93.0%
+
+reorder: exact / images
+   ranker >              all 40        vol 01-13        vol 14-40    choosing days     scoring days   without 16, 17   within 1  within 2  held then left   vs 0.2, 95% over volumes: points, images
+   0.00           86.2% / 17.38    99.0% / 15.68    83.5% / 17.74    89.7% / 16.71    79.5% / 18.67    91.5% / 16.68     89.2%     92.7%       1.8%          -0.9 ( -2.0 to  +0.0), +0.83 (+0.23 to +1.60)
+   0.05           86.8% / 17.04    99.3% / 15.67    84.2% / 17.33    90.2% / 16.26    80.2% / 18.55    92.1% / 16.32     89.9%     93.2%       1.8%          -0.4 ( -1.2 to  +0.3), +0.49 (+0.06 to +1.21)
+   0.10           87.2% / 16.97    99.3% / 15.67    84.6% / 17.25    90.8% / 16.20    80.3% / 18.47    92.5% / 16.25     90.3%     93.4%       1.8%          +0.0 ( -0.4 to  +0.6), +0.42 (+0.03 to +1.12)
+   0.20           87.2% / 16.55    98.4% / 15.66    84.8% / 16.74    90.7% / 16.15    80.3% / 17.33    92.5% / 16.16     90.4%     93.7%       1.8%         reference
+   0.25           87.1% / 16.49    97.4% / 15.64    84.9% / 16.68    90.8% / 16.15    79.9% / 17.16    92.4% / 16.14     90.4%     94.0%       1.8%          -0.1 ( -0.6 to  +0.3), -0.06 (-0.17 to +0.01)
+   0.30           87.6% / 16.47    95.8% / 15.61    85.8% / 16.65    90.9% / 16.14    81.1% / 17.11    92.2% / 16.12     90.5%     94.0%       1.1%          +0.4 ( -1.3 to  +2.3), -0.08 (-0.25 to +0.03)
+   0.35           87.3% / 16.43    95.8% / 15.62    85.5% / 16.60    90.8% / 16.12    80.4% / 17.04    91.8% / 16.07     90.5%     94.1%       1.2%          +0.1 ( -1.6 to  +2.1), -0.12 (-0.31 to +0.02)
+   0.40           85.8% / 16.34    93.3% / 15.59    84.2% / 16.50    89.3% / 16.10    79.2% / 16.81    90.3% / 16.05     90.8%     94.4%       1.2%          -1.3 ( -4.8 to  +1.5), -0.21 (-0.51 to -0.02)
+   0.50           85.8% / 16.15    93.1% / 15.60    84.2% / 16.27    88.6% / 16.08    80.3% / 16.28    89.9% / 16.05     91.9%     96.6%       1.2%          -1.4 ( -5.2 to  +2.1), -0.40 (-0.86 to -0.07)
+   0.60           83.8% / 16.04    93.6% / 15.56    81.8% / 16.14    85.6% / 16.02    80.5% / 16.07    87.8% / 15.99     93.1%     97.0%       1.1%          -3.3 ( -7.7 to  +0.7), -0.52 (-1.09 to -0.12)
+   0.70           82.4% / 16.00    92.8% / 15.54    80.2% / 16.10    83.8% / 15.99    79.6% / 16.02    86.5% / 15.97     93.0%     97.4%       1.1%          -4.8 (-10.3 to  -0.3), -0.55 (-1.14 to -0.14)
+   0.80           82.7% / 15.94    92.5% / 15.54    80.6% / 16.03    83.1% / 15.97    81.9% / 15.88    85.8% / 15.96     93.1%     97.5%       0.0%          -4.5 (-10.5 to  +0.9), -0.61 (-1.26 to -0.15)
+
+reorder: exact success per volume (volumes that move)
+   ranker >     vol_10  vol_14  vol_16  vol_17  vol_21  vol_22  vol_24  vol_30  vol_35  vol_36  vol_38  vol_39
+   0.00         100.0%   33.2%    0.0%    0.0%   54.9%   86.6%   82.7%   79.6%   99.7%   99.9%   97.0%   82.2%
+   0.05         100.0%   33.9%    0.0%    0.0%   58.6%   86.7%   82.7%   85.2%  100.0%   99.9%   97.0%   84.8%
+   0.10         100.0%   34.9%    0.0%    0.0%   59.7%   86.8%   82.7%   86.1%  100.0%   99.9%   97.4%   93.6%
+   0.20          86.6%   34.7%    0.0%    0.0%   60.6%   86.8%   82.7%   90.1%   97.4%   99.9%   97.4%   94.0%
+   0.25          70.8%   34.4%    0.0%    0.0%   60.4%   86.8%   82.7%   90.1%   97.4%   99.9%   98.4%   94.2%
+   0.30          49.3%   34.7%   24.1%    0.0%   60.4%   86.8%   84.1%   90.3%   97.4%   99.9%   98.4%   94.2%
+   0.35          49.9%   34.7%   25.1%    0.0%   60.4%   86.8%   84.1%   90.4%   97.4%   99.9%   98.6%   94.2%
+   0.40          17.8%   34.7%   25.8%    0.0%   61.0%   87.0%   84.9%   90.4%   97.4%   99.9%   98.6%   95.3%
+   0.50          17.8%   34.6%   37.0%    0.0%   60.9%   88.3%   86.8%   91.1%   97.4%   99.9%   83.8%   95.3%
+   0.60          24.2%   34.5%   37.3%    0.0%   60.9%   90.4%   69.0%   91.1%   76.3%   99.9%   65.7%   95.3%
+   0.70          12.8%   34.3%   30.7%    0.0%   56.8%   90.7%   70.5%   92.6%   76.3%   99.9%   33.3%   93.0%
+   0.80           9.6%   34.0%   30.9%   31.7%   62.0%   90.7%   70.4%   92.3%   60.4%   99.9%   33.3%   93.0%
+
+Not final numbers: 5 folds only, replay only. Pick a threshold from the choosing-days column only.
+
+done in 33s

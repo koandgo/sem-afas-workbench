@@ -3,8 +3,9 @@
 **Question.** `v3_clean` spends about 10 of its 17.85 images confirming the jump: it images all six neighbours of its
 best position before stopping. Can a few checks tell us about the others, so fewer are needed?
 
-**Status.** Exploration only. Nothing here is in `v3_clean`, and every threshold below was read off the scoring
-volumes. Summary with the full threshold sweep and the margin-frame finding: [`../UPDATE.md`](../UPDATE.md). All numbers are exact success / mean images over all 40 volumes and every start (25,346
+**Status.** Exploration. The best result here is now a controller of its own, [`../v4_reorder`](../v4_reorder/ctrl.py)
+(direction model orders the checks, near-weighted ranker, confident override: 88.0% / 16.46; see "Later work" below).
+Nothing here is in `v3_clean`, and every threshold below was read off the scoring volumes. Summary with the full threshold sweep and the margin-frame finding: [`../UPDATE.md`](../UPDATE.md). All numbers are exact success / mean images over all 40 volumes and every start (25,346
 episodes, 50-image budget, each volume scored by models that never saw it), from a table replay that reproduces
 `v3_clean` episode by episode.
 
@@ -86,6 +87,60 @@ every new B).
 - Reading: the information that lets the direction model order checks well is in the full spectrum differences, not
   only in sharpness and the focus-pair stretch.
 
+## Later work (16 December, evening): where the misses are, and a better ranker
+
+All with v3_clean's jump and the reorder finish (direction model orders the checks, nothing skipped) unless stated.
+
+**One-step probes (`fc08`).** Probes at +/-1 instead of +/-2 are worse: 83.1% / 17.24 against 87.2% / 16.55. The jump
+lands exactly half as often (16.5% against 31.3%). Trained without synthetic margin frames the one-step jump beats the
+two-step one (74.3% against 70.0%), but both are far below the jump trained on every start.
+
+**Where episodes end (`fc10`).**
+
+| Finish | Exact | Within 1 | Within 2 | Held the optimum, then left | Imaged it, never took it | Never imaged it |
+|---|---|---|---|---|---|---|
+| `v3_clean` | 85.2% | 89.0% | 93.4% | 1.8% | 1.3% | 11.7% |
+| Reorder | 87.2% | 90.4% | 93.7% | 1.8% | 1.1% | 9.9% |
+| Reorder, stop below 0.02 | 86.6% | 90.6% | 94.9% | 1.8% | 1.0% | 10.6% |
+
+- Every "held, then left" episode is in `vol_16` or `vol_17`. At their labelled optimum two (three) neighbours are
+  sharper and the ranker rates them 0.27 and 0.28 (0.36 to 0.80), so the stop condition cannot be met there.
+- The jump lands within 2 steps 96.7% of the time; the finish ends within 2 in 93.7%. It walks 4.5% of episodes out
+  past 2 steps and brings 1.5% back. About 3.9 of the 4.5 points are `vol_16` and `vol_17`.
+- Without `vol_16` and `vol_17`: reorder 92.5% exact, 94.1% within 1, 97.6% within 2.
+- Correction to `UPDATE.md`: with early stopping at 0.02, `vol_10` falls from 86.6% to 60.9%, not "to 40%".
+
+**Ranker threshold (`fc11`).** Move rule "sharper AND ranker > t". Exact success is flat from t = 0.1 to 0.35 (87.1% to
+87.6%; 0.2 is 87.2%) and falls from 0.4 (85.8%; 82.7% at 0.8). Raising t helps `vol_16` (0% to 24% at 0.3) and breaks
+`vol_10` (87% to 49%). No single threshold serves both; keep 0.2.
+
+**Ranker against sharpness (`fc12`).** On the 30,000 pairs within 2 steps of an optimum, sharpness is right 74.7% of
+the time, the ranker (above 0.5) 91.3%, the spectrum cut-off 58.1%. They agree on 78.5%, and when they differ the
+ranker is right 88.8%. The ranker alone still scores lower end to end (83.4%) because its errors sit at the optimum of
+a few volumes (`vol_10`, `vol_38`: 0%). Two thirds of ratings are below 0.05 or above 0.95 and are nearly always right;
+the middle band is unreliable for both votes. Letting the ranker force a move by itself above 0.95 adds 0.5 points
+(87.7%) at no image cost; at 0.9 `vol_10` falls to 0%.
+
+**A better ranker (`fc13`).**
+
+| Ranker | Move if | All 40 | vol 01-13 | vol 14-40 | Choosing days | Scoring days | vs current, points (95% over volumes) |
+|---|---|---|---|---|---|---|---|
+| v3_clean's | sharper AND P > 0.2 | 87.2% / 16.55 | 98.4% | 84.8% | 90.7% | 80.3% | reference |
+| v3_clean's, both directions averaged | sharper AND P > 0.2 | 87.3% / 16.55 | 98.6% | 84.8% | 90.9% | 80.2% | +0.1 (-0.1 to +0.3) |
+| Pairs weighted 1/(1+d)^2 | sharper AND P > 0.2 | 87.6% / 16.47 | 99.7% | 85.1% | 91.1% | 80.9% | +0.4 (+0.1 to +1.0) |
+| **Pairs weighted 1/(1+d)^2** | **same, OR P > 0.97** | **88.0% / 16.46** | 100.0% | 85.5% | 91.5% | 81.2% | +0.8 (+0.4 to +1.4) |
+| Pairs weighted 1/(1+d) | same, OR P > 0.95 | 87.9% / 16.57 | 99.3% | 85.5% | 91.5% | 80.8% | +0.7 (+0.3 to +1.1) |
+| Pairs weighted 1/(1+d)^3 | same, OR P > 0.95 | 85.4% / 16.51 | 98.5% | 82.6% | 88.0% | 80.4% | -1.8 (-5.6 to +0.9) |
+| One-step partners only | sharper AND P > 0.2 | 85.8% / 16.58 | 96.1% | 83.6% | 89.2% | 79.2% | -1.4 (-4.0 to +0.1) |
+| Weighted by the landing distribution, one-step only | sharper AND P > 0.2 | 85.7% / 16.41 | 98.7% | 83.0% | 88.3% | 80.7% | -1.5 (-5.3 to +0.6) |
+| v3_clean's recipe without `vol_16`, `vol_17` in training | sharper AND P > 0.2 | 86.9% / 16.67 | 96.8% | 84.7% | 90.9% | 79.1% | -0.3 (-1.1 to +0.1) |
+
+d = the anchor's distance from the optimum in single-knob steps. The ranker is already consistent with itself (asking
+both ways changes nothing). Weighting training towards the last step is a small gain in every column and adds to the
+confident override. The diagonal and two-step training pairs are needed (they are more than half the data). None of
+this moves `vol_14`, `vol_16`, `vol_17` or `vol_21`. `vol_10` swings between 36% and 100% across variants: its result
+sits on a knife edge near 0.2. The power, the 0.2 and the 0.97 were all looked at on all 40 volumes.
+
 ## Files
 
 | File | What it does | Time on Jess |
@@ -97,6 +152,11 @@ every new B).
 | `fc05_focuspair.py` | Focus-pair signal and the simple finish built on it | 1 min |
 | `fc06_small.py` | Option 4: small model on 22 physics inputs | see below |
 | `fc07_marginfree.py` | Jump trained without synthetic margin frames, replayed with each finish; output in `fc07.log` | 3-5 min |
+| `fc08_onestep.py` | Probes one step out, with and without margin-free training; output in `fc08.log` | 4 min |
+| `fc10_outcome.py` | Final distance, and misses split by whether the optimum was held or imaged; `fc10.log`, `fc10_report.log` | 1 min |
+| `fc11_pthr.py` | Ranker threshold sweep (`--pthr` adds single values); `fc11*.log` | 5 min |
+| `fc12_agree.py` | Ranker against sharpness, calibration bands, confident-override rule; `fc12.log` | 5 min |
+| `fc13_ranker.py` | Two-way rating (`--part sym`), retrained rankers (`--part train`), best combination (`--part combo`); `fc13_*.log` | 3, 12 and 6 min |
 | `chart_threshold.py` | Draws `threshold_sweep.png` from the fc02 sweep | seconds |
 | `logs/` | Output of each run, copied from Jess | |
 
