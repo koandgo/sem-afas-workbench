@@ -138,6 +138,27 @@ What changed in `v4`, and nothing else:
 
 **DeepFocus is left out for `v4`.** Each field there has stigmator values at only 11 random points, so `v4`'s fixed probes have nothing to land on.
 
+**Comparison: our search with your simulated frames allowed.** This is the condition `v4` ran under as published.
+- Same search, settings, starts and limit as above.
+- A request up to 2 steps past the recorded grid gets the benchmark's simulated frame instead of a refusal. That's the 2-step margin built by `sem_fastgym/oob_synth.py`.
+- Past the margin it's still refused, as in the official simulator.
+- This isn't a fair-rules result: the simulated frames are blurred by a beam model centred on the expert's setting, so they point toward the answer.
+
+| 30 FASTGym test samples, non-edge starts, 25 images | Brightness left in | Brightness divided out |
+|---|---|---|
+| **Ours, simulated frames allowed** | **89.8 ± 25.9% in 15.0** | **77.3 ± 40.7% in 15.0** |
+| Ours, recorded only (table above) | 89.5 ± 26.5% in 15.0 | 76.9 ± 40.8% in 15.1 |
+| Your `v4` as published (simulated frames, official folds) | 88.7 ± 27.4% in 16.1 | same |
+| Your `v4` under the shared rules | 74.7 ± 33.8% in 17.1 | same |
+
+- **The simulated frames add almost nothing to our search:** +0.3 points (−0.1 to +0.9) with brightness left in, +0.4 (+0.1 to +0.9) divided out, and no change in images. The same rules took `v4` from 74.7% to 88.7%, though `v4`'s published runs also had same-day training.
+- **Our search still uses them:** it takes a simulated frame in about 35% of runs, 0.44 per run, mostly the opening focus probes that used to be refused. It picks one as its answer in under 0.5% of runs, and those are misses.
+- **Against `v4` as published, both with simulated frames:**
+  - Brightness left in: tied, +1.1 (−9.7 to +12.6), with 1.0 fewer images.
+  - Brightness divided out: `v4` leads by 11.3 points (−22.7 to −2.2), close to its +8.9 on the all-probes-recorded starts.
+- All 40 samples look the same: +0.4 and +0.2 from simulated frames.
+- Files: `results/h2h/sim_results.txt` and `.json`, per-start runs in `ours_fastgym_{raw,corrected}_sim.json`. Code: `code/h2h_sim.py`, `code/h2h_sim_score.py`.
+
 **Files:**
 - Results: `results/h2h/results.txt` and `.json`. Our per-start runs are in `ours_fastgym_raw.json` and `ours_fastgym_corrected.json`. `v4`'s per-day and MoS2 runs are in `results/h2h/v4_runs/`.
 - Code:
@@ -165,6 +186,7 @@ What changed in `v4`, and nothing else:
 | Every single search (start, images taken, result) | [results/per_search.zip](results/per_search.zip) |
 | Your `v4` on our starts, your score in our search, the MoS2 series (added later on 17 Dec) | [results/v4_vs_ours.txt](results/v4_vs_ours.txt), [results/nv_search.txt](results/nv_search.txt), [results/mos2/](results/mos2/) |
 | The head-to-head under one set of rules (FASTGym and MoS2) | [results/h2h/RULES.md](results/h2h/RULES.md), [results/h2h/results.txt](results/h2h/results.txt) |
+| Our search with simulated off-grid frames allowed (comparison only) | [results/h2h/sim_results.txt](results/h2h/sim_results.txt) |
 | Our review of your second overnight study | [reviews/review_of_night2_2026-12-17.md](reviews/review_of_night2_2026-12-17.md) |
 | The code | [code/](code/) |
 | What was planned, and the night's log | [notes/](notes/) |
