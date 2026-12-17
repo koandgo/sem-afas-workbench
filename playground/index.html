@@ -37,8 +37,9 @@ svg{display:block;width:100%}svg text{fill:var(--fg);font-size:8px;font-family:i
 .thumb{flex:0 0 104px;padding:4px;font-size:.75rem;line-height:1.4;text-align:left;box-shadow:2px 2px 0 #888}.thumb b{display:block}.thumb span{font-weight:400;display:block}
 .ghost{border-style:dashed;filter:grayscale(1) contrast(.35) brightness(1.5)}.big{position:relative}
 .flag{position:absolute;left:8px;right:8px;bottom:8px;background:#fff;border:2px solid #000;padding:.4rem .6rem;font-size:.75rem}
-#runs{display:grid;gap:1.5rem}body.compare #runs{grid-template-columns:repeat(3,minmax(0,1fr))}body.compare .view{grid-template-columns:minmax(0,1fr)}
+#runs{display:grid;gap:1.5rem}body.compare #runs{grid-template-columns:repeat(2,minmax(0,1fr))}body.compare .maps{grid-template-columns:minmax(0,1fr)}
 [hidden]{display:none!important}
+@media (max-width:1200px){body.compare #runs{grid-template-columns:minmax(0,1fr)}body.compare .maps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){main{padding:1rem}.intro,.setup,.view,body.compare #runs{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:520px){.maps{grid-template-columns:minmax(0,1fr)}.knob{grid-template-columns:1fr 5.5rem}.knob input{grid-column:1/-1;grid-row:2}}
 </style>
@@ -64,7 +65,7 @@ svg{display:block;width:100%}svg text{fill:var(--fg);font-size:8px;font-family:i
 </div></div></section>
 <section class="card"><h2>2. Search method</h2><div class="body">
 <div class="row" id="methods" role="group" aria-label="Method"></div>
-<div class="row"><button class="go" id="run">▶ Run</button><button id="all">Compare all three</button><span id="status" role="status"></span></div></div></section>
+<div class="row"><button class="go" id="run">▶ Run</button><button id="all">Compare four side by side</button><span id="status" role="status"></span></div></div></section>
 <section id="out" hidden>
  <div class="card"><h2>3. Watch it focus</h2><div class="body"><div class="row" id="bar"><button id="back" aria-label="Step back">◀ Back</button><button id="play">▶ Play</button><button id="fwd" aria-label="Step forward">Next ▶</button>
   <input id="at" type="range" min="1" aria-label="Image number"><label>Speed <select id="speed"><option value="1600">0.5x</option><option value="800" selected>1x</option><option value="400">2x</option><option value="160">5x</option></select></label></div>
@@ -82,6 +83,7 @@ const pos=a=>AX.map((n,i)=>`${n} ${dac(i,a[i])}`).join(", "),away=o=>sum(o)?`${s
 // What each search is given, shown under its view.
 const KNOWS={bayes:"Each image becomes one sharpness score. It knows those scores and how far it turned each knob from the start. Blank cells are unknown to it.",
  v4:"It compares details of the images it took, using models trained beforehand on other recordings (see the badge). Blank cells are unknown to it.",
+ rl:"Each image becomes two sharpness scores. It sees how they compare with the start, its last five images and any neighbouring settings it has tried, and how far it moved. A neural network trained beforehand picks the next move. Blank cells are unknown to it.",
  dfd:"It compares the blur of the images it took. It also knows where the recorded settings end. Blank cells are unknown to it.",
  bayes80:"Each image becomes one sharpness score. It also starts with sharpness maps of 32 other samples. Blank cells are unknown to it."};
 let M={},VOLS=[],G=null,start=[0,0,0],method="bayes",R=[],reveal=false,k=1,timer=0,job=0;
@@ -129,11 +131,11 @@ async function go(ms){const j=++job;clear();busy(true,"Running…");const at=[..
   R=r;k=1;document.body.classList.toggle("compare",ms.length>1);$("at").max=Math.max(...R.map(q=>q.images));$("out").hidden=false;
   $("runs").innerHTML=R.map(q=>`<section class="card panel"><div class="head"><b>${esc(q.name)}</b><small>${esc(q.by)}</small>${q.experimental?'<span class="badge warn">🧪 Experimental</span>':""}</div><div class="body"><div class="row"><span class="badge${q.badge.ok?"":" warn"}">${esc(q.badge.text)}</span></div>
    <div class="view"><div class="zone sees"><h3>👁 What the search sees</h3><div class="body"><div class="big"></div><div class="dials now"></div><div class="count" style="margin-top:.75rem"></div><div class="say think"></div><div class="maps mine"></div><p style="margin-top:.75rem"><small>${esc(KNOWS[q.method])}</small></p></div></div>
-   <div class="zone truth"><h3>🔒 Only we know: the truth</h3><div class="cover">Hidden until the search stops. Press "Reveal the truth" to see it now.</div><div class="body"><div class="big"><img src="/img/${G.vol}/${q.label.join("/")}.png" alt="Image at the expert's best setting"><div class="flag">The target: image at the expert's best setting</div></div><div class="dials off"></div><div class="count" style="margin-top:.75rem">${esc("How far off is it?")}</div><div class="say verdict"></div><div class="maps all"></div></div></div></div>
+   <div class="zone truth"><h3>🔒 Only we know: the truth</h3><div class="cover">Hidden until the search stops. Press "Reveal the truth" to see it now.</div><div class="body"><div class="big"><img src="/img/${G.vol}/${q.label.join("/")}.png" alt="Image at the expert's best setting"><div class="flag">The target: image at the expert's best setting</div></div><div class="dials off"></div><div class="count" style="margin-top:.75rem">${esc("How far off is it?")}</div><div class="say verdict"></div>${q.heldout?`<p style="margin-top:.75rem"><b>Fair score for this start:</b> of 3 agents retrained without this sample, ${q.heldout.filter(h=>h[0]).length} stopped at the expert's setting (${q.heldout.map(h=>h[1]).join(", ")} images).</p>`:""}<div class="maps all"></div></div></div></div>
    <div class="strip" aria-label="Images the search has taken"></div></div></section>`).join("");
   R.forEach(q=>q.steps.forEach(s=>{new Image().src=s.img}));busy(false);draw();play();$("out").scrollIntoView({behavior:"smooth",block:"start"})
  }catch(e){if(j==job)busy(false,"That run failed: "+e.message)}}
-$("run").onclick=()=>go([method]);$("all").onclick=()=>go(["bayes","v4","dfd"]);
+$("run").onclick=()=>go([method]);$("all").onclick=()=>go(["bayes","v4","rl","dfd"]);
 
 function verdict(q){const n=`${q.images} image${q.images==1?"":"s"}`;
  if(q.exact)return `<b>✓ Exact: stopped at the expert's setting in ${n}</b>`;
@@ -164,5 +166,5 @@ addEventListener("keydown",e=>{if(!R.length||/INPUT|SELECT/.test(e.target.tagNam
 (async()=>{try{const d=await get("/api/volumes");M=d.methods;VOLS=d.volumes;
  $("vol").innerHTML=VOLS.map(v=>`<option value="${v.vol}">${v.vol}: ${v.shape.join("×")} settings, ${v.date}${v.mag?`, ${(+v.mag).toLocaleString("en")}×`:""}</option>`).join("");
  for(const[key,m]of Object.entries(M)){const b=document.createElement("button");b.textContent=m.name+(m.experimental?" (experimental)":"");b.setAttribute("aria-pressed",key==method);b.onclick=()=>{method=key;[...$("methods").children].forEach(c=>c.setAttribute("aria-pressed",c==b))};$("methods").append(b)}
- await load(VOLS[0].vol);if(d.api!=2)busy(true,"This page is newer than the running server. Stop serve.py with Ctrl+C, start it again, then refresh.")}catch(e){busy(true,"Could not load the samples: "+e.message)}})();
+ await load(VOLS[0].vol);if(d.api!=3)busy(true,"This page is newer than the running server. Stop serve.py with Ctrl+C, start it again, then refresh.")}catch(e){busy(true,"Could not load the samples: "+e.message)}})();
 </script></html>

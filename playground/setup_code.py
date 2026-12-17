@@ -1,4 +1,4 @@
-"""Copy the team's search code into vendor/ from pinned commits of this repo. serve.py runs this when vendor/ is missing."""
+"""Copy the searches' code into vendor/ at pinned commits: the team's from this repo, the RL agent from GitHub. serve.py runs this."""
 import io
 import shutil
 import subprocess
@@ -12,13 +12,15 @@ CODE = {   # folder: (branch, commit, paths)
     "jmgerac_night-survey": ("jmgerac/night-survey", "5c5d824307680661e7607008f1c8588304a599db",
                              ["env.py", "feat.py", "configs", "tables", "v3_clean", "v4", "v4_reorder", "finish/fc02_skip.py", "night2/out/j2/final_model"]),
     "koandgo_untrained-search": ("koandgo/untrained-search", "11cb06ab57a851a3fb6891a880fdb79ba1cd27a8",
-                                 ["untrained_search/code", "bayes_search/search.py", "bayes_search/tables"]),
+                                 ["untrained_search/code", "bayes_search/search.py", "bayes_search/tables", "bayes_search/results/per_start.csv"]),
 }
+GYM = ("zzy-kevin_SEM-FASTGym", "https://github.com/zzy-kevin/SEM-FASTGym.git", "95d5048c8623050ba747a8a16940952c23c87350")
 
 
 def setup():
     for name, (branch, commit, paths) in CODE.items():
-        if (VENDOR / name).is_dir():
+        paths = [p for p in paths if not (VENDOR / name / p).exists()]
+        if not paths:
             continue
         print(f"Copying code from {branch} at {commit[:7]} ...", flush=True)
         git = ["git", "-C", str(HERE)]
@@ -31,6 +33,17 @@ def setup():
         part.mkdir(parents=True)
         with tarfile.open(fileobj=io.BytesIO(tar)) as t:
             t.extractall(part, filter="data")
+        shutil.copytree(part, VENDOR / name, dirs_exist_ok=True)      # keeps models trained into vendor/ earlier
+        shutil.rmtree(part)
+    name, url, commit = GYM
+    if not (VENDOR / name).is_dir():
+        print(f"Downloading the RL agent and simulator from {url} at {commit[:7]} (about 1 MB) ...", flush=True)
+        part = VENDOR / f"{name}.part"
+        shutil.rmtree(part, ignore_errors=True)
+        for cmd in (["init", "-q", str(part)], ["-C", str(part), "fetch", "-q", "--depth", "1", url, commit],
+                    ["-C", str(part), "-c", "advice.detachedHead=false", "checkout", "-q", "FETCH_HEAD"]):
+            if subprocess.run(["git", *cmd]).returncode:
+                sys.exit("Could not download it. Check the internet connection, then start again.")
         part.rename(VENDOR / name)
 
 

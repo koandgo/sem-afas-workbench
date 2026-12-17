@@ -24,6 +24,7 @@ import numpy as np
 
 import bench                                   # kyle's DfD policy and volume loader
 import combined                                # Kohen's untrained Bayesian search
+import rl_agent                                # the benchmark's pretrained agent and simulator
 from train_v4_heldout import day_of, train_vols
 
 
@@ -42,6 +43,7 @@ LOCK = threading.Lock()                        # the recorders below patch modul
 METHODS = {
     "bayes": {"name": "Bayesian search", "by": "Kohen", "cap": 25},
     "v4": {"name": "Probe-jump v4", "by": "jclmb7", "cap": 50},
+    "rl": {"name": "RL agent (benchmark baseline)", "by": "SEM-FASTGym", "cap": rl_agent.MAX_IMAGES},
     "dfd": {"name": "Depth from defocus", "by": "kyle", "cap": None, "experimental": True},
     "bayes80": {"name": "Bayesian search with maps, 80% stop", "by": "Kohen", "cap": 25},
 }
@@ -210,7 +212,34 @@ def run_dfd(v, start):
     return steps, tuple(int(a) for a in final), "stopped", {"text": "No training. Work in progress", "ok": True}
 
 
-RUN = {"bayes": run_bayes, "v4": run_v4, "dfd": run_dfd, "bayes80": run_bayes80}
+@lru_cache(maxsize=1)
+def rl_heldout():
+    """The benchmark's own test for every start: 3 agents retrained without that sample's fold, limit 50. From Kohen's branch."""
+    with open(VENDOR / "koandgo_untrained-search" / "bayes_search" / "results" / "per_start.csv", encoding="utf-8") as f:
+        return {(r["volume_id"], int(r["start_z"]), int(r["start_x"]), int(r["start_y"])):
+                [(int(r[f"rl_cap50_seed{s}_ok"]), int(r[f"rl_cap50_seed{s}_images"])) for s in range(3)] for r in csv.DictReader(f)}
+
+
+def run_rl(v, start):
+    vol = volume(v)
+    end, rec = rl_agent.play(DATA, v, tuple(a - o for a, o in zip(start, vol.opt)))
+    steps = []
+    for i, (rel, f, move, p) in enumerate(rec):
+        if f is None:
+            note = "Moved past the simulated range, which ends the run"
+        else:
+            note = "" if i == 0 else f"Its two sharpness scores: {f[0] / rec[0][1][0]:.2f} and {f[1] / rec[0][1][1]:.2f} times the start's. "
+            if move is None:
+                note += f"Picks stop ({100 * p:.0f}% weight)"
+            else:
+                a = next(j for j, m in enumerate(move) if m)
+                note += f"Picks {('focus', 'stig X', 'stig Y')[a]} {move[a] * (vol.zstep, vol.xstep, vol.ystep)[a]:+.0f} next ({100 * p:.0f}% weight)"
+        steps.append(step([a + b for a, b in zip(start, rel)], "check" if i else "start", note))
+    outcome = {"left_area": "left the area", "truncated": "ran out of images"}.get(end, "stopped")
+    return steps, steps[-1]["at"], outcome, {"text": "Trained on this sample: score is optimistic", "ok": False}
+
+
+RUN = {"bayes": run_bayes, "v4": run_v4, "rl": run_rl, "dfd": run_dfd, "bayes80": run_bayes80}
 
 
 # ---------------------------------------------------------------- what the page gets
@@ -232,5 +261,6 @@ def run(v, start, method):
         out.append({**s, "n": n, "recorded": recorded(vol, at), "img": f"/img/{v}/{near[0]}/{near[1]}/{near[2]}.png",
                     "off": [int(a - o) for a, o in zip(at, vol.opt)]})
     off = [int(a - o) for a, o in zip(final, vol.opt)]
-    return {"vol": v, "method": method, **METHODS[method], "badge": badge, "start": start, "label": vol.opt, "final": final,
+    extra = {"heldout": rl_heldout()[(v, *start)]} if method == "rl" else {}
+    return {**extra, "vol": v, "method": method, **METHODS[method], "badge": badge, "start": start, "label": vol.opt, "final": final,
             "offset": off, "exact": outcome == "stopped" and not any(off), "outcome": outcome, "images": len(steps), "steps": out}

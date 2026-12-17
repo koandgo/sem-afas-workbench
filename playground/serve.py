@@ -49,7 +49,7 @@ class BadRequest(Exception):
 
 
 def volumes():
-    return {"api": 2, "methods": M.METHODS, "volumes": [
+    return {"api": 3, "methods": M.METHODS, "volumes": [
         {"vol": v, "shape": [int(r["grid_size"])] * 3, "date": r["acquired_date"], "mag": r["magnification_x"]} for v, r in sorted(M.info().items())]}
 
 

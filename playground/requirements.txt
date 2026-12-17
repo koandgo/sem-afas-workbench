@@ -3,3 +3,4 @@ pillow
 scipy
 scikit-learn
 joblib
+opencv-python
