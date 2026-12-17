@@ -30,6 +30,7 @@ Other options: `--port N`, `--no-browser`. Keys during playback: left and right 
 | `/ui/cube/` | Watch a search, with every setting drawn as a cube you can turn. Includes the new DfD |
 | `/ui/dfd-explained/` | How DfD works, step by step, on real images |
 | `/ui/results/` | Scores, images, compute time, training and test samples, and the grid check |
+| `/ui/present/` | Slides for a video: initial settings, search replay, four methods side by side, key charts. Arrow keys or PageUp/PageDown, F for full screen, `#3` opens slide 3. Slide list: the `SLIDES` array at the top of the script |
 | `/ui/baseline/` | The first version of the page, kept as it was on 17 December 2026 |
 
 To add a page, make `ui/<name>/index.html`, add `<name>` to `PAGES` in `serve.py`, and add a card to `ui/index.html`.
@@ -62,6 +63,10 @@ To add a page, make `ui/<name>/index.html`, add `<name>` to `PAGES` in `serve.py
 - **RL agent:** the only published model was trained on all 40 samples, so what you watch is optimistic. Quote the held-out row in `reports/splits.md`.
 - **The maps search** uses maps of 32 other samples, which can include ones recorded the same day. It also doesn't repeat exactly on every machine.
 - **Brightness:** Kohen's sharpness score, the RL agent's scores and DfD's last contrast check aren't corrected for the brightness drift on samples 14 to 40, so results there may be flattering.
+
+## Recorded images only
+
+Methods ending `_ro` (`bayes_ro`, `bayes80_ro`, `v4_ro`, `rl_ro`, `dfd2_ro` and the variants) run without the benchmark's simulated images, under Kohen's head-to-head rule (koandgo/untrained-search 3a85fc5, `results/h2h/RULES.md` rule 2): a setting that was never recorded is refused, costs one image and returns nothing, and the run goes on. What each method does with a refusal is in `reports/fairness.md`. Two edits make this possible: `kyle_dfd/bench2.py` skips refused frames in the fit and tie-break (3 lines; no change when nothing is refused), and `v4_recorded.py` is Kohen's recorded-only v4 controller. `v4_ro` uses the existing held-out models, which were trained with simulated frames; Kohen's version retrains them without (about 45 minutes).
 
 ## Making the reports again
 

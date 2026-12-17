@@ -3056,6 +3056,2238 @@
      60
     ]
    }
+  },
+  {
+   "key": "bayes_ro",
+   "name": "Bayesian search, recorded only",
+   "by": "Kohen",
+   "main": false,
+   "n": 2000,
+   "sample": true,
+   "exact": 82.9,
+   "images": 16.7,
+   "ci": [
+    72.2,
+    91.4
+   ],
+   "exact25": 82.9,
+   "left": 0.0,
+   "outside": 62.0,
+   "by_sample": 85.7,
+   "ms": {
+    "median": 40.9,
+    "p90": 60.9
+   },
+   "cpu_ms": {
+    "median": 40.9,
+    "p90": 60.9
+   },
+   "image_ms": 1.79,
+   "decide_ms": {
+    "median": 15.8,
+    "p90": 25.1
+   },
+   "step_ms": {
+    "median": 2.9,
+    "p90": 3.0
+   },
+   "once": "None",
+   "trained": "Nothing. It starts from zero on every sample.",
+   "chosen": "Stop rule and search neighbourhood picked from 12 combinations on 10 samples (2, 6, 10, 15, 19, 22, 26, 30, 34, 38).",
+   "read": "The other 30 samples had no part in choosing settings, though they were looked at lightly during development.",
+   "n_used": 10,
+   "tuned_on": {
+    "exact": 92.9,
+    "images": 16.3,
+    "n": 564
+   },
+   "not_tuned_on": {
+    "exact": 79.0,
+    "images": 16.9,
+    "n": 1436
+   },
+   "choosing": {
+    "exact": 78.0,
+    "images": 16.8,
+    "n": 1291
+   },
+   "scoring": {
+    "exact": 91.8,
+    "images": 16.6,
+    "n": 709
+   },
+   "ci_choosing": [
+    63.7,
+    91.2
+   ],
+   "ci_scoring": [
+    84.4,
+    97.3
+   ],
+   "scoring_clean": {
+    "exact": 86.1,
+    "images": 16.6,
+    "n": 288
+   },
+   "same": {
+    "exact": 82.9,
+    "images": 16.7,
+    "n": 2000
+   },
+   "per_vol": {
+    "vol_01": [
+     100.0,
+     13.2,
+     16
+    ],
+    "vol_02": [
+     93.9,
+     15.3,
+     33
+    ],
+    "vol_03": [
+     100.0,
+     14.7,
+     28
+    ],
+    "vol_04": [
+     100.0,
+     14.6,
+     31
+    ],
+    "vol_05": [
+     100.0,
+     14.7,
+     26
+    ],
+    "vol_06": [
+     100.0,
+     15.3,
+     24
+    ],
+    "vol_07": [
+     100.0,
+     14.8,
+     25
+    ],
+    "vol_08": [
+     100.0,
+     14.8,
+     31
+    ],
+    "vol_09": [
+     100.0,
+     14.0,
+     32
+    ],
+    "vol_10": [
+     100.0,
+     14.7,
+     25
+    ],
+    "vol_11": [
+     100.0,
+     14.2,
+     28
+    ],
+    "vol_12": [
+     81.5,
+     17.4,
+     27
+    ],
+    "vol_13": [
+     56.7,
+     17.6,
+     30
+    ],
+    "vol_14": [
+     7.3,
+     20.8,
+     96
+    ],
+    "vol_15": [
+     82.8,
+     17.3,
+     122
+    ],
+    "vol_16": [
+     59.3,
+     18.8,
+     54
+    ],
+    "vol_17": [
+     100.0,
+     18.0,
+     61
+    ],
+    "vol_18": [
+     75.0,
+     18.0,
+     52
+    ],
+    "vol_19": [
+     100.0,
+     16.2,
+     47
+    ],
+    "vol_20": [
+     100.0,
+     15.9,
+     66
+    ],
+    "vol_21": [
+     26.5,
+     19.7,
+     49
+    ],
+    "vol_22": [
+     81.5,
+     17.3,
+     54
+    ],
+    "vol_23": [
+     71.0,
+     17.2,
+     62
+    ],
+    "vol_24": [
+     43.3,
+     19.8,
+     60
+    ],
+    "vol_25": [
+     91.5,
+     15.6,
+     47
+    ],
+    "vol_26": [
+     100.0,
+     16.3,
+     61
+    ],
+    "vol_27": [
+     93.7,
+     16.3,
+     63
+    ],
+    "vol_28": [
+     98.2,
+     17.4,
+     56
+    ],
+    "vol_29": [
+     100.0,
+     16.0,
+     68
+    ],
+    "vol_30": [
+     90.0,
+     17.3,
+     70
+    ],
+    "vol_31": [
+     96.4,
+     17.2,
+     56
+    ],
+    "vol_32": [
+     89.1,
+     16.7,
+     46
+    ],
+    "vol_33": [
+     100.0,
+     15.8,
+     62
+    ],
+    "vol_34": [
+     100.0,
+     15.2,
+     65
+    ],
+    "vol_35": [
+     2.0,
+     16.0,
+     50
+    ],
+    "vol_36": [
+     100.0,
+     16.1,
+     45
+    ],
+    "vol_37": [
+     98.3,
+     16.7,
+     58
+    ],
+    "vol_38": [
+     100.0,
+     15.5,
+     63
+    ],
+    "vol_39": [
+     100.0,
+     15.7,
+     51
+    ],
+    "vol_40": [
+     90.0,
+     15.7,
+     60
+    ]
+   }
+  },
+  {
+   "key": "bayes80_ro",
+   "name": "Bayesian search with maps, recorded only",
+   "by": "Kohen",
+   "main": false,
+   "n": 2000,
+   "sample": true,
+   "exact": 79.7,
+   "images": 15.9,
+   "ci": [
+    70.2,
+    88.3
+   ],
+   "exact25": 79.7,
+   "left": 0.0,
+   "outside": 59.2,
+   "by_sample": 81.9,
+   "ms": {
+    "median": 340.4,
+    "p90": 479.4
+   },
+   "cpu_ms": {
+    "median": 340.4,
+    "p90": 479.3
+   },
+   "image_ms": 1.82,
+   "decide_ms": {
+    "median": 317.3,
+    "p90": 435.7
+   },
+   "step_ms": {
+    "median": 27.4,
+    "p90": 33.0
+   },
+   "once": "Sharpness maps from about 20,000 images, roughly half a minute",
+   "trained": "Sharpness maps of 32 samples. The other 8 are scored, over 5 folds. Same-day samples are on both sides.",
+   "chosen": "11 settings chosen on 20 samples, then frozen (bayes_search/source/config/sets.json).",
+   "read": "The other 20 samples had no part in choosing settings, but all 40 have been looked at since.",
+   "n_used": 20,
+   "tuned_on": {
+    "exact": 85.7,
+    "images": 15.8,
+    "n": 983
+   },
+   "not_tuned_on": {
+    "exact": 73.9,
+    "images": 16.0,
+    "n": 1017
+   },
+   "choosing": {
+    "exact": 75.2,
+    "images": 15.0,
+    "n": 1291
+   },
+   "scoring": {
+    "exact": 87.9,
+    "images": 17.6,
+    "n": 709
+   },
+   "ci_choosing": [
+    62.8,
+    87.6
+   ],
+   "ci_scoring": [
+    77.6,
+    94.5
+   ],
+   "scoring_clean": {
+    "exact": 79.5,
+    "images": 20.4,
+    "n": 288
+   },
+   "same": {
+    "exact": 79.7,
+    "images": 15.9,
+    "n": 2000
+   },
+   "per_vol": {
+    "vol_01": [
+     100.0,
+     11.0,
+     16
+    ],
+    "vol_02": [
+     75.8,
+     23.5,
+     33
+    ],
+    "vol_03": [
+     100.0,
+     12.5,
+     28
+    ],
+    "vol_04": [
+     96.8,
+     12.5,
+     31
+    ],
+    "vol_05": [
+     100.0,
+     11.2,
+     26
+    ],
+    "vol_06": [
+     100.0,
+     13.0,
+     24
+    ],
+    "vol_07": [
+     100.0,
+     22.2,
+     25
+    ],
+    "vol_08": [
+     87.1,
+     18.7,
+     31
+    ],
+    "vol_09": [
+     71.9,
+     19.1,
+     32
+    ],
+    "vol_10": [
+     92.0,
+     24.9,
+     25
+    ],
+    "vol_11": [
+     100.0,
+     12.7,
+     28
+    ],
+    "vol_12": [
+     44.4,
+     22.8,
+     27
+    ],
+    "vol_13": [
+     13.3,
+     25.0,
+     30
+    ],
+    "vol_14": [
+     13.5,
+     16.2,
+     96
+    ],
+    "vol_15": [
+     50.0,
+     11.8,
+     122
+    ],
+    "vol_16": [
+     94.4,
+     23.0,
+     54
+    ],
+    "vol_17": [
+     100.0,
+     18.2,
+     61
+    ],
+    "vol_18": [
+     73.1,
+     14.2,
+     52
+    ],
+    "vol_19": [
+     68.1,
+     10.6,
+     47
+    ],
+    "vol_20": [
+     89.4,
+     12.1,
+     66
+    ],
+    "vol_21": [
+     36.7,
+     20.2,
+     49
+    ],
+    "vol_22": [
+     77.8,
+     20.4,
+     54
+    ],
+    "vol_23": [
+     88.7,
+     13.8,
+     62
+    ],
+    "vol_24": [
+     80.0,
+     18.7,
+     60
+    ],
+    "vol_25": [
+     91.5,
+     16.1,
+     47
+    ],
+    "vol_26": [
+     95.1,
+     14.6,
+     61
+    ],
+    "vol_27": [
+     92.1,
+     17.6,
+     63
+    ],
+    "vol_28": [
+     80.4,
+     23.8,
+     56
+    ],
+    "vol_29": [
+     98.5,
+     12.4,
+     68
+    ],
+    "vol_30": [
+     95.7,
+     13.9,
+     70
+    ],
+    "vol_31": [
+     100.0,
+     11.8,
+     56
+    ],
+    "vol_32": [
+     50.0,
+     13.1,
+     46
+    ],
+    "vol_33": [
+     96.8,
+     11.6,
+     62
+    ],
+    "vol_34": [
+     98.5,
+     13.8,
+     65
+    ],
+    "vol_35": [
+     96.0,
+     16.7,
+     50
+    ],
+    "vol_36": [
+     95.6,
+     13.0,
+     45
+    ],
+    "vol_37": [
+     32.8,
+     21.9,
+     58
+    ],
+    "vol_38": [
+     100.0,
+     13.1,
+     63
+    ],
+    "vol_39": [
+     100.0,
+     16.8,
+     51
+    ],
+    "vol_40": [
+     100.0,
+     13.4,
+     60
+    ]
+   }
+  },
+  {
+   "key": "v4_ro",
+   "name": "Probe-jump v4, recorded only",
+   "by": "jclmb7",
+   "main": false,
+   "n": 2000,
+   "sample": true,
+   "exact": 51.9,
+   "images": 18.5,
+   "ci": [
+    42.3,
+    62.1
+   ],
+   "exact25": 51.8,
+   "left": 0.0,
+   "outside": 84.4,
+   "by_sample": 58.7,
+   "ms": {
+    "median": 81.2,
+    "p90": 107.2
+   },
+   "cpu_ms": {
+    "median": 81.2,
+    "p90": 107.2
+   },
+   "image_ms": 4.19,
+   "decide_ms": {
+    "median": 19.3,
+    "p90": 30.0
+   },
+   "step_ms": {
+    "median": 5.5,
+    "p90": 5.8
+   },
+   "once": "About 6.5 minutes of training per held-out day, 45 minutes for all 7 (6 threads)",
+   "trained": "Recordings from the other 6 days. Each sample is scored by a model that saw nothing from its day. I trained these 7 models with jclmb7's code.",
+   "chosen": "Thresholds chosen on the 25 samples from the choosing days.",
+   "read": "The scoring days are the cleaner number. Earlier versions of the thresholds were looked at on all 40 samples, so no sample is fully untouched.",
+   "n_used": 25,
+   "tuned_on": {
+    "exact": 49.3,
+    "images": 18.3,
+    "n": 1291
+   },
+   "not_tuned_on": {
+    "exact": 56.7,
+    "images": 18.8,
+    "n": 709
+   },
+   "choosing": {
+    "exact": 49.3,
+    "images": 18.3,
+    "n": 1291
+   },
+   "scoring": {
+    "exact": 56.7,
+    "images": 18.8,
+    "n": 709
+   },
+   "ci_choosing": [
+    38.7,
+    61.4
+   ],
+   "ci_scoring": [
+    36.5,
+    76.8
+   ],
+   "scoring_clean": {
+    "exact": 49.3,
+    "images": 19.0,
+    "n": 288
+   },
+   "same": {
+    "exact": 51.9,
+    "images": 18.5,
+    "n": 2000
+   },
+   "per_vol": {
+    "vol_01": [
+     100.0,
+     16.5,
+     16
+    ],
+    "vol_02": [
+     63.6,
+     16.9,
+     33
+    ],
+    "vol_03": [
+     75.0,
+     17.5,
+     28
+    ],
+    "vol_04": [
+     93.5,
+     17.2,
+     31
+    ],
+    "vol_05": [
+     96.2,
+     17.6,
+     26
+    ],
+    "vol_06": [
+     100.0,
+     18.5,
+     24
+    ],
+    "vol_07": [
+     100.0,
+     17.8,
+     25
+    ],
+    "vol_08": [
+     90.3,
+     17.3,
+     31
+    ],
+    "vol_09": [
+     100.0,
+     17.8,
+     32
+    ],
+    "vol_10": [
+     4.0,
+     17.0,
+     25
+    ],
+    "vol_11": [
+     100.0,
+     17.9,
+     28
+    ],
+    "vol_12": [
+     96.3,
+     18.4,
+     27
+    ],
+    "vol_13": [
+     90.0,
+     19.5,
+     30
+    ],
+    "vol_14": [
+     24.0,
+     19.2,
+     96
+    ],
+    "vol_15": [
+     36.9,
+     17.9,
+     122
+    ],
+    "vol_16": [
+     0.0,
+     20.9,
+     54
+    ],
+    "vol_17": [
+     0.0,
+     20.1,
+     61
+    ],
+    "vol_18": [
+     75.0,
+     18.5,
+     52
+    ],
+    "vol_19": [
+     78.7,
+     19.0,
+     47
+    ],
+    "vol_20": [
+     47.0,
+     17.5,
+     66
+    ],
+    "vol_21": [
+     12.2,
+     19.1,
+     49
+    ],
+    "vol_22": [
+     13.0,
+     18.4,
+     54
+    ],
+    "vol_23": [
+     17.7,
+     17.8,
+     62
+    ],
+    "vol_24": [
+     6.7,
+     18.2,
+     60
+    ],
+    "vol_25": [
+     68.1,
+     18.1,
+     47
+    ],
+    "vol_26": [
+     85.2,
+     18.3,
+     61
+    ],
+    "vol_27": [
+     73.0,
+     18.9,
+     63
+    ],
+    "vol_28": [
+     80.4,
+     19.9,
+     56
+    ],
+    "vol_29": [
+     88.2,
+     19.0,
+     68
+    ],
+    "vol_30": [
+     5.7,
+     18.9,
+     70
+    ],
+    "vol_31": [
+     37.5,
+     17.2,
+     56
+    ],
+    "vol_32": [
+     63.0,
+     16.4,
+     46
+    ],
+    "vol_33": [
+     87.1,
+     18.6,
+     62
+    ],
+    "vol_34": [
+     21.5,
+     19.2,
+     65
+    ],
+    "vol_35": [
+     72.0,
+     19.0,
+     50
+    ],
+    "vol_36": [
+     46.7,
+     17.7,
+     45
+    ],
+    "vol_37": [
+     72.4,
+     18.5,
+     58
+    ],
+    "vol_38": [
+     42.9,
+     19.4,
+     63
+    ],
+    "vol_39": [
+     13.7,
+     18.4,
+     51
+    ],
+    "vol_40": [
+     71.7,
+     18.4,
+     60
+    ]
+   }
+  },
+  {
+   "key": "rl_ro",
+   "name": "RL agent, as published, recorded only",
+   "by": "SEM-FASTGym",
+   "main": false,
+   "n": 2000,
+   "sample": true,
+   "exact": 84.5,
+   "images": 24.8,
+   "ci": [
+    79.2,
+    89.5
+   ],
+   "exact25": 63.7,
+   "left": 0.0,
+   "outside": 37.2,
+   "by_sample": 84.7,
+   "ms": {
+    "median": 194.4,
+    "p90": 302.5
+   },
+   "cpu_ms": {
+    "median": 194.3,
+    "p90": 302.4
+   },
+   "image_ms": 9.68,
+   "decide_ms": {
+    "median": 0.9,
+    "p90": 1.6
+   },
+   "step_ms": {
+    "median": 9.7,
+    "p90": 9.7
+   },
+   "once": "Trained by the benchmark's authors, time not published",
+   "trained": "All 40 samples, including the one being scored. 3.5 million practice steps.",
+   "chosen": "By the benchmark's authors. They don't say on which samples.",
+   "read": "Not a fair test: it has practised on these same images. Use the held-out row to judge the method.",
+   "n_used": 40,
+   "tuned_on": {
+    "exact": 84.5,
+    "images": 24.8,
+    "n": 2000
+   },
+   "not_tuned_on": null,
+   "choosing": {
+    "exact": 83.5,
+    "images": 24.7,
+    "n": 1291
+   },
+   "scoring": {
+    "exact": 86.5,
+    "images": 24.8,
+    "n": 709
+   },
+   "ci_choosing": [
+    76.7,
+    89.9
+   ],
+   "ci_scoring": [
+    76.9,
+    92.9
+   ],
+   "scoring_clean": {
+    "exact": 75.0,
+    "images": 27.5,
+    "n": 288
+   },
+   "same": {
+    "exact": 84.5,
+    "images": 24.8,
+    "n": 2000
+   },
+   "per_vol": {
+    "vol_01": [
+     100.0,
+     16.2,
+     16
+    ],
+    "vol_02": [
+     100.0,
+     21.3,
+     33
+    ],
+    "vol_03": [
+     96.4,
+     21.8,
+     28
+    ],
+    "vol_04": [
+     100.0,
+     17.0,
+     31
+    ],
+    "vol_05": [
+     100.0,
+     16.3,
+     26
+    ],
+    "vol_06": [
+     100.0,
+     19.8,
+     24
+    ],
+    "vol_07": [
+     68.0,
+     22.0,
+     25
+    ],
+    "vol_08": [
+     96.8,
+     18.2,
+     31
+    ],
+    "vol_09": [
+     93.8,
+     24.0,
+     32
+    ],
+    "vol_10": [
+     8.0,
+     34.9,
+     25
+    ],
+    "vol_11": [
+     100.0,
+     19.4,
+     28
+    ],
+    "vol_12": [
+     85.2,
+     27.2,
+     27
+    ],
+    "vol_13": [
+     56.7,
+     36.3,
+     30
+    ],
+    "vol_14": [
+     64.6,
+     36.2,
+     96
+    ],
+    "vol_15": [
+     78.7,
+     22.9,
+     122
+    ],
+    "vol_16": [
+     68.5,
+     29.9,
+     54
+    ],
+    "vol_17": [
+     80.3,
+     28.5,
+     61
+    ],
+    "vol_18": [
+     82.7,
+     26.8,
+     52
+    ],
+    "vol_19": [
+     97.9,
+     24.3,
+     47
+    ],
+    "vol_20": [
+     93.9,
+     20.5,
+     66
+    ],
+    "vol_21": [
+     32.7,
+     36.0,
+     49
+    ],
+    "vol_22": [
+     75.9,
+     30.1,
+     54
+    ],
+    "vol_23": [
+     66.1,
+     26.8,
+     62
+    ],
+    "vol_24": [
+     78.3,
+     28.9,
+     60
+    ],
+    "vol_25": [
+     89.4,
+     24.2,
+     47
+    ],
+    "vol_26": [
+     100.0,
+     21.1,
+     61
+    ],
+    "vol_27": [
+     92.1,
+     24.8,
+     63
+    ],
+    "vol_28": [
+     92.9,
+     26.3,
+     56
+    ],
+    "vol_29": [
+     98.5,
+     20.2,
+     68
+    ],
+    "vol_30": [
+     92.9,
+     22.7,
+     70
+    ],
+    "vol_31": [
+     92.9,
+     22.0,
+     56
+    ],
+    "vol_32": [
+     91.3,
+     22.7,
+     46
+    ],
+    "vol_33": [
+     95.2,
+     20.6,
+     62
+    ],
+    "vol_34": [
+     98.5,
+     20.8,
+     65
+    ],
+    "vol_35": [
+     54.0,
+     29.0,
+     50
+    ],
+    "vol_36": [
+     97.8,
+     22.4,
+     45
+    ],
+    "vol_37": [
+     87.9,
+     23.8,
+     58
+    ],
+    "vol_38": [
+     96.8,
+     19.9,
+     63
+    ],
+    "vol_39": [
+     88.2,
+     25.9,
+     51
+    ],
+    "vol_40": [
+     95.0,
+     22.7,
+     60
+    ]
+   }
+  },
+  {
+   "key": "dfd2_ro",
+   "name": "Depth from defocus v2, recorded only",
+   "by": "kyle",
+   "main": false,
+   "n": 2000,
+   "sample": true,
+   "exact": 82.7,
+   "images": 16.4,
+   "ci": [
+    70.6,
+    92.8
+   ],
+   "exact25": 81.5,
+   "left": 0.0,
+   "outside": 68.8,
+   "by_sample": 85.1,
+   "ms": {
+    "median": 348.7,
+    "p90": 486.5
+   },
+   "cpu_ms": {
+    "median": 348.7,
+    "p90": 486.4
+   },
+   "image_ms": 16.18,
+   "decide_ms": {
+    "median": 127.4,
+    "p90": 215.6
+   },
+   "step_ms": {
+    "median": 25.8,
+    "p90": 30.4
+   },
+   "once": "None",
+   "trained": "Nothing. It calculates the answer from physics.",
+   "chosen": "17 settings, over 30 combinations tried, all on the 25 samples from the choosing days.",
+   "read": "The scoring days are the cleaner number, with one catch: the noise fix was worked out by studying samples 25 to 31, which are scoring days. Without those 7 samples, 8 remain.",
+   "n_used": 25,
+   "tuned_on": {
+    "exact": 85.0,
+    "images": 16.5,
+    "n": 1291
+   },
+   "not_tuned_on": {
+    "exact": 78.4,
+    "images": 16.2,
+    "n": 709
+   },
+   "choosing": {
+    "exact": 85.0,
+    "images": 16.5,
+    "n": 1291
+   },
+   "scoring": {
+    "exact": 78.4,
+    "images": 16.2,
+    "n": 709
+   },
+   "ci_choosing": [
+    69.9,
+    95.8
+   ],
+   "ci_scoring": [
+    57.1,
+    96.5
+   ],
+   "scoring_clean": {
+    "exact": 49.7,
+    "images": 16.3,
+    "n": 288
+   },
+   "same": {
+    "exact": 82.7,
+    "images": 16.4,
+    "n": 2000
+   },
+   "per_vol": {
+    "vol_01": [
+     100.0,
+     11.8,
+     16
+    ],
+    "vol_02": [
+     100.0,
+     14.7,
+     33
+    ],
+    "vol_03": [
+     96.4,
+     14.6,
+     28
+    ],
+    "vol_04": [
+     100.0,
+     13.4,
+     31
+    ],
+    "vol_05": [
+     100.0,
+     13.4,
+     26
+    ],
+    "vol_06": [
+     100.0,
+     15.2,
+     24
+    ],
+    "vol_07": [
+     100.0,
+     15.2,
+     25
+    ],
+    "vol_08": [
+     100.0,
+     13.2,
+     31
+    ],
+    "vol_09": [
+     100.0,
+     13.7,
+     32
+    ],
+    "vol_10": [
+     100.0,
+     14.5,
+     25
+    ],
+    "vol_11": [
+     100.0,
+     13.7,
+     28
+    ],
+    "vol_12": [
+     66.7,
+     18.7,
+     27
+    ],
+    "vol_13": [
+     30.0,
+     21.3,
+     30
+    ],
+    "vol_14": [
+     1.0,
+     21.1,
+     96
+    ],
+    "vol_15": [
+     90.2,
+     17.3,
+     122
+    ],
+    "vol_16": [
+     0.0,
+     18.3,
+     54
+    ],
+    "vol_17": [
+     0.0,
+     16.0,
+     61
+    ],
+    "vol_18": [
+     86.5,
+     18.4,
+     52
+    ],
+    "vol_19": [
+     87.2,
+     18.0,
+     47
+    ],
+    "vol_20": [
+     95.5,
+     17.4,
+     66
+    ],
+    "vol_21": [
+     20.4,
+     18.9,
+     49
+    ],
+    "vol_22": [
+     100.0,
+     14.9,
+     54
+    ],
+    "vol_23": [
+     96.8,
+     16.4,
+     62
+    ],
+    "vol_24": [
+     85.0,
+     18.6,
+     60
+    ],
+    "vol_25": [
+     87.2,
+     17.8,
+     47
+    ],
+    "vol_26": [
+     100.0,
+     15.2,
+     61
+    ],
+    "vol_27": [
+     100.0,
+     16.9,
+     63
+    ],
+    "vol_28": [
+     100.0,
+     16.7,
+     56
+    ],
+    "vol_29": [
+     98.5,
+     15.5,
+     68
+    ],
+    "vol_30": [
+     98.6,
+     15.5,
+     70
+    ],
+    "vol_31": [
+     100.0,
+     15.8,
+     56
+    ],
+    "vol_32": [
+     82.6,
+     17.1,
+     46
+    ],
+    "vol_33": [
+     95.2,
+     15.1,
+     62
+    ],
+    "vol_34": [
+     100.0,
+     16.1,
+     65
+    ],
+    "vol_35": [
+     98.0,
+     15.3,
+     50
+    ],
+    "vol_36": [
+     100.0,
+     15.4,
+     45
+    ],
+    "vol_37": [
+     98.3,
+     17.0,
+     58
+    ],
+    "vol_38": [
+     96.8,
+     14.9,
+     63
+    ],
+    "vol_39": [
+     100.0,
+     14.9,
+     51
+    ],
+    "vol_40": [
+     91.7,
+     14.4,
+     60
+    ]
+   }
+  },
+  {
+   "key": "bayes_nb_ro",
+   "name": "Bayesian search, brightness divided out, recorded only",
+   "by": "Kohen",
+   "main": false,
+   "n": 2000,
+   "sample": true,
+   "exact": 66.6,
+   "images": 17.0,
+   "ci": [
+    53.4,
+    79.5
+   ],
+   "exact25": 66.6,
+   "left": 0.0,
+   "outside": 64.8,
+   "by_sample": 72.8,
+   "ms": {
+    "median": 40.9,
+    "p90": 60.9
+   },
+   "cpu_ms": {
+    "median": 40.9,
+    "p90": 60.9
+   },
+   "image_ms": 1.79,
+   "decide_ms": {
+    "median": 15.8,
+    "p90": 25.1
+   },
+   "step_ms": {
+    "median": 2.9,
+    "p90": 3.0
+   },
+   "once": "None",
+   "trained": "Nothing. It starts from zero on every sample.",
+   "chosen": "Stop rule and search neighbourhood picked from 12 combinations on 10 samples (2, 6, 10, 15, 19, 22, 26, 30, 34, 38).",
+   "read": "The other 30 samples had no part in choosing settings, though they were looked at lightly during development.",
+   "n_used": 10,
+   "tuned_on": {
+    "exact": 71.6,
+    "images": 16.9,
+    "n": 564
+   },
+   "not_tuned_on": {
+    "exact": 64.7,
+    "images": 17.0,
+    "n": 1436
+   },
+   "choosing": {
+    "exact": 67.6,
+    "images": 16.8,
+    "n": 1291
+   },
+   "scoring": {
+    "exact": 64.9,
+    "images": 17.3,
+    "n": 709
+   },
+   "ci_choosing": [
+    52.0,
+    83.6
+   ],
+   "ci_scoring": [
+    40.9,
+    89.2
+   ],
+   "scoring_clean": {
+    "exact": 58.7,
+    "images": 17.5,
+    "n": 288
+   },
+   "same": {
+    "exact": 66.6,
+    "images": 17.0,
+    "n": 2000
+   },
+   "per_vol": {
+    "vol_01": [
+     100.0,
+     13.2,
+     16
+    ],
+    "vol_02": [
+     100.0,
+     14.6,
+     33
+    ],
+    "vol_03": [
+     100.0,
+     14.7,
+     28
+    ],
+    "vol_04": [
+     100.0,
+     14.6,
+     31
+    ],
+    "vol_05": [
+     100.0,
+     14.6,
+     26
+    ],
+    "vol_06": [
+     100.0,
+     15.3,
+     24
+    ],
+    "vol_07": [
+     100.0,
+     14.8,
+     25
+    ],
+    "vol_08": [
+     100.0,
+     15.1,
+     31
+    ],
+    "vol_09": [
+     100.0,
+     14.5,
+     32
+    ],
+    "vol_10": [
+     100.0,
+     13.8,
+     25
+    ],
+    "vol_11": [
+     100.0,
+     14.4,
+     28
+    ],
+    "vol_12": [
+     100.0,
+     16.0,
+     27
+    ],
+    "vol_13": [
+     86.7,
+     17.2,
+     30
+    ],
+    "vol_14": [
+     7.3,
+     20.5,
+     96
+    ],
+    "vol_15": [
+     85.2,
+     17.0,
+     122
+    ],
+    "vol_16": [
+     0.0,
+     20.8,
+     54
+    ],
+    "vol_17": [
+     0.0,
+     21.2,
+     61
+    ],
+    "vol_18": [
+     69.2,
+     17.8,
+     52
+    ],
+    "vol_19": [
+     97.9,
+     16.1,
+     47
+    ],
+    "vol_20": [
+     100.0,
+     15.8,
+     66
+    ],
+    "vol_21": [
+     24.5,
+     19.8,
+     49
+    ],
+    "vol_22": [
+     24.1,
+     16.9,
+     54
+    ],
+    "vol_23": [
+     56.5,
+     17.0,
+     62
+    ],
+    "vol_24": [
+     0.0,
+     20.4,
+     60
+    ],
+    "vol_25": [
+     91.5,
+     16.1,
+     47
+    ],
+    "vol_26": [
+     100.0,
+     16.1,
+     61
+    ],
+    "vol_27": [
+     93.7,
+     16.0,
+     63
+    ],
+    "vol_28": [
+     1.8,
+     17.2,
+     56
+    ],
+    "vol_29": [
+     100.0,
+     15.7,
+     68
+    ],
+    "vol_30": [
+     8.6,
+     21.2,
+     70
+    ],
+    "vol_31": [
+     94.6,
+     16.5,
+     56
+    ],
+    "vol_32": [
+     84.8,
+     16.8,
+     46
+    ],
+    "vol_33": [
+     100.0,
+     15.7,
+     62
+    ],
+    "vol_34": [
+     86.2,
+     15.4,
+     65
+    ],
+    "vol_35": [
+     44.0,
+     16.0,
+     50
+    ],
+    "vol_36": [
+     100.0,
+     16.0,
+     45
+    ],
+    "vol_37": [
+     0.0,
+     16.9,
+     58
+    ],
+    "vol_38": [
+     57.1,
+     17.5,
+     63
+    ],
+    "vol_39": [
+     100.0,
+     15.9,
+     51
+    ],
+    "vol_40": [
+     100.0,
+     15.9,
+     60
+    ]
+   }
+  },
+  {
+   "key": "rl_nb_ro",
+   "name": "RL agent, brightness divided out, recorded only",
+   "by": "SEM-FASTGym",
+   "main": false,
+   "n": 2000,
+   "sample": true,
+   "exact": 72.5,
+   "images": 27.0,
+   "ci": [
+    62.1,
+    81.5
+   ],
+   "exact25": 52.9,
+   "left": 0.0,
+   "outside": 40.8,
+   "by_sample": 75.0,
+   "ms": {
+    "median": 194.4,
+    "p90": 302.5
+   },
+   "cpu_ms": {
+    "median": 194.3,
+    "p90": 302.4
+   },
+   "image_ms": 9.68,
+   "decide_ms": {
+    "median": 0.9,
+    "p90": 1.6
+   },
+   "step_ms": {
+    "median": 9.7,
+    "p90": 9.7
+   },
+   "once": "As above",
+   "trained": "All 40 samples, including the one being scored. 3.5 million practice steps.",
+   "chosen": "By the benchmark's authors. They don't say on which samples.",
+   "read": "Not a fair test: it has practised on these same images. Use the held-out row to judge the method.",
+   "n_used": 40,
+   "tuned_on": {
+    "exact": 72.5,
+    "images": 27.0,
+    "n": 2000
+   },
+   "not_tuned_on": null,
+   "choosing": {
+    "exact": 75.8,
+    "images": 26.5,
+    "n": 1291
+   },
+   "scoring": {
+    "exact": 66.6,
+    "images": 28.0,
+    "n": 709
+   },
+   "ci_choosing": [
+    67.6,
+    83.6
+   ],
+   "ci_scoring": [
+    43.0,
+    88.6
+   ],
+   "scoring_clean": {
+    "exact": 47.6,
+    "images": 29.8,
+    "n": 288
+   },
+   "same": {
+    "exact": 72.5,
+    "images": 27.0,
+    "n": 2000
+   },
+   "per_vol": {
+    "vol_01": [
+     100.0,
+     16.2,
+     16
+    ],
+    "vol_02": [
+     100.0,
+     20.8,
+     33
+    ],
+    "vol_03": [
+     96.4,
+     22.4,
+     28
+    ],
+    "vol_04": [
+     100.0,
+     16.7,
+     31
+    ],
+    "vol_05": [
+     100.0,
+     16.5,
+     26
+    ],
+    "vol_06": [
+     100.0,
+     19.9,
+     24
+    ],
+    "vol_07": [
+     64.0,
+     21.3,
+     25
+    ],
+    "vol_08": [
+     96.8,
+     18.0,
+     31
+    ],
+    "vol_09": [
+     93.8,
+     22.3,
+     32
+    ],
+    "vol_10": [
+     0.0,
+     29.6,
+     25
+    ],
+    "vol_11": [
+     100.0,
+     17.4,
+     28
+    ],
+    "vol_12": [
+     92.6,
+     25.5,
+     27
+    ],
+    "vol_13": [
+     76.7,
+     28.6,
+     30
+    ],
+    "vol_14": [
+     71.9,
+     32.5,
+     96
+    ],
+    "vol_15": [
+     80.3,
+     22.6,
+     122
+    ],
+    "vol_16": [
+     1.9,
+     40.9,
+     54
+    ],
+    "vol_17": [
+     0.0,
+     38.1,
+     61
+    ],
+    "vol_18": [
+     80.8,
+     28.1,
+     52
+    ],
+    "vol_19": [
+     95.7,
+     24.1,
+     47
+    ],
+    "vol_20": [
+     93.9,
+     21.3,
+     66
+    ],
+    "vol_21": [
+     30.6,
+     39.0,
+     49
+    ],
+    "vol_22": [
+     46.3,
+     37.6,
+     54
+    ],
+    "vol_23": [
+     58.1,
+     30.1,
+     62
+    ],
+    "vol_24": [
+     46.7,
+     36.8,
+     60
+    ],
+    "vol_25": [
+     97.9,
+     23.3,
+     47
+    ],
+    "vol_26": [
+     98.4,
+     21.3,
+     61
+    ],
+    "vol_27": [
+     92.1,
+     26.1,
+     63
+    ],
+    "vol_28": [
+     85.7,
+     25.0,
+     56
+    ],
+    "vol_29": [
+     98.5,
+     20.2,
+     68
+    ],
+    "vol_30": [
+     4.3,
+     44.7,
+     70
+    ],
+    "vol_31": [
+     94.6,
+     23.5,
+     56
+    ],
+    "vol_32": [
+     89.1,
+     23.2,
+     46
+    ],
+    "vol_33": [
+     95.2,
+     20.3,
+     62
+    ],
+    "vol_34": [
+     55.4,
+     33.0,
+     65
+    ],
+    "vol_35": [
+     72.0,
+     26.4,
+     50
+    ],
+    "vol_36": [
+     97.8,
+     21.1,
+     45
+    ],
+    "vol_37": [
+     44.8,
+     29.2,
+     58
+    ],
+    "vol_38": [
+     63.5,
+     30.3,
+     63
+    ],
+    "vol_39": [
+     92.2,
+     23.5,
+     51
+    ],
+    "vol_40": [
+     93.3,
+     21.2,
+     60
+    ]
+   }
+  },
+  {
+   "key": "dfd2_notie_ro",
+   "name": "Depth from defocus v2, no tie-break, recorded only",
+   "by": "kyle",
+   "main": false,
+   "n": 2000,
+   "sample": true,
+   "exact": 71.7,
+   "images": 15.3,
+   "ci": [
+    59.5,
+    82.6
+   ],
+   "exact25": 71.0,
+   "left": 0.0,
+   "outside": 68.8,
+   "by_sample": 74.9,
+   "ms": {
+    "median": 338.1,
+    "p90": 473.7
+   },
+   "cpu_ms": {
+    "median": 338.1,
+    "p90": 473.6
+   },
+   "image_ms": 16.22,
+   "decide_ms": {
+    "median": 133.8,
+    "p90": 223.6
+   },
+   "step_ms": {
+    "median": 27.7,
+    "p90": 31.4
+   },
+   "once": "None",
+   "trained": "Nothing.",
+   "chosen": "As DfD v2, with the last contrast check turned off.",
+   "read": "Shows what the score is without any help from brightness drift.",
+   "n_used": 25,
+   "tuned_on": {
+    "exact": 73.4,
+    "images": 15.5,
+    "n": 1291
+   },
+   "not_tuned_on": {
+    "exact": 68.7,
+    "images": 14.9,
+    "n": 709
+   },
+   "choosing": {
+    "exact": 73.4,
+    "images": 15.5,
+    "n": 1291
+   },
+   "scoring": {
+    "exact": 68.7,
+    "images": 14.9,
+    "n": 709
+   },
+   "ci_choosing": [
+    57.7,
+    86.5
+   ],
+   "ci_scoring": [
+    47.7,
+    88.3
+   ],
+   "scoring_clean": {
+    "exact": 48.6,
+    "images": 15.4,
+    "n": 288
+   },
+   "same": {
+    "exact": 71.7,
+    "images": 15.3,
+    "n": 2000
+   },
+   "per_vol": {
+    "vol_01": [
+     100.0,
+     11.8,
+     16
+    ],
+    "vol_02": [
+     100.0,
+     13.3,
+     33
+    ],
+    "vol_03": [
+     96.4,
+     14.5,
+     28
+    ],
+    "vol_04": [
+     100.0,
+     12.9,
+     31
+    ],
+    "vol_05": [
+     100.0,
+     13.1,
+     26
+    ],
+    "vol_06": [
+     95.8,
+     13.7,
+     24
+    ],
+    "vol_07": [
+     100.0,
+     13.6,
+     25
+    ],
+    "vol_08": [
+     100.0,
+     13.0,
+     31
+    ],
+    "vol_09": [
+     96.9,
+     12.9,
+     32
+    ],
+    "vol_10": [
+     100.0,
+     13.3,
+     25
+    ],
+    "vol_11": [
+     96.4,
+     13.7,
+     28
+    ],
+    "vol_12": [
+     63.0,
+     17.3,
+     27
+    ],
+    "vol_13": [
+     23.3,
+     20.0,
+     30
+    ],
+    "vol_14": [
+     1.0,
+     19.4,
+     96
+    ],
+    "vol_15": [
+     88.5,
+     16.8,
+     122
+    ],
+    "vol_16": [
+     3.7,
+     16.8,
+     54
+    ],
+    "vol_17": [
+     0.0,
+     15.0,
+     61
+    ],
+    "vol_18": [
+     53.8,
+     17.1,
+     52
+    ],
+    "vol_19": [
+     87.2,
+     16.6,
+     47
+    ],
+    "vol_20": [
+     86.4,
+     16.2,
+     66
+    ],
+    "vol_21": [
+     2.0,
+     17.4,
+     49
+    ],
+    "vol_22": [
+     61.1,
+     14.5,
+     54
+    ],
+    "vol_23": [
+     85.5,
+     15.3,
+     62
+    ],
+    "vol_24": [
+     43.3,
+     17.3,
+     60
+    ],
+    "vol_25": [
+     4.3,
+     15.0,
+     47
+    ],
+    "vol_26": [
+     95.1,
+     14.4,
+     61
+    ],
+    "vol_27": [
+     92.1,
+     14.4,
+     63
+    ],
+    "vol_28": [
+     75.0,
+     14.6,
+     56
+    ],
+    "vol_29": [
+     97.1,
+     14.4,
+     68
+    ],
+    "vol_30": [
+     95.7,
+     14.7,
+     70
+    ],
+    "vol_31": [
+     96.4,
+     14.7,
+     56
+    ],
+    "vol_32": [
+     76.1,
+     16.2,
+     46
+    ],
+    "vol_33": [
+     93.5,
+     14.6,
+     62
+    ],
+    "vol_34": [
+     90.8,
+     14.3,
+     65
+    ],
+    "vol_35": [
+     98.0,
+     14.7,
+     50
+    ],
+    "vol_36": [
+     97.8,
+     14.8,
+     45
+    ],
+    "vol_37": [
+     20.7,
+     15.1,
+     58
+    ],
+    "vol_38": [
+     96.8,
+     14.3,
+     63
+    ],
+    "vol_39": [
+     98.0,
+     14.1,
+     51
+    ],
+    "vol_40": [
+     83.3,
+     13.9,
+     60
+    ]
+   }
   }
  ],
  "fairness": [
@@ -3152,6 +5384,128 @@
     "images": 21.0,
     "n": 2000
    }
+  }
+ ],
+ "recorded": [
+  {
+   "name": "Bayesian search",
+   "how": "Kohen's own handling: the setting is marked as refused and never asked for or chosen again.",
+   "with": {
+    "exact": 83.2,
+    "images": 16.0,
+    "n": 2000
+   },
+   "without": {
+    "exact": 82.9,
+    "images": 16.7,
+    "n": 2000
+   },
+   "refused": 62.0
+  },
+  {
+   "name": "Bayesian search with maps",
+   "how": "The refusal is not scored, and the refused setting is given zero probability of being the answer.",
+   "with": {
+    "exact": 80.2,
+    "images": 13.9,
+    "n": 2000
+   },
+   "without": {
+    "exact": 79.7,
+    "images": 15.9,
+    "n": 2000
+   },
+   "refused": 59.2
+  },
+  {
+   "name": "Probe-jump v4",
+   "how": "Kohen's recorded-only controller: if a probe is refused the jump is skipped and the finish starts from the sharpest image; a refused neighbour is crossed off. Models are the existing held-out ones, trained with simulated frames, not retrained (Kohen retrained them).",
+   "with": {
+    "exact": 85.5,
+    "images": 17.0,
+    "n": 2000
+   },
+   "without": {
+    "exact": 51.9,
+    "images": 18.5,
+    "n": 2000
+   },
+   "refused": 84.4
+  },
+  {
+   "name": "RL agent, as published",
+   "how": "The agent stays where it was; that move is masked at that setting and the policy's next most likely action is taken.",
+   "with": {
+    "exact": 86.9,
+    "images": 21.8,
+    "n": 2000
+   },
+   "without": {
+    "exact": 84.5,
+    "images": 24.8,
+    "n": 2000
+   },
+   "refused": 37.2
+  },
+  {
+   "name": "Depth from defocus v2",
+   "how": "The refused setting is left out of the fit. If the final setting was refused, the nearest recorded setting acquired is the answer.",
+   "with": {
+    "exact": 85.0,
+    "images": 15.0,
+    "n": 2000
+   },
+   "without": {
+    "exact": 82.7,
+    "images": 16.4,
+    "n": 2000
+   },
+   "refused": 68.8
+  },
+  {
+   "name": "Bayesian search, brightness divided out",
+   "how": "As the Bayesian search.",
+   "with": {
+    "exact": 67.8,
+    "images": 15.9,
+    "n": 2000
+   },
+   "without": {
+    "exact": 66.6,
+    "images": 17.0,
+    "n": 2000
+   },
+   "refused": 64.8
+  },
+  {
+   "name": "RL agent, brightness divided out",
+   "how": "As the RL agent.",
+   "with": {
+    "exact": 74.9,
+    "images": 24.0,
+    "n": 2000
+   },
+   "without": {
+    "exact": 72.5,
+    "images": 27.0,
+    "n": 2000
+   },
+   "refused": 40.8
+  },
+  {
+   "name": "Depth from defocus v2, no tie-break",
+   "how": "As DfD v2.",
+   "with": {
+    "exact": 75.8,
+    "images": 14.0,
+    "n": 2000
+   },
+   "without": {
+    "exact": 71.7,
+    "images": 15.3,
+    "n": 2000
+   },
+   "refused": 68.8
   }
  ],
  "brightness": [

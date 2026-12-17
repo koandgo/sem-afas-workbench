@@ -34,7 +34,7 @@ def one(job):
         keys = sorted(k for u, k in random.Random(11).sample(every, sample) if u == v)
     for k in keys[part::parts]:
         steps, final, outcome, _ = M.RUN[method](v, k)
-        n = len(steps) + (outcome == "stopped" and steps[-1]["at"] != final)
+        n = len(steps) + (outcome == "stopped" and [s for s in steps if not s.get("refused")][-1]["at"] != final)
         outside = sum(not M.recorded(vol, s["at"]) for s in steps)
         rows.append((int(v[4:]), *k, *np.clip([a - o for a, o in zip(final, vol.opt)], -99, 99), OUTCOMES.index(outcome), n, outside))
     return rows

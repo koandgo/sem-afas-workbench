@@ -85,7 +85,7 @@ def controller(look, bins, cfg, log=None):
         return frames[p]
 
     def fit(center, wide):
-        P = list(frames)
+        P = [p for p in frames if frames[p] is not None]  # recorded-only runs: a refused setting gives no frame
         if len(P) > cfg["keep"]:  # local model: only the frames nearest to the current estimate
             P = sorted(P, key=lambda p: float(((np.array(p) - center) ** 2).sum()))[: cfg["keep"]]
         zs = [p[0] for p in P]
@@ -124,7 +124,7 @@ def controller(look, bins, cfg, log=None):
         sd = (f.sd if cfg["stig"] else f.sd[:1]).max() * (1 if cfg["sx"] > 0 else np.sqrt(cfg["infl"]))
         if log is not None:
             log.append((c, f.opt.copy(), f.sd.copy(), f.k, f.chi, len(frames), est.copy()))
-        near = sum(max(abs(p[0] - new[0]) / 2, abs(p[1] - new[1]) / 2, abs(p[2] - new[2]) / 2) <= 1 for p in frames)
+        near = sum(max(abs(p[0] - new[0]) / 2, abs(p[1] - new[1]) / 2, abs(p[2] - new[2]) / 2) <= 1 for p in frames if frames[p] is not None)
         if near >= cfg["near"] and sd < cfg["sdmax"]:
             c = new
             break
@@ -147,7 +147,8 @@ def controller(look, bins, cfg, log=None):
             for s in (1, -1) if cfg["ring"] else (1,):
                 q = list(c)
                 q[a] += s * (1 if d[a] >= 0 else -1)
-                if take(q)[2] > take(c)[2]:
+                tq, tc = take(q), take(c)
+                if tq is not None and (tc is None or tq[2] > tc[2]):
                     c, moved = tuple(q), True
                     break
         if not moved:

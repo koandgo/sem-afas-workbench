@@ -25,7 +25,7 @@ from setup_code import setup
 
 HERE = Path(__file__).resolve().parent
 UI, REPORTS = HERE / "ui", HERE / "reports"
-PAGES = ["baseline", "cube", "dfd-explained", "results"]
+PAGES = ["baseline", "cube", "dfd-explained", "results", "present"]
 M = E = None                                                # methods.py, imported by main() once the code and the data are in place
 
 
@@ -121,8 +121,8 @@ class Handler(BaseHTTPRequestHandler):
             elif u.path == "/api/run":
                 v, t0 = self.vol(q), time.time()
                 method = q.get("method")
-                if method not in {**M.METHODS, **M.FAIR}:
-                    raise BadRequest(f"method must be one of {', '.join({**M.METHODS, **M.FAIR})}")
+                if method not in {**M.METHODS, **M.FAIR, **M.RECORDED}:
+                    raise BadRequest(f"method must be one of {', '.join({**M.METHODS, **M.FAIR, **M.RECORDED})}")
                 at = self.at(v, [q.get(k) for k in "zxy"])
                 self.json({**M.run(v, at, method), "seconds": round(time.time() - t0, 2)})
             elif u.path.startswith("/img/") and u.path.endswith(".png"):

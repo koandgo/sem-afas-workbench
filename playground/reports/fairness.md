@@ -15,7 +15,22 @@ Before and Now are on the same random sample of starts.
 
 ## Simulated images point toward the answer
 
-Kohen found (koandgo/untrained-search d3f7885, results/h2h/sim_results.txt) that the benchmark's simulated images outside the grid are blurred by a beam model centred on the expert's setting, so they carry information about where it is. Every method here gets them under the team's rule. How much they help differs a lot: in Kohen's runs, Kohen's own search gained 0.3 points from them, while v4 went from 74.7% (recorded images only, days held out) to 88.7% (simulated images, official folds; two changes at once). Share of runs that used at least one simulated image here: Probe-jump v4, day held out 83.8%, Bayesian search 62.0%, Depth from defocus v2 69.1%, Bayesian search with maps, 80% stop 55.9%, RL agent, as published 37.5%. A recorded-images-only comparison of every method has not been run here yet.
+Kohen found (koandgo/untrained-search d3f7885, results/h2h/sim_results.txt) that the benchmark's simulated images outside the grid are blurred by a beam model centred on the expert's setting, so they carry information about where it is. Every method here gets them under the team's rule. How much they help differs a lot: in Kohen's runs, Kohen's own search gained 0.3 points from them, while v4 went from 74.7% (recorded images only, days held out) to 88.7% (simulated images, official folds; two changes at once). Share of runs that used at least one simulated image here: Probe-jump v4, day held out 83.8%, Bayesian search 62.0%, Depth from defocus v2 69.1%, Bayesian search with maps, 80% stop 55.9%, RL agent, as published 37.5%. 
+### Recorded images only (2000 starts, identical for every method)
+
+Rule (Kohen's head-to-head, koandgo/untrained-search 3a85fc5, results/h2h/RULES.md, rule 2): a setting that was never recorded is refused. It costs one image and returns nothing, and the run goes on. Going back to the answer costs an image unless it is the last recorded image. night/SCORING.md does not cover refusals, so its counting is used for everything else.
+
+| Method | With simulated images | Recorded only | Runs with a refusal | On a refusal |
+|---|---|---|---|---|
+| Bayesian search | 83.2% / 16.0 | 82.9% / 16.7 | 62.0% | Kohen's own handling: the setting is marked as refused and never asked for or chosen again. |
+| Bayesian search with maps | 80.2% / 13.9 | 79.7% / 15.9 | 59.2% | The refusal is not scored, and the refused setting is given zero probability of being the answer. |
+| Probe-jump v4 | 85.5% / 17.0 | 51.9% / 18.5 | 84.4% | Kohen's recorded-only controller: if a probe is refused the jump is skipped and the finish starts from the sharpest image; a refused neighbour is crossed off. Models are the existing held-out ones, trained with simulated frames, not retrained (Kohen retrained them). |
+| RL agent, as published | 86.9% / 21.8 | 84.5% / 24.8 | 37.2% | The agent stays where it was; that move is masked at that setting and the policy's next most likely action is taken. |
+| Depth from defocus v2 | 85.0% / 15.0 | 82.7% / 16.4 | 68.8% | The refused setting is left out of the fit. If the final setting was refused, the nearest recorded setting acquired is the answer. |
+| Bayesian search, brightness divided out | 67.8% / 15.9 | 66.6% / 17.0 | 64.8% | As the Bayesian search. |
+| RL agent, brightness divided out | 74.9% / 24.0 | 72.5% / 27.0 | 40.8% | As the RL agent. |
+| Depth from defocus v2, no tie-break | 75.8% / 14.0 | 71.7% / 15.3 | 68.8% | As DfD v2. |
+
 
 ## Brightness
 
@@ -41,3 +56,11 @@ Brightness isn't allowed as a clue either, because the sample can darken or brig
 | Probe-jump v4, trained on all 40 | 84.2% | 0.0% |
 | Bayesian search, brightness divided out | 64.8% | 0.0% |
 | RL agent, brightness divided out | 40.8% | 2.2% |
+| Bayesian search, recorded only | 62.0% | 0.0% |
+| Bayesian search with maps, recorded only | 59.2% | 0.0% |
+| Probe-jump v4, recorded only | 84.4% | 0.0% |
+| RL agent, as published, recorded only | 37.2% | 0.0% |
+| Depth from defocus v2, recorded only | 68.8% | 0.0% |
+| Bayesian search, brightness divided out, recorded only | 64.8% | 0.0% |
+| RL agent, brightness divided out, recorded only | 40.8% | 0.0% |
+| Depth from defocus v2, no tie-break, recorded only | 68.8% | 0.0% |

@@ -53,6 +53,22 @@ FAIR = [
     ("Depth from defocus v2", "Isn't told the edges. It expects the best setting near the start: usually within 3 focus steps and 2 stigmator steps.", "Fair", "Its own benchmark repeated the edge image outside the grid. It now gets the same simulated images as everyone else.", "dfd2_edge", "dfd2"),
     ("Depth from defocus v1 (old)", "Never asks for a setting outside the grid, because it is told where the grid ends.", "Unfair, not fixed", "Replaced by version 2. Kept only on the baseline page.", None, "dfd"),
 ]
+# Recorded images only (Kohen's head-to-head rule 2, koandgo/untrained-search 3a85fc5): a never-recorded setting is refused,
+# costs one image and returns nothing. (name, key with simulated images, key recorded only, what the method does on a refusal)
+RECORDED = [
+    ("Bayesian search", "bayes_fair", "bayes_ro", "Kohen's own handling: the setting is marked as refused and never asked for or chosen again."),
+    ("Bayesian search with maps", "bayes80_fair", "bayes80_ro", "The refusal is not scored, and the refused setting is given zero probability of being the answer."),
+    ("Probe-jump v4", "v4", "v4_ro", "Kohen's recorded-only controller: if a probe is refused the jump is skipped and the finish starts from the sharpest image; a refused neighbour is crossed off. Models are the existing held-out ones, trained with simulated frames, not retrained (Kohen retrained them)."),
+    ("RL agent, as published", "rl", "rl_ro", "The agent stays where it was; that move is masked at that setting and the policy's next most likely action is taken."),
+    ("Depth from defocus v2", "dfd2", "dfd2_ro", "The refused setting is left out of the fit. If the final setting was refused, the nearest recorded setting acquired is the answer."),
+    ("Bayesian search, brightness divided out", "bayes_nb", "bayes_nb_ro", "As the Bayesian search."),
+    ("RL agent, brightness divided out", "rl_nb", "rl_nb_ro", "As the RL agent."),
+    ("Depth from defocus v2, no tie-break", "dfd2_notie", "dfd2_notie_ro", "As DfD v2."),
+]
+RO = [r[2] for r in RECORDED]
+SPLITS.update({ro: SPLITS[base] for _, base, ro, _ in RECORDED})
+ONCE.update({ro: ONCE[base] for _, base, ro, _ in RECORDED})
+NAMES.update({ro: name + ", recorded only" for name, _, ro, _ in RECORDED})
 BRIGHT = [("Bayesian search", "bayes_fair", "bayes_nb"), ("RL agent, as published", "rl", "rl_nb"), ("Depth from defocus v2, last contrast check off", "dfd2", "dfd2_notie")]
 
 
@@ -95,9 +111,9 @@ def main():
         return {"exact": round(100 * float(r["ok"][sel].mean()), 1), "images": round(float(r["n"][sel].mean()), 1), "n": int(sel.sum())} if sel.any() else None
 
     timing = json.loads((OUT / "timing.json").read_text())
-    tkey = {"rl_heldout": "rl", "rl_nb": "rl", "v4_all40": "v4", "bayes_nb": "bayes_fair", "bayes80_nb": "bayes80_fair"}
+    tkey = {**{ro: base for _, base, ro, _ in RECORDED}, "rl_heldout": "rl", "rl_nb": "rl", "v4_all40": "v4", "bayes_nb": "bayes_fair", "bayes80_nb": "bayes80_fair"}
     out = []
-    for k in MAIN + OTHER:
+    for k in MAIN + OTHER + RO:
         if k not in res:
             continue
         r = res[k]
@@ -110,9 +126,9 @@ def main():
             idx = np.array([i - 1 for i in vols])
             bb = by[idx][rng.integers(0, len(idx), (2000, len(idx)))].sum(1)
             return [round(float(x), 1) for x in np.percentile(100 * bb[:, 0] / np.maximum(bb[:, 1], 1), [2.5, 97.5])]
-        t = timing["methods"].get(tkey.get(k, k), {})
+        t = timing["methods"].get(tkey.get(tkey.get(k, k), tkey.get(k, k)), {})
         used = SPLITS[k][3]
-        out.append({"key": k, "name": NAMES.get(k) or M.FAIR[k]["name"], "by": "SEM-FASTGym" if k.startswith("rl") else {**M.METHODS, **M.FAIR, **M.CHECKS}[k]["by"], "main": k in MAIN, "n": len(v), "sample": k not in full, **stat(k), "ci": [round(x, 1) for x in ci],
+        out.append({"key": k, "name": NAMES.get(k) or M.FAIR[k]["name"], "by": "SEM-FASTGym" if k.startswith("rl") else {**M.METHODS, **M.FAIR, **M.CHECKS, **M.RECORDED}[k]["by"], "main": k in MAIN, "n": len(v), "sample": k not in full, **stat(k), "ci": [round(x, 1) for x in ci],
                     "exact25": round(100 * float(r["ok25"].mean()), 1), "left": None if r["left"] is None else round(100 * float(r["left"].mean()), 1), "outside": None if r["out"] is None else round(100 * float(r["out"].mean()), 1),
                     "by_sample": round(100 * float(np.mean(by[:, 0] / by[:, 1])), 1), "ms": t.get("episode_ms"), "cpu_ms": t.get("cpu_episode_ms"), "image_ms": t.get("image_ms"), "decide_ms": t.get("decide_ms"), "step_ms": t.get("per_image_ms"), "once": ONCE[k],
                     "trained": SPLITS[k][0], "chosen": SPLITS[k][1], "read": SPLITS[k][2], "n_used": len(used), "tuned_on": stat(k, used) if used else None, "not_tuned_on": stat(k, rest(used)) if 0 < len(used) < 40 else None,
@@ -126,9 +142,10 @@ def main():
             samp[k] = {q: None if a is None else a[pick] for q, a in r.items()}
     same = lambda k: stat(k, src=samp) if k in samp else None   # before and after on identical starts
     fair = [{"name": a, "knows": b, "verdict": c, "done": d, "before": same(e), "before_name": NAMES.get(e), "after": same(f)} for a, b, c, d, e, f in FAIR]
+    recorded = [{"name": a, "how": d, "with": same(b), "without": same(c), "refused": None if c not in samp or samp[c]["out"] is None else round(100 * float(samp[c]["out"].mean()), 1)} for a, b, c, d in RECORDED if c in samp]
     bright = [{"name": a, "with": stat(b), "without": stat(c)} for a, b, c in BRIGHT if c in res]
     sens = json.loads((OUT / "sensitivity.json").read_text()) if (OUT / "sensitivity.json").exists() else []
-    js = {"sample_n": len(next(iter(samp.values()))["id"]) if samp else 0, "full_n": 25346, "cpu": timing["cpu"], "load_png_ms": round(timing["load_png_ms"], 2), "episodes_timed": timing["episodes"], "methods": out, "fairness": fair, "brightness": bright, "sensitivity": sens}
+    js = {"sample_n": len(next(iter(samp.values()))["id"]) if samp else 0, "full_n": 25346, "cpu": timing["cpu"], "load_png_ms": round(timing["load_png_ms"], 2), "episodes_timed": timing["episodes"], "methods": out, "fairness": fair, "recorded": recorded, "brightness": bright, "sensitivity": sens}
     REP.mkdir(exist_ok=True)
     (REP / "results.json").write_text(json.dumps(js, indent=1, ensure_ascii=False))
     (REP / "splits.json").write_text(json.dumps([{k: m[k] for k in ("key", "name", "trained", "chosen", "read", "exact", "images", "tuned_on", "not_tuned_on", "choosing", "scoring", "scoring_clean", "same")} for m in out], indent=1, ensure_ascii=False))
@@ -148,7 +165,13 @@ def main():
           "Kohen found (koandgo/untrained-search d3f7885, results/h2h/sim_results.txt) that the benchmark's simulated images outside the grid are blurred by a beam model centred on the expert's setting, so they carry information about where it is. "
           "Every method here gets them under the team's rule. How much they help differs a lot: in Kohen's runs, Kohen's own search gained 0.3 points from them, while v4 went from 74.7% (recorded images only, days held out) to 88.7% (simulated images, official folds; two changes at once). "
           "Share of runs that used at least one simulated image here: " + ", ".join(f"{m['name']} {m['outside']}%" for m in out if m["outside"] is not None and m["main"]) + ". "
-          "A recorded-images-only comparison of every method has not been run here yet.",
+          "",
+          f"### Recorded images only ({len(next(iter(samp.values()))['id'])} starts, identical for every method)", "",
+          "Rule (Kohen's head-to-head, koandgo/untrained-search 3a85fc5, results/h2h/RULES.md, rule 2): a setting that was never recorded is refused. It costs one image and returns nothing, and the run goes on. "
+          "Going back to the answer costs an image unless it is the last recorded image. night/SCORING.md does not cover refusals, so its counting is used for everything else.", "",
+          "| Method | With simulated images | Recorded only | Runs with a refusal | On a refusal |", "|---|---|---|---|---|"]
+    L += [f"| {r['name']} | {c(r['with'])} | {c(r['without'])} | {r['refused']}% | {r['how']} |" for r in recorded]
+    L += ["",
           "", "## Brightness", "", "Brightness isn't allowed as a clue either, because the sample can darken or brighten during recording and the expert's setting was recorded first on samples 14 to 40. "
           "These scores all use images without correcting for that. Dividing the brightness out shows how much each one may depend on it. The maps search is left out: its corrected version needs a brightness-level adjustment that only its GPU version has. The RL agent wasn't trained on corrected images, so part of its drop is just that.", "",
           "| Method | As used | Corrected |", "|---|---|---|"] + [f"| {b['name']} | {c(b['with'])} | {c(b['without'])} |" for b in bright]

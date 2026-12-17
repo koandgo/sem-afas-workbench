@@ -399,5 +399,309 @@
    "images": 24.0,
    "n": 2000
   }
+ },
+ {
+  "key": "bayes_ro",
+  "name": "Bayesian search, recorded only",
+  "trained": "Nothing. It starts from zero on every sample.",
+  "chosen": "Stop rule and search neighbourhood picked from 12 combinations on 10 samples (2, 6, 10, 15, 19, 22, 26, 30, 34, 38).",
+  "read": "The other 30 samples had no part in choosing settings, though they were looked at lightly during development.",
+  "exact": 82.9,
+  "images": 16.7,
+  "tuned_on": {
+   "exact": 92.9,
+   "images": 16.3,
+   "n": 564
+  },
+  "not_tuned_on": {
+   "exact": 79.0,
+   "images": 16.9,
+   "n": 1436
+  },
+  "choosing": {
+   "exact": 78.0,
+   "images": 16.8,
+   "n": 1291
+  },
+  "scoring": {
+   "exact": 91.8,
+   "images": 16.6,
+   "n": 709
+  },
+  "scoring_clean": {
+   "exact": 86.1,
+   "images": 16.6,
+   "n": 288
+  },
+  "same": {
+   "exact": 82.9,
+   "images": 16.7,
+   "n": 2000
+  }
+ },
+ {
+  "key": "bayes80_ro",
+  "name": "Bayesian search with maps, recorded only",
+  "trained": "Sharpness maps of 32 samples. The other 8 are scored, over 5 folds. Same-day samples are on both sides.",
+  "chosen": "11 settings chosen on 20 samples, then frozen (bayes_search/source/config/sets.json).",
+  "read": "The other 20 samples had no part in choosing settings, but all 40 have been looked at since.",
+  "exact": 79.7,
+  "images": 15.9,
+  "tuned_on": {
+   "exact": 85.7,
+   "images": 15.8,
+   "n": 983
+  },
+  "not_tuned_on": {
+   "exact": 73.9,
+   "images": 16.0,
+   "n": 1017
+  },
+  "choosing": {
+   "exact": 75.2,
+   "images": 15.0,
+   "n": 1291
+  },
+  "scoring": {
+   "exact": 87.9,
+   "images": 17.6,
+   "n": 709
+  },
+  "scoring_clean": {
+   "exact": 79.5,
+   "images": 20.4,
+   "n": 288
+  },
+  "same": {
+   "exact": 79.7,
+   "images": 15.9,
+   "n": 2000
+  }
+ },
+ {
+  "key": "v4_ro",
+  "name": "Probe-jump v4, recorded only",
+  "trained": "Recordings from the other 6 days. Each sample is scored by a model that saw nothing from its day. I trained these 7 models with jclmb7's code.",
+  "chosen": "Thresholds chosen on the 25 samples from the choosing days.",
+  "read": "The scoring days are the cleaner number. Earlier versions of the thresholds were looked at on all 40 samples, so no sample is fully untouched.",
+  "exact": 51.9,
+  "images": 18.5,
+  "tuned_on": {
+   "exact": 49.3,
+   "images": 18.3,
+   "n": 1291
+  },
+  "not_tuned_on": {
+   "exact": 56.7,
+   "images": 18.8,
+   "n": 709
+  },
+  "choosing": {
+   "exact": 49.3,
+   "images": 18.3,
+   "n": 1291
+  },
+  "scoring": {
+   "exact": 56.7,
+   "images": 18.8,
+   "n": 709
+  },
+  "scoring_clean": {
+   "exact": 49.3,
+   "images": 19.0,
+   "n": 288
+  },
+  "same": {
+   "exact": 51.9,
+   "images": 18.5,
+   "n": 2000
+  }
+ },
+ {
+  "key": "rl_ro",
+  "name": "RL agent, as published, recorded only",
+  "trained": "All 40 samples, including the one being scored. 3.5 million practice steps.",
+  "chosen": "By the benchmark's authors. They don't say on which samples.",
+  "read": "Not a fair test: it has practised on these same images. Use the held-out row to judge the method.",
+  "exact": 84.5,
+  "images": 24.8,
+  "tuned_on": {
+   "exact": 84.5,
+   "images": 24.8,
+   "n": 2000
+  },
+  "not_tuned_on": null,
+  "choosing": {
+   "exact": 83.5,
+   "images": 24.7,
+   "n": 1291
+  },
+  "scoring": {
+   "exact": 86.5,
+   "images": 24.8,
+   "n": 709
+  },
+  "scoring_clean": {
+   "exact": 75.0,
+   "images": 27.5,
+   "n": 288
+  },
+  "same": {
+   "exact": 84.5,
+   "images": 24.8,
+   "n": 2000
+  }
+ },
+ {
+  "key": "dfd2_ro",
+  "name": "Depth from defocus v2, recorded only",
+  "trained": "Nothing. It calculates the answer from physics.",
+  "chosen": "17 settings, over 30 combinations tried, all on the 25 samples from the choosing days.",
+  "read": "The scoring days are the cleaner number, with one catch: the noise fix was worked out by studying samples 25 to 31, which are scoring days. Without those 7 samples, 8 remain.",
+  "exact": 82.7,
+  "images": 16.4,
+  "tuned_on": {
+   "exact": 85.0,
+   "images": 16.5,
+   "n": 1291
+  },
+  "not_tuned_on": {
+   "exact": 78.4,
+   "images": 16.2,
+   "n": 709
+  },
+  "choosing": {
+   "exact": 85.0,
+   "images": 16.5,
+   "n": 1291
+  },
+  "scoring": {
+   "exact": 78.4,
+   "images": 16.2,
+   "n": 709
+  },
+  "scoring_clean": {
+   "exact": 49.7,
+   "images": 16.3,
+   "n": 288
+  },
+  "same": {
+   "exact": 82.7,
+   "images": 16.4,
+   "n": 2000
+  }
+ },
+ {
+  "key": "bayes_nb_ro",
+  "name": "Bayesian search, brightness divided out, recorded only",
+  "trained": "Nothing. It starts from zero on every sample.",
+  "chosen": "Stop rule and search neighbourhood picked from 12 combinations on 10 samples (2, 6, 10, 15, 19, 22, 26, 30, 34, 38).",
+  "read": "The other 30 samples had no part in choosing settings, though they were looked at lightly during development.",
+  "exact": 66.6,
+  "images": 17.0,
+  "tuned_on": {
+   "exact": 71.6,
+   "images": 16.9,
+   "n": 564
+  },
+  "not_tuned_on": {
+   "exact": 64.7,
+   "images": 17.0,
+   "n": 1436
+  },
+  "choosing": {
+   "exact": 67.6,
+   "images": 16.8,
+   "n": 1291
+  },
+  "scoring": {
+   "exact": 64.9,
+   "images": 17.3,
+   "n": 709
+  },
+  "scoring_clean": {
+   "exact": 58.7,
+   "images": 17.5,
+   "n": 288
+  },
+  "same": {
+   "exact": 66.6,
+   "images": 17.0,
+   "n": 2000
+  }
+ },
+ {
+  "key": "rl_nb_ro",
+  "name": "RL agent, brightness divided out, recorded only",
+  "trained": "All 40 samples, including the one being scored. 3.5 million practice steps.",
+  "chosen": "By the benchmark's authors. They don't say on which samples.",
+  "read": "Not a fair test: it has practised on these same images. Use the held-out row to judge the method.",
+  "exact": 72.5,
+  "images": 27.0,
+  "tuned_on": {
+   "exact": 72.5,
+   "images": 27.0,
+   "n": 2000
+  },
+  "not_tuned_on": null,
+  "choosing": {
+   "exact": 75.8,
+   "images": 26.5,
+   "n": 1291
+  },
+  "scoring": {
+   "exact": 66.6,
+   "images": 28.0,
+   "n": 709
+  },
+  "scoring_clean": {
+   "exact": 47.6,
+   "images": 29.8,
+   "n": 288
+  },
+  "same": {
+   "exact": 72.5,
+   "images": 27.0,
+   "n": 2000
+  }
+ },
+ {
+  "key": "dfd2_notie_ro",
+  "name": "Depth from defocus v2, no tie-break, recorded only",
+  "trained": "Nothing.",
+  "chosen": "As DfD v2, with the last contrast check turned off.",
+  "read": "Shows what the score is without any help from brightness drift.",
+  "exact": 71.7,
+  "images": 15.3,
+  "tuned_on": {
+   "exact": 73.4,
+   "images": 15.5,
+   "n": 1291
+  },
+  "not_tuned_on": {
+   "exact": 68.7,
+   "images": 14.9,
+   "n": 709
+  },
+  "choosing": {
+   "exact": 73.4,
+   "images": 15.5,
+   "n": 1291
+  },
+  "scoring": {
+   "exact": 68.7,
+   "images": 14.9,
+   "n": 709
+  },
+  "scoring_clean": {
+   "exact": 48.6,
+   "images": 15.4,
+   "n": 288
+  },
+  "same": {
+   "exact": 71.7,
+   "images": 15.3,
+   "n": 2000
+  }
  }
 ]

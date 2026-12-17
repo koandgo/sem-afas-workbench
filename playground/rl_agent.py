@@ -88,3 +88,44 @@ def frame(data, vol, offset):
     sim = simulator(data)
     grid = sim._get_grid_images(vol)
     return grid.image(offset) if grid.inside(offset) else sim._get_synth(vol).frame(offset)[0]
+
+
+def play_recorded(data, vol, start_offset, features=None):
+    """play() with recorded images only. A move to a setting that was never recorded is refused: it costs one image,
+    returns nothing and leaves the agent where it was. The agent is not trained to read a refusal, so the refused move is
+    masked at that setting and the policy's next most likely action is taken from the same observation (as v4's finish
+    crosses off a refused neighbour). Records as in play(); a refused move has scores None and its move."""
+    agent, policy = load()
+    sim, builder, out = simulator(data), agent.ObservationBuilder(policy.meta), []
+    grid = sim._get_grid_images(vol)
+    img, action, used, masked = sim.reset(volume_id=vol, start=start_offset), None, 1, {}   # used: images so far, start included
+    f = features(sim._pos_offset, img) if features else policy.features(img)
+    obs = builder.build(f, last_action=action)
+    while True:
+        logits = policy.session.run(None, {policy.input_name: obs.reshape(1, -1).astype(np.float32)})[0][0].astype(float)
+        here = tuple(sim._pos_offset)
+        for a in masked.get(here, ()):
+            logits[a] = -np.inf
+        action = int(np.argmax(logits))
+        p = np.exp(logits - logits.max())
+        move = None
+        if action != policy.stop_action:
+            axis, n = policy.moves[action]
+            move = tuple(n if i == AXES[axis] else 0 for i in range(3))
+        out.append((sim.rel_pos, tuple(f), move, float(p[action] / p.sum())))
+        if move is None:
+            return sim.stop().outcome, out
+        if used >= MAX_IMAGES:
+            return "truncated", out
+        target = tuple(a + b for a, b in zip(here, move))
+        if not grid.inside(target):
+            used += 1
+            masked.setdefault(here, set()).add(action)
+            out.append((tuple(a + b for a, b in zip(sim.rel_pos, move)), None, "refused", None))
+            continue
+        img, done, _ = sim.step(*move)
+        used += 1
+        if done:
+            return sim.outcome, out
+        f = features(sim._pos_offset, img) if features else policy.features(img)
+        obs = builder.build(f, last_action=action)

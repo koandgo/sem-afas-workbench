@@ -1,6 +1,6 @@
 # What each method was trained and tested on
 
-**Bayesian search with maps, 80% stop, Depth from defocus v2, no tie-break, Depth from defocus v1 (old), Probe-jump v4, trained on all 40, Bayesian search, brightness divided out, RL agent, brightness divided out: scored on a random sample of 2,000 starts so far. The full run is still going.**
+**Bayesian search with maps, 80% stop, Depth from defocus v2, no tie-break, Depth from defocus v1 (old), Probe-jump v4, trained on all 40, Bayesian search, brightness divided out, RL agent, brightness divided out, Bayesian search, recorded only, Bayesian search with maps, recorded only, Probe-jump v4, recorded only, RL agent, as published, recorded only, Depth from defocus v2, recorded only, Bayesian search, brightness divided out, recorded only, RL agent, brightness divided out, recorded only, Depth from defocus v2, no tie-break, recorded only: scored on a random sample of 2,000 starts so far. The full run is still going.**
 
 Each cell is the share of runs that stop exactly at the expert's setting / images per run. All methods follow the same rules (see fairness.md).
 
@@ -19,6 +19,14 @@ Each cell is the share of runs that stop exactly at the expert's setting / image
 | Probe-jump v4, trained on all 40 | 93.2% / 15.3 | 93.2% / 15.3 | n/a | 99.1% / 15.0 | 82.7% / 15.9 | 60.1% / 17.0 | 93.2% / 15.3 |
 | Bayesian search, brightness divided out | 67.8% / 15.9 | 72.9% / 15.3 | 65.7% / 16.1 | 69.0% / 15.9 | 65.4% / 16.0 | 59.7% / 15.8 | 67.8% / 15.9 |
 | RL agent, brightness divided out | 74.9% / 24.0 | 74.9% / 24.0 | n/a | 78.7% / 23.3 | 68.0% / 25.4 | 48.6% / 27.1 | 74.9% / 24.0 |
+| Bayesian search, recorded only | 82.9% / 16.7 | 92.9% / 16.3 | 79.0% / 16.9 | 78.0% / 16.8 | 91.8% / 16.6 | 86.1% / 16.6 | 82.9% / 16.7 |
+| Bayesian search with maps, recorded only | 79.7% / 15.9 | 85.7% / 15.8 | 73.9% / 16.0 | 75.2% / 15.0 | 87.9% / 17.6 | 79.5% / 20.4 | 79.7% / 15.9 |
+| Probe-jump v4, recorded only | 51.9% / 18.5 | 49.3% / 18.3 | 56.7% / 18.8 | 49.3% / 18.3 | 56.7% / 18.8 | 49.3% / 19.0 | 51.9% / 18.5 |
+| RL agent, as published, recorded only | 84.5% / 24.8 | 84.5% / 24.8 | n/a | 83.5% / 24.7 | 86.5% / 24.8 | 75.0% / 27.5 | 84.5% / 24.8 |
+| Depth from defocus v2, recorded only | 82.7% / 16.4 | 85.0% / 16.5 | 78.4% / 16.2 | 85.0% / 16.5 | 78.4% / 16.2 | 49.7% / 16.3 | 82.7% / 16.4 |
+| Bayesian search, brightness divided out, recorded only | 66.6% / 17.0 | 71.6% / 16.9 | 64.7% / 17.0 | 67.6% / 16.8 | 64.9% / 17.3 | 58.7% / 17.5 | 66.6% / 17.0 |
+| RL agent, brightness divided out, recorded only | 72.5% / 27.0 | 72.5% / 27.0 | n/a | 75.8% / 26.5 | 66.6% / 28.0 | 47.6% / 29.8 | 72.5% / 27.0 |
+| Depth from defocus v2, no tie-break, recorded only | 71.7% / 15.3 | 73.4% / 15.5 | 68.7% / 14.9 | 73.4% / 15.5 | 68.7% / 14.9 | 48.6% / 15.4 | 71.7% / 15.3 |
 
 | Method | Trained on | Settings chosen on | How to read the score |
 |---|---|---|---|
@@ -33,3 +41,11 @@ Each cell is the share of runs that stop exactly at the expert's setting / image
 | Probe-jump v4, trained on all 40 | All 40 samples, including the one being scored. | Same thresholds as v4. | Not a fair test: it has seen every sample. It shows how much training on the test sample flatters the score. |
 | Bayesian search, brightness divided out | Nothing. It starts from zero on every sample. | Stop rule and search neighbourhood picked from 12 combinations on 10 samples (2, 6, 10, 15, 19, 22, 26, 30, 34, 38). | The other 30 samples had no part in choosing settings, though they were looked at lightly during development. |
 | RL agent, brightness divided out | All 40 samples, including the one being scored. 3.5 million practice steps. | By the benchmark's authors. They don't say on which samples. | Not a fair test: it has practised on these same images. Use the held-out row to judge the method. |
+| Bayesian search, recorded only | Nothing. It starts from zero on every sample. | Stop rule and search neighbourhood picked from 12 combinations on 10 samples (2, 6, 10, 15, 19, 22, 26, 30, 34, 38). | The other 30 samples had no part in choosing settings, though they were looked at lightly during development. |
+| Bayesian search with maps, recorded only | Sharpness maps of 32 samples. The other 8 are scored, over 5 folds. Same-day samples are on both sides. | 11 settings chosen on 20 samples, then frozen (bayes_search/source/config/sets.json). | The other 20 samples had no part in choosing settings, but all 40 have been looked at since. |
+| Probe-jump v4, recorded only | Recordings from the other 6 days. Each sample is scored by a model that saw nothing from its day. I trained these 7 models with jclmb7's code. | Thresholds chosen on the 25 samples from the choosing days. | The scoring days are the cleaner number. Earlier versions of the thresholds were looked at on all 40 samples, so no sample is fully untouched. |
+| RL agent, as published, recorded only | All 40 samples, including the one being scored. 3.5 million practice steps. | By the benchmark's authors. They don't say on which samples. | Not a fair test: it has practised on these same images. Use the held-out row to judge the method. |
+| Depth from defocus v2, recorded only | Nothing. It calculates the answer from physics. | 17 settings, over 30 combinations tried, all on the 25 samples from the choosing days. | The scoring days are the cleaner number, with one catch: the noise fix was worked out by studying samples 25 to 31, which are scoring days. Without those 7 samples, 8 remain. |
+| Bayesian search, brightness divided out, recorded only | Nothing. It starts from zero on every sample. | Stop rule and search neighbourhood picked from 12 combinations on 10 samples (2, 6, 10, 15, 19, 22, 26, 30, 34, 38). | The other 30 samples had no part in choosing settings, though they were looked at lightly during development. |
+| RL agent, brightness divided out, recorded only | All 40 samples, including the one being scored. 3.5 million practice steps. | By the benchmark's authors. They don't say on which samples. | Not a fair test: it has practised on these same images. Use the held-out row to judge the method. |
+| Depth from defocus v2, no tie-break, recorded only | Nothing. | As DfD v2, with the last contrast check turned off. | Shows what the score is without any help from brightness drift. |

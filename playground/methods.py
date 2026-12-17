@@ -391,6 +391,205 @@ RUN = {"bayes": run_bayes, "v4": run_v4, "rl": run_rl, "dfd": run_dfd, "bayes80"
        "rl_nb": lambda v, s: run_rl(v, s, False), "v4_all40": lambda v, s: run_v4(v, s, True)}
 
 
+# ---------------------------------------------------------------- recorded images only
+# Kohen's head-to-head rules (koandgo/untrained-search 3a85fc5, untrained_search/results/h2h/RULES.md, rule 2): asking for a
+# setting that was never recorded costs one image and returns nothing; the run goes on. No simulated images, and no method
+# is told where the grid ends. Going back to the answer costs an image unless it is the last recorded image.
+import v4_recorded
+
+
+def refused(at, note=""):
+    s = step(at, "refused", ("Not recorded: refused, costs one image, no information returned. " + note).strip())
+    s["refused"] = True
+    return s
+
+
+def run_bayes_ro(v, start, measure="lmin"):
+    vol, key = volume(v), ("fastgym", measure + " recorded only")
+    S = combined._C.setdefault(key, dict(S={}, D=None))["S"]
+    if v not in S:
+        g = MAPS.scores(v, measure)[MARGIN:-MARGIN, MARGIN:-MARGIN, MARGIN:-MARGIN]
+        S[v] = {tuple(int(a - o) for a, o in zip(i, vol.opt)): float(np.log(s + 1e-12)) for i, s in np.ndenumerate(g)}
+    steps = []
+
+    class Rec(combined.Play):
+        chance = None
+
+        def step(self):
+            r = super().step()
+            self.chance = r[1]
+            return r
+
+        def image(self, x):
+            n = len(steps)
+            at = [a + b + o for a, b, o in zip(self.st, x, vol.opt)]
+            note = f"{100 * self.chance:.0f}% chance of beating the sharpest so far" if n > 2 else "Fixed focus probe" if n else ""
+            super().image(x)
+            steps.append(refused(at, note) if x in self.bad else step(at, "check" if n > 2 else "probe" if n else "start", note))
+
+    p = Rec(*key, (v, tuple(a - o for a, o in zip(start, vol.opt))))
+    p.finish()
+    return steps, tuple(int(a + b + o) for a, b, o in zip(p.st, p.best(), vol.opt)), "stopped", {"text": "No training", "ok": True}
+
+
+def run_bayes80_ro(v, start, params=None):
+    """Maps search, recorded only: a refused setting is not scored, and is never taken as the answer."""
+    vol, B = volume(v), MAPS.Belief
+    bad, out = set(), []
+    see, post = B.see, B.posterior
+
+    def see_ro(self, x, y):
+        if y is not None:
+            see(self, x, y)
+
+    def post_ro(self):
+        pc = post(self)
+        for x in bad:
+            i = tuple(a + MAPS.REACH for a in x)
+            if all(0 <= a < n for a, n in zip(i, pc.shape)):
+                pc[i] = 0
+        return pc / pc.sum()
+
+    image = MAPS.Episode.image
+
+    def image_ro(self, offset):
+        at = tuple(int(a) + int(b) for a, b in zip(self.start, offset))
+        if self.steps >= self.cap:
+            raise MAPS.OutOfImages(at)
+        if not recorded(vol, at):
+            self.steps += 1
+            self.order.append(at)
+            bad.add(tuple(int(a) for a in offset))
+            out.append(len(self.order) - 1)
+            return None
+        return image(self, offset)
+
+    B.see, B.posterior, MAPS.Episode.image = see_ro, post_ro, image_ro
+    try:
+        r = MAPS.run(v, start, params={"risk": 1.0, **(params or {})})
+    finally:
+        B.see, B.posterior, MAPS.Episode.image = see, post, image
+    steps = []
+    for i, at in enumerate(r["settings"]):
+        note = ""
+        if i < len(r["trace"]):
+            _, guess, imaged, p = r["trace"][i]
+            note = f"Posterior: {100 * p:.0f}% probability that the optimum is at {knobs(vol, guess)}"
+        steps.append(refused(at, note) if i in out else step(at, "check" if i else "start", note))
+    outcome = {"truncated": "ran out of images"}.get(r["outcome"], "stopped")
+    return steps, tuple(int(a) for a in r["final"]), outcome, {
+        "text": "Held out by fold: its maps exclude this volume but can include others recorded the same day", "ok": True}
+
+
+def run_v4_ro(v, start):
+    """v4 with Kohen's recorded-only controller. Models: the playground's held-out ones (trained with simulated frames)."""
+    vol, t = volume(v), ENV.table(v)
+    models, badge = v4_models(v)
+    badge = {**badge, "text": badge["text"] + ". Models trained with simulated frames; run on recorded images only"}
+    u, steps = [], [step(start, "start")]
+    nan = np.full(t.F.shape[1], np.nan, np.float32)
+
+    class Ep(ENV.TableEp):
+        def move_to(self, rz, rx, ry):
+            if self.done or self.steps >= self.max_steps:
+                self._end("truncated")
+                raise ENV.Done
+            rel = (int(rz), int(rx), int(ry))
+            target = tuple(a + b for a, b in zip(self._start, rel))
+            at = tuple(a + b for a, b in zip(start, rel))
+            self.steps += 1
+            r = t.rows([target])[0]
+            land = tuple(int(q) for q in -np.rint(u)) if len(u) == 3 else None
+            if r < 0 or not t.recorded[r]:
+                steps.append(refused(at))
+                return nan
+            self._abs, self.feat = target, t.F[r]
+            seen = {s["at"] for s in steps if not s.get("refused")}
+            steps.append(step(at, "return", "Return to the selected setting") if at in seen else
+                         step(at, "probe", "Probe: two steps from the start") if not u else
+                         step(at, "jump", "Jump to the predicted optimum: " + knobs(vol, [-a for a in u])) if rel == land else
+                         step(at, "check", "Neighbour check"))
+            return self.feat
+
+    ep = Ep(t, tuple(a - o for a, o in zip(start, vol.opt)))
+    b, _ = v4_recorded.controller({**models, "jump": [_Jump(m, u) for m in models["jump"]]}, V4, ENV)(ep)
+    outcome = "ran out of images" if ep.outcome == "truncated" else "stopped"
+    return steps, tuple(int(a + c) for a, c in zip(start, b)), outcome, badge
+
+
+def run_dfd2_ro(v, start, **change):
+    """DfD v2, recorded only: a refused setting gives no frame and is left out of the fit (kyle_dfd/bench2.py, 3 lines).
+    If the final setting itself was refused, the answer is the nearest recorded setting acquired (higher contrast on a tie)."""
+    vol, cfg = volume(v), {**bench2.CFG, **change}
+    steps, log, got = [], [], {}
+
+    def look(rel):
+        rel = tuple(int(a) for a in rel)
+        if len(steps) >= cfg["budget"]:
+            raise bench2.Budget
+        at = tuple(a + b for a, b in zip(start, rel))
+        note = "" if not steps else "Initial probe pattern" if not log else f"Fit to {log[-1][5]} images: estimated optimum at {knobs(vol, log[-1][6])}"
+        if not recorded(vol, at):
+            steps.append(refused(at, note))
+            return None
+        steps.append(step(at, "probe" if steps else "start", note))
+        got[rel] = dfd2_frame(v, tuple(a - o for a, o in zip(at, vol.opt)))
+        return got[rel]
+
+    badge = {"text": "No training", "ok": True}
+    try:
+        rel = bench2.controller(look, BINS, cfg, log)
+    except bench2.Budget:
+        return steps, [s for s in steps if not s.get("refused")][-1]["at"], "ran out of images", badge
+    if rel not in got:
+        rel = min(got, key=lambda p: (sum((a - b) ** 2 for a, b in zip(p, rel)), -got[p][2]))
+    return steps, tuple(int(a + b) for a, b in zip(start, rel)), "stopped", badge
+
+
+def run_rl_ro(v, start, brightness=True):
+    vol, first = volume(v), []
+
+    def scores(off, img):
+        f, m = rl_scores(v, tuple(off), img)
+        first.append(m)
+        return f if brightness else f * np.array([(first[0] / m) ** 2, first[0] / m])
+
+    end, rec = rl_agent.play_recorded(DATA, v, tuple(a - o for a, o in zip(start, vol.opt)), scores)
+    steps, f0, fresh = [], rec[0][1], True
+    for i, (rel, f, move, p) in enumerate(rec):
+        at = [a + b for a, b in zip(start, rel)]
+        if move == "refused":
+            steps.append(refused(at, "That move is now masked at this setting"))
+            fresh = False
+            continue
+        note = "" if i == 0 else f"Sharpness scores: {f[0] / f0[0]:.2f} and {f[1] / f0[1]:.2f} relative to the start. "
+        if move is None:
+            note += f"Policy selects stop ({100 * p:.0f}% probability)"
+        else:
+            a = next(j for j, m in enumerate(move) if m)
+            note += f"Picks {('focus', 'stig X', 'stig Y')[a]} {move[a] * (vol.zstep, vol.xstep, vol.ystep)[a]:+.0f} next ({100 * p:.0f}% probability)"
+        if fresh:                              # a new image: the first decision after a move that was carried out
+            steps.append(step(at, "check" if i else "start", note))
+        else:                                  # the same image, decided on again after a refusal
+            [s for s in steps if not s.get("refused")][-1]["note"] += " / then: " + note
+        fresh = move is not None
+    final = [s for s in steps if not s.get("refused")][-1]["at"]
+    return steps, final, {"truncated": "ran out of images"}.get(end, "stopped"), {"text": "Trained on this sample: score is optimistic", "ok": False}
+
+
+RECORDED = {"bayes_ro": {**METHODS["bayes"], "name": "Bayesian search, recorded only", "group": "recorded"},
+            "v4_ro": {**METHODS["v4"], "name": "Probe-jump v4, recorded only", "group": "recorded"},
+            "rl_ro": {**METHODS["rl"], "name": "RL agent, recorded only", "group": "recorded"},
+            "dfd2_ro": {**FAIR["dfd2"], "name": "Depth from defocus v2, recorded only", "group": "recorded"},
+            "bayes80_ro": {**METHODS["bayes80"], "name": "Bayesian search with maps, recorded only", "group": "recorded"},
+            "bayes_nb_ro": {**FAIR["bayes_nb"], "name": "Bayesian search, brightness divided out, recorded only", "group": "recorded"},
+            "rl_nb_ro": {**FAIR["rl_nb"], "name": "RL agent, brightness divided out, recorded only", "group": "recorded"},
+            "dfd2_notie_ro": {**FAIR["dfd2_notie"], "name": "Depth from defocus v2, no tie-break, recorded only", "group": "recorded"}}
+RUN.update(bayes_ro=run_bayes_ro, v4_ro=run_v4_ro, rl_ro=run_rl_ro, dfd2_ro=run_dfd2_ro, bayes80_ro=run_bayes80_ro,
+           bayes_nb_ro=lambda v, s: run_bayes_ro(v, s, "lmin_over_mean2"), rl_nb_ro=lambda v, s: run_rl_ro(v, s, False),
+           dfd2_notie_ro=lambda v, s: run_dfd2_ro(v, s, ties=0))
+
+
 # ---------------------------------------------------------------- what the page gets
 def run(v, start, method):
     vol = volume(v)
@@ -401,7 +600,7 @@ def run(v, start, method):
         raise ValueError(f"start {start} is outside the {vol.shape} grid of {v}")
     with LOCK:
         steps, final, outcome, badge = RUN[method](v, start)
-    if outcome == "stopped" and steps[-1]["at"] != final:
+    if outcome == "stopped" and [s for s in steps if not s.get("refused")][-1]["at"] != final:
         steps.append(step(final, "return", "Return to the selected setting"))
     out = []
     for n, s in enumerate(steps, 1):
@@ -414,5 +613,5 @@ def run(v, start, method):
                     "off": [int(a - o) for a, o in zip(at, vol.opt)]})
     off = [int(a - o) for a, o in zip(final, vol.opt)]
     extra = {"heldout": rl_heldout()[(v, *start)]} if method.startswith("rl") else {}
-    return {**extra, "vol": v, "method": method, **{**METHODS, **FAIR, **CHECKS}[method], "badge": badge, "start": start, "label": vol.opt, "final": final,
+    return {**extra, "vol": v, "method": method, **{**METHODS, **FAIR, **CHECKS, **RECORDED}[method], "badge": badge, "start": start, "label": vol.opt, "final": final,
             "offset": off, "exact": outcome == "stopped" and not any(off), "outcome": outcome, "images": len(steps), "steps": out}
