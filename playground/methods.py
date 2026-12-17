@@ -60,11 +60,11 @@ FAIR = {
     "bayes80_fair": {**METHODS["bayes80"], "group": "main"},
     "dfd2_notie": {"name": "Depth from defocus v2, no tie-break", "by": "kyle", "cap": 50, "group": "variant"},
     "bayes_nb": {"name": "Bayesian search, brightness divided out", "by": "Kohen", "cap": 25, "group": "variant"},
-    "bayes80_nb": {"name": "Bayesian search with maps, brightness divided out", "by": "Kohen", "cap": 25, "group": "variant"},
     "rl_nb": {"name": "RL agent, brightness divided out", "by": "SEM-FASTGym", "cap": rl_agent.MAX_IMAGES, "group": "variant"},
 }
 # Only for the before and after comparison in reports/
-CHECKS = {"dfd2_edge": {"name": "Depth from defocus v2, edge copies", "by": "kyle", "cap": 50, "group": "check"},
+CHECKS = {"bayes80_nb": {"name": "Bayesian search with maps, brightness divided out (needs a level shift only its GPU version has)", "by": "Kohen", "cap": 25, "group": "check"},
+          "dfd2_edge": {"name": "Depth from defocus v2, edge copies", "by": "kyle", "cap": 50, "group": "check"},
           "v4_all40": {"name": "Probe-jump v4, trained on all 40", "by": "jclmb7", "cap": 50, "group": "check"}}
 
 
