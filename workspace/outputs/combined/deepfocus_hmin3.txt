@@ -1,0 +1,11 @@
+5284 images in 42s; same frame check: lmin2 max diff 2.38e-07, log mean max diff 2.38e-07
+raw: focused image is the sharpest in 47/47 fields with hmin3, 47/47 with lmin2
+corrected: focused image is the sharpest in 47/47 fields with hmin3, 47/47 with lmin2
+raw: 530 searches done, 57s
+corrected: 530 searches done, 73s
+
+Bayesian search (planned settings) on DeepFocus, hmin3 vs lmin2 on the same starts; mean ± SD over fields, ranges bootstrap over fields.
+  left in     training fields (40): lmin2  76.8 ± 29.6% in 12.2 | hmin3  79.8 ± 27.4% in 12.1 | hmin3 minus lmin2 +3.0 (-1.2 to +8.0) points, -0.10 images; better on 9, worse on 7
+  left in     test fields (7): lmin2  96.8 ±  6.6% in 12.8 | hmin3  96.8 ±  7.5% in 12.8 | hmin3 minus lmin2 +0.0 (-1.1 to +1.1) points, -0.05 images; better on 1, worse on 1
+  divided out training fields (40): lmin2  63.2 ± 36.9% in 13.0 | hmin3  66.2 ± 34.1% in 12.7 | hmin3 minus lmin2 +3.0 (-0.2 to +6.2) points, -0.29 images; better on 12, worse on 4
+  divided out test fields (7): lmin2  89.6 ± 13.6% in 13.0 | hmin3  94.3 ±  7.3% in 12.8 | hmin3 minus lmin2 +4.6 (-2.1 to +11.8) points, -0.15 images; better on 3, worse on 1

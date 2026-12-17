@@ -1,0 +1,5 @@
+mean2  choosing days, unaltered images   81.8 ± 33.1% in 16.8 ± 1.4 | imaged 90% | low 14:6 15:78 21:37 24:0 37:0
+noise  choosing days, unaltered images   74.5 ± 38.9% in 16.9 ± 1.6 | imaged 87% | low 14:9 21:39 22:78 24:0 35:2 36:0 38:0
+low    choosing days, unaltered images   63.8 ± 41.0% in 16.6 ± 1.6 | imaged 75% | low 14:2 15:47 21:0 22:0 24:0 32:15 35:76 36:76 37:0 38:4 40:53
+mid    choosing days, unaltered images   36.3 ± 29.5% in 16.6 ± 1.3 | imaged 42% | low 01:16 02:33 03:29 04:19 05:58 06:35 07:40 14:2 15:7 18:62 20:55 21:0 22:0 23:77 24:0 32:9 33:46 35:24 36:47 37:0 38:73 39:57 40:29
+var    choosing days, unaltered images   59.0 ± 45.7% in 16.6 ± 1.6 | imaged 79% | low 14:4 15:73 18:0 20:11 21:0 24:0 32:36 33:78 34:0 36:0 37:2 38:0

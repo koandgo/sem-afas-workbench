@@ -1,0 +1,11 @@
+fold 0: models ready [3s]
+fold 0 done: 4288 episodes so far, exact 80.6% [318s]
+fold 1: models ready [319s]
+fold 1 done: 9348 episodes so far, exact 86.9% [1008s]
+fold 2: models ready [1010s]
+fold 2 done: 14408 episodes so far, exact 88.6% [4120s]
+fold 3: models ready [4121s]
+fold 3 done: 20070 episodes so far, exact 87.4% [12716s]
+fold 4: models ready [12717s]
+fold 4 done: 25346 episodes so far, exact 85.2% [13090s]
+written C:/Users/koand/AppData/Local/Temp/claude/s/006976448072/scratchpad/v3_all_episodes.csv

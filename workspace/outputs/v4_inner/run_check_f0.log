@@ -1,0 +1,1 @@
+{"n_episodes": 4288, "exact_success": 0.8143656716417911, "macro_success": 0.8594594216287339, "within1": 0.921875, "mean_steps": 16.62453358208955, "wrong_stop": 0.18563432835820895, "left_area": 0.0, "truncated": 0.0, "failure_distance": 3.4170854271356785} [753s]

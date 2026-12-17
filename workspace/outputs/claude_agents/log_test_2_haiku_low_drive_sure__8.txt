@@ -1,0 +1,19 @@
+test: 120 starts. RL agent 66.1% in 19.7 images (cap 25), 79.4% in 22.6 (cap 50)
+[haiku:low:drive:sure=.8 round 1] batch: 120 questions, $0.050 (total $16.28), 109 s, 0 unanswered
+[haiku:low:drive:sure=.8 round 2] batch: 119 questions, $0.050 (total $16.50), 109 s, 0 unanswered
+[haiku:low:drive:sure=.8 round 3] batch: 119 questions, $0.049 (total $17.12), 125 s, 0 unanswered
+[haiku:low:drive:sure=.8 round 4] batch: 119 questions, $0.048 (total $17.60), 134 s, 0 unanswered
+[haiku:low:drive:sure=.8 round 5] batch: 119 questions, $0.048 (total $18.69), 210 s, 0 unanswered
+[haiku:low:drive:sure=.8 round 6] batch: 119 questions, $0.049 (total $19.24), 135 s, 0 unanswered
+[haiku:low:drive:sure=.8 round 7] batch: 117 questions, $0.051 (total $19.74), 109 s, 0 unanswered
+[haiku:low:drive:sure=.8 round 8] batch: 112 questions, $0.048 (total $20.26), 126 s, 0 unanswered
+[haiku:low:drive:sure=.8 round 9] batch: 111 questions, $0.048 (total $20.79), 143 s, 1 unanswered
+[haiku:low:drive:sure=.8 round 10] batch: 107 questions, $0.046 (total $21.69), 134 s, 0 unanswered
+[haiku:low:drive:sure=.8 round 11] batch: 102 questions, $0.046 (total $22.17), 177 s, 0 unanswered
+[haiku:low:drive:sure=.8 round 12] batch: 100 questions, $0.047 (total $23.15), 151 s, 0 unanswered
+[haiku:low:drive:sure=.8 round 13] batch: 95 questions, $0.044 (total $23.48), 142 s, 0 unanswered
+[haiku:low:drive:sure=.8 round 14] batch: 91 questions, $0.043 (total $23.86), 117 s, 1 unanswered
+[haiku:low:drive:sure=.8 round 15] batch: 86 questions, $0.043 (total $24.07), 126 s, 0 unanswered
+[haiku:low:drive:sure=.8 round 16] batch: 78 questions, $0.040 (total $24.38), 134 s, 0 unanswered
+[haiku:low:drive:sure=.8 round 17] batch: 74 questions, $0.039 (total $24.63), 117 s, 1 unanswered
+[haiku:low:drive:sure=.8 round 18] batch: 73 questions, $0.039 (total $24.67), 143 s, 1 unanswered

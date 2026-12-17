@@ -1,0 +1,14 @@
+
+FASTGym, brightness left in: 177 misses of 1794 searches
+  ended sharper than the answer                 2  (1% of misses)
+  answer imaged but a sharper one chosen       22  (12% of misses)
+  stopped before reaching the answer          153  (86% of misses)
+  samples where some recorded setting is sharper than the answer: {35: 1}
+  samples under 60% right: {13: 56, 14: 6, 21: 45, 35: 0}
+
+FASTGym, brightness divided out: 434 misses of 1794 searches
+  ended sharper than the answer               146  (34% of misses)
+  answer imaged but a sharper one chosen      134  (31% of misses)
+  stopped before reaching the answer          154  (35% of misses)
+  samples where some recorded setting is sharper than the answer: {14: 1, 16: 65, 17: 120, 21: 9, 24: 5, 28: 1, 30: 2, 37: 1}
+  samples under 60% right: {14: 6, 16: 0, 17: 0, 21: 31, 22: 38, 24: 0, 28: 4, 30: 25, 35: 48, 37: 0}

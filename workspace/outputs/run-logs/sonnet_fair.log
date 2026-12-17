@@ -1,0 +1,265 @@
+spent before $25.14; this run may spend $16.00
+  known raw group 0: 89 searches, 218 s
+  known raw group 40: 30 searches, 39 s
+  known raw group 20: 60 searches, 81 s
+  known raw group 31: 30 searches, 43 s
+  known raw group 42: 30 searches, 56 s
+  known raw group 32: 30 searches, 56 s
+  known raw group 33: 30 searches, 44 s
+  known raw group 24: 118 searches, 202 s
+  known raw group 4: 30 searches, 43 s
+  known raw group 15: 90 searches, 117 s
+  known raw group 25: 30 searches, 38 s
+  known raw group 45: 30 searches, 37 s
+  known raw group 35: 30 searches, 37 s
+  known raw group 36: 90 searches, 114 s
+  known raw group 16: 60 searches, 85 s
+  known raw group 26: 30 searches, 42 s
+spent before $25.14; this run may spend $16.00
+  known raw group 46: 60 searches, 8 s
+  known raw group 6: 30 searches, 5 s
+  known raw group 30: 29 searches, 5 s
+  known raw group 41: 58 searches, 10 s
+  known raw group 1: 29 searches, 6 s
+  known raw group 11: 58 searches, 10 s
+  known raw group 3: 29 searches, 6 s
+  known raw group 14: 29 searches, 5 s
+  known raw group 44: 29 searches, 5 s
+  known raw group 5: 29 searches, 6 s
+  known corrected group 0: 90 searches, 12 s
+  known corrected group 40: 30 searches, 5 s
+  known corrected group 20: 60 searches, 9 s
+  known corrected group 30: 30 searches, 5 s
+  known corrected group 41: 60 searches, 9 s
+  known corrected group 1: 30 searches, 5 s
+  known corrected group 31: 30 searches, 5 s
+  known corrected group 11: 60 searches, 10 s
+  known corrected group 42: 30 searches, 7 s
+  known corrected group 32: 30 searches, 6 s
+  known corrected group 3: 30 searches, 6 s
+  known corrected group 33: 30 searches, 6 s
+  known corrected group 24: 120 searches, 16 s
+  known corrected group 4: 30 searches, 5 s
+  known corrected group 14: 30 searches, 5 s
+  known corrected group 44: 30 searches, 5 s
+  known corrected group 15: 90 searches, 15 s
+  known corrected group 25: 30 searches, 6 s
+  known corrected group 5: 30 searches, 6 s
+  known corrected group 45: 30 searches, 8 s
+  known corrected group 35: 30 searches, 6 s
+  known corrected group 36: 90 searches, 14 s
+  known corrected group 16: 60 searches, 8 s
+  known corrected group 26: 30 searches, 5 s
+  known corrected group 46: 60 searches, 8 s
+  known corrected group 6: 30 searches, 5 s
+round 1: 1441 questions
+[fair known round 1] batch: 241 questions, $0.502 (total $25.70), 128 s, 0 unanswered
+[fair known round 1] batch: 400 questions, $0.793 (total $26.49), 177 s, 0 unanswered
+[fair known round 1] batch: 400 questions, $0.787 (total $27.28), 179 s, 0 unanswered
+[fair known round 1] batch: 400 questions, $0.804 (total $28.08), 181 s, 0 unanswered
+  known raw group 0: 72 searches, 20 s
+  known raw group 40: 29 searches, 9 s
+  known raw group 20: 59 searches, 13 s
+  known raw group 31: 15 searches, 5 s
+  known raw group 42: 27 searches, 6 s
+  known raw group 32: 28 searches, 6 s
+  known raw group 33: 16 searches, 4 s
+  known raw group 24: 82 searches, 20 s
+  known raw group 4: 29 searches, 8 s
+  known raw group 15: 90 searches, 17 s
+  known raw group 25: 25 searches, 6 s
+  known raw group 45: 30 searches, 6 s
+  known raw group 35: 29 searches, 6 s
+  known raw group 36: 75 searches, 12 s
+  known raw group 16: 50 searches, 8 s
+  known raw group 26: 29 searches, 6 s
+  known raw group 46: 58 searches, 9 s
+  known raw group 6: 20 searches, 4 s
+  known raw group 30: 19 searches, 4 s
+  known raw group 41: 18 searches, 4 s
+  known raw group 1: 15 searches, 4 s
+  known raw group 11: 29 searches, 6 s
+  known raw group 3: 4 searches, 3 s
+  known raw group 14: 3 searches, 2 s
+  known raw group 44: 25 searches, 5 s
+  known corrected group 0: 79 searches, 15 s
+  known corrected group 40: 21 searches, 6 s
+  known corrected group 20: 58 searches, 12 s
+  known corrected group 41: 13 searches, 5 s
+  known corrected group 1: 2 searches, 2 s
+  known corrected group 11: 27 searches, 6 s
+  known corrected group 42: 25 searches, 7 s
+  known corrected group 32: 29 searches, 6 s
+  known corrected group 24: 60 searches, 10 s
+  known corrected group 4: 19 searches, 4 s
+  known corrected group 15: 46 searches, 8 s
+  known corrected group 35: 6 searches, 2 s
+  known corrected group 36: 56 searches, 9 s
+  known corrected group 16: 51 searches, 8 s
+  known corrected group 26: 30 searches, 5 s
+  known corrected group 46: 43 searches, 7 s
+round 2: 1259 questions
+[fair known round 2] batch: 59 questions, $0.129 (total $28.21), 145 s, 0 unanswered
+[fair known round 2] batch: 400 questions, $0.890 (total $29.10), 162 s, 1 unanswered
+[fair known round 2] batch: 400 questions, $0.854 (total $29.95), 163 s, 0 unanswered
+[fair known round 2] batch: 400 questions, $0.917 (total $30.87), 179 s, 2 unanswered
+  known raw group 0: 65 searches, 11 s
+  known raw group 20: 57 searches, 9 s
+  known raw group 42: 25 searches, 6 s
+  known raw group 33: 11 searches, 3 s
+  known raw group 24: 71 searches, 12 s
+  known raw group 4: 29 searches, 5 s
+  known raw group 15: 86 searches, 14 s
+  known raw group 45: 30 searches, 6 s
+  known raw group 35: 26 searches, 5 s
+  known raw group 36: 67 searches, 11 s
+  known raw group 26: 26 searches, 5 s
+  known raw group 46: 58 searches, 9 s
+  known raw group 6: 17 searches, 3 s
+  known raw group 40: 25 searches, 5 s
+  known raw group 30: 16 searches, 4 s
+  known raw group 41: 11 searches, 3 s
+  known raw group 1: 10 searches, 3 s
+  known raw group 31: 8 searches, 3 s
+  known raw group 11: 26 searches, 5 s
+  known raw group 32: 23 searches, 5 s
+  known raw group 3: 3 searches, 2 s
+  known raw group 14: 2 searches, 2 s
+  known raw group 44: 23 searches, 5 s
+  known raw group 25: 21 searches, 4 s
+  known raw group 16: 42 searches, 7 s
+  known corrected group 0: 73 searches, 12 s
+  known corrected group 40: 13 searches, 3 s
+  known corrected group 20: 55 searches, 9 s
+  known corrected group 41: 7 searches, 3 s
+  known corrected group 1: 1 searches, 2 s
+  known corrected group 11: 23 searches, 5 s
+  known corrected group 42: 21 searches, 5 s
+  known corrected group 32: 29 searches, 6 s
+  known corrected group 24: 54 searches, 9 s
+  known corrected group 4: 10 searches, 3 s
+  known corrected group 15: 34 searches, 6 s
+  known corrected group 35: 1 searches, 2 s
+  known corrected group 36: 51 searches, 8 s
+  known corrected group 16: 40 searches, 7 s
+  known corrected group 26: 28 searches, 5 s
+  known corrected group 46: 41 searches, 7 s
+round 3: 941 questions
+[fair known round 3] batch: 400 questions, $0.943 (total $31.81), 185 s, 2 unanswered
+[fair known round 3] batch: 400 questions, $0.959 (total $32.77), 186 s, 1 unanswered
+[fair known round 3] batch: 141 questions, $0.326 (total $33.10), 187 s, 0 unanswered
+  known raw group 20: 49 searches, 8 s
+  known raw group 24: 53 searches, 9 s
+  known raw group 15: 72 searches, 11 s
+  known raw group 45: 27 searches, 5 s
+  known raw group 35: 22 searches, 4 s
+  known raw group 36: 56 searches, 9 s
+  known raw group 46: 49 searches, 8 s
+  known raw group 0: 44 searches, 7 s
+  known raw group 40: 16 searches, 3 s
+  known raw group 30: 14 searches, 3 s
+  known raw group 41: 6 searches, 3 s
+  known raw group 1: 2 searches, 2 s
+  known raw group 11: 16 searches, 3 s
+  known raw group 42: 19 searches, 4 s
+  known raw group 32: 10 searches, 3 s
+  known raw group 33: 7 searches, 3 s
+  known raw group 4: 18 searches, 4 s
+  known raw group 44: 20 searches, 4 s
+  known raw group 25: 13 searches, 3 s
+  known raw group 16: 32 searches, 6 s
+  known raw group 26: 20 searches, 4 s
+  known raw group 6: 8 searches, 2 s
+  known corrected group 0: 65 searches, 10 s
+  known corrected group 40: 5 searches, 2 s
+  known corrected group 20: 50 searches, 8 s
+  known corrected group 11: 20 searches, 4 s
+  known corrected group 42: 14 searches, 4 s
+  known corrected group 32: 16 searches, 4 s
+  known corrected group 24: 47 searches, 8 s
+  known corrected group 4: 7 searches, 2 s
+  known corrected group 15: 24 searches, 5 s
+  known corrected group 36: 34 searches, 6 s
+  known corrected group 16: 24 searches, 4 s
+  known corrected group 26: 28 searches, 5 s
+  known corrected group 46: 34 searches, 5 s
+round 4: 462 questions
+[fair known round 4] batch: 62 questions, $0.187 (total $33.29), 141 s, 1 unanswered
+[fair known round 4] batch: 400 questions, $1.000 (total $34.29), 157 s, 1 unanswered
+  known raw group 20: 31 searches, 6 s
+  known raw group 24: 34 searches, 6 s
+  known raw group 45: 19 searches, 4 s
+  known raw group 36: 37 searches, 6 s
+  known raw group 0: 11 searches, 3 s
+  known raw group 40: 5 searches, 2 s
+  known raw group 30: 6 searches, 2 s
+  known raw group 41: 4 searches, 2 s
+  known raw group 11: 1 searches, 2 s
+  known raw group 42: 11 searches, 3 s
+  known raw group 4: 6 searches, 2 s
+  known raw group 44: 8 searches, 2 s
+  known raw group 15: 42 searches, 7 s
+  known raw group 25: 6 searches, 2 s
+  known raw group 35: 6 searches, 2 s
+  known raw group 16: 12 searches, 3 s
+  known raw group 26: 8 searches, 2 s
+  known raw group 46: 21 searches, 4 s
+  known raw group 6: 1 searches, 1 s
+  known corrected group 0: 29 searches, 5 s
+  known corrected group 40: 1 searches, 2 s
+  known corrected group 20: 30 searches, 6 s
+  known corrected group 11: 15 searches, 4 s
+  known corrected group 42: 8 searches, 3 s
+  known corrected group 32: 5 searches, 2 s
+  known corrected group 24: 25 searches, 5 s
+  known corrected group 4: 4 searches, 2 s
+  known corrected group 15: 14 searches, 649 s
+  known corrected group 36: 22 searches, 9203 s
+  known corrected group 26: 20 searches, 11 s
+  known corrected group 46: 15 searches, 10 s
+  known corrected group 16: 5 searches, 6 s
+round 5: 144 questions
+[fair known round 5] batch: 144 questions, $0.404 (total $34.69), 221 s, 1 unanswered
+  known raw group 40: 1 searches, 2 s
+  known raw group 0: 1 searches, 2 s
+  known raw group 20: 6 searches, 2 s
+  known raw group 30: 1 searches, 2 s
+  known raw group 41: 1 searches, 2 s
+  known raw group 42: 7 searches, 3 s
+  known raw group 24: 20 searches, 5 s
+  known raw group 4: 3 searches, 2 s
+  known raw group 15: 12 searches, 4 s
+  known raw group 25: 5 searches, 2 s
+  known raw group 45: 9 searches, 3 s
+  known raw group 35: 1 searches, 2 s
+  known raw group 36: 11 searches, 3 s
+  known raw group 26: 3 searches, 2 s
+  known raw group 16: 4 searches, 2 s
+  known raw group 46: 3 searches, 2 s
+  known corrected group 0: 2 searches, 2 s
+  known corrected group 20: 8 searches, 3 s
+  known corrected group 11: 9 searches, 3 s
+  known corrected group 42: 4 searches, 3 s
+  known corrected group 24: 8 searches, 3 s
+  known corrected group 15: 5 searches, 3 s
+  known corrected group 26: 2 searches, 2 s
+  known corrected group 46: 5 searches, 2 s
+  known corrected group 36: 13 searches, 3 s
+round 6: 25 questions
+[fair known round 6] batch: 25 questions, $0.062 (total $34.75), 147 s, 0 unanswered
+  known raw group 20: 1 searches, 2 s
+  known raw group 42: 3 searches, 2 s
+  known raw group 24: 9 searches, 3 s
+  known raw group 4: 1 searches, 2 s
+  known corrected group 20: 1 searches, 2 s
+  known corrected group 11: 1 searches, 2 s
+  known corrected group 42: 2 searches, 2 s
+  known corrected group 24: 5 searches, 2 s
+  known corrected group 15: 1 searches, 2 s
+  known corrected group 36: 1 searches, 2 s
+round 7: 1 questions
+[fair known round 7] batch: 1 questions, $0.002 (total $34.75), 94 s, 0 unanswered
+  known raw group 42: 1 searches, 2 s
+known corrected 1200 searches: 71.9% in 23.7 images, 1.40 questions each, stopped sure 23%
+known raw 1200 searches: 79.4% in 22.9 images, 2.19 questions each, stopped sure 41%
+finished, new spending $9.61

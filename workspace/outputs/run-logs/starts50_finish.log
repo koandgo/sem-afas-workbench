@@ -1,0 +1,219 @@
+fc01 start 19:16:21
+  vol_01: exact 100.0%  images 15.31  jump exact  56.9%  n=343   [1/40 volumes, 5s elapsed, ~181s left]
+  vol_02: exact  95.0%  images 15.57  jump exact  38.8%  n=343   [2/40 volumes, 5s elapsed, ~100s left]
+  vol_05: exact 100.0%  images 15.03  jump exact  68.2%  n=343   [3/40 volumes, 6s elapsed, ~72s left]
+  vol_09: exact 100.0%  images 17.19  jump exact  19.8%  n=343   [4/40 volumes, 7s elapsed, ~59s left]
+  vol_16: exact   0.0%  images 23.41  jump exact  10.4%  n=729   [5/40 volumes, 9s elapsed, ~62s left]
+  vol_20: exact  99.3%  images 17.05  jump exact  22.2%  n=729   [6/40 volumes, 10s elapsed, ~58s left]
+  vol_28: exact 100.0%  images 17.10  jump exact  23.6%  n=729   [7/40 volumes, 12s elapsed, ~55s left]
+  vol_39: exact  89.0%  images 15.96  jump exact  34.6%  n=729   [8/40 volumes, 13s elapsed, ~52s left]
+  vol_11: exact 100.0%  images 16.30  jump exact  38.2%  n=343   [9/40 volumes, 14s elapsed, ~48s left]
+  vol_12: exact  98.8%  images 17.13  jump exact  17.5%  n=343   [10/40 volumes, 15s elapsed, ~45s left]
+  vol_21: exact  52.8%  images 19.75  jump exact  12.2%  n=729   [11/40 volumes, 17s elapsed, ~44s left]
+  vol_25: exact  93.6%  images 16.97  jump exact  27.3%  n=729   [12/40 volumes, 18s elapsed, ~42s left]
+  vol_26: exact 100.0%  images 16.53  jump exact  29.2%  n=729   [13/40 volumes, 19s elapsed, ~40s left]
+  vol_29: exact 100.0%  images 16.41  jump exact  33.1%  n=729   [14/40 volumes, 21s elapsed, ~39s left]
+  vol_33: exact 100.0%  images 15.39  jump exact  60.1%  n=729   [15/40 volumes, 22s elapsed, ~37s left]
+  vol_37: exact 100.0%  images 15.65  jump exact  43.6%  n=729   [16/40 volumes, 23s elapsed, ~35s left]
+  vol_04: exact 100.0%  images 15.30  jump exact  60.6%  n=343   [17/40 volumes, 24s elapsed, ~33s left]
+  vol_06: exact 100.0%  images 15.14  jump exact  65.3%  n=343   [18/40 volumes, 25s elapsed, ~30s left]
+  vol_18: exact 100.0%  images 16.47  jump exact  31.6%  n=729   [19/40 volumes, 26s elapsed, ~29s left]
+  vol_19: exact 100.0%  images 16.28  jump exact  32.4%  n=729   [20/40 volumes, 27s elapsed, ~27s left]
+  vol_22: exact  82.2%  images 15.87  jump exact  36.4%  n=729   [21/40 volumes, 29s elapsed, ~26s left]
+  vol_24: exact  77.2%  images 16.96  jump exact  21.5%  n=729   [22/40 volumes, 30s elapsed, ~24s left]
+  vol_27: exact  86.3%  images 16.24  jump exact  31.7%  n=729   [23/40 volumes, 31s elapsed, ~23s left]
+  vol_35: exact  97.3%  images 15.90  jump exact  39.6%  n=729   [24/40 volumes, 32s elapsed, ~21s left]
+  vol_07: exact 100.0%  images 15.12  jump exact  61.5%  n=343   [25/40 volumes, 33s elapsed, ~20s left]
+  vol_10: exact  84.3%  images 18.18  jump exact   9.6%  n=343   [26/40 volumes, 34s elapsed, ~18s left]
+  vol_15: exact  98.3%  images 23.00  jump exact   3.6%  n=1331   [27/40 volumes, 37s elapsed, ~18s left]
+  vol_17: exact   0.0%  images 29.63  jump exact  18.7%  n=729   [28/40 volumes, 40s elapsed, ~17s left]
+  vol_31: exact  97.7%  images 16.32  jump exact  33.6%  n=729   [29/40 volumes, 41s elapsed, ~16s left]
+  vol_32: exact  95.2%  images 17.80  jump exact  18.7%  n=729   [30/40 volumes, 42s elapsed, ~14s left]
+  vol_34: exact  97.1%  images 16.48  jump exact  35.9%  n=729   [31/40 volumes, 44s elapsed, ~13s left]
+  vol_40: exact  99.9%  images 15.50  jump exact  59.0%  n=729   [32/40 volumes, 45s elapsed, ~11s left]
+  vol_03: exact 100.0%  images 15.01  jump exact  76.1%  n=343   [33/40 volumes, 46s elapsed, ~10s left]
+  vol_08: exact 100.0%  images 16.68  jump exact  24.5%  n=343   [34/40 volumes, 46s elapsed, ~8s left]
+  vol_13: exact  99.7%  images 16.94  jump exact  18.4%  n=343   [35/40 volumes, 47s elapsed, ~7s left]
+  vol_14: exact  19.5%  images 25.82  jump exact   1.4%  n=1331   [36/40 volumes, 51s elapsed, ~6s left]
+  vol_23: exact  96.3%  images 15.30  jump exact  55.7%  n=729   [37/40 volumes, 52s elapsed, ~4s left]
+  vol_30: exact  87.8%  images 18.06  jump exact  32.8%  n=729   [38/40 volumes, 54s elapsed, ~3s left]
+  vol_36: exact  99.9%  images 15.86  jump exact  39.4%  n=729   [39/40 volumes, 55s elapsed, ~1s left]
+  vol_38: exact  95.3%  images 16.35  jump exact  33.3%  n=729   [40/40 volumes, 56s elapsed, ~0s left]
+
+REPLAY of v3_clean: exact 85.2%  images 17.85  n=25346   (README: 85.2% / 17.9)
+
+1. OPTIMUM RELATIVE TO THE LANDING (steps; 0 = jump was exact on that knob)
+   focus  : -2:  1.8%  -1: 13.9%  +0: 67.2%  +1: 13.0%  +2:  2.2%   |e|>2: 2.0%
+   stig x : -2:  2.3%  -1: 16.7%  +0: 62.0%  +1: 15.9%  +2:  2.3%   |e|>2: 0.8%
+   stig y : -2:  2.7%  -1: 16.1%  +0: 61.7%  +1: 16.6%  +2:  2.1%   |e|>2: 0.7%
+   knobs wrong:  0: 31.3%  1: 37.7%  2: 21.5%  3: 9.5%
+   distance (sum of steps): 0: 31.3%  1: 34.8%  2: 19.2%  3: 7.9%  4: 2.9%  5+: 3.9%
+   within one step on every knob: 86.6%
+   wrong together (if independent, joint = product):
+     knobs 0,1: joint 16.1%  product 12.5%   P(1 wrong | 0 wrong) 49.0%  P(1 wrong | 0 right) 32.7%
+     knobs 0,2: joint 16.1%  product 12.6%   P(2 wrong | 0 wrong) 48.9%  P(2 wrong | 0 right) 33.1%
+     knobs 1,2: joint 17.8%  product 14.6%   P(2 wrong | 1 wrong) 46.7%  P(2 wrong | 1 right) 33.2%
+
+2. THE ROUNDING REMAINDER (hint) AS A POINTER.  Of the landings wrong on a knob, how often is the optimum on the hint's side?
+   focus  : 75.8% of 8324
+   stig x : 72.4% of 9642
+   stig y : 73.4% of 9708
+   P(knob wrong) by size of the remainder |hint|:
+   focus  : [0.0,0.1) 22.8%  [0.1,0.2) 24.8%  [0.2,0.3) 30.4%  [0.3,0.4) 39.1%  [0.4,0.5) 50.2%
+   stig x : [0.0,0.1) 29.4%  [0.1,0.2) 31.3%  [0.2,0.3) 36.2%  [0.3,0.4) 43.3%  [0.4,0.5) 51.1%
+   stig y : [0.0,0.1) 31.1%  [0.1,0.2) 32.8%  [0.2,0.3) 35.3%  [0.3,0.4) 42.1%  [0.4,0.5) 50.7%
+   Undershoot or overshoot?  Of the landings wrong on a knob, the optimum lies further along the jump direction:
+   focus  : 53.0% of 6919
+   stig x : 58.9% of 7511
+   stig y : 57.7% of 7511
+   P(knob wrong) by jump length on that knob:
+   focus  : 0: 42.3% (n=3324)  1: 43.1% (n=7230)  2: 25.5% (n=4505)  3: 28.1% (n=6164)  4: 21.9% (n=4100)
+   stig x : 0: 51.7% (n=4120)  1: 48.3% (n=6893)  2: 29.8% (n=3492)  3: 32.7% (n=6738)  4: 22.7% (n=4088)
+   stig y : 0: 53.4% (n=4116)  1: 48.5% (n=6709)  2: 30.4% (n=3728)  3: 33.3% (n=6782)  4: 21.5% (n=4009)
+
+3. TRANSFER: after imaging focus+1 and focus-1 at the landing, what do we know about the stigmators?
+   landing sharper than BOTH focus neighbours by (log units), split at its quantiles -> P(a stigmator is wrong), P(landing exact)
+     [-1.369, -0.203]  n= 2541  stig wrong  47.7%   focus wrong  99.7%   exact   0.0%
+     [-0.203, -0.060]  n= 3823  stig wrong  75.5%   focus wrong  86.2%   exact   0.0%
+     [-0.060, +0.038]  n= 6379  stig wrong  88.3%   focus wrong  34.6%   exact   7.5%
+     [+0.038, +0.125]  n= 6360  stig wrong  55.4%   focus wrong   4.0%   exact  44.5%
+     [+0.125, +0.252]  n= 3879  stig wrong  33.7%   focus wrong   1.9%   exact  65.3%
+     [+0.252, +1.170]  n= 2574  stig wrong  16.0%   focus wrong   0.0%   exact  84.0%
+   and the same using the stig-x pair to predict the others:
+     [-0.924, -0.141]  n= 2546  focus or stig y wrong  34.6%   stig x wrong 100.0%   exact   0.0%
+     [-0.141, -0.048]  n= 3835  focus or stig y wrong  60.8%   stig x wrong  82.8%   exact   5.5%
+     [-0.048, +0.008]  n= 6339  focus or stig y wrong  92.6%   stig x wrong  52.1%   exact   0.0%
+     [+0.008, +0.077]  n= 6367  focus or stig y wrong  59.4%   stig x wrong   8.7%   exact  40.6%
+     [+0.077, +0.172]  n= 4171  focus or stig y wrong  25.3%   stig x wrong   0.2%   exact  74.7%
+     [+0.172, +0.800]  n= 2666  focus or stig y wrong   3.5%   stig x wrong   2.7%   exact  95.2%
+
+4. WHERE THE FINISH SPENDS IMAGES (8 are the probes and the jump)
+   landing 0  steps away:  31.3% of episodes   images 15.28   success  97.3%   least possible with perfect knowledge: 8.0
+   landing 1  steps away:  34.8% of episodes   images 16.73   success  91.4%   least possible with perfect knowledge: 9.0
+   landing 2  steps away:  19.2% of episodes   images 19.03   success  80.1%   least possible with perfect knowledge: 10.0
+   landing 3+ steps away:  14.7% of episodes   images 24.46   success  51.4%   least possible with perfect knowledge: 12.0
+   floor if every check were skipped (pure oracle walk): 9.32 images.   now: 17.85
+
+done in 56s
+fc02 start 19:17:19
+5 folds in parallel, 2 threads each. Each fold: 12 model fits then 8 volumes. Estimate 10 min in all.
+[fold 4] step 1/20: direction model 'all' 1/6 trained on 47935 states from 32 volumes; ~2099s left  (110s)
+[fold 2] step 1/20: direction model 'all' 1/6 trained on 47935 states from 32 volumes; ~2160s left  (114s)
+[fold 1] step 1/20: direction model 'all' 1/6 trained on 47935 states from 32 volumes; ~2176s left  (115s)
+[fold 0] step 1/20: direction model 'all' 1/6 trained on 47935 states from 32 volumes; ~2219s left  (117s)
+[fold 3] step 1/20: direction model 'all' 1/6 trained on 47935 states from 32 volumes; ~2231s left  (117s)
+[fold 4] step 2/20: direction model 'all' 2/6 trained on 47694 states from 32 volumes; ~2039s left  (227s)
+[fold 2] step 2/20: direction model 'all' 2/6 trained on 47694 states from 32 volumes; ~2057s left  (229s)
+[fold 1] step 2/20: direction model 'all' 2/6 trained on 47694 states from 32 volumes; ~2084s left  (232s)
+[fold 3] step 2/20: direction model 'all' 2/6 trained on 47694 states from 32 volumes; ~2104s left  (234s)
+[fold 0] step 2/20: direction model 'all' 2/6 trained on 47694 states from 32 volumes; ~2119s left  (235s)
+[fold 2] step 3/20: direction model 'all' 3/6 trained on 47728 states from 32 volumes; ~1938s left  (342s)
+[fold 4] step 3/20: direction model 'all' 3/6 trained on 47728 states from 32 volumes; ~1945s left  (343s)
+[fold 0] step 3/20: direction model 'all' 3/6 trained on 47728 states from 32 volumes; ~1969s left  (347s)
+[fold 1] step 3/20: direction model 'all' 3/6 trained on 47728 states from 32 volumes; ~1990s left  (351s)
+[fold 3] step 3/20: direction model 'all' 3/6 trained on 47728 states from 32 volumes; ~1993s left  (352s)
+[fold 2] step 4/20: direction model 'all' 4/6 trained on 47706 states from 32 volumes; ~1855s left  (464s)
+[fold 4] step 4/20: direction model 'all' 4/6 trained on 47706 states from 32 volumes; ~1867s left  (467s)
+[fold 0] step 4/20: direction model 'all' 4/6 trained on 47706 states from 32 volumes; ~1885s left  (471s)
+[fold 3] step 4/20: direction model 'all' 4/6 trained on 47706 states from 32 volumes; ~1903s left  (476s)
+[fold 1] step 4/20: direction model 'all' 4/6 trained on 47706 states from 32 volumes; ~1919s left  (480s)
+[fold 2] step 5/20: direction model 'all' 5/6 trained on 47717 states from 32 volumes; ~1764s left  (588s)
+[fold 4] step 5/20: direction model 'all' 5/6 trained on 47717 states from 32 volumes; ~1777s left  (592s)
+[fold 3] step 5/20: direction model 'all' 5/6 trained on 47717 states from 32 volumes; ~1779s left  (593s)
+[fold 0] step 5/20: direction model 'all' 5/6 trained on 47717 states from 32 volumes; ~1791s left  (597s)
+[fold 1] step 5/20: direction model 'all' 5/6 trained on 47717 states from 32 volumes; ~1810s left  (603s)
+[fold 4] step 6/20: direction model 'all' 6/6 trained on 47724 states from 32 volumes; ~1762s left  (755s)
+[fold 2] step 6/20: direction model 'all' 6/6 trained on 47724 states from 32 volumes; ~1768s left  (758s)
+[fold 3] step 6/20: direction model 'all' 6/6 trained on 47724 states from 32 volumes; ~1781s left  (763s)
+[fold 0] step 6/20: direction model 'all' 6/6 trained on 47724 states from 32 volumes; ~1809s left  (775s)
+[fold 1] step 6/20: direction model 'all' 6/6 trained on 47724 states from 32 volumes; ~1818s left  (779s)
+[fold 4] step 7/20: direction model 'raster' 1/6 trained on 14847 states from 10 volumes; ~1527s left  (822s)
+[fold 3] step 7/20: direction model 'raster' 1/6 trained on 16337 states from 11 volumes; ~1557s left  (838s)
+[fold 0] step 7/20: direction model 'raster' 1/6 trained on 13399 states from 9 volumes; ~1563s left  (842s)
+[fold 2] step 7/20: direction model 'raster' 1/6 trained on 16337 states from 11 volumes; ~1570s left  (845s)
+[fold 1] step 7/20: direction model 'raster' 1/6 trained on 16337 states from 11 volumes; ~1588s left  (855s)
+[fold 4] step 8/20: direction model 'raster' 2/6 trained on 14851 states from 10 volumes; ~1333s left  (888s)
+[fold 3] step 8/20: direction model 'raster' 2/6 trained on 16330 states from 11 volumes; ~1364s left  (909s)
+[fold 0] step 8/20: direction model 'raster' 2/6 trained on 13339 states from 9 volumes; ~1370s left  (914s)
+[fold 2] step 8/20: direction model 'raster' 2/6 trained on 16330 states from 11 volumes; ~1371s left  (914s)
+[fold 1] step 8/20: direction model 'raster' 2/6 trained on 16330 states from 11 volumes; ~1384s left  (923s)
+[fold 4] step 9/20: direction model 'raster' 3/6 trained on 14874 states from 10 volumes; ~1182s left  (967s)
+[fold 0] step 9/20: direction model 'raster' 3/6 trained on 13382 states from 9 volumes; ~1207s left  (988s)
+[fold 3] step 9/20: direction model 'raster' 3/6 trained on 16376 states from 11 volumes; ~1208s left  (988s)
+[fold 2] step 9/20: direction model 'raster' 3/6 trained on 16376 states from 11 volumes; ~1219s left  (997s)
+[fold 1] step 9/20: direction model 'raster' 3/6 trained on 16376 states from 11 volumes; ~1231s left  (1007s)
+[fold 4] step 10/20: direction model 'raster' 4/6 trained on 14719 states from 10 volumes; ~1053s left  (1053s)
+[fold 0] step 10/20: direction model 'raster' 4/6 trained on 13236 states from 9 volumes; ~1080s left  (1080s)
+[fold 3] step 10/20: direction model 'raster' 4/6 trained on 16251 states from 11 volumes; ~1083s left  (1083s)
+[fold 2] step 10/20: direction model 'raster' 4/6 trained on 16251 states from 11 volumes; ~1089s left  (1089s)
+[fold 1] step 10/20: direction model 'raster' 4/6 trained on 16251 states from 11 volumes; ~1103s left  (1103s)
+[fold 4] step 11/20: direction model 'raster' 5/6 trained on 15022 states from 10 volumes; ~928s left  (1135s)
+[fold 0] step 11/20: direction model 'raster' 5/6 trained on 13531 states from 9 volumes; ~945s left  (1155s)
+[fold 2] step 11/20: direction model 'raster' 5/6 trained on 16528 states from 11 volumes; ~959s left  (1172s)
+[fold 3] step 11/20: direction model 'raster' 5/6 trained on 16528 states from 11 volumes; ~959s left  (1173s)
+[fold 1] step 11/20: direction model 'raster' 5/6 trained on 16528 states from 11 volumes; ~970s left  (1185s)
+[fold 4] step 12/20: direction model 'raster' 6/6 trained on 14753 states from 10 volumes; ~806s left  (1209s)
+[fold 0] step 12/20: direction model 'raster' 6/6 trained on 13248 states from 9 volumes; ~821s left  (1231s)
+[fold 4] step 13/20: vol_03 no skip 100.0% / 14.95   tau 0.1 100.0% / 10.25; ~183s left  (1236s)
+[fold 3] step 12/20: direction model 'raster' 6/6 trained on 16270 states from 11 volumes; ~828s left  (1242s)
+[fold 2] step 12/20: direction model 'raster' 6/6 trained on 16270 states from 11 volumes; ~832s left  (1248s)
+[fold 1] step 12/20: direction model 'raster' 6/6 trained on 16270 states from 11 volumes; ~835s left  (1253s)
+[fold 0] step 13/20: vol_01 no skip 100.0% / 15.22   tau 0.1 100.0% / 10.51; ~193s left  (1260s)
+[fold 3] step 13/20: vol_07 no skip 100.0% / 15.05   tau 0.1 100.0% / 12.31; ~119s left  (1260s)
+[fold 2] step 13/20: vol_04 no skip 100.0% / 15.20   tau 0.1 100.0% / 11.00; ~108s left  (1264s)
+[fold 1] step 13/20: vol_11 no skip 100.0% / 15.57   tau 0.1 90.4% / 10.80; ~114s left  (1270s)
+[fold 4] step 14/20: vol_08 no skip 100.0% / 16.08   tau 0.1 100.0% / 12.54; ~183s left  (1271s)
+[fold 0] step 14/20: vol_02 no skip 93.9% / 15.43   tau 0.1 93.9% / 11.98; ~143s left  (1280s)
+[fold 2] step 14/20: vol_06 no skip 100.0% / 15.01   tau 0.1 97.7% / 11.87; ~94s left  (1280s)
+[fold 3] step 14/20: vol_10 no skip 86.6% / 16.85   tau 0.1 40.8% / 11.49; ~123s left  (1284s)
+[fold 0] step 15/20: vol_05 no skip 100.0% / 15.01   tau 0.1 100.0% / 10.43; ~106s left  (1296s)
+[fold 4] step 15/20: vol_13 no skip 99.7% / 16.43   tau 0.1 99.7% / 14.85; ~158s left  (1304s)
+[fold 1] step 14/20: vol_12 no skip 98.8% / 16.41   tau 0.1 98.8% / 15.22; ~156s left  (1306s)
+[fold 2] step 15/20: vol_18 no skip 100.0% / 15.65   tau 0.1 95.5% / 10.84; ~115s left  (1318s)
+[fold 0] step 16/20: vol_09 no skip 100.0% / 16.32   tau 0.1 100.0% / 14.35; ~103s left  (1335s)
+[fold 2] step 16/20: vol_19 no skip 100.0% / 15.60   tau 0.1 95.9% / 10.99; ~115s left  (1364s)
+[fold 3] step 15/20: vol_15 no skip 99.3% / 17.87   tau 0.1 99.2% / 13.26; ~243s left  (1389s)
+[fold 1] step 15/20: vol_21 no skip 60.6% / 17.58   tau 0.1 52.4% / 14.64; ~296s left  (1432s)
+[fold 0] step 17/20: vol_16 no skip 0.0% / 21.39   tau 0.1 3.8% / 14.50; ~137s left  (1460s)
+[fold 2] step 17/20: vol_22 no skip 86.8% / 15.45   tau 0.1 86.8% / 12.56; ~129s left  (1464s)
+[fold 4] step 16/20: vol_14 no skip 34.7% / 19.66   tau 0.1 34.7% / 15.99; ~340s left  (1550s)
+[fold 3] step 16/20: vol_17 no skip 0.0% / 24.59   tau 0.1 0.0% / 11.97; ~325s left  (1568s)
+[fold 0] step 18/20: vol_20 no skip 99.7% / 15.98   tau 0.1 99.5% / 11.50; ~125s left  (1606s)
+[fold 1] step 16/20: vol_25 no skip 95.6% / 16.10   tau 0.1 95.6% / 13.93; ~363s left  (1617s)
+[fold 2] step 18/20: vol_24 no skip 82.7% / 16.23   tau 0.1 75.9% / 12.20; ~136s left  (1658s)
+[fold 4] step 17/20: vol_23 no skip 99.2% / 15.20   tau 0.1 98.5% / 12.24; ~271s left  (1661s)
+[fold 3] step 17/20: vol_31 no skip 97.4% / 15.88   tau 0.1 97.4% / 12.98; ~261s left  (1678s)
+[fold 1] step 17/20: vol_26 no skip 100.0% / 15.83   tau 0.1 100.0% / 13.19; ~285s left  (1728s)
+[fold 0] step 19/20: vol_28 no skip 100.0% / 16.26   tau 0.1 99.9% / 14.08; ~71s left  (1731s)
+[fold 2] step 19/20: vol_27 no skip 91.2% / 15.77   tau 0.1 91.2% / 13.67; ~74s left  (1767s)
+[fold 3] step 18/20: vol_32 no skip 95.3% / 16.43   tau 0.1 95.3% / 12.52; ~177s left  (1775s)
+[fold 4] step 18/20: vol_30 no skip 90.1% / 17.45   tau 0.1 90.1% / 13.21; ~197s left  (1802s)
+[fold 1] step 18/20: vol_29 no skip 100.0% / 15.73   tau 0.1 100.0% / 11.79; ~185s left  (1810s)
+[fold 0] step 20/20: vol_39 no skip 94.0% / 15.64   tau 0.1 94.0% / 11.80; ~0s left  (1811s)
+[fold 2] step 20/20: vol_35 no skip 97.4% / 15.49   tau 0.1 97.4% / 10.66; ~0s left  (1829s)
+[fold 3] step 19/20: vol_34 no skip 97.5% / 15.73   tau 0.1 97.1% / 11.33; ~84s left  (1831s)
+[fold 1] step 19/20: vol_33 no skip 100.0% / 15.24   tau 0.1 98.2% / 9.97; ~84s left  (1840s)
+[fold 4] step 19/20: vol_36 no skip 99.9% / 15.55   tau 0.1 76.1% / 10.54; ~91s left  (1846s)
+[fold 3] step 20/20: vol_40 no skip 99.9% / 15.28   tau 0.1 96.6% / 10.94; ~0s left  (1869s)
+[fold 1] step 20/20: vol_37 no skip 100.0% / 15.42   tau 0.1 100.0% / 12.29; ~0s left  (1907s)
+[fold 4] step 20/20: vol_38 no skip 97.4% / 15.74   tau 0.1 84.5% / 11.41; ~0s left  (1929s)
+
+FINISH WITH SKIPPING, folds [0, 1, 2, 3, 4], every start (v3_clean on all 40: 85.2% / 17.85)
+  training   tau    exact   images   mean over volumes   volumes that lose >2 points vs no skip
+  all       0.00    87.2%   16.55    89.9%              -
+  all       0.02    86.6%   14.12    89.1%              10:-26 36:-8
+  all       0.05    86.0%   13.17    88.5%              10:-32 11:-5 18:-3 21:-8 36:-8 40:-2
+  all       0.10    84.6%   12.46    86.9%              06:-2 10:-46 11:-10 18:-5 19:-4 21:-8 24:-7 36:-24 38:-13 40:-3
+  all       0.15    82.7%   12.08    85.3%              06:-2 10:-53 11:-15 15:-11 18:-5 19:-4 20:-18 21:-8 24:-9 28:-2 30:-4 32:-5 33:-2 36:-24 38:-17 40:-7
+  all       0.20    80.8%   11.76    83.8%              06:-2 10:-55 11:-21 15:-18 18:-6 19:-5 20:-23 21:-10 24:-11 28:-7 29:-2 30:-4 32:-5 33:-9 34:-5 35:-5 36:-25 37:-8 38:-20 40:-9
+  all       0.30    78.4%   11.25    81.4%              06:-3 08:-3 10:-63 11:-24 15:-19 18:-7 19:-8 20:-29 21:-12 22:-2 24:-15 26:-8 28:-24 29:-3 30:-13 32:-17 33:-10 34:-5 35:-12 36:-27 37:-8 38:-22 39:-8 40:-10
+  raster    0.00    87.2%   16.78    89.8%              10:-4 22:-5 30:-4
+  raster    0.02    86.1%   14.80    88.3%              10:-46 21:-12 22:-5 30:-4 33:-5
+  raster    0.05    83.5%   13.85    85.8%              10:-51 11:-12 20:-4 21:-12 22:-5 24:-18 28:-16 30:-4 33:-9 34:-2 36:-19 38:-6 39:-7 40:-3
+  raster    0.10    80.8%   12.90    83.4%              06:-2 10:-55 11:-20 18:-4 19:-5 20:-27 21:-12 22:-5 24:-25 28:-16 29:-7 30:-4 33:-12 34:-17 36:-21 37:-13 38:-8 39:-7 40:-7
+  raster    0.15    78.1%   12.30    81.1%              06:-2 10:-58 11:-21 15:-3 18:-6 19:-10 20:-28 21:-15 22:-6 24:-28 26:-8 27:-12 28:-16 29:-14 30:-4 32:-7 33:-13 34:-26 35:-8 36:-21 37:-13 38:-13 39:-12 40:-12
+  raster    0.20    76.3%   11.92    79.5%              06:-2 10:-59 11:-21 14:-3 15:-3 18:-6 19:-16 20:-30 21:-16 22:-10 23:-3 24:-31 25:-5 26:-9 27:-12 28:-17 29:-22 30:-4 31:-4 32:-8 33:-14 34:-29 35:-18 36:-22 37:-13 38:-20 39:-12 40:-14
+  raster    0.30    71.2%   11.24    75.3%              01:-5 02:-3 04:-2 06:-3 08:-11 10:-60 11:-25 12:-3 14:-10 15:-27 18:-7 19:-16 20:-43 21:-18 22:-12 23:-5 24:-32 25:-8 26:-20 27:-13 28:-27 29:-23 30:-9 31:-9 32:-19 33:-14 34:-35 35:-26 36:-22 37:-23 38:-33 39:-24 40:-14
+
+done in 1932s
+FINISH DONE 19:49:32

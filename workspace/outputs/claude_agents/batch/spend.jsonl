@@ -1,0 +1,235 @@
+{"tag": "haiku:low:one", "kind": "batch", "n": 72, "usd": 0.0023472, "tokens_in": 42264, "tokens_out": 936, "unanswered": 0, "seconds": 130}
+{"tag": "haiku:low:table", "kind": "batch", "n": 200, "usd": 0.03885255, "tokens_in": 154006, "tokens_out": 124609, "unanswered": 0, "seconds": 142}
+{"tag": "haiku:low:rivals", "kind": "batch", "n": 155, "usd": 0.0105555, "tokens_in": 201035, "tokens_out": 2015, "unanswered": 0, "seconds": 186}
+{"tag": "haiku:low:rivals+table", "kind": "batch", "n": 200, "usd": 0.0171123, "tokens_in": 325406, "tokens_out": 3368, "unanswered": 0, "seconds": 191}
+{"tag": "stops haiku:low:one!", "kind": "live", "n": 42, "usd": 0.0027383999999999998, "tokens_in": 24654, "tokens_out": 546, "unanswered": 0, "seconds": 3}
+{"tag": "stops haiku:low:table!", "kind": "live", "n": 200, "usd": 0.0761747, "tokens_in": 146917, "tokens_out": 122966, "unanswered": 0, "seconds": 47}
+{"tag": "stops haiku:low:rivals+table!", "kind": "live", "n": 200, "usd": 0.0333337, "tokens_in": 318317, "tokens_out": 3004, "unanswered": 0, "seconds": 28}
+{"tag": "stops haiku:low:lines!", "kind": "live", "n": 200, "usd": 0.047998400000000004, "tokens_in": 181189, "tokens_out": 59759, "unanswered": 0, "seconds": 33}
+{"tag": "stops haiku:medium:lines!", "kind": "live", "n": 200, "usd": 0.1327214, "tokens_in": 181189, "tokens_out": 229205, "unanswered": 0, "seconds": 80}
+{"tag": "stops haiku:low:near+lines!", "kind": "live", "n": 200, "usd": 0.0378589, "tokens_in": 365589, "tokens_out": 2600, "unanswered": 0, "seconds": 28}
+{"tag": "hard haiku:low:pair!", "kind": "live", "n": 155, "usd": 0.014371, "tokens_in": 129735, "tokens_out": 2795, "unanswered": 0, "seconds": 18}
+{"tag": "hard haiku:low:cue!", "kind": "live", "n": 155, "usd": 0.015329500000000001, "tokens_in": 140120, "tokens_out": 2635, "unanswered": 0, "seconds": 16}
+{"tag": "stops opus:low:lines", "kind": "batch", "n": 100, "usd": 0.237226, "tokens_in": 91798, "tokens_out": 5363, "unanswered": 0, "seconds": 118}
+{"tag": "stops sonnet:low:lines", "kind": "batch", "n": 100, "usd": 0.108808, "tokens_in": 91798, "tokens_out": 3402, "unanswered": 0, "seconds": 127}
+{"tag": "hard haiku:low:pair-x2!", "kind": "live", "n": 155, "usd": 0.0326625, "tokens_in": 312015, "tokens_out": 2922, "unanswered": 0, "seconds": 49}
+{"tag": "hard haiku:low:crop!", "kind": "live", "n": 155, "usd": 0.028447, "tokens_in": 270785, "tokens_out": 2737, "unanswered": 0, "seconds": 33}
+{"tag": "hard haiku:low:crop-cue!", "kind": "live", "n": 155, "usd": 0.0294355, "tokens_in": 281170, "tokens_out": 2637, "unanswered": 0, "seconds": 30}
+{"tag": "hard haiku:low:pair-swap!", "kind": "live", "n": 147, "usd": 0.0136304, "tokens_in": 123039, "tokens_out": 2653, "unanswered": 0, "seconds": 11}
+{"tag": "hard haiku:medium:cue!", "kind": "live", "n": 155, "usd": 0.0174085, "tokens_in": 140120, "tokens_out": 6793, "unanswered": 0, "seconds": 12}
+{"tag": "stops opus:low:near+lines", "kind": "batch", "n": 100, "usd": 0.380296, "tokens_in": 183998, "tokens_out": 1230, "unanswered": 0, "seconds": 188}
+{"tag": "stops sonnet:low:near+lines", "kind": "batch", "n": 100, "usd": 0.189998, "tokens_in": 183998, "tokens_out": 1200, "unanswered": 0, "seconds": 186}
+{"tag": "stops opus:medium:lines", "kind": "batch", "n": 100, "usd": 0.835276, "tokens_in": 91798, "tokens_out": 65168, "unanswered": 0, "seconds": 118}
+{"tag": "stops sonnet:medium:lines", "kind": "batch", "n": 100, "usd": 0.129323, "tokens_in": 91798, "tokens_out": 7505, "unanswered": 0, "seconds": 127}
+{"tag": "hard sonnet:low:pair", "kind": "batch", "n": 155, "usd": 0.14290999999999998, "tokens_in": 129735, "tokens_out": 2635, "unanswered": 0, "seconds": 126}
+{"tag": "hard opus:low:pair", "kind": "batch", "n": 155, "usd": 0.28581999999999996, "tokens_in": 129735, "tokens_out": 2635, "unanswered": 0, "seconds": 199}
+{"tag": "stops opus:high:lines", "kind": "batch", "n": 100, "usd": 1.019336, "tokens_in": 91798, "tokens_out": 83574, "unanswered": 0, "seconds": 134}
+{"tag": "stops sonnet:high:lines", "kind": "batch", "n": 100, "usd": 0.522113, "tokens_in": 91798, "tokens_out": 86063, "unanswered": 0, "seconds": 125}
+{"tag": "hard opus:low:pair-swap", "kind": "batch", "n": 147, "usd": 0.271068, "tokens_in": 123039, "tokens_out": 2499, "unanswered": 0, "seconds": 116}
+{"tag": "hard sonnet:low:pair-swap", "kind": "batch", "n": 147, "usd": 0.135534, "tokens_in": 123039, "tokens_out": 2499, "unanswered": 0, "seconds": 198}
+{"tag": "hard sonnet:low:crop", "kind": "batch", "n": 155, "usd": 0.28396, "tokens_in": 270785, "tokens_out": 2635, "unanswered": 0, "seconds": 154}
+{"tag": "hard opus:low:crop", "kind": "batch", "n": 155, "usd": 0.56792, "tokens_in": 270785, "tokens_out": 2635, "unanswered": 0, "seconds": 216}
+{"tag": "hard sonnet:medium:pair", "kind": "batch", "n": 155, "usd": 0.14290999999999998, "tokens_in": 129735, "tokens_out": 2635, "unanswered": 0, "seconds": 115}
+{"tag": "hard opus:medium:pair", "kind": "batch", "n": 155, "usd": 0.34234, "tokens_in": 129735, "tokens_out": 8287, "unanswered": 0, "seconds": 140}
+{"tag": "belief haiku:low:t!", "kind": "live", "n": 158, "usd": 0.033656900000000003, "tokens_in": 160984, "tokens_out": 35117, "unanswered": 0, "seconds": 20}
+{"tag": "belief haiku:low:t-p!", "kind": "live", "n": 158, "usd": 0.0498773, "tokens_in": 174098, "tokens_out": 64935, "unanswered": 0, "seconds": 29}
+{"tag": "belief haiku:low:t-p-img!", "kind": "live", "n": 158, "usd": 0.04331, "tokens_in": 221260, "tokens_out": 42368, "unanswered": 0, "seconds": 22}
+{"tag": "belief haiku:medium:t!", "kind": "live", "n": 158, "usd": 0.1194639, "tokens_in": 160984, "tokens_out": 206731, "unanswered": 0, "seconds": 73}
+{"tag": "belief haiku:high:t-p!", "kind": "live", "n": 158, "usd": 0.2845458, "tokens_in": 174098, "tokens_out": 534272, "unanswered": 11, "seconds": 184}
+{"tag": "belief haiku:high:t!", "kind": "live", "n": 158, "usd": 0.2925339, "tokens_in": 160984, "tokens_out": 552871, "unanswered": 15, "seconds": 174}
+{"tag": "belief opus:medium:t-p-img", "kind": "batch", "n": 100, "usd": 0.443762, "tokens_in": 139496, "tokens_out": 16477, "unanswered": 0, "seconds": 127}
+{"tag": "belief sonnet:medium:t-p-img", "kind": "batch", "n": 100, "usd": 0.158496, "tokens_in": 139496, "tokens_out": 3800, "unanswered": 0, "seconds": 135}
+{"tag": "haiku:low:drive! round 1", "kind": "live", "n": 60, "usd": 0.0492613, "tokens_in": 73328, "tokens_out": 83857, "unanswered": 0, "seconds": 36}
+{"tag": "haiku:low:drive! round 2", "kind": "live", "n": 60, "usd": 0.048241, "tokens_in": 74310, "tokens_out": 81620, "unanswered": 0, "seconds": 32}
+{"tag": "haiku:low:drive! round 3", "kind": "live", "n": 60, "usd": 0.0476971, "tokens_in": 75306, "tokens_out": 80333, "unanswered": 0, "seconds": 32}
+{"tag": "haiku:low:drive! round 4", "kind": "live", "n": 60, "usd": 0.0495768, "tokens_in": 76298, "tokens_out": 83894, "unanswered": 0, "seconds": 32}
+{"tag": "haiku:low:drive! round 5", "kind": "live", "n": 60, "usd": 0.0488741, "tokens_in": 77176, "tokens_out": 82313, "unanswered": 0, "seconds": 32}
+{"tag": "haiku:low:drive! round 6", "kind": "live", "n": 60, "usd": 0.0520276, "tokens_in": 78116, "tokens_out": 88432, "unanswered": 0, "seconds": 32}
+{"tag": "haiku:low:drive! round 7", "kind": "live", "n": 60, "usd": 0.0507841, "tokens_in": 79006, "tokens_out": 85767, "unanswered": 0, "seconds": 31}
+{"tag": "haiku:low:drive! round 8", "kind": "live", "n": 60, "usd": 0.0501606, "tokens_in": 79836, "tokens_out": 84354, "unanswered": 0, "seconds": 32}
+{"tag": "haiku:low:drive! round 9", "kind": "live", "n": 60, "usd": 0.0519362, "tokens_in": 80742, "tokens_out": 87724, "unanswered": 0, "seconds": 34}
+{"tag": "haiku:low:drive! round 10", "kind": "live", "n": 60, "usd": 0.0496963, "tokens_in": 81628, "tokens_out": 83067, "unanswered": 0, "seconds": 31}
+{"tag": "haiku:low:drive! round 11", "kind": "live", "n": 60, "usd": 0.0541348, "tokens_in": 82598, "tokens_out": 91750, "unanswered": 0, "seconds": 34}
+{"tag": "haiku:low:drive! round 12", "kind": "live", "n": 60, "usd": 0.0538304, "tokens_in": 83474, "tokens_out": 90966, "unanswered": 0, "seconds": 34}
+{"tag": "haiku:low:drive! round 13", "kind": "live", "n": 60, "usd": 0.0546859, "tokens_in": 84424, "tokens_out": 92487, "unanswered": 0, "seconds": 33}
+{"tag": "haiku:low:drive! round 14", "kind": "live", "n": 60, "usd": 0.0553806, "tokens_in": 85306, "tokens_out": 93700, "unanswered": 0, "seconds": 34}
+{"tag": "haiku:low:drive! round 15", "kind": "live", "n": 60, "usd": 0.0589141, "tokens_in": 86196, "tokens_out": 100589, "unanswered": 0, "seconds": 37}
+{"tag": "haiku:low:drive! round 16", "kind": "live", "n": 60, "usd": 0.0584075, "tokens_in": 87090, "tokens_out": 99397, "unanswered": 0, "seconds": 35}
+{"tag": "haiku:low:drive! round 17", "kind": "live", "n": 60, "usd": 0.0552391, "tokens_in": 88006, "tokens_out": 92877, "unanswered": 0, "seconds": 34}
+{"tag": "haiku:low:drive! round 18", "kind": "live", "n": 60, "usd": 0.060409, "tokens_in": 88900, "tokens_out": 103038, "unanswered": 0, "seconds": 37}
+{"tag": "haiku:low:drive! round 19", "kind": "live", "n": 59, "usd": 0.0600865, "tokens_in": 88295, "tokens_out": 102514, "unanswered": 0, "seconds": 36}
+{"tag": "haiku:low:drive! round 20", "kind": "live", "n": 59, "usd": 0.0639787, "tokens_in": 89172, "tokens_out": 110123, "unanswered": 1, "seconds": 44}
+{"tag": "haiku:low:drive! round 21", "kind": "live", "n": 59, "usd": 0.052355, "tokens_in": 90065, "tokens_out": 86697, "unanswered": 0, "seconds": 34}
+{"tag": "haiku:medium:drive! round 1", "kind": "live", "n": 60, "usd": 0.0655033, "tokens_in": 73328, "tokens_out": 116341, "unanswered": 0, "seconds": 46}
+{"tag": "haiku:medium:drive! round 2", "kind": "live", "n": 60, "usd": 0.0624835, "tokens_in": 74330, "tokens_out": 110101, "unanswered": 0, "seconds": 46}
+{"tag": "haiku:medium:drive! round 3", "kind": "live", "n": 60, "usd": 0.0686223, "tokens_in": 75298, "tokens_out": 122185, "unanswered": 0, "seconds": 44}
+{"tag": "haiku:medium:drive! round 4", "kind": "live", "n": 60, "usd": 0.0646103, "tokens_in": 76208, "tokens_out": 113979, "unanswered": 0, "seconds": 41}
+{"tag": "haiku:low:drive:hint=1,pics=3 round 1", "kind": "batch", "n": 60, "usd": 0.00837715, "tokens_in": 118508, "tokens_out": 9807, "unanswered": 0, "seconds": 124}
+{"tag": "haiku:low:drive:hint=1 round 1", "kind": "batch", "n": 60, "usd": 0.01670365, "tokens_in": 79808, "tokens_out": 50853, "unanswered": 0, "seconds": 134}
+{"tag": "haiku:medium:review:pics=1 round 1", "kind": "batch", "n": 113, "usd": 0.03918535, "tokens_in": 182252, "tokens_out": 120291, "unanswered": 0, "seconds": 124}
+{"tag": "haiku:low:drive:hint=1,pics=3 round 2", "kind": "batch", "n": 60, "usd": 0.0083814, "tokens_in": 119528, "tokens_out": 9620, "unanswered": 0, "seconds": 126}
+{"tag": "haiku:medium:review round 1", "kind": "batch", "n": 113, "usd": 0.0617624, "tokens_in": 152588, "tokens_out": 216532, "unanswered": 0, "seconds": 167}
+{"tag": "haiku:low:drive:hint=1 round 2", "kind": "batch", "n": 60, "usd": 0.01848585, "tokens_in": 80812, "tokens_out": 57781, "unanswered": 0, "seconds": 125}
+{"tag": "haiku:medium:review:pics=1 round 2", "kind": "batch", "n": 91, "usd": 0.034583749999999996, "tokens_in": 162130, "tokens_out": 105909, "unanswered": 0, "seconds": 118}
+{"tag": "haiku:low:drive:hint=1 round 3", "kind": "batch", "n": 60, "usd": 0.0194356, "tokens_in": 81762, "tokens_out": 61390, "unanswered": 0, "seconds": 126}
+{"tag": "haiku:medium:review round 2", "kind": "batch", "n": 96, "usd": 0.04827535, "tokens_in": 132202, "tokens_out": 166661, "unanswered": 0, "seconds": 126}
+{"tag": "haiku:low:drive:hint=1,pics=3 round 3", "kind": "batch", "n": 60, "usd": 0.00933225, "tokens_in": 120500, "tokens_out": 13229, "unanswered": 0, "seconds": 132}
+{"tag": "haiku:low:drive:hint=1,pics=3 round 4", "kind": "batch", "n": 60, "usd": 0.011255600000000001, "tokens_in": 121522, "tokens_out": 20718, "unanswered": 0, "seconds": 125}
+{"tag": "haiku:medium:review:pics=1 round 3", "kind": "batch", "n": 64, "usd": 0.02380605, "tokens_in": 121951, "tokens_out": 70834, "unanswered": 0, "seconds": 177}
+{"tag": "haiku:low:drive:hint=1 round 4", "kind": "batch", "n": 60, "usd": 0.02059055, "tokens_in": 82736, "tokens_out": 65815, "unanswered": 0, "seconds": 143}
+{"tag": "haiku:medium:review round 3", "kind": "batch", "n": 73, "usd": 0.037107, "tokens_in": 102845, "tokens_out": 127859, "unanswered": 0, "seconds": 142}
+{"tag": "haiku:low:drive:hint=1,pics=3 round 5", "kind": "batch", "n": 60, "usd": 0.0122961, "tokens_in": 122492, "tokens_out": 24686, "unanswered": 0, "seconds": 127}
+{"tag": "haiku:medium:review:pics=1 round 4", "kind": "batch", "n": 46, "usd": 0.01794705, "tokens_in": 94671, "tokens_out": 52854, "unanswered": 0, "seconds": 127}
+{"tag": "haiku:medium:review round 4", "kind": "batch", "n": 50, "usd": 0.02700095, "tokens_in": 72629, "tokens_out": 93478, "unanswered": 0, "seconds": 117}
+{"tag": "haiku:low:drive:hint=1 round 5", "kind": "batch", "n": 60, "usd": 0.0205185, "tokens_in": 83710, "tokens_out": 65332, "unanswered": 0, "seconds": 134}
+{"tag": "haiku:low:drive:hint=1 round 6", "kind": "batch", "n": 60, "usd": 0.0209973, "tokens_in": 84686, "tokens_out": 67052, "unanswered": 0, "seconds": 110}
+{"tag": "haiku:low:drive:hint=1,pics=3 round 6", "kind": "batch", "n": 60, "usd": 0.0121822, "tokens_in": 123394, "tokens_out": 24050, "unanswered": 0, "seconds": 129}
+{"tag": "haiku:medium:review:pics=1 round 5", "kind": "batch", "n": 26, "usd": 0.0099345, "tokens_in": 56175, "tokens_out": 28503, "unanswered": 0, "seconds": 135}
+{"tag": "haiku:medium:review round 5", "kind": "batch", "n": 22, "usd": 0.01226705, "tokens_in": 32666, "tokens_out": 42535, "unanswered": 0, "seconds": 142}
+{"tag": "haiku:low:drive:hint=1 round 7", "kind": "batch", "n": 60, "usd": 0.0212183, "tokens_in": 85536, "tokens_out": 67766, "unanswered": 0, "seconds": 135}
+{"tag": "haiku:medium:review:pics=1 round 6", "kind": "batch", "n": 12, "usd": 0.0057506, "tokens_in": 26012, "tokens_out": 17800, "unanswered": 0, "seconds": 127}
+{"tag": "haiku:low:drive:hint=1,pics=3 round 7", "kind": "batch", "n": 60, "usd": 0.01248775, "tokens_in": 124360, "tokens_out": 25079, "unanswered": 0, "seconds": 141}
+{"tag": "haiku:medium:review round 6", "kind": "batch", "n": 14, "usd": 0.0073335, "tokens_in": 21215, "tokens_out": 25091, "unanswered": 0, "seconds": 125}
+{"tag": "haiku:medium:review:pics=1 round 7", "kind": "batch", "n": 3, "usd": 0.00133375, "tokens_in": 6440, "tokens_out": 4047, "unanswered": 0, "seconds": 134}
+{"tag": "haiku:low:drive:hint=1 round 8", "kind": "batch", "n": 60, "usd": 0.0220159, "tokens_in": 86488, "tokens_out": 70766, "unanswered": 0, "seconds": 143}
+{"tag": "haiku:medium:review round 7", "kind": "batch", "n": 6, "usd": 0.00309945, "tokens_in": 9184, "tokens_out": 10561, "unanswered": 0, "seconds": 134}
+{"tag": "haiku:low:drive:hint=1,pics=3 round 8", "kind": "batch", "n": 60, "usd": 0.0160358, "tokens_in": 125276, "tokens_out": 39088, "unanswered": 0, "seconds": 133}
+{"tag": "haiku:low:drive:hint=1 round 9", "kind": "batch", "n": 60, "usd": 0.0212898, "tokens_in": 87336, "tokens_out": 67692, "unanswered": 0, "seconds": 118}
+{"tag": "haiku:low:drive:hint=1,pics=3 round 9", "kind": "batch", "n": 60, "usd": 0.01477355, "tokens_in": 126166, "tokens_out": 33861, "unanswered": 0, "seconds": 125}
+{"tag": "haiku:low:drive:hint=1 round 10", "kind": "batch", "n": 60, "usd": 0.02127275, "tokens_in": 88220, "tokens_out": 67447, "unanswered": 0, "seconds": 126}
+{"tag": "haiku:low:drive:hint=1,pics=3 round 10", "kind": "batch", "n": 60, "usd": 0.01498595, "tokens_in": 127044, "tokens_out": 34535, "unanswered": 0, "seconds": 176}
+{"tag": "haiku:low:drive:hint=1 round 11", "kind": "batch", "n": 60, "usd": 0.02099305, "tokens_in": 89086, "tokens_out": 66155, "unanswered": 0, "seconds": 134}
+{"tag": "haiku:low:drive:hint=1,pics=3 round 11", "kind": "batch", "n": 60, "usd": 0.01614085, "tokens_in": 127922, "tokens_out": 38979, "unanswered": 0, "seconds": 127}
+{"tag": "opus:medium:review:pics=1 round 1", "kind": "batch", "n": 113, "usd": 1.549394, "tokens_in": 182252, "tokens_out": 118489, "unanswered": 0, "seconds": 120}
+{"tag": "haiku:low:drive:hint=1 round 12", "kind": "batch", "n": 60, "usd": 0.02169995, "tokens_in": 90004, "tokens_out": 68799, "unanswered": 0, "seconds": 125}
+{"tag": "sonnet:medium:review:pics=1 round 1", "kind": "batch", "n": 113, "usd": 0.260877, "tokens_in": 182252, "tokens_out": 15725, "unanswered": 1, "seconds": 185}
+{"tag": "haiku:low:drive:hint=1,pics=3 round 12", "kind": "batch", "n": 60, "usd": 0.01402065, "tokens_in": 128788, "tokens_out": 30325, "unanswered": 0, "seconds": 128}
+{"tag": "opus:medium:review:pics=1 round 2", "kind": "batch", "n": 84, "usd": 1.147136, "tokens_in": 151088, "tokens_out": 84496, "unanswered": 0, "seconds": 116}
+{"tag": "haiku:low:drive:hint=1 round 13", "kind": "batch", "n": 60, "usd": 0.0225873, "tokens_in": 90916, "tokens_out": 72166, "unanswered": 0, "seconds": 134}
+{"tag": "sonnet:medium:review:pics=1 round 2", "kind": "batch", "n": 98, "usd": 0.250462, "tokens_in": 176272, "tokens_out": 14838, "unanswered": 1, "seconds": 126}
+{"tag": "opus:medium:review:pics=1 round 3", "kind": "batch", "n": 57, "usd": 0.792524, "tokens_in": 112062, "tokens_out": 56840, "unanswered": 0, "seconds": 134}
+{"tag": "haiku:low:drive:hint=1,pics=3 round 13", "kind": "batch", "n": 60, "usd": 0.0148314, "tokens_in": 129678, "tokens_out": 33390, "unanswered": 0, "seconds": 150}
+{"tag": "sonnet:medium:review:pics=1 round 3", "kind": "batch", "n": 69, "usd": 0.165947, "tokens_in": 133787, "tokens_out": 6432, "unanswered": 1, "seconds": 111}
+{"tag": "haiku:low:drive:hint=1 round 14", "kind": "batch", "n": 60, "usd": 0.022647399999999998, "tokens_in": 91808, "tokens_out": 72228, "unanswered": 0, "seconds": 134}
+{"tag": "opus:medium:review:pics=1 round 4", "kind": "batch", "n": 33, "usd": 0.447564, "tokens_in": 68137, "tokens_out": 31129, "unanswered": 0, "seconds": 121}
+{"tag": "haiku:low:drive:hint=1,pics=3 round 14", "kind": "batch", "n": 60, "usd": 0.0152771, "tokens_in": 130582, "tokens_out": 34992, "unanswered": 0, "seconds": 118}
+{"tag": "sonnet:medium:review:pics=1 round 4", "kind": "batch", "n": 45, "usd": 0.145886, "tokens_in": 93006, "tokens_out": 10576, "unanswered": 1, "seconds": 134}
+{"tag": "haiku:low:drive:hint=1 round 15", "kind": "batch", "n": 60, "usd": 0.024329, "tokens_in": 92720, "tokens_out": 78772, "unanswered": 0, "seconds": 134}
+{"tag": "haiku:low:drive:hint=1,pics=3 round 15", "kind": "batch", "n": 60, "usd": 0.0166353, "tokens_in": 131466, "tokens_out": 40248, "unanswered": 0, "seconds": 135}
+{"tag": "opus:medium:review:pics=1 round 5", "kind": "batch", "n": 11, "usd": 0.18187, "tokens_in": 24335, "tokens_out": 13320, "unanswered": 0, "seconds": 137}
+{"tag": "sonnet:medium:review:pics=1 round 5", "kind": "batch", "n": 20, "usd": 0.048954, "tokens_in": 43124, "tokens_out": 1166, "unanswered": 0, "seconds": 136}
+{"tag": "haiku:low:drive:hint=1 round 16", "kind": "batch", "n": 59, "usd": 0.02388845, "tokens_in": 92054, "tokens_out": 77143, "unanswered": 0, "seconds": 135}
+{"tag": "haiku:low:drive:hint=1,pics=3 round 16", "kind": "batch", "n": 60, "usd": 0.01775865, "tokens_in": 132368, "tokens_out": 44561, "unanswered": 0, "seconds": 129}
+{"tag": "sonnet:medium:review:pics=1 round 6", "kind": "batch", "n": 5, "usd": 0.012728, "tokens_in": 11263, "tokens_out": 293, "unanswered": 0, "seconds": 69}
+{"tag": "haiku:low:drive:hint=1 round 17", "kind": "batch", "n": 59, "usd": 0.02410205, "tokens_in": 92971, "tokens_out": 77814, "unanswered": 0, "seconds": 68}
+{"tag": "opus:medium:review:pics=1 round 6", "kind": "batch", "n": 3, "usd": 0.045512000000000004, "tokens_in": 6836, "tokens_out": 3184, "unanswered": 0, "seconds": 153}
+{"tag": "sonnet:medium:review:pics=1 round 7", "kind": "batch", "n": 2, "usd": 0.0050880000000000005, "tokens_in": 4493, "tokens_out": 119, "unanswered": 0, "seconds": 75}
+{"tag": "haiku:low:drive:hint=1,pics=3 round 17", "kind": "batch", "n": 60, "usd": 0.01692465, "tokens_in": 133238, "tokens_out": 41051, "unanswered": 0, "seconds": 134}
+{"tag": "haiku:low:drive:hint=1 round 18", "kind": "batch", "n": 59, "usd": 0.0237038, "tokens_in": 93856, "tokens_out": 76044, "unanswered": 0, "seconds": 134}
+{"tag": "haiku:low:drive:hint=1,pics=3 round 18", "kind": "batch", "n": 60, "usd": 0.0169785, "tokens_in": 134140, "tokens_out": 41086, "unanswered": 0, "seconds": 121}
+{"tag": "haiku:low:drive:hint=1 round 19", "kind": "batch", "n": 59, "usd": 0.0256704, "tokens_in": 94723, "tokens_out": 83737, "unanswered": 0, "seconds": 117}
+{"tag": "haiku:low:drive:hint=1 round 20", "kind": "batch", "n": 59, "usd": 0.02708195, "tokens_in": 95614, "tokens_out": 89205, "unanswered": 0, "seconds": 117}
+{"tag": "haiku:low:drive:hint=1,pics=3 round 19", "kind": "batch", "n": 60, "usd": 0.0181429, "tokens_in": 135078, "tokens_out": 45556, "unanswered": 0, "seconds": 119}
+{"tag": "sonnet:medium:review:pics=1,sure=.75 round 1", "kind": "batch", "n": 115, "usd": 0.263409, "tokens_in": 186269, "tokens_out": 15428, "unanswered": 1, "seconds": 143}
+{"tag": "haiku:low:drive:hint=1 round 21", "kind": "batch", "n": 59, "usd": 0.0224852, "tokens_in": 96539, "tokens_out": 70633, "unanswered": 0, "seconds": 201}
+{"tag": "haiku:low:drive:hint=1,pics=3 round 20", "kind": "batch", "n": 60, "usd": 0.0187199, "tokens_in": 135948, "tokens_out": 47690, "unanswered": 0, "seconds": 203}
+{"tag": "sonnet:medium:review:pics=1,sure=.75 round 2", "kind": "batch", "n": 82, "usd": 0.210609, "tokens_in": 146909, "tokens_out": 12740, "unanswered": 1, "seconds": 194}
+{"tag": "haiku:low:drive:hint=1,pics=3 round 21", "kind": "batch", "n": 60, "usd": 0.0136214, "tokens_in": 136858, "tokens_out": 27114, "unanswered": 0, "seconds": 144}
+{"tag": "haiku:medium:review:pics=1,sure=.75 round 1", "kind": "batch", "n": 228, "usd": 0.08102755, "tokens_in": 366166, "tokens_out": 250877, "unanswered": 0, "seconds": 212}
+{"tag": "sonnet:medium:review:pics=1,sure=.75 round 3", "kind": "batch", "n": 59, "usd": 0.131531, "tokens_in": 114261, "tokens_out": 3454, "unanswered": 0, "seconds": 109}
+{"tag": "opus:low:drive:sure=.8 round 1", "kind": "batch", "n": 60, "usd": 0.348842, "tokens_in": 73296, "tokens_out": 20225, "unanswered": 0, "seconds": 109}
+{"tag": "sonnet:low:drive:sure=.8 round 1", "kind": "batch", "n": 60, "usd": 0.088751, "tokens_in": 73296, "tokens_out": 3091, "unanswered": 0, "seconds": 109}
+{"tag": "haiku:low:drive:sure=.8 round 1", "kind": "batch", "n": 120, "usd": 0.04986935, "tokens_in": 146632, "tokens_out": 170151, "unanswered": 0, "seconds": 109}
+{"tag": "sonnet:medium:review:pics=1,sure=.75 round 4", "kind": "batch", "n": 31, "usd": 0.11165699999999999, "tokens_in": 62877, "tokens_out": 9756, "unanswered": 1, "seconds": 123}
+{"tag": "haiku:medium:review:pics=1,sure=.75 round 2", "kind": "batch", "n": 165, "usd": 0.05984455, "tokens_in": 291351, "tokens_out": 181108, "unanswered": 0, "seconds": 155}
+{"tag": "haiku:low:drive:sure=.8 round 2", "kind": "batch", "n": 119, "usd": 0.0495612, "tokens_in": 147424, "tokens_out": 168760, "unanswered": 0, "seconds": 109}
+{"tag": "sonnet:low:drive:sure=.8 round 2", "kind": "batch", "n": 60, "usd": 0.08984400000000001, "tokens_in": 74374, "tokens_out": 3094, "unanswered": 0, "seconds": 118}
+{"tag": "opus:low:drive:sure=.8 round 2", "kind": "batch", "n": 60, "usd": 0.32637, "tokens_in": 74360, "tokens_out": 17765, "unanswered": 0, "seconds": 126}
+{"tag": "sonnet:medium:review:pics=1,sure=.75 round 5", "kind": "batch", "n": 17, "usd": 0.05011, "tokens_in": 37340, "tokens_out": 2554, "unanswered": 1, "seconds": 128}
+{"tag": "sonnet:low:drive:sure=.8 round 3", "kind": "batch", "n": 60, "usd": 0.110736, "tokens_in": 75436, "tokens_out": 7060, "unanswered": 0, "seconds": 118}
+{"tag": "haiku:low:drive:sure=.8 round 3", "kind": "batch", "n": 119, "usd": 0.04861315, "tokens_in": 149333, "tokens_out": 164586, "unanswered": 0, "seconds": 125}
+{"tag": "opus:low:drive:sure=.8 round 3", "kind": "batch", "n": 59, "usd": 0.359512, "tokens_in": 74111, "tokens_out": 21129, "unanswered": 0, "seconds": 118}
+{"tag": "haiku:medium:review:pics=1,sure=.75 round 3", "kind": "batch", "n": 114, "usd": 0.0445811, "tokens_in": 217452, "tokens_out": 134834, "unanswered": 0, "seconds": 178}
+{"tag": "sonnet:medium:review:pics=1,sure=.75 round 6", "kind": "batch", "n": 11, "usd": 0.028717, "tokens_in": 25467, "tokens_out": 650, "unanswered": 0, "seconds": 130}
+{"tag": "haiku:low:drive:sure=.8 round 4", "kind": "batch", "n": 119, "usd": 0.04770585, "tokens_in": 151222, "tokens_out": 160579, "unanswered": 0, "seconds": 134}
+{"tag": "sonnet:medium:review:pics=1,sure=.75 round 7", "kind": "batch", "n": 6, "usd": 0.015708, "tokens_in": 13938, "tokens_out": 354, "unanswered": 0, "seconds": 69}
+{"tag": "opus:low:drive:sure=.8 round 4", "kind": "batch", "n": 59, "usd": 0.376058, "tokens_in": 75024, "tokens_out": 22601, "unanswered": 0, "seconds": 134}
+{"tag": "haiku:medium:review:pics=1,sure=.75 round 4", "kind": "batch", "n": 66, "usd": 0.02625845, "tokens_in": 133864, "tokens_out": 78261, "unanswered": 0, "seconds": 133}
+{"tag": "sonnet:low:drive:sure=.8 round 4", "kind": "batch", "n": 60, "usd": 0.098886, "tokens_in": 76396, "tokens_out": 4498, "unanswered": 0, "seconds": 152}
+{"tag": "demo review round 1", "kind": "live", "n": 1, "usd": 0.0005917, "tokens_in": 1497, "tokens_out": 884, "unanswered": 0, "seconds": 6}
+{"tag": "demo review round 2", "kind": "live", "n": 1, "usd": 0.0007769, "tokens_in": 1529, "tokens_out": 1248, "unanswered": 0, "seconds": 8}
+{"tag": "demo review round 3", "kind": "live", "n": 1, "usd": 0.0006641, "tokens_in": 1526, "tokens_out": 1023, "unanswered": 0, "seconds": 6}
+{"tag": "demo review round 4", "kind": "live", "n": 1, "usd": 0.0009087, "tokens_in": 1767, "tokens_out": 1464, "unanswered": 0, "seconds": 8}
+{"tag": "demo review round 1", "kind": "live", "n": 1, "usd": 0.0006659, "tokens_in": 1554, "tokens_out": 1021, "unanswered": 0, "seconds": 6}
+{"tag": "demo review round 2", "kind": "live", "n": 1, "usd": 0.0006517000000000001, "tokens_in": 1792, "tokens_out": 945, "unanswered": 0, "seconds": 5}
+{"tag": "sonnet:low:drive:sure=.8 round 5", "kind": "batch", "n": 60, "usd": 0.095571, "tokens_in": 77316, "tokens_out": 3651, "unanswered": 0, "seconds": 117}
+{"tag": "demo review round 3", "kind": "live", "n": 1, "usd": 0.0006933999999999999, "tokens_in": 1824, "tokens_out": 1022, "unanswered": 0, "seconds": 6}
+{"tag": "demo review round 1", "kind": "live", "n": 1, "usd": 0.0007053, "tokens_in": 1553, "tokens_out": 1100, "unanswered": 0, "seconds": 7}
+{"tag": "opus:low:drive:sure=.8 round 5", "kind": "batch", "n": 59, "usd": 0.354042, "tokens_in": 75891, "tokens_out": 20226, "unanswered": 0, "seconds": 143}
+{"tag": "demo review round 2", "kind": "live", "n": 1, "usd": 0.0008667000000000001, "tokens_in": 1792, "tokens_out": 1375, "unanswered": 0, "seconds": 8}
+{"tag": "sonnet:medium:review:pics=1,sure=.75 round 8", "kind": "batch", "n": 3, "usd": 0.049237, "tokens_in": 6827, "tokens_out": 8482, "unanswered": 1, "seconds": 154}
+{"tag": "demo review round 3", "kind": "live", "n": 1, "usd": 0.0012136, "tokens_in": 2031, "tokens_out": 2021, "unanswered": 0, "seconds": 11}
+{"tag": "demo review round 1", "kind": "live", "n": 1, "usd": 0.0005233999999999999, "tokens_in": 1464, "tokens_out": 754, "unanswered": 0, "seconds": 4}
+{"tag": "haiku:medium:review:pics=1,sure=.75 round 5", "kind": "batch", "n": 40, "usd": 0.0154672, "tokens_in": 86789, "tokens_out": 44511, "unanswered": 0, "seconds": 199}
+{"tag": "haiku:low:drive:sure=.8 round 5", "kind": "batch", "n": 119, "usd": 0.04819215, "tokens_in": 152973, "tokens_out": 162174, "unanswered": 0, "seconds": 210}
+{"tag": "sonnet:low:drive:sure=.8 round 6", "kind": "batch", "n": 60, "usd": 0.103542, "tokens_in": 78232, "tokens_out": 5062, "unanswered": 0, "seconds": 142}
+{"tag": "opus:low:drive:sure=.8 round 6", "kind": "batch", "n": 59, "usd": 0.37892, "tokens_in": 76740, "tokens_out": 22544, "unanswered": 0, "seconds": 134}
+{"tag": "haiku:medium:review:pics=1,sure=.75 round 6", "kind": "batch", "n": 27, "usd": 0.0125333, "tokens_in": 60811, "tokens_out": 37971, "unanswered": 0, "seconds": 129}
+{"tag": "haiku:low:drive:sure=.8 round 6", "kind": "batch", "n": 119, "usd": 0.04919285, "tokens_in": 154762, "tokens_out": 165819, "unanswered": 0, "seconds": 135}
+{"tag": "opus:low:drive:sure=.8 round 7", "kind": "batch", "n": 57, "usd": 0.354844, "tokens_in": 75067, "tokens_out": 20471, "unanswered": 0, "seconds": 117}
+{"tag": "sonnet:low:drive:sure=.8 round 7", "kind": "batch", "n": 59, "usd": 0.101833, "tokens_in": 77813, "tokens_out": 4804, "unanswered": 0, "seconds": 142}
+{"tag": "haiku:low:drive:sure=.8 round 7", "kind": "batch", "n": 117, "usd": 0.0509225, "tokens_in": 153975, "tokens_out": 172895, "unanswered": 0, "seconds": 109}
+{"tag": "haiku:medium:review:pics=1,sure=.75 round 7", "kind": "batch", "n": 15, "usd": 0.0064339, "tokens_in": 34618, "tokens_out": 18812, "unanswered": 0, "seconds": 129}
+{"tag": "sonnet:low:drive:sure=.8 round 8", "kind": "batch", "n": 59, "usd": 0.11669, "tokens_in": 78630, "tokens_out": 7612, "unanswered": 0, "seconds": 109}
+{"tag": "opus:low:drive:sure=.8 round 8", "kind": "batch", "n": 57, "usd": 0.341558, "tokens_in": 75914, "tokens_out": 18973, "unanswered": 0, "seconds": 142}
+{"tag": "haiku:medium:review:pics=1,sure=.75 round 8", "kind": "batch", "n": 10, "usd": 0.00448575, "tokens_in": 23235, "tokens_out": 13296, "unanswered": 0, "seconds": 111}
+{"tag": "haiku:low:drive:sure=.8 round 8", "kind": "batch", "n": 112, "usd": 0.0481423, "tokens_in": 149046, "tokens_out": 162760, "unanswered": 0, "seconds": 126}
+{"tag": "opus:low:drive:sure=.8 round 9", "kind": "batch", "n": 56, "usd": 0.344024, "tokens_in": 75412, "tokens_out": 19320, "unanswered": 0, "seconds": 117}
+{"tag": "sonnet:low:drive:sure=.8 round 9", "kind": "batch", "n": 59, "usd": 0.140317, "tokens_in": 79537, "tokens_out": 12156, "unanswered": 1, "seconds": 135}
+{"tag": "haiku:medium:review:pics=1,sure=.75 round 9", "kind": "batch", "n": 3, "usd": 0.0013871999999999999, "tokens_in": 7074, "tokens_out": 4134, "unanswered": 0, "seconds": 144}
+{"tag": "haiku:low:drive:sure=.8 round 9", "kind": "batch", "n": 111, "usd": 0.04770245, "tokens_in": 149389, "tokens_out": 160932, "unanswered": 1, "seconds": 143}
+{"tag": "opus:low:drive:sure=.8 round 10", "kind": "batch", "n": 56, "usd": 0.35553, "tokens_in": 76240, "tokens_out": 20305, "unanswered": 0, "seconds": 125}
+{"tag": "sonnet:low:drive:sure=.8 round 10", "kind": "batch", "n": 59, "usd": 0.130477, "tokens_in": 80492, "tokens_out": 9997, "unanswered": 1, "seconds": 143}
+{"tag": "opus:low:drive:sure=.8 round 11", "kind": "batch", "n": 54, "usd": 0.359458, "tokens_in": 74394, "tokens_out": 21067, "unanswered": 0, "seconds": 75}
+{"tag": "haiku:low:drive:sure=.8 round 10", "kind": "batch", "n": 107, "usd": 0.04638645, "tokens_in": 145564, "tokens_out": 156433, "unanswered": 0, "seconds": 134}
+{"tag": "sonnet:low:drive:sure=.8 round 11", "kind": "batch", "n": 59, "usd": 0.151962, "tokens_in": 81387, "tokens_out": 14115, "unanswered": 0, "seconds": 125}
+{"tag": "opus:low:drive:sure=.8 round 12", "kind": "batch", "n": 51, "usd": 0.291192, "tokens_in": 71006, "tokens_out": 14918, "unanswered": 0, "seconds": 126}
+{"tag": "haiku:low:drive:sure=.8 round 11", "kind": "batch", "n": 102, "usd": 0.04573825, "tokens_in": 140300, "tokens_out": 154893, "unanswered": 0, "seconds": 177}
+{"tag": "opus:low:drive:sure=.8 round 13", "kind": "batch", "n": 49, "usd": 0.33334, "tokens_in": 68955, "tokens_out": 19543, "unanswered": 0, "seconds": 76}
+{"tag": "sonnet:low:drive:sure=.8 round 12", "kind": "batch", "n": 57, "usd": 0.128606, "tokens_in": 79436, "tokens_out": 9834, "unanswered": 0, "seconds": 134}
+{"tag": "sonnet:low:drive:sure=.8 round 13", "kind": "batch", "n": 57, "usd": 0.164897, "tokens_in": 80307, "tokens_out": 16918, "unanswered": 1, "seconds": 67}
+{"tag": "opus:low:drive:sure=.8 round 14", "kind": "batch", "n": 44, "usd": 0.302224, "tokens_in": 62582, "tokens_out": 17706, "unanswered": 0, "seconds": 125}
+{"tag": "haiku:low:drive:sure=.8 round 12", "kind": "batch", "n": 100, "usd": 0.04743175, "tokens_in": 139070, "tokens_out": 161913, "unanswered": 0, "seconds": 151}
+{"tag": "sonnet:low:drive:sure=.8 round 14", "kind": "batch", "n": 56, "usd": 0.157363, "tokens_in": 79698, "tokens_out": 15533, "unanswered": 2, "seconds": 136}
+{"tag": "sonnet:low:drive:sure=.8 round 15", "kind": "batch", "n": 55, "usd": 0.126802, "tokens_in": 79097, "tokens_out": 9541, "unanswered": 0, "seconds": 61}
+{"tag": "haiku:low:drive:sure=.8 round 13", "kind": "batch", "n": 95, "usd": 0.0437749, "tokens_in": 133543, "tokens_out": 148391, "unanswered": 0, "seconds": 142}
+{"tag": "opus:low:drive:sure=.8 round 15", "kind": "batch", "n": 40, "usd": 0.340378, "tokens_in": 57504, "tokens_out": 22537, "unanswered": 2, "seconds": 160}
+{"tag": "haiku:low:drive:sure=.8 round 14", "kind": "batch", "n": 91, "usd": 0.0434201, "tokens_in": 129282, "tokens_out": 147824, "unanswered": 1, "seconds": 117}
+{"tag": "sonnet:low:drive:sure=.8 round 16", "kind": "batch", "n": 55, "usd": 0.162268, "tokens_in": 79948, "tokens_out": 16464, "unanswered": 1, "seconds": 142}
+{"tag": "haiku:low:drive:sure=.8 round 15", "kind": "batch", "n": 86, "usd": 0.0429683, "tokens_in": 123506, "tokens_out": 147172, "unanswered": 0, "seconds": 126}
+{"tag": "sonnet:low:drive:sure=.8 round 17", "kind": "batch", "n": 53, "usd": 0.141937, "tokens_in": 77837, "tokens_out": 12820, "unanswered": 2, "seconds": 118}
+{"tag": "sonnet:low:drive:sure=.8 round 18", "kind": "batch", "n": 53, "usd": 0.131383, "tokens_in": 78628, "tokens_out": 10551, "unanswered": 1, "seconds": 133}
+{"tag": "haiku:low:drive:sure=.8 round 16", "kind": "batch", "n": 78, "usd": 0.0403225, "tokens_in": 113230, "tokens_out": 138644, "unanswered": 0, "seconds": 134}
+{"tag": "sonnet:low:drive:sure=.8 round 19", "kind": "batch", "n": 52, "usd": 0.207319, "tokens_in": 77894, "tokens_out": 25885, "unanswered": 5, "seconds": 117}
+{"tag": "haiku:low:drive:sure=.8 round 17", "kind": "batch", "n": 74, "usd": 0.03917575, "tokens_in": 108600, "tokens_out": 134983, "unanswered": 1, "seconds": 117}
+{"tag": "haiku:low:drive:sure=.8 round 18", "kind": "batch", "n": 73, "usd": 0.0387073, "tokens_in": 108236, "tokens_out": 133182, "unanswered": 1, "seconds": 143}
+{"tag": "opus:low:drive:sure=.8 round 16", "kind": "batch", "n": 37, "usd": 0.243832, "tokens_in": 53716, "tokens_out": 13640, "unanswered": 0, "seconds": 0}
+{"tag": "sonnet:low:drive:sure=.8 round 20", "kind": "batch", "n": 49, "usd": 0.192383, "tokens_in": 74178, "tokens_out": 23641, "unanswered": 6, "seconds": 0}
+{"tag": "haiku:low:drive:sure=.8 round 19", "kind": "batch", "n": 71, "usd": 0.04029015, "tokens_in": 106343, "tokens_out": 139892, "unanswered": 5, "seconds": 0}
+{"tag": "fair known round 1", "kind": "batch", "n": 27, "usd": 0.051964, "tokens_in": 44074, "tokens_out": 1578, "unanswered": 0, "seconds": 109}
+{"tag": "fair known round 1", "kind": "batch", "n": 241, "usd": 0.502147, "tokens_in": 426177, "tokens_out": 15194, "unanswered": 0, "seconds": 128}
+{"tag": "fair known round 1", "kind": "batch", "n": 400, "usd": 0.792631, "tokens_in": 669611, "tokens_out": 24604, "unanswered": 0, "seconds": 177}
+{"tag": "fair known round 1", "kind": "batch", "n": 400, "usd": 0.786825, "tokens_in": 666905, "tokens_out": 23984, "unanswered": 0, "seconds": 179}
+{"tag": "fair known round 1", "kind": "batch", "n": 400, "usd": 0.804433, "tokens_in": 683228, "tokens_out": 24241, "unanswered": 0, "seconds": 181}
+{"tag": "fair known round 2", "kind": "batch", "n": 59, "usd": 0.128693, "tokens_in": 111453, "tokens_out": 3448, "unanswered": 0, "seconds": 145}
+{"tag": "fair known round 2", "kind": "batch", "n": 400, "usd": 0.889718, "tokens_in": 725218, "tokens_out": 32900, "unanswered": 1, "seconds": 162}
+{"tag": "fair known round 2", "kind": "batch", "n": 400, "usd": 0.853974, "tokens_in": 728769, "tokens_out": 25041, "unanswered": 0, "seconds": 163}
+{"tag": "fair known round 2", "kind": "batch", "n": 400, "usd": 0.917105, "tokens_in": 748475, "tokens_out": 33726, "unanswered": 2, "seconds": 179}
+{"tag": "fair known round 3", "kind": "batch", "n": 400, "usd": 0.943151, "tokens_in": 779746, "tokens_out": 32681, "unanswered": 2, "seconds": 185}
+{"tag": "fair known round 3", "kind": "batch", "n": 400, "usd": 0.958774, "tokens_in": 782094, "tokens_out": 35336, "unanswered": 1, "seconds": 186}
+{"tag": "fair known round 3", "kind": "batch", "n": 141, "usd": 0.325647, "tokens_in": 277947, "tokens_out": 9540, "unanswered": 0, "seconds": 187}
+{"tag": "fair known round 4", "kind": "batch", "n": 62, "usd": 0.186789, "tokens_in": 128914, "tokens_out": 11575, "unanswered": 1, "seconds": 141}
+{"tag": "fair known round 4", "kind": "batch", "n": 400, "usd": 1.00014, "tokens_in": 821880, "tokens_out": 35652, "unanswered": 1, "seconds": 157}
+{"tag": "fair known round 5", "kind": "batch", "n": 144, "usd": 0.403582, "tokens_in": 310027, "tokens_out": 18711, "unanswered": 1, "seconds": 221}
+{"tag": "fair known round 6", "kind": "batch", "n": 25, "usd": 0.062062, "tokens_in": 54697, "tokens_out": 1473, "unanswered": 0, "seconds": 147}
+{"tag": "fair known round 7", "kind": "batch", "n": 1, "usd": 0.002102, "tokens_in": 1807, "tokens_out": 59, "unanswered": 0, "seconds": 94}

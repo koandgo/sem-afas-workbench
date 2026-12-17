@@ -1,0 +1,40 @@
+Head-to-head under the shared rules (outputs/h2h/RULES.md): recorded images only, refusals cost an image and say nothing,
+training only on other recording days, 25 images, same starts. Mean ± SD between samples; ranges: paired bootstrap over samples.
+
+FASTGYM, 30 test samples (our settings were not chosen on these), 1,794 non-edge starts in all
+  v4 (their entry, retrained without simulated frames, days held out)             74.7 ± 33.8% in 17.1 ± 1.1 images
+  ours, brightness left in (calibrated Bayesian search, untrained)                89.5 ± 26.5% in 15.0 ± 2.1 images
+  ours, brightness divided out (calibrated Bayesian search, untrained)            76.9 ± 40.8% in 15.1 ± 2.6 images
+  for reference: v4 as published (simulated frames, same-day training)            88.7 ± 27.4% in 16.1 ± 1.8 images
+  for reference: RL agent, recorded images only                                   71.7 ± 25.5% in 18.2 ± 2.7 images
+  ours (left in) minus v4: +14.8 points (+1.8 to +27.9), -2.11 images (-2.57 to -1.59); better on 17, worse on 3 samples
+  ours (divided out) minus v4:  +2.2 points (-10.8 to +13.9), -1.94 images (-2.53 to -1.25); better on 14, worse on 4 samples
+  v4 jumped in 32% of runs (a refused probe means no jump); refused images per run: v4 1.10
+  only the 427 starts where v4's six probes were all recorded (it could jump), 30 samples:
+    v4  87.0 ± 28.8% in 15.7 ± 1.4 images
+    ours (left in)  90.8 ± 25.0% in 13.2 ± 1.9 images; minus v4 +3.8 points (-7.5 to +15.5), -2.53 images
+    ours (divided out)  78.1 ± 40.1% in 13.6 ± 2.8 images; minus v4 -8.9 points (-20.0 to -0.0), -2.15 images
+
+FASTGYM, all 40 samples, 1,794 non-edge starts in all
+  v4 (their entry, retrained without simulated frames, days held out)             71.8 ± 33.2% in 17.1 ± 1.1 images
+  ours, brightness left in (calibrated Bayesian search, untrained)                91.6 ± 23.3% in 14.9 ± 1.9 images
+  ours, brightness divided out (calibrated Bayesian search, untrained)            79.3 ± 37.2% in 15.1 ± 2.4 images
+  for reference: v4 as published (simulated frames, same-day training)            90.1 ± 24.0% in 16.0 ± 1.6 images
+  for reference: RL agent, recorded images only                                   73.3 ± 26.4% in 18.1 ± 2.6 images
+  ours (left in) minus v4: +19.8 points (+8.6 to +30.9), -2.23 images (-2.62 to -1.82); better on 24, worse on 3 samples
+  ours (divided out) minus v4:  +7.5 points (-3.5 to +17.7), -2.00 images (-2.49 to -1.45); better on 20, worse on 5 samples
+  v4 jumped in 32% of runs (a refused probe means no jump); refused images per run: v4 1.15
+  only the 581 starts where v4's six probes were all recorded (it could jump), 40 samples:
+    v4  87.3 ± 26.5% in 15.6 ± 1.3 images
+    ours (left in)  93.1 ± 22.0% in 13.1 ± 1.8 images; minus v4 +5.8 points (-3.3 to +15.1), -2.56 images
+    ours (divided out)  82.0 ± 35.8% in 13.4 ± 2.6 images; minus v4 -5.3 points (-14.4 to +2.3), -2.19 images
+
+MOS2 STEM SERIES (one specimen, one session; v4 trained on all 40 FASTGym samples; ranges resample starts, so too narrow)
+  125 non-edge starts:
+    v4                            38.4% in 17.8 images; jumped 22%, refused 1.85 per run
+    ours, brightness left in       93.6% in 16.5 images; minus v4 +55.2 points (+45.6 to +64.0), -1.35 images
+    ours, brightness divided out   92.8% in 16.5 images; minus v4 +54.4 points (+44.8 to +64.0), -1.33 images
+  all 343 starts:
+    v4                            28.9% in 18.6 images; jumped 8%, refused 3.04 per run
+    ours, brightness left in       97.1% in 19.6 images; minus v4 +68.2 points (+63.0 to +73.2), +0.98 images
+    ours, brightness divided out   94.8% in 19.5 images; minus v4 +65.9 points (+60.6 to +71.1), +0.87 images

@@ -1,0 +1,19 @@
+benchmark v1: 40 volumes from C:\Users\koand\Documents\Codex\2026-12-15\new-chat-2\work\SEM-FASTGym\data\sem_fastgym_v1, plan C:\Users\koand\Documents\Codex\2026-12-15\new-chat-2\work\SEM-FASTGym\configs\folds_cv5.json, outputs C:\Users\koand\Documents\Codex\2026-12-15\new-chat-2\work\SEM-FASTGym\outputs\baselines
+0 volumes already built; building 40
+wrote C:\Users\koand\Documents\Codex\2026-12-15\new-chat-2\work\SEM-FASTGym\outputs\baselines\tables\vol_01.npz
+wrote C:\Users\koand\Documents\Codex\2026-12-15\new-chat-2\work\SEM-FASTGym\outputs\baselines\tables\vol_02.npz
+wrote C:\Users\koand\Documents\Codex\2026-12-15\new-chat-2\work\SEM-FASTGym\outputs\baselines\tables\vol_03.npz
+wrote C:\Users\koand\Documents\Codex\2026-12-15\new-chat-2\work\SEM-FASTGym\outputs\baselines\tables\vol_04.npz
+wrote C:\Users\koand\Documents\Codex\2026-12-15\new-chat-2\work\SEM-FASTGym\outputs\baselines\tables\vol_05.npz
+wrote C:\Users\koand\Documents\Codex\2026-12-15\new-chat-2\work\SEM-FASTGym\outputs\baselines\tables\vol_06.npz
+wrote C:\Users\koand\Documents\Codex\2026-12-15\new-chat-2\work\SEM-FASTGym\outputs\baselines\tables\vol_07.npz
+wrote C:\Users\koand\Documents\Codex\2026-12-15\new-chat-2\work\SEM-FASTGym\outputs\baselines\tables\vol_08.npz
+wrote C:\Users\koand\Documents\Codex\2026-12-15\new-chat-2\work\SEM-FASTGym\outputs\baselines\tables\vol_09.npz
+wrote C:\Users\koand\Documents\Codex\2026-12-15\new-chat-2\work\SEM-FASTGym\outputs\baselines\tables\vol_10.npz
+wrote C:\Users\koand\Documents\Codex\2026-12-15\new-chat-2\work\SEM-FASTGym\outputs\baselines\tables\vol_11.npz
+wrote C:\Users\koand\Documents\Codex\2026-12-15\new-chat-2\work\SEM-FASTGym\outputs\baselines\tables\vol_12.npz
+wrote C:\Users\koand\Documents\Codex\2026-12-15\new-chat-2\work\SEM-FASTGym\outputs\baselines\tables\vol_13.npz
+wrote C:\Users\koand\Documents\Codex\2026-12-15\new-chat-2\work\SEM-FASTGym\outputs\baselines\tables\vol_14.npz
+wrote C:\Users\koand\Documents\Codex\2026-12-15\new-chat-2\work\SEM-FASTGym\outputs\baselines\tables\vol_15.npz
+wrote C:\Users\koand\Documents\Codex\2026-12-15\new-chat-2\work\SEM-FASTGym\outputs\baselines\tables\vol_16.npz
+wrote C:\Users\koand\Documents\Codex\2026-12-15\new-chat-2\work\SEM-FASTGym\outputs\baselines\tables\vol_17.npz

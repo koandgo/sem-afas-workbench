@@ -1,0 +1,16 @@
+benchmark v1: 40 volumes from /tmp/fastgym/SEM-FASTGym-95d5048c8623050ba747a8a16940952c23c87350/data/sem_fastgym_v1, plan /tmp/fastgym/SEM-FASTGym-95d5048c8623050ba747a8a16940952c23c87350/configs/folds_cv5.json, outputs /tmp/fastgym/SEM-FASTGym-95d5048c8623050ba747a8a16940952c23c87350/outputs/baselines
+{"key": "rl_plain47_s0", "fold": 0, "success": 0.6707089552238806, "mean_grid_success": 0.7312585233976012}
+{"key": "rl_plain47_s0", "fold": 1, "success": 0.6310276679841897, "mean_grid_success": 0.65497736425552}
+{"key": "rl_plain47_s0", "fold": 2, "success": 0.5932806324110672, "mean_grid_success": 0.6405585749879023}
+{"key": "rl_plain47_s0", "fold": 3, "success": 0.614447191805016, "mean_grid_success": 0.5640567661183529}
+{"key": "rl_plain47_s0", "fold": 4, "success": 0.6374147081122062, "mean_grid_success": 0.6948732094414335}
+{"key": "rl_plain47_s1", "fold": 0, "success": 0.6005130597014925, "mean_grid_success": 0.6703844677200687}
+{"key": "rl_plain47_s1", "fold": 1, "success": 0.6221343873517786, "mean_grid_success": 0.6341397817210365}
+{"key": "rl_plain47_s1", "fold": 2, "success": 0.6201581027667984, "mean_grid_success": 0.6671585741880527}
+{"key": "rl_plain47_s1", "fold": 3, "success": 0.597668668315083, "mean_grid_success": 0.5374534996887151}
+{"key": "rl_plain47_s1", "fold": 4, "success": 0.6377937831690674, "mean_grid_success": 0.7052576170525922}
+{"key": "rl_plain47_s2", "fold": 0, "success": 0.675606343283582, "mean_grid_success": 0.7186503937259795}
+{"key": "rl_plain47_s2", "fold": 1, "success": 0.6650197628458498, "mean_grid_success": 0.6852416745651817}
+{"key": "rl_plain47_s2", "fold": 2, "success": 0.6454545454545455, "mean_grid_success": 0.6854401372541962}
+{"key": "rl_plain47_s2", "fold": 3, "success": 0.6243376898622395, "mean_grid_success": 0.5807339426048158}
+{"key": "rl_plain47_s2", "fold": 4, "success": 0.6103108415466262, "mean_grid_success": 0.6780421449062092}

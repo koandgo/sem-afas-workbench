@@ -1,0 +1,4 @@
+nohup: ignoring input
+fold 1: 78978 frames on the GPU in 44s
+resumed at step 25000
+step 26000: 12 steps/s, 23.1 h left

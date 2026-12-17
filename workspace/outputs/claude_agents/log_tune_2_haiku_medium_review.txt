@@ -1,0 +1,9 @@
+tune: 120 starts. RL agent 66.1% in 19.4 images (cap 25), 79.7% in 22.8 (cap 50)
+[haiku:medium:review round 1] batch: 113 questions, $0.062 (total $9.09), 167 s, 0 unanswered
+[haiku:medium:review round 2] batch: 96 questions, $0.048 (total $9.21), 126 s, 0 unanswered
+[haiku:medium:review round 3] batch: 73 questions, $0.037 (total $9.32), 142 s, 0 unanswered
+[haiku:medium:review round 4] batch: 50 questions, $0.027 (total $9.37), 117 s, 0 unanswered
+[haiku:medium:review round 5] batch: 22 questions, $0.012 (total $9.45), 142 s, 0 unanswered
+[haiku:medium:review round 6] batch: 14 questions, $0.007 (total $9.50), 125 s, 0 unanswered
+[haiku:medium:review round 7] batch: 6 questions, $0.003 (total $9.52), 134 s, 0 unanswered
+haiku:medium:review                           87.5% in 17.3 images, left area 0.8%, $0.56, 18 min

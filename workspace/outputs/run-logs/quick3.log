@@ -1,0 +1,9 @@
+recorded, strict refusals          all 83.1/15.8 | 1-13 86.5/16.8 | 14-40 81.5/15.3 | no 14,16,17 84.5/15.5 | vs RL +17.6 (+10 to +26) | asked outside 64% of searches, 13.1% of images | 18s
+recorded, strict, risk .3          all 86.9/15.8 | 1-13 88.5/16.7 | 14-40 86.1/15.4 | no 14,16,17 88.5/15.5 | vs RL +21.3 (+14 to +29) | asked outside 54% of searches, 11.5% of images | 14s
+mean2, lmin level                  all 75.0/16.6 | 1-13 88.5/15.5 | 14-40 68.5/17.2 | no 14,16,17 81.1/16.3 | vs RL +9.4 (+0 to +19) | asked outside 75% of searches, 9.1% of images | 15s
+mean2, lift 0                      all 77.5/17.1 | 1-13 100.0/16.1 | 14-40 66.7/17.5 | no 14,16,17 83.8/16.8 | vs RL +11.9 (+1 to +23) | asked outside 88% of searches, 11.8% of images | 18s
+mean2, lift 3                      all 73.8/16.4 | 1-13 94.2/15.2 | 14-40 63.9/17.0 | no 14,16,17 79.7/16.1 | vs RL +8.2 (-3 to +18) | asked outside 72% of searches, 8.9% of images | 15s
+mean2, lift 9                      all 73.8/16.9 | 1-13 88.5/16.4 | 14-40 66.7/17.1 | no 14,16,17 79.1/16.6 | vs RL +8.2 (-1 to +17) | asked outside 76% of searches, 10.8% of images | 16s
+mean2, lmin level, strict          all 63.7/18.2 | 1-13 80.8/17.8 | 14-40 55.6/18.4 | no 14,16,17 68.2/17.9 | vs RL -1.8 (-11 to +7) | asked outside 75% of searches, 29.1% of images | 16s
+mean2, lmin level, fall .4         all 76.2/17.1 | 1-13 96.2/16.7 | 14-40 66.7/17.3 | no 14,16,17 81.8/16.9 | vs RL +10.7 (+0 to +21) | asked outside 72% of searches, 8.9% of images | 15s
+var, lmin level                    all 66.2/15.6 | 1-13 90.4/14.6 | 14-40 54.6/16.2 | no 14,16,17 71.6/15.3 | vs RL +0.7 (-11 to +12) | asked outside 70% of searches, 8.0% of images | 16s

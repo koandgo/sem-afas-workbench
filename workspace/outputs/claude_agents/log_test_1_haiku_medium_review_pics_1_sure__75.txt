@@ -1,0 +1,11 @@
+test: 240 starts. RL agent 65.6% in 19.4 images (cap 25), 78.2% in 22.5 (cap 50)
+[haiku:medium:review:pics=1,sure=.75 round 1] batch: 228 questions, $0.081 (total $15.66), 212 s, 0 unanswered
+[haiku:medium:review:pics=1,sure=.75 round 2] batch: 165 questions, $0.060 (total $16.45), 155 s, 0 unanswered
+[haiku:medium:review:pics=1,sure=.75 round 3] batch: 114 questions, $0.045 (total $17.53), 178 s, 0 unanswered
+[haiku:medium:review:pics=1,sure=.75 round 4] batch: 66 questions, $0.026 (total $18.02), 133 s, 0 unanswered
+[haiku:medium:review:pics=1,sure=.75 round 5] batch: 40 questions, $0.015 (total $18.69), 199 s, 0 unanswered
+[haiku:medium:review:pics=1,sure=.75 round 6] batch: 27 questions, $0.013 (total $19.19), 129 s, 0 unanswered
+[haiku:medium:review:pics=1,sure=.75 round 7] batch: 15 questions, $0.006 (total $19.75), 129 s, 0 unanswered
+[haiku:medium:review:pics=1,sure=.75 round 8] batch: 10 questions, $0.004 (total $20.21), 111 s, 0 unanswered
+[haiku:medium:review:pics=1,sure=.75 round 9] batch: 3 questions, $0.001 (total $20.75), 144 s, 0 unanswered
+haiku:medium:review:pics=1,sure=.75           86.7% in 15.7 images, left area 0.4%, $5.79, 31 min

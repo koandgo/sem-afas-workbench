@@ -1,0 +1,163 @@
+{"id": "msgbatch_01WnYpweVxtFSLGg45hxM6pv", "tag": "haiku:low:one", "n": 72, "at": "00:57:40"}
+{"id": "msgbatch_01Wc5ebfZtMupiwzWGVc565W", "tag": "haiku:low:table", "n": 200, "at": "00:59:47"}
+{"id": "msgbatch_01BxtjboavULBngDApbnjntW", "tag": "haiku:low:rivals", "n": 155, "at": "01:02:49"}
+{"id": "msgbatch_016V5dcii3JPeoaa1iUZBi41", "tag": "haiku:low:rivals+table", "n": 200, "at": "01:06:02"}
+{"id": "msgbatch_01QVKFcnth6AHtwAbYoxee71", "tag": "stops sonnet:low:lines", "n": 100, "at": "01:14:08"}
+{"id": "msgbatch_01Eaf1EukVPch5YvVDdvuymZ", "tag": "stops opus:low:lines", "n": 100, "at": "01:14:08"}
+{"id": "msgbatch_01W2ypASucXWdhenizrWScgT", "tag": "stops opus:low:near+lines", "n": 100, "at": "01:17:12"}
+{"id": "msgbatch_013Rjj69WWtXJxqBdEyYUZ2Q", "tag": "stops sonnet:low:near+lines", "n": 100, "at": "01:17:16"}
+{"id": "msgbatch_01PF9T9wp14asKcJF2KXQKsj", "tag": "stops opus:medium:lines", "n": 100, "at": "01:20:25"}
+{"id": "msgbatch_01EhHyxrLRZM5ZG1amKnm35T", "tag": "stops sonnet:medium:lines", "n": 100, "at": "01:20:25"}
+{"id": "msgbatch_01RYVZ8Cgu3KXW1iDxUMkbxx", "tag": "hard opus:low:pair", "n": 155, "at": "01:20:55"}
+{"id": "msgbatch_01NKfQ9YSxXHuu7nbjiLDwpK", "tag": "hard sonnet:low:pair", "n": 155, "at": "01:20:57"}
+{"id": "msgbatch_012C5uJiqdtd3C1ppH644JjJ", "tag": "stops opus:high:lines", "n": 100, "at": "01:22:24"}
+{"id": "msgbatch_01YWwuWeFj7GZ917vJ85pvow", "tag": "stops sonnet:high:lines", "n": 100, "at": "01:22:33"}
+{"id": "msgbatch_01FL8pHGKErsBnw6qAAxjZfU", "tag": "hard sonnet:low:pair-swap", "n": 147, "at": "01:22:55"}
+{"id": "msgbatch_0158MCgPrJiA7XNXAYNjBseX", "tag": "hard opus:low:pair-swap", "n": 147, "at": "01:24:09"}
+{"id": "msgbatch_018mA2Z5Hu4CTmZpW6mJ6j3V", "tag": "hard opus:low:crop", "n": 155, "at": "01:27:17"}
+{"id": "msgbatch_011N55fq8KHwaFtGZaibWpuE", "tag": "hard sonnet:low:crop", "n": 155, "at": "01:27:22"}
+{"id": "msgbatch_01SLM3NrEG5j8FdgxehJEUmC", "tag": "hard sonnet:medium:pair", "n": 155, "at": "01:29:18"}
+{"id": "msgbatch_01DQ2PfHA987qSKrsPYSBFie", "tag": "hard opus:medium:pair", "n": 155, "at": "01:30:11"}
+{"id": "msgbatch_01FzwiG6t3FfV8i1hCPjwkY5", "tag": "belief opus:medium:t-p-img", "n": 100, "at": "02:56:11"}
+{"id": "msgbatch_01WoB7EXzFFaqrq4AE4QxSoe", "tag": "belief sonnet:medium:t-p-img", "n": 100, "at": "02:56:11"}
+{"id": "msgbatch_01Fb47tDfqWbWVNsbTeVmP2C", "tag": "haiku:low:drive:hint=1 round 1", "n": 60, "at": "03:16:40"}
+{"id": "msgbatch_01NKsWGyPDy82urrDKMXzVyv", "tag": "haiku:low:drive:hint=1,pics=3 round 1", "n": 60, "at": "03:16:51"}
+{"id": "msgbatch_01F3XkuEYCRtjGCnjjamSos6", "tag": "haiku:medium:review round 1", "n": 113, "at": "03:18:10"}
+{"id": "msgbatch_01MhjPHZppXpYSTt6vFKskBz", "tag": "haiku:medium:review:pics=1 round 1", "n": 113, "at": "03:18:18"}
+{"id": "msgbatch_0125Z5WXQQ5aL85z2rvaSpuL", "tag": "haiku:low:drive:hint=1 round 2", "n": 60, "at": "03:18:54"}
+{"id": "msgbatch_01PWeHy2wC5DNRcRhuVTez9A", "tag": "haiku:low:drive:hint=1,pics=3 round 2", "n": 60, "at": "03:18:58"}
+{"id": "msgbatch_01GvDur4J3G2NDMSWREd5rG9", "tag": "haiku:medium:review:pics=1 round 2", "n": 91, "at": "03:20:26"}
+{"id": "msgbatch_01LEJ9XMASaoXhDZYAyXrgnw", "tag": "haiku:low:drive:hint=1 round 3", "n": 60, "at": "03:21:00"}
+{"id": "msgbatch_01VCyHyg6P1SogMoid2KeJ4f", "tag": "haiku:medium:review round 2", "n": 96, "at": "03:21:01"}
+{"id": "msgbatch_01YJTrH2mvDDYyQ5r8PkDnPG", "tag": "haiku:low:drive:hint=1,pics=3 round 3", "n": 60, "at": "03:21:03"}
+{"id": "msgbatch_016nGMhoNmEuzKfH5kVXP6vE", "tag": "haiku:medium:review:pics=1 round 3", "n": 64, "at": "03:22:26"}
+{"id": "msgbatch_01M3eUDU9euS6UAZxWtHHk4L", "tag": "haiku:low:drive:hint=1 round 4", "n": 60, "at": "03:23:06"}
+{"id": "msgbatch_01SexZWRVX9BQKwaeaUC5rpJ", "tag": "haiku:medium:review round 3", "n": 73, "at": "03:23:08"}
+{"id": "msgbatch_011YJEHpJm377NMua6jArDCp", "tag": "haiku:low:drive:hint=1,pics=3 round 4", "n": 60, "at": "03:23:17"}
+{"id": "msgbatch_01PWmvHnipRVaDTw7xYWkrVy", "tag": "haiku:low:drive:hint=1,pics=3 round 5", "n": 60, "at": "03:25:28"}
+{"id": "msgbatch_01C6HfWvNZqAE4nJexKX65kW", "tag": "haiku:medium:review:pics=1 round 4", "n": 46, "at": "03:25:30"}
+{"id": "msgbatch_01LGrc5qAQ2xKEj7QKvnvHFX", "tag": "haiku:low:drive:hint=1 round 5", "n": 60, "at": "03:25:30"}
+{"id": "msgbatch_0169YZnbKEj8B2MeCvnrNnXL", "tag": "haiku:medium:review round 4", "n": 50, "at": "03:25:35"}
+{"id": "msgbatch_01D361BV5WQgZAtGquyNn1ut", "tag": "haiku:medium:review round 5", "n": 22, "at": "03:27:34"}
+{"id": "msgbatch_01U3h7aYp9Q6huUxPrG5t7by", "tag": "haiku:medium:review:pics=1 round 5", "n": 26, "at": "03:27:39"}
+{"id": "msgbatch_015AoniwDsTe8d5bUMGUF4eS", "tag": "haiku:low:drive:hint=1,pics=3 round 6", "n": 60, "at": "03:27:39"}
+{"id": "msgbatch_01SnVQnJE1HYhapDMcMquHx3", "tag": "haiku:low:drive:hint=1 round 6", "n": 60, "at": "03:27:45"}
+{"id": "msgbatch_01KX5ZQRgohHV7HkxMtXHvs2", "tag": "haiku:low:drive:hint=1 round 7", "n": 60, "at": "03:29:37"}
+{"id": "msgbatch_01Ph2a2wyJRMLRbLUFfVH34z", "tag": "haiku:low:drive:hint=1,pics=3 round 7", "n": 60, "at": "03:29:46"}
+{"id": "msgbatch_01VbhNAKxrMKmhyMy3LUdLpp", "tag": "haiku:medium:review:pics=1 round 6", "n": 12, "at": "03:29:47"}
+{"id": "msgbatch_01WxHgrQCtJbsNzBFeScWwpF", "tag": "haiku:medium:review round 6", "n": 14, "at": "03:29:57"}
+{"id": "msgbatch_01TjqwQotRpQ8UHadvxkcfNu", "tag": "haiku:medium:review:pics=1 round 7", "n": 3, "at": "03:31:53"}
+{"id": "msgbatch_01DkCuLXUoXvJcBbfkpYPugu", "tag": "haiku:low:drive:hint=1 round 8", "n": 60, "at": "03:31:54"}
+{"id": "msgbatch_018ZbJN1envTAidrYMFYD5yX", "tag": "haiku:medium:review round 7", "n": 6, "at": "03:32:03"}
+{"id": "msgbatch_01BPrxwdqp9ZMfSYV3h711yt", "tag": "haiku:low:drive:hint=1,pics=3 round 8", "n": 60, "at": "03:32:12"}
+{"id": "msgbatch_01CdurLBo1mAjMYwGknyJtcu", "tag": "haiku:low:drive:hint=1 round 9", "n": 60, "at": "03:34:20"}
+{"id": "msgbatch_01AK2P2ioPFvfq8P8BfWRHYM", "tag": "haiku:low:drive:hint=1,pics=3 round 9", "n": 60, "at": "03:34:32"}
+{"id": "msgbatch_01Hg415YmtWhyE6ocLVJJ1jo", "tag": "haiku:low:drive:hint=1 round 10", "n": 60, "at": "03:36:21"}
+{"id": "msgbatch_01QdEjBur1WKH2EdCtTjAQk1", "tag": "haiku:low:drive:hint=1,pics=3 round 10", "n": 60, "at": "03:36:44"}
+{"id": "msgbatch_01HbR4ruoEX7f4XbAkYZixcm", "tag": "haiku:low:drive:hint=1 round 11", "n": 60, "at": "03:38:31"}
+{"id": "msgbatch_01LsDjJ2W9EPpqPJop1feSHa", "tag": "haiku:low:drive:hint=1,pics=3 round 11", "n": 60, "at": "03:39:46"}
+{"id": "msgbatch_01PjDxQE6aPyyU97xAMDK8Ky", "tag": "opus:medium:review:pics=1 round 1", "n": 113, "at": "03:40:01"}
+{"id": "msgbatch_01FZwwRg15M5NRsBSAWQ4NDS", "tag": "sonnet:medium:review:pics=1 round 1", "n": 113, "at": "03:40:03"}
+{"id": "msgbatch_01KpBDYqtiNMfqCVDwSGfHn6", "tag": "haiku:low:drive:hint=1 round 12", "n": 60, "at": "03:40:46"}
+{"id": "msgbatch_01N3yTeTXKTdjxkPjGEYdqaX", "tag": "haiku:low:drive:hint=1,pics=3 round 12", "n": 60, "at": "03:41:57"}
+{"id": "msgbatch_01BWbZ9Wpa8uT8hPUzzzNeSh", "tag": "opus:medium:review:pics=1 round 2", "n": 84, "at": "03:42:11"}
+{"id": "msgbatch_0195tvXJ4h7zPKs9mtKm5zWM", "tag": "haiku:low:drive:hint=1 round 13", "n": 60, "at": "03:42:52"}
+{"id": "msgbatch_013rWmtow7dJRR3uRXJtpXpN", "tag": "sonnet:medium:review:pics=1 round 2", "n": 98, "at": "03:43:13"}
+{"id": "msgbatch_018TBzVB3ghCkq1RhscoNBJr", "tag": "haiku:low:drive:hint=1,pics=3 round 13", "n": 60, "at": "03:44:04"}
+{"id": "msgbatch_016y7KrTiXGUW3Rgff4CLEp8", "tag": "opus:medium:review:pics=1 round 3", "n": 57, "at": "03:44:15"}
+{"id": "msgbatch_017uHPsbJf6MtEF9xmGcdmkd", "tag": "haiku:low:drive:hint=1 round 14", "n": 60, "at": "03:45:07"}
+{"id": "msgbatch_01FwzqZQ4HF4uDR26QQ2S9DD", "tag": "sonnet:medium:review:pics=1 round 3", "n": 69, "at": "03:45:30"}
+{"id": "msgbatch_012qjyW5qyDTNVYhwYLdudVq", "tag": "opus:medium:review:pics=1 round 4", "n": 33, "at": "03:46:28"}
+{"id": "msgbatch_01Q9CEyTqhsAmF7acV9aWkhx", "tag": "haiku:low:drive:hint=1,pics=3 round 14", "n": 60, "at": "03:46:37"}
+{"id": "msgbatch_016oRWnNySxjkoAkE273ssst", "tag": "haiku:low:drive:hint=1 round 15", "n": 60, "at": "03:47:22"}
+{"id": "msgbatch_01Mz1Ex8Gf4D3wm2aUFuZzk5", "tag": "sonnet:medium:review:pics=1 round 4", "n": 45, "at": "03:47:23"}
+{"id": "msgbatch_014KAbv6yk8eGmumiqXsT2eW", "tag": "opus:medium:review:pics=1 round 5", "n": 11, "at": "03:48:29"}
+{"id": "msgbatch_01NEfHpE62tLBEZHi39BoFJJ", "tag": "haiku:low:drive:hint=1,pics=3 round 15", "n": 60, "at": "03:48:35"}
+{"id": "msgbatch_01EsxsXTpXtGQ2Hnc7uZpuKr", "tag": "haiku:low:drive:hint=1 round 16", "n": 59, "at": "03:49:37"}
+{"id": "msgbatch_01R2REZu3AdHKydgPgb17Trc", "tag": "sonnet:medium:review:pics=1 round 5", "n": 20, "at": "03:49:50"}
+{"id": "msgbatch_01G9AbWu8nNfakufRaKAvShM", "tag": "opus:medium:review:pics=1 round 6", "n": 3, "at": "03:50:46"}
+{"id": "msgbatch_01TiAVUihojeteNCAjNAvJkq", "tag": "haiku:low:drive:hint=1,pics=3 round 16", "n": 60, "at": "03:51:21"}
+{"id": "msgbatch_013KuAinmewAWGH7RdiAcqzj", "tag": "sonnet:medium:review:pics=1 round 6", "n": 5, "at": "03:51:51"}
+{"id": "msgbatch_016uCVvymp7DF6pdpatcbUwQ", "tag": "haiku:low:drive:hint=1 round 17", "n": 59, "at": "03:51:53"}
+{"id": "msgbatch_01SVtzMcKS2M297KL4A2A5Lu", "tag": "sonnet:medium:review:pics=1 round 7", "n": 2, "at": "03:52:59"}
+{"id": "msgbatch_014iwvFQ4zrmVkFbENB6L2US", "tag": "haiku:low:drive:hint=1 round 18", "n": 59, "at": "03:53:02"}
+{"id": "msgbatch_01TPxhyJfBc3S1kYo9F7GjP9", "tag": "haiku:low:drive:hint=1,pics=3 round 17", "n": 60, "at": "03:53:04"}
+{"id": "msgbatch_01LpcCCEc4hz3Dhby8hD2VEo", "tag": "haiku:low:drive:hint=1 round 19", "n": 59, "at": "03:55:18"}
+{"id": "msgbatch_01Qu83b32howCxZBhkFBNFzL", "tag": "haiku:low:drive:hint=1,pics=3 round 18", "n": 60, "at": "03:55:25"}
+{"id": "msgbatch_015vo1KLTtaaR69b79ybkPDR", "tag": "haiku:low:drive:hint=1 round 20", "n": 59, "at": "03:57:19"}
+{"id": "msgbatch_01HC1xzAiCkqw1ga1cEGYcMZ", "tag": "haiku:low:drive:hint=1,pics=3 round 19", "n": 60, "at": "03:57:29"}
+{"id": "msgbatch_017cmnKq7mwJGPnag4QXX7LU", "tag": "haiku:low:drive:hint=1 round 21", "n": 59, "at": "03:59:21"}
+{"id": "msgbatch_01RNBV79DCbgAv86dHBXKxaR", "tag": "sonnet:medium:review:pics=1,sure=.75 round 1", "n": 115, "at": "03:59:27"}
+{"id": "msgbatch_01Uuy5PHjbmMC9rzJUiZcBuj", "tag": "haiku:low:drive:hint=1,pics=3 round 20", "n": 60, "at": "03:59:32"}
+{"id": "msgbatch_01K1jxw43Foe8miqLxFSjaJ2", "tag": "sonnet:medium:review:pics=1,sure=.75 round 2", "n": 82, "at": "04:02:04"}
+{"id": "msgbatch_01F3vGxFmqojAsW3xEhaYfkK", "tag": "haiku:low:drive:hint=1,pics=3 round 21", "n": 60, "at": "04:02:56"}
+{"id": "msgbatch_01SNDfXTgXCtDnyW2BmzNwGn", "tag": "haiku:medium:review:pics=1,sure=.75 round 1", "n": 228, "at": "04:03:27"}
+{"id": "msgbatch_019xC3dpJmR3P3pJjsQC43pC", "tag": "sonnet:medium:review:pics=1,sure=.75 round 3", "n": 59, "at": "04:05:29"}
+{"id": "msgbatch_01UAqK4U8gsqTkAin1Az9Wn3", "tag": "opus:low:drive:sure=.8 round 1", "n": 60, "at": "04:06:41"}
+{"id": "msgbatch_01V7wNTEZBNEkuKKZ8yYNAAd", "tag": "haiku:low:drive:sure=.8 round 1", "n": 120, "at": "04:06:41"}
+{"id": "msgbatch_01URP5o7jbwMw84CgV48LNav", "tag": "sonnet:low:drive:sure=.8 round 1", "n": 60, "at": "04:06:41"}
+{"id": "msgbatch_01FDiKXqkv2VhSeCAvKJ5QY7", "tag": "haiku:medium:review:pics=1,sure=.75 round 2", "n": 165, "at": "04:07:03"}
+{"id": "msgbatch_015sDPRPka1xPkguRBCkuxAq", "tag": "sonnet:medium:review:pics=1,sure=.75 round 4", "n": 31, "at": "04:07:21"}
+{"id": "msgbatch_012rzHaUC1xURQQQYqjPLA77", "tag": "sonnet:low:drive:sure=.8 round 2", "n": 60, "at": "04:08:31"}
+{"id": "msgbatch_01WUiwyoHo8JbhFt2Bhuv6XY", "tag": "opus:low:drive:sure=.8 round 2", "n": 60, "at": "04:08:31"}
+{"id": "msgbatch_016CA8MbfjiCzXWfjf4gEJ3S", "tag": "haiku:low:drive:sure=.8 round 2", "n": 119, "at": "04:08:35"}
+{"id": "msgbatch_01X6R3LZQ3Ff4j65WzY95etw", "tag": "sonnet:medium:review:pics=1,sure=.75 round 5", "n": 17, "at": "04:09:22"}
+{"id": "msgbatch_01MHDbSzF4tSbHDVrLXAFnFG", "tag": "haiku:medium:review:pics=1,sure=.75 round 3", "n": 114, "at": "04:09:52"}
+{"id": "msgbatch_014uLzMB1s8gMirbvUUSguYk", "tag": "haiku:low:drive:sure=.8 round 3", "n": 119, "at": "04:10:26"}
+{"id": "msgbatch_019jitENtwCEfZM56qLNiKYW", "tag": "sonnet:low:drive:sure=.8 round 3", "n": 60, "at": "04:10:30"}
+{"id": "msgbatch_01Wkq6vWvx1ZYyVg28Eao9wY", "tag": "opus:low:drive:sure=.8 round 3", "n": 59, "at": "04:10:38"}
+{"id": "msgbatch_016B7LCcVA5Y8eZobETvWVKH", "tag": "sonnet:medium:review:pics=1,sure=.75 round 6", "n": 11, "at": "04:11:33"}
+{"id": "msgbatch_01AbzTmxcFETveayaPwXCTCw", "tag": "sonnet:low:drive:sure=.8 round 4", "n": 60, "at": "04:12:29"}
+{"id": "msgbatch_016fgjKJXgRR9YAij7QYh29n", "tag": "haiku:low:drive:sure=.8 round 4", "n": 119, "at": "04:12:34"}
+{"id": "msgbatch_01RrNXLnrqryhUQQPMSF7msd", "tag": "opus:low:drive:sure=.8 round 4", "n": 59, "at": "04:12:37"}
+{"id": "msgbatch_013x2se1U3UiC7ZdWc9kumFG", "tag": "haiku:medium:review:pics=1,sure=.75 round 4", "n": 66, "at": "04:12:54"}
+{"id": "msgbatch_011hudUjXZ2Z9SRMLQ7c4eNs", "tag": "sonnet:medium:review:pics=1,sure=.75 round 7", "n": 6, "at": "04:13:42"}
+{"id": "msgbatch_01SFgBFR18gTqgzH8Fj4TLcy", "tag": "sonnet:medium:review:pics=1,sure=.75 round 8", "n": 3, "at": "04:14:51"}
+{"id": "msgbatch_01V55aVBFmGuT91XNT6co2Qv", "tag": "opus:low:drive:sure=.8 round 5", "n": 59, "at": "04:14:53"}
+{"id": "msgbatch_01Ri8onu17XPgcz6xSKLnSnE", "tag": "haiku:low:drive:sure=.8 round 5", "n": 119, "at": "04:14:55"}
+{"id": "msgbatch_01JmCwvP6wDchT6pBcUq3CSH", "tag": "sonnet:low:drive:sure=.8 round 5", "n": 60, "at": "04:15:03"}
+{"id": "msgbatch_01Sic5Kz4LzwuHYehYQ8k4b1", "tag": "haiku:medium:review:pics=1,sure=.75 round 5", "n": 40, "at": "04:15:12"}
+{"id": "msgbatch_01CQok4aWcndLmAeV8ctceKB", "tag": "sonnet:low:drive:sure=.8 round 6", "n": 60, "at": "04:17:01"}
+{"id": "msgbatch_01LZF3akR9vfVfZzG132YrzL", "tag": "opus:low:drive:sure=.8 round 6", "n": 59, "at": "04:17:17"}
+{"id": "msgbatch_01HN9b8mrghrhgyDvuMmLxS2", "tag": "haiku:low:drive:sure=.8 round 6", "n": 119, "at": "04:18:27"}
+{"id": "msgbatch_01Pi71osTjJVsnbM9UjZhxez", "tag": "haiku:medium:review:pics=1,sure=.75 round 6", "n": 27, "at": "04:18:31"}
+{"id": "msgbatch_01JsJDSHwjuWZprZ3Q9uUYwf", "tag": "sonnet:low:drive:sure=.8 round 7", "n": 59, "at": "04:19:24"}
+{"id": "msgbatch_01TNezwMoSsrAq9bwBBsmW4B", "tag": "opus:low:drive:sure=.8 round 7", "n": 57, "at": "04:19:31"}
+{"id": "msgbatch_01J2NAweX4n6qZ1x4su9tRhs", "tag": "haiku:medium:review:pics=1,sure=.75 round 7", "n": 15, "at": "04:20:43"}
+{"id": "msgbatch_01RgA5rzvzMPLZCohk3fyydk", "tag": "haiku:low:drive:sure=.8 round 7", "n": 117, "at": "04:20:45"}
+{"id": "msgbatch_01P7a3Z1kN8TKs4XrQhFepyw", "tag": "opus:low:drive:sure=.8 round 8", "n": 57, "at": "04:21:30"}
+{"id": "msgbatch_01DjB4TmdREoQGchrZ5PTqTd", "tag": "sonnet:low:drive:sure=.8 round 8", "n": 59, "at": "04:21:47"}
+{"id": "msgbatch_01STddiNMesAmrgUwA9CGSrA", "tag": "haiku:low:drive:sure=.8 round 8", "n": 112, "at": "04:22:36"}
+{"id": "msgbatch_01RfN4Cwp6VasuRE3NsPv4QB", "tag": "haiku:medium:review:pics=1,sure=.75 round 8", "n": 10, "at": "04:22:50"}
+{"id": "msgbatch_01RRucKYsc1TiAruXt2684J2", "tag": "sonnet:low:drive:sure=.8 round 9", "n": 59, "at": "04:23:38"}
+{"id": "msgbatch_01CC1brhWLA8hPaHsLSTYgUf", "tag": "opus:low:drive:sure=.8 round 9", "n": 56, "at": "04:23:53"}
+{"id": "msgbatch_013s8r9KKsir63Ret5KMSGHc", "tag": "haiku:medium:review:pics=1,sure=.75 round 9", "n": 3, "at": "04:24:42"}
+{"id": "msgbatch_018MsQbAMfRpT4yz8tPGXPP9", "tag": "haiku:low:drive:sure=.8 round 9", "n": 111, "at": "04:24:44"}
+{"id": "msgbatch_011fupz8rTLr5UMeMhp73AL8", "tag": "opus:low:drive:sure=.8 round 10", "n": 56, "at": "04:25:51"}
+{"id": "msgbatch_01TrKZi2nY78wW5hAwv323Up", "tag": "sonnet:low:drive:sure=.8 round 10", "n": 59, "at": "04:25:53"}
+{"id": "msgbatch_019ho7gvNGnokZu6aLeyuNhz", "tag": "haiku:low:drive:sure=.8 round 10", "n": 107, "at": "04:27:09"}
+{"id": "msgbatch_016h9UfPWYKmqWv8xcobR5jj", "tag": "opus:low:drive:sure=.8 round 11", "n": 54, "at": "04:27:57"}
+{"id": "msgbatch_0119dtyXTVbWGnwWYctXABHS", "tag": "sonnet:low:drive:sure=.8 round 11", "n": 59, "at": "04:28:18"}
+{"id": "msgbatch_01RHRDZRVoAX77a7mZ2Jqbrv", "tag": "opus:low:drive:sure=.8 round 12", "n": 51, "at": "04:29:13"}
+{"id": "msgbatch_017c1fpd2bifU4PAVyB4Zk3u", "tag": "haiku:low:drive:sure=.8 round 11", "n": 102, "at": "04:29:25"}
+{"id": "msgbatch_016R1ZAJD9bXa9Vd5UxSPRNK", "tag": "sonnet:low:drive:sure=.8 round 12", "n": 57, "at": "04:30:24"}
+{"id": "msgbatch_0151z2Yu91gWTGpnNMak7c5Q", "tag": "opus:low:drive:sure=.8 round 13", "n": 49, "at": "04:31:20"}
+{"id": "msgbatch_01LyhTJNvvEG5d67QuHg7Shb", "tag": "haiku:low:drive:sure=.8 round 12", "n": 100, "at": "04:32:24"}
+{"id": "msgbatch_019gauGPS6cLpKzbNJuFF4uJ", "tag": "opus:low:drive:sure=.8 round 14", "n": 44, "at": "04:32:37"}
+{"id": "msgbatch_01WnPkG1evKPLCX1hh4sF6DU", "tag": "sonnet:low:drive:sure=.8 round 13", "n": 57, "at": "04:32:39"}
+{"id": "msgbatch_01MZJ1uttaHc6mxt8oab9oWB", "tag": "sonnet:low:drive:sure=.8 round 14", "n": 56, "at": "04:33:48"}
+{"id": "msgbatch_01RGCCNk2opmemjoUvdSEAQA", "tag": "opus:low:drive:sure=.8 round 15", "n": 40, "at": "04:34:43"}
+{"id": "msgbatch_01Jg6HmtDPe6tK2UKjq4q11Z", "tag": "haiku:low:drive:sure=.8 round 13", "n": 95, "at": "04:34:57"}
+{"id": "msgbatch_0135MkfibGJskySWGtXCTkTZ", "tag": "sonnet:low:drive:sure=.8 round 15", "n": 55, "at": "04:36:06"}
+{"id": "msgbatch_01Rxxpuu4CdHzmAV8KkP5Mib", "tag": "sonnet:low:drive:sure=.8 round 16", "n": 55, "at": "04:37:06"}
+{"id": "msgbatch_01VJVMoJLo6PjijmuVd7wKTV", "tag": "haiku:low:drive:sure=.8 round 14", "n": 91, "at": "04:37:21"}
+{"id": "msgbatch_012VhPVoZeuWgfjSLpF9uTBN", "tag": "opus:low:drive:sure=.8 round 16", "n": 37, "at": "04:37:24"}
+{"id": "msgbatch_012NeNPXS18u7dj2euQuuTPz", "tag": "haiku:low:drive:sure=.8 round 15", "n": 86, "at": "04:39:21"}
+{"id": "msgbatch_01EEmPxcdjAHi63NPwjPu9mq", "tag": "sonnet:low:drive:sure=.8 round 17", "n": 53, "at": "04:39:30"}
+{"id": "msgbatch_012nmDH6f2tPLPtvYNEVeAqt", "tag": "haiku:low:drive:sure=.8 round 16", "n": 78, "at": "04:41:28"}
+{"id": "msgbatch_017SzMG4jp9WkAqN7o8An96t", "tag": "sonnet:low:drive:sure=.8 round 18", "n": 53, "at": "04:41:28"}
+{"id": "msgbatch_016dSWRLFFYbL5iJRN79PAeK", "tag": "sonnet:low:drive:sure=.8 round 19", "n": 52, "at": "04:43:43"}
+{"id": "msgbatch_01TPEYz4X4eMr9PwoCLRV6oG", "tag": "haiku:low:drive:sure=.8 round 17", "n": 74, "at": "04:43:43"}
+{"id": "msgbatch_01UcL1Czd3bVxTm59p7ogcRV", "tag": "sonnet:low:drive:sure=.8 round 20", "n": 49, "at": "04:45:42"}
+{"id": "msgbatch_01AcyUgNcGkPSZgCwmN1Mkhg", "tag": "haiku:low:drive:sure=.8 round 18", "n": 73, "at": "04:45:42"}
+{"id": "msgbatch_015e4Dpo6gPCVMktT3ecGKQK", "tag": "haiku:low:drive:sure=.8 round 19", "n": 71, "at": "04:48:07"}

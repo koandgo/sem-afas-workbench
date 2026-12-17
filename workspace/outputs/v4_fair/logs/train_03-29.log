@@ -1,0 +1,12 @@
+[v3_clean] training on 33 volumes: 3 jump models then the ranker (about 1-2 min each on 8 cores; 4 parts)  (0s)
+[v3_clean] part 1/4: jump model for knob 1 ready (3973 starts)  (59s)
+[v3_clean] part 2/4: jump model for knob 2 ready (3973 starts)  (132s)
+[v3_clean] part 3/4: jump model for knob 3 ready (3973 starts)  (266s)
+[v3_clean] part 4/4: ranker ready (101880 pairs)  (382s)
+[v4] direction model 'all' 1/6 trained on 49381 states from 33 volumes; 577s elapsed
+[v4] direction model 'all' 2/6 trained on 49195 states from 33 volumes; 986s elapsed
+[v4] direction model 'all' 3/6 trained on 49244 states from 33 volumes; 1339s elapsed
+[v4] direction model 'all' 4/6 trained on 49219 states from 33 volumes; 1578s elapsed
+[v4] direction model 'all' 5/6 trained on 49171 states from 33 volumes; 1800s elapsed
+[v4] direction model 'all' 6/6 trained on 49236 states from 33 volumes; 1929s elapsed
+trained 03-29 [1931s]
