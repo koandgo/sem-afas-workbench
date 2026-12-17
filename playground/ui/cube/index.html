@@ -45,35 +45,35 @@ canvas.cube{width:100%;aspect-ratio:1;display:block;border:2px solid #000;backgr
 @media (max-width:520px){.maps{grid-template-columns:minmax(0,1fr)}.knob{grid-template-columns:1fr 5.5rem}.knob input{grid-column:1/-1;grid-row:2}}
 </style>
 <header><p><a href="/" style="color:inherit;font-weight:700">← All pages</a></p><h1>🧊 3D SETTINGS CUBE</h1>
-<p>Pick a recorded sample, set the microscope to a blurry starting point, then watch a search turn the knobs until the image is sharp.</p></header>
+<p>Replay of autofocus and autostigmation searches on recorded SEM-FASTGym focus-stigmation volumes. Select a sample and a starting setting, then a search method.</p></header>
 <main>
-<section class="card"><h2>1. Starting microscope settings</h2><div class="body">
-<div class="row"><label for="vol">Sample</label><select id="vol"></select><button id="random">🎲 Random blurry start</button></div>
-<div class="intro"><div class="note"><b>The map below shows microscope settings, not positions on the sample.</b> Each cell is one image of the same field of view, taken at a different focus and stigmator setting. Moving across the map changes the lens, not the stage. dSx and dSy are stigmator settings that correct the beam's shape. They are not x and y on the sample.</div>
+<section class="card"><h2>1. Initial settings</h2><div class="body">
+<div class="row"><label for="vol">Sample</label><select id="vol"></select><button id="random">🎲 Random start (≥3 focus steps from the expert setting)</button></div>
+<div class="intro"><div class="note"><b>Axes are microscope settings, not positions on the sample.</b> Each sample comprises one image of a fixed field of view for every combination of focus (dZ) and stigmator (dSx, dSy) offsets on a regular grid around the expert-selected setting. dSx and dSy are stigmator coil settings, which correct the beam shape; they are not stage coordinates.</div>
 <svg class="beam" viewBox="0 0 270 106" role="img" aria-label="An electron beam focused above, at and below the sample surface. Only the focused one gives a small spot."><path d="M6 62H264" stroke="#000" stroke-width="3"/><ellipse cx="48" cy="12" rx="26" ry="5" fill="#fff" stroke="#000" stroke-width="2"/><path d="M28 14L68 14L48 48Z" fill="#3498db" stroke="#000" stroke-width="1.5"/><path d="M48 48L56.2 62L39.8 62Z" fill="#3498db" stroke="#000" stroke-width="1.5"/><text x="48" y="92" text-anchor="middle">Focused above</text><text x="48" y="102" text-anchor="middle">blurry</text><ellipse cx="135" cy="12" rx="26" ry="5" fill="#fff" stroke="#000" stroke-width="2"/><path d="M115 14L155 14L135 62Z" fill="#3498db" stroke="#000" stroke-width="1.5"/><text x="135" y="92" text-anchor="middle">At the surface</text><text x="135" y="102" text-anchor="middle">sharp</text><ellipse cx="222" cy="12" rx="26" ry="5" fill="#fff" stroke="#000" stroke-width="2"/><path d="M202 14L242 14L228.3 62L215.7 62Z" fill="#3498db" stroke="#000" stroke-width="1.5"/><path d="M215.7 62L222 84L228.3 62" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="3 2"/><text x="222" y="92" text-anchor="middle">Focused below</text><text x="222" y="102" text-anchor="middle">blurry</text></svg></div>
 <div class="setup">
- <div class="zone truth"><h3>🔒 Only we know: the truth</h3><div class="body">
-  <p>We recorded every setting, so we can see where the sharp images are. The search is shown none of this.</p>
+ <div class="zone truth"><h3>Initial settings</h3><div class="body">
+  <p>Sample data include the recorded image at every grid setting and the expert-selected setting. Select the starting setting with the controls or by clicking a cell. The grid, its bounds and the expert-selected setting are not passed to the search methods.</p>
   <div class="knob"><label for="k0">Focus (dZ)</label><input id="k0" type="range" min="0"><output id="v0"></output></div>
   <div class="knob"><label for="k1">Stigmator X (dSx)</label><input id="k1" type="range" min="0"><output id="v1"></output></div>
   <div class="knob"><label for="k2">Stigmator Y (dSy)</label><input id="k2" type="range" min="0"><output id="v2"></output></div>
   <p><small id="where"></small></p>
   <figure class="pickmap"><figcaption><b>Microscope settings (not a position on the sample)</b><br><small id="slice"></small></figcaption><div id="pick"></div></figure>
-  <div class="legend"><span><i style="background:var(--blue)"></i>Stronger blue: sharper image</span><span><i style="border-color:var(--good);border-width:3px"></i>Expert's best setting</span><span><i></i>Start</span><span><i style="border-style:dashed"></i>Really at another focus</span></div>
+  <div class="legend"><span><i style="background:var(--blue)"></i>Darker blue: higher sharpness score</span><span><i style="border-color:var(--good);border-width:3px"></i>Expert-selected setting</span><span><i></i>Starting setting</span><span><i style="border-style:dashed"></i>At a different value of the third setting</span></div>
  </div></div>
- <div class="zone sees"><h3>👁 The search sees: one image</h3><div class="body"><img id="simg" alt="Image at the starting settings">
-  <p style="margin-top:.75rem">That is all it starts with. It isn't told how far off it is or which way to turn the knobs.</p></div></div>
+ <div class="zone sees"><h3>What the model sees</h3><div class="body"><img id="simg" alt="Image at the starting settings">
+  <p style="margin-top:.75rem">The model receives each image it acquires and the setting changes it has itself commanded, relative to the starting setting. It does not receive the expert-selected setting, absolute grid coordinates or the grid bounds. Each method reduces the image to its own measurements; see the note under each run.</p></div></div>
 </div></div></section>
 <section class="card"><h2>2. Search method</h2><div class="body">
 <div class="row" id="methods" role="group" aria-label="Method"></div>
 <div class="row"><label for="variant">Other versions</label><select id="variant"><option value="">None</option></select></div>
-<div class="row"><button class="go" id="run">▶ Run</button><button id="all">Compare four side by side</button><span id="status" role="status"></span></div></div></section>
+<div class="row"><button class="go" id="run">▶ Run</button><button id="all">Compare the four main methods</button><span id="status" role="status"></span></div></div></section>
 <section id="out" hidden>
- <div class="card"><h2>3. Watch it focus</h2><div class="body"><div class="row" id="bar"><button id="back" aria-label="Step back">◀ Back</button><button id="play">▶ Play</button><button id="fwd" aria-label="Step forward">Next ▶</button>
+ <div class="card"><h2>3. Search replay</h2><div class="body"><div class="row" id="bar"><button id="back" aria-label="Step back">◀ Back</button><button id="play">▶ Play</button><button id="fwd" aria-label="Step forward">Next ▶</button>
   <input id="at" type="range" min="1" aria-label="Image number"><label>Speed <select id="speed"><option value="1600">0.5x</option><option value="800" selected>1x</option><option value="400">2x</option><option value="160">5x</option></select></label></div>
-  <div class="row"><button id="truth" aria-pressed="false">🔒 Reveal the truth</button><span><b>Black panel:</b> all the search has to go on. <b>Green panel:</b> the answer, which it never sees. It opens when the search stops.</span></div>
-  <div class="row"><b>3D view</b><button id="spinl" aria-label="Turn the cubes left">⟲</button><button id="spinr" aria-label="Turn the cubes right">⟳</button><button id="zin" aria-label="Zoom in">＋</button><button id="zout" aria-label="Zoom out">−</button><button id="reset3">Reset view</button><span>Drag a cube to turn it. All the cubes turn together.</span></div>
-  <p><small>Numbered dots are the settings tried, in order. The line links one lens adjustment to the next. Dashed dots were taken at a different value of the knob not shown.</small></p></div></div>
+  <p><b>Black panel:</b> the information available to the model. <b>Green panel:</b> the expert-selected setting and the full recorded grid, for reference; not available to the model.</p>
+  <div class="row"><b>3D view</b><button id="spinl" aria-label="Turn the cubes left">⟲</button><button id="spinr" aria-label="Turn the cubes right">⟳</button><button id="zin" aria-label="Zoom in">＋</button><button id="zout" aria-label="Zoom out">−</button><button id="reset3">Reset view</button><span>Drag to rotate; all views rotate together.</span></div>
+  <p><small>Numbered markers: settings acquired, in order. Lines connect consecutive settings. Dashed markers lie at a different value of the setting not shown in that section.</small></p></div></div>
  <div id="runs"></div>
 </section></main>
 <script>
@@ -82,18 +82,17 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 // Knob value in DAC units for a step index; past the recorded range the same step size is continued.
 const val=(i,a)=>{const d=G.dac[i],n=d.length;return Math.round(a<0?d[0]+a*(d[1]-d[0]):a>=n?d[n-1]+(a-n+1)*(d[1]-d[0]):d[a])},dac=(i,a)=>sg(val(i,a));
 const rel=(i,a,b)=>sg(val(i,a)-val(i,b[i])),SHORT=["dZ focus","dSx","dSy"];
-const pos=a=>AX.map((n,i)=>`${n} ${dac(i,a[i])}`).join(", "),away=o=>sum(o)?`${sum(o)} step${sum(o)==1?"":"s"} from the expert's setting (${AX.map((n,i)=>n+" "+sg(o[i])).join(", ")})`:"at the expert's setting";
+const pos=a=>AX.map((n,i)=>`${n} ${dac(i,a[i])}`).join(", "),away=o=>sum(o)?`${sum(o)} step${sum(o)==1?"":"s"} from the expert-selected setting (${AX.map((n,i)=>n+" "+sg(o[i])).join(", ")})`:"at the expert-selected setting";
 // What each search is given, shown under its view.
-const EDGE=" Blank cells are unknown to it, and it isn't told where the recorded settings end.",KNOWS={bayes_fair:"Each image becomes one sharpness score. It knows those scores and how far it turned each knob from the start.",
- v4:"It compares details of the images it took, using models trained beforehand on other recordings (see the badge).",
- rl:"Each image becomes two sharpness scores. It sees how they compare with the start, its last five images and any neighbouring settings it has tried, and how far it moved. A neural network trained beforehand picks the next move.",
- dfd2:"It compares how blurred the images are in each direction, and works out where the blur would vanish. It knows how far it turned each knob from the start. At the end it compares the contrast of neighbouring images.",
- dfd2_notie:"It compares how blurred the images are in each direction, and works out where the blur would vanish. It knows how far it turned each knob from the start.",
- bayes80_fair:"Each image becomes one sharpness score. It also starts with sharpness maps of 32 other samples.",
- bayes_nb:"Each image becomes one sharpness score, with its brightness divided out. It knows those scores and how far it turned each knob.",
- bayes80_nb:"Each image becomes one sharpness score, with its brightness divided out. It also starts with sharpness maps of 32 other samples.",
- rl_nb:"The same agent, but its two scores have the image brightness divided out. It wasn't trained that way."};
-let M={},VOLS=[],G=null,start=[0,0,0],method="bayes_fair",R=[],reveal=false,k=1,timer=0,job=0;
+const EDGE=" Blank cells have not been acquired. Grid bounds are not provided.",KNOWS={bayes_fair:"Input per image: one sharpness score (gradient energy, not brightness-normalised). Also uses the setting changes it commanded. No training.",
+ v4:"Input per image: 134 image features, compared between images; brightness level excluded. Also uses the setting changes it commanded. Models trained on other recording days (see badge).",
+ rl:"Input per image: two sharpness scores (not brightness-normalised), relative to the start, the last five images and acquired neighbours; also the setting changes it commanded. Policy network trained on recorded volumes (see badge).",
+ dfd2:"Input per image: binned power spectrum, noise spectrum and normalised variance (contrast). Also uses the setting changes it commanded. Prior: optimum near the start. No training.",
+ dfd2_notie:"Input per image: binned power spectrum and noise spectrum. Also uses the setting changes it commanded. Prior: optimum near the start. No training.",
+ bayes80_fair:"Input per image: one sharpness score (not brightness-normalised). Also uses the setting changes it commanded and sharpness maps of 32 other samples, which set its prior on the distance to the optimum (up to 6 steps).",
+ bayes_nb:"Input per image: one sharpness score divided by squared mean brightness. Also uses the setting changes it commanded. No training.",
+ rl_nb:"As the RL agent, with both scores normalised by image brightness. The policy was not trained on normalised scores."};
+let M={},VOLS=[],G=null,start=[0,0,0],method="bayes_fair",R=[],k=1,timer=0,job=0;
 async function get(u){const r=await fetch(u),d=await r.json();if(!r.ok)throw Error(d.error||r.statusText);return d}
 
 // One slice of the settings. v runs down, h runs across (0 focus, 1 stigmator X, 2 stigmator Y); the third knob is held at at[g].
@@ -109,7 +108,7 @@ function map(v,h,at,o={}){
  for(let c=h0;c<h0+nh;c++)if(!mini&&(o.truth?inside(h,c):nh<12||(c-o.start[h])%2==0))s+=`<text x="${x(c)+C/2}" y="${T-6}" text-anchor="middle">${tick(h,c)}</text>`;
  for(let r=v0;r<v0+nv;r++){if(o.truth&&!inside(v,r))continue;if(!mini)s+=`<text x="${L-4}" y="${y(r)+C/2+3}" text-anchor="end">${tick(v,r)}</text>`;
   for(let c=h0;c<h0+nh;c++){if(o.truth&&!inside(h,c))continue;const p=[0,0,0];p[v]=r;p[h]=c;p[g]=fix;const a=o.truth?G.sharp[p[0]][p[1]][p[2]]:tried.get(r+","+c);
-   s+=`<rect class="cell" data-r="${r}" data-c="${c}" x="${x(c)+1}" y="${y(r)+1}" width="${C-2}" height="${C-2}" ${a==null?'fill="#fff" stroke="#bbb"':`style="fill:color-mix(in srgb,var(--blue) ${Math.round(6+94*Math.sqrt(Math.min(1,a/top)))}%,#fff)"`}><title>${o.truth?`${pos(p)}: ${Math.round(100*a)}% of the sharpest image's score`:a==null?"Not tried: unknown to the search":`${Math.round(100*a/top)}% of the sharpest image so far`}</title></rect>`}}
+   s+=`<rect class="cell" data-r="${r}" data-c="${c}" x="${x(c)+1}" y="${y(r)+1}" width="${C-2}" height="${C-2}" ${a==null?'fill="#fff" stroke="#bbb"':`style="fill:color-mix(in srgb,var(--blue) ${Math.round(6+94*Math.sqrt(Math.min(1,a/top)))}%,#fff)"`}><title>${o.truth?`${pos(p)}: ${Math.round(100*a)}% of the highest recorded score`:a==null?"Not acquired":`${Math.round(100*a/top)}% of the highest score acquired`}</title></rect>`}}
  const mid=p=>[x(lim(p[h],nh,h0))+C/2,y(lim(p[v],nv,v0))+C/2],box=(p,c,w)=>{const[a,b]=mid(p);return `<rect pointer-events="none" x="${a-C/2+1}" y="${b-C/2+1}" width="${C-2}" height="${C-2}" fill="none" stroke="${c}" stroke-width="${w}"${p[g]!=at[g]?' stroke-dasharray="3 3"':""}/>`};
  if(o.truth)s+=box(G.label,"var(--good)",3);
  s+=box(o.start,"#000",2);
@@ -166,37 +165,37 @@ $("pick").onclick=e=>{const c=e.target.closest("rect.cell");if(c){start=[start[0
 [0,1,2].forEach(i=>$("k"+i).oninput=e=>{start[i]=+e.target.value;setup()});
 function random(){const p=[];for(let z=0;z<G.shape[0];z++)if(Math.abs(z-G.label[0])>=3)p.push(z);const r=n=>Math.floor(Math.random()*n);start=[p[r(p.length)],r(G.shape[1]),r(G.shape[2])];setup()}
 $("random").onclick=random;
-async function load(v){const j=++job;clear();busy(true,"Loading sample…");try{const g=await get("/api/grid?vol="+v);if(j!=job)return;G=g;G.shape.forEach((n,i)=>$("k"+i).max=n-1);random();busy(false)}catch(e){if(j==job)busy(false,e.message)}}
+async function load(v){const j=++job;clear();busy(true,"Loading sample.");try{const g=await get("/api/grid?vol="+v);if(j!=job)return;G=g;G.shape.forEach((n,i)=>$("k"+i).max=n-1);random();busy(false)}catch(e){if(j==job)busy(false,e.message)}}
 $("vol").onchange=e=>load(e.target.value);
 function busy(b,t=""){for(const i of["run","all","random"])$(i).disabled=b;$("status").textContent=t}
 function clear(){stop();R=[];$("out").hidden=true;$("runs").innerHTML=""}
 
-async function go(ms){const j=++job;clear();busy(true,"Running…");const at=[...start];
+async function go(ms){const j=++job;clear();busy(true,"Running.");const at=[...start];
  try{const r=await Promise.all(ms.map(m=>get(`/api/run?vol=${G.vol}&z=${at[0]}&x=${at[1]}&y=${at[2]}&method=${m}`)));if(j!=job)return;
   R=r;k=1;document.body.classList.toggle("compare",ms.length>1);$("at").max=Math.max(...R.map(q=>q.images));$("out").hidden=false;
   $("runs").innerHTML=R.map(q=>`<section class="card panel"><div class="head"><b>${esc(q.name)}</b><small>${esc(q.by)}</small>${q.experimental?'<span class="badge warn">🧪 Experimental</span>':""}</div><div class="body"><div class="row"><span class="badge${q.badge.ok?"":" warn"}">${esc(q.badge.text)}</span></div>
-   <div class="view"><div class="zone sees"><h3>👁 What the search sees</h3><div class="body"><div class="big"></div><div class="dials now"></div><div class="count" style="margin-top:.75rem"></div><div class="say think"></div><canvas class="cube" tabindex="0" role="img" aria-label="3D view of the settings the search has tried"></canvas><p style="margin-top:.5rem"><small>Each cube is an image it took: stronger blue is sharper, dashed is simulated. The box is centred on the start, not on the recorded settings.</small></p><div class="maps mine"></div><p style="margin-top:.75rem"><small>${esc(KNOWS[q.method]+EDGE)}</small></p></div></div>
-   <div class="zone truth"><h3>🔒 Only we know: the truth</h3><div class="cover">Hidden until the search stops. Press "Reveal the truth" to see it now.</div><div class="body"><div class="big"><img src="/img/${G.vol}/${q.label.join("/")}.png" alt="Image at the expert's best setting"><div class="flag">The target: image at the expert's best setting</div></div><div class="dials off"></div><div class="count" style="margin-top:.75rem">${esc("How far off is it?")}</div><div class="say verdict"></div>${q.heldout?`<p style="margin-top:.75rem"><b>Fair score for this start:</b> of 3 agents retrained without this sample, ${q.heldout.filter(h=>h[0]).length} stopped at the expert's setting (${q.heldout.map(h=>h[1]).join(", ")} images).</p>`:""}<canvas class="cube" tabindex="0" role="img" aria-label="3D view of every recorded setting"></canvas><p style="margin-top:.5rem"><small>Every recorded setting. Bigger and bluer is sharper, green is the expert's setting, and dashed cubes are simulated images outside the recorded settings.</small></p><div class="maps all"></div></div></div></div>
+   <div class="view"><div class="zone sees"><h3>What the model sees</h3><div class="body"><div class="big"></div><div class="dials now"></div><div class="count" style="margin-top:.75rem"></div><div class="say think"></div><canvas class="cube" tabindex="0" role="img" aria-label="3D view of the settings the search has tried"></canvas><p style="margin-top:.5rem"><small>Each cube is an acquired image: darker blue, higher score; dashed, a simulated image. The box is centred on the starting setting.</small></p><div class="maps mine"></div><p style="margin-top:.75rem"><small>${esc(KNOWS[q.method]+EDGE)}</small></p></div></div>
+   <div class="zone truth"><h3>Expert-selected best focus image</h3><div class="body"><div class="big"><img src="/img/${G.vol}/${q.label.join("/")}.png" alt="Image at the expert-selected setting"><div class="flag">Image at the expert-selected setting</div></div><div class="dials off"></div><div class="count" style="margin-top:.75rem">Distance from the expert-selected setting</div><div class="say verdict"></div>${q.heldout?`<p style="margin-top:.75rem"><b>Held-out result for this start:</b> of 3 agents retrained without this sample, ${q.heldout.filter(h=>h[0]).length} stopped at the expert's setting (${q.heldout.map(h=>h[1]).join(", ")} images).</p>`:""}<canvas class="cube" tabindex="0" role="img" aria-label="3D view of every recorded setting"></canvas><p style="margin-top:.5rem"><small>All recorded settings. Size and colour scale with sharpness score; green, expert-selected setting; dashed, simulated images outside the recorded grid.</small></p><div class="maps all"></div></div></div></div>
    <div class="strip" aria-label="Images the search has taken"></div></div></section>`).join("");
   [...$("runs").children].forEach((e,i)=>["sees","truth"].forEach(z=>{const c=e.querySelector(`.${z} canvas`);if(c)grab(c)}));R.forEach(q=>q.steps.forEach(s=>{new Image().src=pic(s)}));busy(false);draw();play();$("out").scrollIntoView({behavior:"smooth",block:"start"})
- }catch(e){if(j==job)busy(false,"That run failed: "+e.message)}}
+ }catch(e){if(j==job)busy(false,"Run failed: "+e.message)}}
 $("run").onclick=()=>go([method]);$("all").onclick=()=>go(["bayes_fair","v4","rl","dfd2"]);
 
 function verdict(q){const n=`${q.images} image${q.images==1?"":"s"}`;
- if(q.exact)return `<b>✓ Exact: stopped at the expert's setting in ${n}</b>`;
- return q.outcome!="stopped"?`<b>✗ Failed: ${q.outcome} after ${n}</b>`:`<b>✗ Missed by ${sum(q.offset)} step${sum(q.offset)==1?"":"s"}</b> (${AX.map((a,i)=>a+" "+sg(q.offset[i])).join(", ")}) in ${n}`}
+ if(q.exact)return `<b>✓ Exact: stopped at the expert-selected setting after ${n}</b>`;
+ return q.outcome!="stopped"?`<b>✗ Failed (${q.outcome}) after ${n}</b>`:`<b>✗ Missed by ${sum(q.offset)} step${sum(q.offset)==1?"":"s"}</b> (${AX.map((a,i)=>a+" "+sg(q.offset[i])).join(", ")}) in ${n}`}
 const pic=s=>!s.recorded&&s.inside?`/sim/${G.vol}/${s.at.join("/")}.png`:s.img;
-const picture=(s,q,big)=>{const gone=!s.recorded,why=s.inside?"A simulated image: these settings were never recorded, so the benchmark blurs the nearest recorded image to match":"Too far out: there is no image here, and the run ends. Showing the nearest recorded one";
+const picture=(s,q,big)=>{const gone=!s.recorded,why=s.inside?"Simulated image: setting outside the recorded grid; generated by the benchmark simulator from the nearest recorded image":"More than 2 steps outside the recorded grid: no image is available and the run is ended. Nearest recorded image shown";
  return `<img class="${gone&&!s.inside?"ghost":""}" src="${pic(s)}" alt="${big?"Image "+s.n:""}">`+(gone&&big?`<div class="flag">${why}</div>`:"")};
-function draw(){CUBES=[];$("at").value=k;document.body.classList.toggle("blind",!reveal&&k<end());
+function draw(){CUBES=[];$("at").value=k;
  [...$("runs").children].forEach((e,i)=>{const q=R[i],n=Math.min(k,q.images),s=q.steps[n-1],S=q.steps.slice(0,n),done=n==q.images,f=c=>e.querySelector(c),m=Math.min(2,Math.max(0,...q.steps.flatMap(t=>t.at.map((v,a)=>Math.max(-v,v-G.shape[a]+1)))));
   const mini=R.length>1,reach=Math.max(5,...q.steps.flatMap(t=>t.at.map((v,a)=>Math.abs(v-q.start[a])))),o={steps:S,start:q.start,margin:m,mini,reach},two=(t)=>[[2,1],[0,1],[0,2]].map(([v,h])=>`<figure><figcaption><small>${SHORT[v]} by ${SHORT[h]}, at ${SHORT[3-v-h]} ${t?dac(3-v-h,s.at[3-v-h]):rel(3-v-h,s.at[3-v-h],q.start)}</small></figcaption>${map(v,h,s.at,{...o,truth:t})}</figure>`).join("");
-  f(".sees .big").innerHTML=picture(s,q,true);f(".sees .count").textContent=`${n} image${n==1?"":"s"} used`;
+  f(".sees .big").innerHTML=picture(s,q,true);f(".sees .count").textContent=`${n} image${n==1?"":"s"} acquired`;
   f(".now").innerHTML=AX.map((a,i)=>`<div><small>${a}, from start</small><b>${rel(i,s.at[i],q.start)}</b></div>`).join("");
-  f(".off").innerHTML=AX.map((a,i)=>`<div><small>${a}, from best</small><b>${dac(i,s.at[i])}</b></div>`).join("");
-  f(".think").innerHTML=esc(s.note||"The blurry starting image")+(/^bayes\d*_fair$/.test(q.method)&&s.score!=null?`<br>Sharpness score: ${Math.round(100*s.score/best(S))}% of the sharpest so far`:"")+(done&&q.outcome=="stopped"?"<br><b>It stops here: this is its answer.</b>":"");
+  f(".off").innerHTML=AX.map((a,i)=>`<div><small>${a}, from expert</small><b>${dac(i,s.at[i])}</b></div>`).join("");
+  f(".think").innerHTML=esc(s.note||"Starting image")+(/^bayes\d*_fair$/.test(q.method)&&s.score!=null?`<br>Sharpness score: ${Math.round(100*s.score/best(S))}% of the highest acquired`:"")+(done&&q.outcome=="stopped"?"<br><b>Search terminated; final setting.</b>":"");
   f(".verdict").className="say verdict"+(done?q.exact?" ok":" bad":"");f(".verdict").innerHTML=done?verdict(q):"Now "+away(s.off);
-  f(".mine").innerHTML=two(false);f(".all").innerHTML=two(true);CUBES.push([f(".sees canvas"),o]);if(!document.body.classList.contains("blind"))CUBES.push([f(".truth canvas"),{...o,truth:true}]);
+  f(".mine").innerHTML=two(false);f(".all").innerHTML=two(true);CUBES.push([f(".sees canvas"),o]);CUBES.push([f(".truth canvas"),{...o,truth:true}]);
   const strip=f(".strip");while(strip.children.length>n)strip.lastChild.remove();
   for(let j=strip.children.length;j<n;j++){const t=q.steps[j],b=document.createElement("button");b.className="thumb";b.setAttribute("aria-label",`Image ${t.n}, change from start: ${AX.map((a,i)=>a+" "+rel(i,t.at[i],q.start)).join(", ")}`);b.innerHTML=`${picture(t,q)}<b>${t.n}${t.kind=="return"?" (back)":""}</b><span>${["Foc","StX","StY"].map((a,i)=>a+" "+rel(i,t.at[i],q.start)).join("<br>")}</span>`;b.onclick=()=>{stop();k=j+1;draw()};strip.append(b)}
   [...strip.children].forEach((b,j)=>b.setAttribute("aria-pressed",j==n-1));strip.scrollLeft=strip.scrollWidth});redraw()}
@@ -206,7 +205,6 @@ function tick(){if(k<end()){k++;draw()}if(k>=end())stop()}
 function play(){if(k>=end()){k=1;draw()}clearInterval(timer);$("play").textContent="⏸ Pause";timer=setInterval(tick,+$("speed").value)}
 $("play").onclick=()=>timer?stop():play();$("speed").onchange=()=>{if(timer)play()};
 const move=d=>{stop();k=Math.max(1,Math.min(end(),k+d));draw()};$("back").onclick=()=>move(-1);$("fwd").onclick=()=>move(1);$("at").oninput=e=>{stop();k=+e.target.value;draw()};
-$("truth").onclick=()=>{reveal=!reveal;$("truth").setAttribute("aria-pressed",reveal);draw()};
 addEventListener("keydown",e=>{if(!R.length||/INPUT|SELECT/.test(e.target.tagName))return;if(e.key=="ArrowLeft"||e.key=="ArrowRight"){e.preventDefault();move(e.key=="ArrowLeft"?-1:1)}else if(e.key==" "&&e.target.tagName!="BUTTON"){e.preventDefault();$("play").click()}});
 
 (async()=>{try{const d=await get("/api/methods");M=d.methods;VOLS=d.volumes;

@@ -85,7 +85,7 @@ def volume(v):
 
 @lru_cache(maxsize=None)
 def sharpness(v):
-    """Kohen's score (lmin, blur 2 px) on the recorded grid, from his table."""
+    """Kohen's score (lmin, blur 2 px) on the recorded grid, from Kohen's table."""
     s = MAPS.scores(v)[MARGIN:-MARGIN, MARGIN:-MARGIN, MARGIN:-MARGIN]
     if s.shape != volume(v).shape:
         raise ValueError(f"{v}: score table {s.shape} does not match the grid {volume(v).shape}")
@@ -192,7 +192,7 @@ def run_bayes80(v, start, params=None):
         note = ""
         if i < len(r["trace"]):
             _, guess, imaged, p = r["trace"][i]
-            note = f"Afterwards {100 * p:.0f}% sure the best is {knobs(volume(v), guess)}"
+            note = f"Posterior: {100 * p:.0f}% probability that the optimum is at {knobs(volume(v), guess)}"
         steps.append(step(at, "check" if i else "start", note))
     outcome = {"left_area": "left the area", "truncated": "ran out of images"}.get(r["outcome"], "stopped")
     return steps, tuple(int(a) for a in r["final"]), outcome, {
@@ -238,11 +238,11 @@ def run_v4(v, start, all40=False):
                     land = tuple(int(q) for q in -np.rint(u)) if len(u) == 3 else None
                     seen = {s["at"] for s in steps}
                     if not u:
-                        s = step(at, "probe", "Probe two steps from the start")
+                        s = step(at, "probe", "Probe: two steps from the start")
                     elif at in seen:
-                        s = step(at, "return", "Back to the best setting")
+                        s = step(at, "return", "Return to the selected setting")
                     elif rel == land:
-                        s = step(at, "jump", "Jump: predicted best is " + knobs(vol, [-a for a in u]))
+                        s = step(at, "jump", "Jump to the predicted optimum: " + knobs(vol, [-a for a in u]))
                     else:
                         s = step(at, "check", "Neighbour check")
                     steps.append(s)
@@ -273,7 +273,7 @@ def run_dfd(v, start):
     for i, (zs, x, y, z0, _) in enumerate(hist, 1):
         for z in zs:
             trip.setdefault((z, x, y), f"Focus triplet {i}" + (f": best focus estimated at {(z0 - start[0]) * vol.zstep:+.0f} from the start" if np.isfinite(z0) else ": no usable estimate"))
-    steps = [step(a, "start" if i == 0 else "probe" if a in trip else "check", trip.get(a, "Polish: compare one step either side") if i else "")
+    steps = [step(a, "start" if i == 0 else "probe" if a in trip else "check", trip.get(a, "Refinement: one step either side compared") if i else "")
              for i, a in enumerate(order)]
     return steps, tuple(int(a) for a in final), "stopped", {"text": "No training. Work in progress", "ok": True}
 
@@ -312,17 +312,17 @@ def run_dfd2(v, start, sim=True, log=None, **change):
         if not steps:
             kind = "start"
         elif not log:
-            note = "First pattern: 4 images around the start, with focus and both stigmators changed together"
+            note = "Initial probe pattern: 4 settings around the start, focus and both stigmators changed together"
         else:
             est = log[-1][6]
             c = tuple(int(a) for a in np.round(est))
-            says = f"Fit to {log[-1][5]} images: best focus and stigmators at {knobs(vol, est)}"
+            says = f"Fit to {log[-1][5]} images: estimated optimum at {knobs(vol, est)}"
             if rel == c:
                 kind, note = "jump", "Jump. " + says
             elif rel in bench2.tetra(c, cfg["dz"], cfg["ds"]) + bench2.tetra(c, -cfg["dz"], cfg["ds"]):
-                note = "Image around the new estimate. " + says
+                note = "Acquisition around the new estimate. " + says
             else:
-                kind, note = "check", "Tie-break: the estimate falls between two settings, so compare their contrast"
+                kind, note = "check", "Tie-break: estimate near the midpoint of two settings; the setting with higher contrast is kept"
         steps.append(step(at, kind, note))
         if max(max(-a, a - n + 1) for a, n in zip(at, vol.shape)) > MARGIN:
             raise bench2.Left
@@ -370,14 +370,14 @@ def run_rl(v, start, brightness=True):
     steps = []
     for i, (rel, f, move, p) in enumerate(rec):
         if f is None:
-            note = "Moved past the simulated range, which ends the run"
+            note = "Moved beyond the simulated range; run ended"
         else:
-            note = "" if i == 0 else f"Its two sharpness scores: {f[0] / rec[0][1][0]:.2f} and {f[1] / rec[0][1][1]:.2f} times the start's. "
+            note = "" if i == 0 else f"Sharpness scores: {f[0] / rec[0][1][0]:.2f} and {f[1] / rec[0][1][1]:.2f} relative to the start. "
             if move is None:
-                note += f"Picks stop ({100 * p:.0f}% weight)"
+                note += f"Policy selects stop ({100 * p:.0f}% probability)"
             else:
                 a = next(j for j, m in enumerate(move) if m)
-                note += f"Picks {('focus', 'stig X', 'stig Y')[a]} {move[a] * (vol.zstep, vol.xstep, vol.ystep)[a]:+.0f} next ({100 * p:.0f}% weight)"
+                note += f"Picks {('focus', 'stig X', 'stig Y')[a]} {move[a] * (vol.zstep, vol.xstep, vol.ystep)[a]:+.0f} next ({100 * p:.0f}% probability)"
         steps.append(step([a + b for a, b in zip(start, rel)], "check" if i else "start", note))
     outcome = {"left_area": "left the area", "truncated": "ran out of images"}.get(end, "stopped")
     return steps, steps[-1]["at"], outcome, {"text": "Trained on this sample: score is optimistic", "ok": False}
@@ -402,7 +402,7 @@ def run(v, start, method):
     with LOCK:
         steps, final, outcome, badge = RUN[method](v, start)
     if outcome == "stopped" and steps[-1]["at"] != final:
-        steps.append(step(final, "return", "Back to the best setting"))
+        steps.append(step(final, "return", "Return to the selected setting"))
     out = []
     for n, s in enumerate(steps, 1):
         at = s["at"]
