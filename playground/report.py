@@ -1,0 +1,136 @@
+"""Turn the saved per-start results (benchmark.py, timing.py) into reports/: results.json for the page, splits.md/json and fairness.md.
+
+    python report.py [--data FOLDER]
+"""
+import argparse
+import json
+import os
+import random
+from pathlib import Path
+
+import numpy as np
+
+REP = Path(__file__).resolve().parent / "reports"
+DAYS = {"03-29": range(1, 8), "04-03": range(8, 14), "08-24": (14, 15), "08-27": (16, 17), "10-08": range(18, 25), "10-29": range(25, 32), "10-31": range(32, 41)}
+CHOOSING = [v for d in ("03-29", "08-24", "10-08", "10-31") for v in DAYS[d]]      # night/SCORING.md
+SCORING = [v for d in ("04-03", "08-27", "10-29") for v in DAYS[d]]
+ALL = list(range(1, 41))
+DESIGN = [2, 6, 10, 15, 19, 22, 26, 30, 34, 38]                                    # combined/: the 10 design samples
+TUNE = [1, 3, 10, 11, 13, 16, 17, 19, 20, 21, 23, 24, 25, 26, 27, 30, 31, 32, 38, 39]  # bayes_search/source/config/sets.json, "tune"
+rest = lambda used: [v for v in ALL if v not in used]
+
+# key: (trained on, settings chosen on, why read the score this way, samples used for choosing settings)
+SPLITS = {
+    "bayes_fair": ("Nothing. It starts from zero on every sample.", "Stop rule and search neighbourhood picked from 12 combinations on 10 samples (2, 6, 10, 15, 19, 22, 26, 30, 34, 38).",
+                   "The other 30 samples had no part in choosing settings, though they were looked at lightly during development.", DESIGN),
+    "v4": ("Recordings from the other 6 days. Each sample is scored by a model that saw nothing from its day. I trained these 7 models with jclmb7's code.", "Thresholds chosen on the 25 samples from the choosing days.",
+           "The scoring days are the cleaner number. Earlier versions of the thresholds were looked at on all 40 samples, so no sample is fully untouched.", CHOOSING),
+    "v4_all40": ("All 40 samples, including the one being scored.", "Same thresholds as v4.", "Not a fair test: it has seen every sample. It shows how much training on the test sample flatters the score.", ALL),
+    "rl": ("All 40 samples, including the one being scored. 3.5 million practice steps.", "By the benchmark's authors. They don't say on which samples.", "Not a fair test: it has practised on these same images. Use the held-out row to judge the method.", ALL),
+    "rl_heldout": ("32 samples. The other 8 are scored, over 5 folds and 3 repeats each. Same-day samples are on both sides.", "By the benchmark's authors. They don't say on which samples.",
+                   "The benchmark's own test. The saved results have scores only, so the page can't replay these runs.", []),
+    "dfd2": ("Nothing. It calculates the answer from physics.", "17 settings, over 30 combinations tried, all on the 25 samples from the choosing days.",
+             "The scoring days are the cleaner number, with one catch: the noise fix was worked out by studying samples 25 to 31, which are scoring days. Without those 7 samples, 8 remain.", CHOOSING),
+    "dfd2_notie": ("Nothing.", "As DfD v2, with the last contrast check turned off.", "Shows what the score is without any help from brightness drift.", CHOOSING),
+    "dfd": ("Nothing.", "Set by hand. The samples used aren't recorded.", "Replaced by version 2.", []),
+    "bayes80_fair": ("Sharpness maps of 32 samples. The other 8 are scored, over 5 folds. Same-day samples are on both sides.", "11 settings chosen on 20 samples, then frozen (bayes_search/source/config/sets.json).",
+                     "The other 20 samples had no part in choosing settings, but all 40 have been looked at since.", TUNE),
+}
+SPLITS["bayes_nb"], SPLITS["bayes80_nb"], SPLITS["rl_nb"] = SPLITS["bayes_fair"], SPLITS["bayes80_fair"], SPLITS["rl"]
+NAMES = {"rl_heldout": "RL agent, held out", "rl": "RL agent, as published", "v4": "Probe-jump v4, day held out", "v4_all40": "Probe-jump v4, trained on all 40", "dfd": "Depth from defocus v1 (old)",
+         "bayes": "Bayesian search, requests refused", "bayes80": "Bayesian search with maps, as released", "dfd2_edge": "Depth from defocus v2, edge copies"}
+MAIN = ["v4", "bayes_fair", "dfd2", "bayes80_fair", "rl_heldout", "rl"]
+OTHER = ["dfd2_notie", "dfd", "v4_all40", "bayes_nb", "bayes80_nb", "rl_nb"]
+ONCE = {"v4": "About 6.5 minutes of training per held-out day, 45 minutes for all 7 (6 threads)", "v4_all40": "One training run", "bayes_fair": "None", "bayes_nb": "None", "dfd2": "None", "dfd2_notie": "None", "dfd": "None",
+        "bayes80_fair": "Sharpness maps from about 20,000 images, roughly half a minute", "bayes80_nb": "As above", "rl": "Trained by the benchmark's authors, time not published", "rl_heldout": "15 agents trained by the benchmark's authors, time not published", "rl_nb": "As above"}
+
+# method, what it knows about the grid, verdict, what was done, before key, after key
+FAIR = [
+    ("Bayesian search", "Asking for a setting that was never recorded was refused, which told it where the grid ends.", "Was unfair, now fixed", "It now gets the benchmark's simulated image, like every other method, and fails if it goes more than 2 steps out.", "bayes", "bayes_fair"),
+    ("Bayesian search with maps", "It avoided settings likely to be off the grid, judged by how big the other samples' grids were.", "Was unfair, now fixed", "That rule is switched off. It still expects the best setting within about 6 steps of the start, learned from the other samples.", "bayes80", "bayes80_fair"),
+    ("Probe-jump v4", "Doesn't know the edges, the centre, the brightness level, the magnification or the knob step size. Its jump model learned typical distances from other days.", "Fair", "No change needed.", None, "v4"),
+    ("RL agent", "Sees only how far it has moved. But it was trained on these grids with a penalty for leaving them, so it may have picked up their size. The published version also trained on the samples it is scored on.", "Published version unfair as a score, held-out version fair", "Judge it by the held-out row. The benchmark's authors warn that a trained agent may also learn to spot simulated images.", "rl", "rl_heldout"),
+    ("Depth from defocus v2", "Isn't told the edges. It expects the best setting near the start: usually within 3 focus steps and 2 stigmator steps.", "Fair", "Its own benchmark repeated the edge image outside the grid. It now gets the same simulated images as everyone else.", "dfd2_edge", "dfd2"),
+    ("Depth from defocus v1 (old)", "Never asks for a setting outside the grid, because it is told where the grid ends.", "Unfair, not fixed", "Replaced by version 2. Kept only on the baseline page.", None, "dfd"),
+]
+BRIGHT = [("Bayesian search", "bayes_fair", "bayes_nb"), ("Bayesian search with maps", "bayes80_fair", "bayes80_nb"), ("RL agent, as published", "rl", "rl_nb"), ("Depth from defocus v2, last contrast check off", "dfd2", "dfd2_notie")]
+
+
+def main():
+    from serve import find_data
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--data")
+    os.environ["SEM_DATA"] = str(find_data(ap.parse_args().data))
+    import methods as M
+    from benchmark import OUT
+
+    res = {}
+    for f in sorted(OUT.glob("*.npz")):
+        a = np.load(f)["rows"].astype(int)
+        hit = (a[:, 7] == 0) & (a[:, 4:7] == 0).all(1)
+        res[f.stem] = dict(id=a[:, :4], ok=hit * 1.0, ok25=(hit & (a[:, 8] <= 25)) * 1.0, n=a[:, 8], left=(a[:, 7] == 1) * 1.0, out=(a[:, 9] > 0) * 1.0)
+    ref = res["bayes_fair"]["id"]
+    h = M.rl_heldout()
+    H = [h[f"vol_{r[0]:02d}", r[1], r[2], r[3]] for r in ref.tolist()]
+    res["rl_heldout"] = dict(id=ref, ok=np.array([np.mean([a for a, _ in x]) for x in H]), ok25=np.array([np.mean([a and b <= 25 for a, b in x]) for x in H]), n=np.array([np.mean([b for _, b in x]) for x in H]), left=None, out=None)
+    for k, r in res.items():
+        assert (r["id"] == ref).all(), k
+    random.seed(3)
+    pick = np.array(sorted(random.sample(range(len(ref)), 400)))                  # the 400 starts used in earlier reports
+    rng = np.random.default_rng(0)
+    boots = rng.integers(0, 40, (2000, 40))
+
+    def stat(k, vols=None, rows=None):
+        r, v = res[k], ref[:, 0]
+        sel = rows if rows is not None else np.isin(v, vols if vols is not None else ALL)
+        return {"exact": round(100 * float(r["ok"][sel].mean()), 1), "images": round(float(r["n"][sel].mean()), 1)} if len(v[sel]) else None
+
+    timing = json.loads((OUT / "timing.json").read_text())
+    tkey = {"rl_heldout": "rl", "rl_nb": "rl", "v4_all40": "v4", "bayes_nb": "bayes_fair", "bayes80_nb": "bayes80_fair"}
+    out = []
+    for k in MAIN + OTHER:
+        if k not in res:
+            continue
+        r, v = res[k], ref[:, 0]
+        by = np.array([[r["ok"][v == i].sum(), (v == i).sum()] for i in ALL])
+        b = by[boots].sum(1)
+        ci = np.percentile(100 * b[:, 0] / b[:, 1], [2.5, 97.5])
+        t = timing["methods"].get(tkey.get(k, k), {})
+        used = SPLITS[k][3]
+        out.append({"key": k, "name": NAMES.get(k) or M.FAIR[k]["name"], "by": "SEM-FASTGym" if k.startswith("rl") else {**M.METHODS, **M.FAIR, **M.CHECKS}[k]["by"], "main": k in MAIN, "n": len(v), **stat(k), "ci": [round(x, 1) for x in ci],
+                    "exact25": round(100 * float(r["ok25"].mean()), 1), "left": None if r["left"] is None else round(100 * float(r["left"].mean()), 1), "outside": None if r["out"] is None else round(100 * float(r["out"].mean()), 1),
+                    "by_sample": round(100 * float(np.mean(by[:, 0] / by[:, 1])), 1), "ms": t.get("episode_ms"), "image_ms": t.get("image_ms"), "decide_ms": t.get("decide_ms"), "step_ms": t.get("per_image_ms"), "once": ONCE[k],
+                    "trained": SPLITS[k][0], "chosen": SPLITS[k][1], "read": SPLITS[k][2], "n_used": len(used), "tuned_on": stat(k, used) if used else None, "not_tuned_on": stat(k, rest(used)) if 0 < len(used) < 40 else None,
+                    "choosing": stat(k, CHOOSING), "scoring": stat(k, SCORING), "scoring_clean": stat(k, [8, 9, 10, 11, 12, 13, 16, 17]), "same400": stat(k, rows=pick),
+                    "per_vol": {f"vol_{i:02d}": [round(100 * float(r["ok"][v == i].mean()), 1), round(float(r["n"][v == i].mean()), 1), int((v == i).sum())] for i in ALL}})
+    fair = [{"name": a, "knows": b, "verdict": c, "done": d, "before": stat(e) if e in res else None, "before_name": NAMES.get(e), "after": stat(f) if f in res else None} for a, b, c, d, e, f in FAIR]
+    bright = [{"name": a, "with": stat(b), "without": stat(c)} for a, b, c in BRIGHT if c in res]
+    sens = json.loads((OUT / "sensitivity.json").read_text()) if (OUT / "sensitivity.json").exists() else []
+    js = {"cpu": timing["cpu"], "load_png_ms": round(timing["load_png_ms"], 2), "episodes_timed": timing["episodes"], "methods": out, "fairness": fair, "brightness": bright, "sensitivity": sens}
+    REP.mkdir(exist_ok=True)
+    (REP / "results.json").write_text(json.dumps(js, indent=1, ensure_ascii=False))
+    (REP / "splits.json").write_text(json.dumps([{k: m[k] for k in ("key", "name", "trained", "chosen", "read", "exact", "images", "tuned_on", "not_tuned_on", "choosing", "scoring", "scoring_clean", "same400")} for m in out], indent=1, ensure_ascii=False))
+
+    c = lambda s: "n/a" if s is None else f"{s['exact']}% / {s['images']}"
+    L = ["# What each method was trained and tested on", "", "Each cell is the share of runs that stop exactly at the expert's setting / images per run. All methods follow the same rules (see fairness.md).", "",
+         "**Choosing days** (25 samples: 1 to 7, 14, 15, 18 to 24, 32 to 40) are where the team may tune. **Scoring days** (15 samples: 8 to 13, 16, 17, 25 to 31) are for the final check.", "",
+         "| Method | All 25,346 starts | Samples its settings were chosen on | Samples they weren't | Choosing days | Scoring days | Scoring days without 25 to 31 | Earlier 400 starts |", "|---|---|---|---|---|---|---|---|"]
+    L += [f"| {m['name']} | {c(m)} | {c(m['tuned_on'])} | {c(m['not_tuned_on'])} | {c(m['choosing'])} | {c(m['scoring'])} | {c(m['scoring_clean'])} | {c(m['same400'])} |" for m in out]
+    L += ["", "| Method | Trained on | Settings chosen on | How to read the score |", "|---|---|---|---|"] + [f"| {m['name']} | {m['trained']} | {m['chosen']} | {m['read']} |" for m in out]
+    (REP / "splits.md").write_text("\n".join(L) + "\n")
+    L = ["# What each method knows about the grid", "", "The team's rule (night/SCORING.md): a method may use the images it has taken, the moves it has made, and models trained on other samples. It may not know where the recorded settings end or that the best one is at their centre. "
+         "Settings up to 2 steps outside give an image simulated by the benchmark. Going further ends the run as a failure.", "", "| Method | What it knows | Verdict | What was done | Before | Now |", "|---|---|---|---|---|---|"]
+    L += [f"| {f['name']} | {f['knows']} | {f['verdict']} | {f['done']} | {c(f['before'])} | {c(f['after'])} |" for f in fair]
+    L += ["", "## Brightness", "", "Brightness isn't allowed as a clue either, because the sample can darken or brighten during recording and the expert's setting was recorded first on samples 14 to 40. "
+          "These scores all use images without correcting for that. Dividing the brightness out shows how much each one may depend on it. The RL agent wasn't trained on corrected images, so part of its drop is just that.", "",
+          "| Method | As used | Corrected |", "|---|---|---|"] + [f"| {b['name']} | {c(b['with'])} | {c(b['without'])} |" for b in bright]
+    if sens:
+        L += ["", "## How much the expected distance matters", "", "Same 400 starts each.", "", "| Method | As used | Changed to | Result |", "|---|---|---|---|"] + [f"| {s['name']} | {c(s['before'])} | {s['change']} | {c(s['after'])} |" for s in sens]
+    L += ["", "## Runs that used at least one simulated image", "", "| Method | Runs | Runs that left the area |", "|---|---|---|"] + [f"| {m['name']} | {m['outside']}% | {m['left']}% |" for m in out if m["outside"] is not None]
+    (REP / "fairness.md").write_text("\n".join(L) + "\n")
+    for m in out:
+        print(f"{m['name']:52s} {c(m):16s} ci {m['ci']} scoring {c(m['scoring'])} ms {m['ms']}")
+
+
+if __name__ == "__main__":
+    main()

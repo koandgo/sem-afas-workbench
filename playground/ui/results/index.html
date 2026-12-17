@@ -1,1 +1,32 @@
-x
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Results and fairness: SEM autofocus playground</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/ui/style.css">
+<style>td:first-child{min-width:13ch}td.t{min-width:24ch}[hidden]{display:none!important}.bar{height:12px;border:2px solid #000;background:#fff;min-width:110px;margin-top:.3rem}.bar i{display:block;height:100%;background:var(--blue)}</style>
+<header><p><a href="/">← All pages</a></p><h1>📊 RESULTS AND FAIRNESS</h1><p style="margin:0">Every method, from every one of the 25,346 recorded starting points, under the same rules.</p></header>
+<main><p class="note" id="err" role="alert" hidden></p>
+<section class="card"><h2>Scores, images and compute time</h2><div class="body">
+<p><b>Exact</b> means the run stopped exactly at the expert's setting. <b>Images</b> counts every image taken, including the start and going back to the final setting. The range shows how much the score would move with a different set of samples. Methods whose ranges overlap can't be told apart with confidence.</p>
+<div class="scroll"><table id="score"></table></div><p style="margin-top:.75rem"><small id="cpu"></small></p></div></section>
+<section class="card"><h2>Where each score comes from</h2><div class="body">
+<p>A score is only a fair test on samples that weren't used to train the method or to choose its settings. The team tunes on 25 samples (the <b>choosing days</b>) and keeps 15 for the final check (the <b>scoring days</b>). Each cell shows the exact share, then images per run.</p>
+<div class="scroll"><table id="split"></table></div><h3>What each one was trained and tuned on</h3><div class="scroll"><table id="train"></table></div></div></section>
+<section class="card"><h2>What each method knows about the grid</h2><div class="body">
+<p>No method may know where the recorded settings end, or that the best one is at their centre. Up to 2 steps outside, the benchmark simulates an image. Going further ends the run as a failure.</p>
+<div class="scroll"><table id="fair"></table></div>
+<h3>Help from brightness</h3><p>The sample can slowly darken or brighten while it is recorded, and on samples 14 to 40 the expert's setting was recorded first. A method that notices brightness could use that as a clue. Dividing the brightness out shows how much each one may depend on it. The RL agent wasn't trained on corrected images, so part of its drop is just that.</p><div class="scroll"><table id="bright"></table></div>
+<div id="sens"></div></div></section>
+<section class="card"><h2>Sample by sample</h2><div class="body"><p>Share of runs that stop exactly at the expert's setting. Darker blue is better.</p><div class="scroll"><table id="vols"></table></div></div></section>
+</main><script>
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),c=s=>s?`${s.exact.toFixed(1)}%<br><small>${s.images.toFixed(1)} images</small>`:"n/a",ms=t=>t==null?"n/a":t>=100?Math.round(t)+" ms":t.toFixed(t<10?1:0)+" ms";
+const table=(id,head,rows)=>$(id).innerHTML=`<thead><tr>${head.map(h=>`<th${/^#/.test(h)?' class="n"':""}>${h.replace("#","")}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody>`,n=v=>`<td class="n">${v}</td>`,t=v=>`<td class="t">${esc(v)}</td>`;
+const group=(ms,f,span)=>[`<tr class="sub"><td colspan="${span}">Main methods</td></tr>`,...ms.filter(m=>m.main).map(f),`<tr class="sub"><td colspan="${span}">Other versions, for comparison</td></tr>`,...ms.filter(m=>!m.main).map(f)];
+(async()=>{const r=await fetch("/api/results");if(!r.ok)throw Error("run python benchmark.py, timing.py and report.py first");const d=await r.json(),M=d.methods;
+ table("score",["Method","#Exact","#Range","#Within 25 images","#Images","#Time per image","#Time per run","#Slowest tenth","One-time cost"],group(M,m=>`<tr><td><b>${esc(m.name)}</b><br><small>${esc(m.by)}</small></td><td class="n"><b>${m.exact.toFixed(1)}%</b><div class="bar"><i style="width:${m.exact}%"></i></div></td>${n(m.ci.map(v=>Math.round(v)).join(" to ")+"%")}${n(m.exact25.toFixed(1)+"%")}${n(m.images.toFixed(1))}${n(ms(m.step_ms&&m.step_ms.median))}${n(ms(m.ms&&m.ms.median))}${n(ms(m.ms&&m.ms.p90))}${t(m.once)}</tr>`,9));
+ $("cpu").textContent=`Times are the median over ${d.episodes_timed} runs, one per sample, on one core of a ${d.cpu}. They cover reading the image and deciding the next setting. Loading an image from disk (${d.load_png_ms} ms each) and simulating images are left out, because a microscope does neither. "Slowest tenth" means 9 in 10 runs are faster than this. Versions of the same method share one timing.`;
+ table("split",["Method","#All starts","#Samples its settings were chosen on","#Samples they weren't","#Choosing days","#Scoring days","#Scoring days without samples 25 to 31"],group(M,m=>`<tr><td><b>${esc(m.name)}</b></td>${[m,m.tuned_on,m.not_tuned_on,m.choosing,m.scoring,m.scoring_clean].map(s=>n(c(s))).join("")}</tr>`,7));
+ table("train",["Method","Trained on","Settings chosen on","How to read the score"],group(M,m=>`<tr><td><b>${esc(m.name)}</b></td>${t(m.trained)}${t(m.chosen)}${t(m.read)}</tr>`,4));
+ table("fair",["Method","What it knows","Verdict","What was done","#Before","#Now"],d.fairness.map(f=>`<tr><td><b>${esc(f.name)}</b></td>${t(f.knows)}<td><b>${esc(f.verdict)}</b></td>${t(f.done)}${n(f.before?c(f.before):"")}${n(c(f.after))}</tr>`));
+ table("bright",["Method","#As used","#Corrected"],d.brightness.map(b=>`<tr><td><b>${esc(b.name)}</b></td>${n(c(b.with))}${n(c(b.without))}</tr>`));
+ if(d.sensitivity.length){$("sens").innerHTML='<h3>Help from expecting a nearby answer</h3><p>Two methods expect the best setting to be near the start. These runs loosen that, on the same 400 starts.</p><div class="scroll"><table id="st"></table></div>';table("st",["Method","#As used","Changed to","#Result"],d.sensitivity.map(s=>`<tr><td><b>${esc(s.name)}</b></td>${n(c(s.before))}${t(s.change)}${n(c(s.after))}</tr>`))}
+ const V=Object.keys(M[0].per_vol),mm=M.filter(m=>m.main);table("vols",["Sample",...mm.map(m=>"#"+esc(m.name))],V.map(v=>`<tr><td>${v.replace("vol_","")}</td>${mm.map(m=>{const p=m.per_vol[v][0];return `<td class="n" style="background:color-mix(in srgb,var(--blue) ${Math.round(p*.6)}%,#fff)">${p.toFixed(0)}%</td>`}).join("")}</tr>`))})().catch(e=>{$("err").hidden=false;$("err").textContent="Couldn't load the results: "+e.message});
+</script></html>

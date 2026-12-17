@@ -121,7 +121,7 @@ function map(v,h,at,o={}){
 
 // The same settings in 3D, drawn on a plain canvas. Stig X and stig Y lie flat, focus points up. One view for all cubes.
 const VIEW0={yaw:-.6,tilt:.42,zoom:1};let view={...VIEW0},CUBES=[];
-function project(p,c,u){const a=p[1]-c[1],b=p[2]-c[2],z=p[0]-c[0],cy=Math.cos(view.yaw),sy=Math.sin(view.yaw),ct=Math.cos(view.tilt),st=Math.sin(view.tilt),x=a*cy-b*sy,d=a*sy+b*cy;return [x*u,-(z*ct-d*-st)*u,d*ct+z*st]}
+function project(p,c,u){const a=p[1]-c[1],b=p[2]-c[2],z=p[0]-c[0],cy=Math.cos(view.yaw),sy=Math.sin(view.yaw),ct=Math.cos(view.tilt),st=Math.sin(view.tilt),x=a*cy-b*sy,d=a*sy+b*cy;return [x*u,-(z*ct+d*st)*u,d*ct-z*st]}
 const FACES=[[0,1],[0,-1],[1,1],[1,-1],[2,1],[2,-1]],SHADE=[1,.95,.8,.8,.68,.68];
 function cube3(cv,o){
  const N=cv.width=cv.height=Math.max(300,Math.round((cv.clientWidth||420)*(globalThis.devicePixelRatio||1))),g=cv.getContext("2d"),S=o.steps,m=o.margin,now=S[S.length-1],top=o.truth?1:best(S);
@@ -145,13 +145,17 @@ function cube3(cv,o){
  for(let i=1;i<S.length;i++)line(S[i-1].at,S[i].at,i==S.length-1?"#dc3545":"#333",i==S.length-1?2.5:1.5);
  box(o.start,.46,null,"#000",2);
  [...seen.values()].forEach(q=>text(q.n,q.at,q===now?15:11,q===now?"#dc3545":"#111"));
- // axes: values at both ends and the middle, from the start (search side) or from the expert's setting (truth side)
- const A=[[0,1],[1,-1],[2,-1]];for(const[i]of A){const at=t=>{const p=[lo[0]-1.1,lo[1]-1.1,lo[2]-1.1];if(i==0){p[2]=hi[2]+1.1}else p[i==1?2:1]=lo[i==1?2:1]-1.3;p[i]=t;return p},a=o.truth?0:lo[i],b=o.truth?G.shape[i]-1:hi[i],mid=Math.round((a+b)/2),v=t=>o.truth?dac(i,t):rel(i,t,o.start);
-  for(const t of[a,mid,b])text(v(t),at(t),10,"#444",false);const e=at(b+1.5);text(SHORT[i]+" (DAC)",e,11)}}
+ // axes: values at both ends and the middle, from the start (search side) or from the expert's setting (truth side).
+ // Each one runs along the box edge nearest the viewer (focus: the edge furthest left), so it stays readable as the box turns.
+ const ends=(i,j,k,pj,pk)=>t=>{const p=[0,0,0];p[i]=t;p[j]=pj;p[k]=pk;return p},out=(i,s,d)=>s?hi[i]+.5+d:lo[i]-.5-d;
+ for(let i=0;i<3;i++){const j=i==0?1:i==1?2:1,k=i==0?2:0,D=i==0?.9:1;let at=null,bestv=1e9;
+  for(const s of[0,1])for(const t of i==0?[0,1]:[0]){const f=ends(i,j,k,out(j,s,D),i==0?out(k,t,D):out(0,0,.6)),q=P(f((lo[i]+hi[i])/2)),v=i==0?q[0]:q[2];if(v<bestv){bestv=v;at=f}}
+  const a=o.truth?0:lo[i],b=o.truth?G.shape[i]-1:hi[i],mid=Math.round((a+b)/2),v=t=>o.truth?dac(i,t):rel(i,t,o.start);
+  for(const t of[a,mid,b])text(v(t),at(t),10,"#444",false);text(SHORT[i]+" (DAC)",at(i==0?hi[0]+1.6:(a+mid)/2+(i==0?0:.1)),11)}}
 const redraw=()=>CUBES.forEach(([c,o])=>cube3(c,o));
 function turn(y,t=0,z=1){view.yaw+=y;view.tilt=Math.max(-1.5,Math.min(1.5,view.tilt+t));view.zoom=Math.max(.5,Math.min(4,view.zoom*z));redraw()}
-function grab(c){let p=null;c.onpointerdown=e=>{p=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(p){turn((e.clientX-p[0])*-.01,(e.clientY-p[1])*.01);p=[e.clientX,e.clientY]}};c.onpointerup=c.onpointercancel=()=>p=null;
- c.onwheel=e=>{if(e.ctrlKey||e.shiftKey){e.preventDefault();turn(0,0,(e.deltaY||e.deltaX)<0?1.1:1/1.1)}};c.onkeydown=e=>{const k={ArrowLeft:[-.15],ArrowRight:[.15],ArrowUp:[0,.15],ArrowDown:[0,-.15],"+":[0,0,1.15],"-":[0,0,1/1.15]}[e.key];if(k){e.preventDefault();e.stopPropagation();turn(...k)}}}
+function grab(c){let p=null;c.onpointerdown=e=>{p=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(p){turn((e.clientX-p[0])*.01,(e.clientY-p[1])*.01);p=[e.clientX,e.clientY]}};c.onpointerup=c.onpointercancel=()=>p=null;
+ c.onwheel=e=>{if(e.ctrlKey||e.shiftKey){e.preventDefault();turn(0,0,(e.deltaY||e.deltaX)<0?1.1:1/1.1)}};c.onkeydown=e=>{const k={ArrowLeft:[-.15],ArrowRight:[.15],ArrowUp:[0,-.15],ArrowDown:[0,.15],"+":[0,0,1.15],"-":[0,0,1/1.15]}[e.key];if(k){e.preventDefault();e.stopPropagation();turn(...k)}}}
 $("spinl").onclick=()=>turn(-.3);$("spinr").onclick=()=>turn(.3);$("zin").onclick=()=>turn(0,0,1.2);$("zout").onclick=()=>turn(0,0,1/1.2);$("reset3").onclick=()=>{view={...VIEW0};redraw()};addEventListener("resize",()=>redraw());
 
 function setup(){start.forEach((v,i)=>{$("k"+i).value=v;$("v"+i).textContent=dac(i,v)+" DAC";$("k"+i).setAttribute("aria-valuetext",dac(i,v)+" DAC")});
