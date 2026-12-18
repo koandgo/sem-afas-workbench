@@ -64,5 +64,53 @@
     "source": "koandgo/full-workspace workspace/outputs/h2h/results.json, 30 test samples: for reference: RL agent, recorded images only"
    }
   }
+ },
+ "table3": {
+  "rules": "Paper Table 3: other microscopes, no retraining, fair rules, 25-image limit. DeepFocus: 530 starts in 47 fields, mean \u00b1 SD over fields; an RL move gets the nearest recorded image within half a step, else it is refused. MoS2 STEM: one series, 125 non-edge starts; images \u00b1 SD over runs.",
+  "source": "SUMMARY_DRAFT.docx Table 3; RL on DeepFocus also in koandgo/update-2026-12-17 docs/update_2026-12-17/results/rl_on_deepfocus.txt (1.3 \u00b1 4.9% in 24.1 \u00b1 1.0)",
+  "datasets": {
+   "deepfocus": {
+    "label": "DeepFocus SEM",
+    "starts": 530,
+    "methods": {
+     "bofocus": {
+      "exact": 89.4,
+      "exact_sd": 18.1,
+      "images": 14.9,
+      "images_sd": 1.5
+     },
+     "rl_heldout": {
+      "exact": 1.3,
+      "exact_sd": 4.9,
+      "images": 24.1,
+      "images_sd": 1.0
+     }
+    }
+   },
+   "mos2": {
+    "label": "MoS\u2082 STEM",
+    "starts": 125,
+    "methods": {
+     "bofocus": {
+      "exact": 93.6,
+      "within1": 100.0,
+      "images": 16.5,
+      "images_sd": 4.3
+     },
+     "rl_heldout": {
+      "exact": 6.4,
+      "within1": 24.8,
+      "images": 24.0,
+      "images_sd": 2.3
+     },
+     "random": {
+      "exact": 7.7,
+      "within1": 86.9,
+      "images": 25,
+      "images_note": "\u2265 25"
+     }
+    }
+   }
+  }
  }
 }
