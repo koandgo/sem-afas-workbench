@@ -55,11 +55,11 @@ METHODS = {
 # the benchmark's simulated image, and going further ends the run as a failure (the team's night/SCORING.md).
 FAIR = {
     "beacon": {"name": "BEACON (GP-BO)", "by": "SEM-FASTGym", "cap": beacon.CAP, "group": "variant"},
-    "bofocus": {"name": "BO-Focus", "by": "Kohen", "cap": 25, "group": "main"},
+    "bofocus": {"name": "Hocus Focus", "by": "Kohen", "cap": 25, "group": "main"},
     "v4": {**METHODS["v4"], "group": "main"},
     "rl": {**METHODS["rl"], "group": "main"},
     "dfd2": {"name": "Fourier Focus", "by": "kyle", "cap": 50, "group": "main"},
-    "bofocus_nb": {"name": "BO-Focus, brightness divided out", "by": "Kohen", "cap": 25, "group": "variant"},
+    "bofocus_nb": {"name": "Hocus Focus, brightness divided out", "by": "Kohen", "cap": 25, "group": "variant"},
     "bayes_fair": {"name": "Bayesian search, uncalibrated (10% stop, full step)", "by": "Kohen", "cap": 25, "group": "variant"},
     "bayes_nb": {"name": "Bayesian search, uncalibrated, brightness divided out", "by": "Kohen", "cap": 25, "group": "variant"},
     "bayes80_fair": {**METHODS["bayes80"], "group": "variant"},
@@ -70,7 +70,7 @@ FAIR.update({
     "kms": {"name": "Trained search, then climb", "by": "Kohen", "cap": 25, "group": "variant"},
     "kms_nb": {"name": "Trained search, then climb, brightness divided out", "by": "Kohen", "cap": 25, "group": "variant"},
 })
-# BO-Focus is Kohen's calibrated Bayesian search: the same code as bayes_fair (untrained_search/code/combined.py, unchanged since the
+# Hocus Focus is Kohen's calibrated Bayesian search: the same code as bayes_fair (untrained_search/code/combined.py, unchanged since the
 # pinned commit) with the stop threshold and step size calibrated on the DeepFocus training fields, as in the paper's runs
 # (koandgo/untrained-search, untrained_search/code/h2h_ours.py): stop when no neighbour has a 5% chance of being sharper, and a
 # half step as the search's idea of one step. combined.py reads these at import as GAP and GPS; they are set per run below.
@@ -421,7 +421,7 @@ RUN = {"beacon": run_beacon, "bayes": run_bayes, "v4": run_v4, "rl": run_rl, "df
 
 
 def bo_focus(run_fn):
-    """Run one of the Bayesian-search adapters with BO-Focus's calibrated stop and step, then put the defaults back."""
+    """Run one of the Bayesian-search adapters with Hocus Focus's calibrated stop and step, then put the defaults back."""
     def run_calibrated(v, start, *a, **kw):
         old = combined.GAP, combined.GPS
         combined.GAP, combined.GPS = BO_FOCUS["GAP"], BO_FOCUS["GPS"]
@@ -647,8 +647,8 @@ RUN.update(kms=run_kms, kms_nb=lambda v, s: run_kms(v, s, "out"), kms_ro=lambda 
            kms_nb_ro=lambda v, s: run_kms(v, s, "out", sim=False))
 
 
-RECORDED = {"bofocus_ro": {**FAIR["bofocus"], "name": "BO-Focus, recorded only", "group": "recorded"},
-            "bofocus_nb_ro": {**FAIR["bofocus_nb"], "name": "BO-Focus, brightness divided out, recorded only", "group": "recorded"},
+RECORDED = {"bofocus_ro": {**FAIR["bofocus"], "name": "Hocus Focus, recorded only", "group": "recorded"},
+            "bofocus_nb_ro": {**FAIR["bofocus_nb"], "name": "Hocus Focus, brightness divided out, recorded only", "group": "recorded"},
             "bayes_ro": {**METHODS["bayes"], "name": "Bayesian search, recorded only", "group": "recorded"},
             "v4_ro": {**METHODS["v4"], "name": "Probe-jump v4, recorded only", "group": "recorded"},
             "rl_ro": {**METHODS["rl"], "name": "RL agent, recorded only", "group": "recorded"},

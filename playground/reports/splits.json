@@ -40,7 +40,7 @@
  },
  {
   "key": "bofocus",
-  "name": "BO-Focus",
+  "name": "Hocus Focus",
   "trained": "Nothing. It starts from zero on every sample.",
   "chosen": "Search neighbourhood chosen on 10 samples (2, 6, 10, 15, 19, 22, 26, 30, 34, 38), as for the uncalibrated search; then the stop rule (5%) and step size (half a step) calibrated on the 40 DeepFocus training fields, a different SEM.",
   "read": "The other 30 samples had no part in choosing settings, though they were looked at lightly during development.",
@@ -437,7 +437,7 @@
  },
  {
   "key": "bofocus_nb",
-  "name": "BO-Focus, brightness divided out",
+  "name": "Hocus Focus, brightness divided out",
   "trained": "Nothing. It starts from zero on every sample.",
   "chosen": "Search neighbourhood chosen on 10 samples (2, 6, 10, 15, 19, 22, 26, 30, 34, 38), as for the uncalibrated search; then the stop rule (5%) and step size (half a step) calibrated on the 40 DeepFocus training fields, a different SEM.",
   "read": "The other 30 samples had no part in choosing settings, though they were looked at lightly during development.",
@@ -589,7 +589,7 @@
  },
  {
   "key": "bofocus_ro",
-  "name": "BO-Focus, recorded only",
+  "name": "Hocus Focus, recorded only",
   "trained": "Nothing. It starts from zero on every sample.",
   "chosen": "Search neighbourhood chosen on 10 samples (2, 6, 10, 15, 19, 22, 26, 30, 34, 38), as for the uncalibrated search; then the stop rule (5%) and step size (half a step) calibrated on the 40 DeepFocus training fields, a different SEM.",
   "read": "The other 30 samples had no part in choosing settings, though they were looked at lightly during development.",
@@ -628,7 +628,7 @@
  },
  {
   "key": "bofocus_nb_ro",
-  "name": "BO-Focus, brightness divided out, recorded only",
+  "name": "Hocus Focus, brightness divided out, recorded only",
   "trained": "Nothing. It starts from zero on every sample.",
   "chosen": "Search neighbourhood chosen on 10 samples (2, 6, 10, 15, 19, 22, 26, 30, 34, 38), as for the uncalibrated search; then the stop rule (5%) and step size (half a step) calibrated on the 40 DeepFocus training fields, a different SEM.",
   "read": "The other 30 samples had no part in choosing settings, though they were looked at lightly during development.",

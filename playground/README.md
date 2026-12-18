@@ -4,7 +4,7 @@ Pick a recorded sample and a blurry start, then watch our searches step to focus
 
 ## One branch
 
-All playground work lives on **`kyle/autofocus-playground`** (it includes kyle's `kyle/playground-beacon` work: BO-Focus, BEACON, the Fourier Focus rename). Work from that branch and push to it; start a short-lived branch from it only for a large change, and merge it back.
+All playground work lives on **`kyle/autofocus-playground`** (it includes kyle's `kyle/playground-beacon` work: Hocus Focus, BEACON, the Fourier Focus rename). Work from that branch and push to it; start a short-lived branch from it only for a large change, and merge it back.
 
 ```bash
 git fetch origin
@@ -48,7 +48,7 @@ Other options: `--port N`, `--no-browser`. Keys during playback: left and right 
 | `/ui/cube/` | Watch a search, with every setting drawn as a cube you can turn. Includes the new Fourier Focus |
 | `/ui/dfd-explained/` | How Fourier Focus (formerly DfD) works, step by step, on real images. `/ui/fourier-focus/` also leads here |
 | `/ui/results/` | Scores, images, compute time, training and test samples, and the grid check |
-| `/ui/present/` | Slides for a video: initial settings, search replay, four methods side by side, BO-Focus walkthrough (`#4`), key charts. Arrow keys or PageUp/PageDown, F for full screen, `#3` opens slide 3. Slide list: the `SLIDES` array at the top of the script |
+| `/ui/present/` | Slides for a video: initial settings, search replay, four methods side by side, Hocus Focus walkthrough (`#4`), key charts. Arrow keys or PageUp/PageDown, F for full screen, `#3` opens slide 3. Slide list: the `SLIDES` array at the top of the script |
 | `/ui/baseline/` | The first version of the page, kept as it was on 17 December 2026 |
 
 To add a page, make `ui/<name>/index.html`, add `<name>` to `PAGES` in `serve.py`, and add a card to `ui/index.html`.
@@ -64,13 +64,13 @@ To add a page, make `ui/<name>/index.html`, add `<name>` to `PAGES` in `serve.py
 
 | Button | Code | Limit |
 |---|---|---|
-| BO-Focus (Kohen) | `koandgo/untrained-search` at `11cb06a`, the `bayes` arm of `untrained_search/code/combined.py` with the paper's calibrated settings: stop when no neighbour has a 5% chance of being sharper, half-step scale (`BO_FOCUS` in `methods.py`; the same values `untrained_search/code/h2h_ours.py` sets). Brightness left in | 25 images |
+| Hocus Focus (formerly BO-Focus; Kohen) | `koandgo/untrained-search` at `11cb06a`, the `bayes` arm of `untrained_search/code/combined.py` with the paper's calibrated settings: stop when no neighbour has a 5% chance of being sharper, half-step scale (`BO_FOCUS` in `methods.py`; the same values `untrained_search/code/h2h_ours.py` sets). Brightness left in | 25 images |
 | Probe-jump v4 (jclmb7) | `jmgerac/night-survey` at `5c5d824`, `v4/ctrl.py` | 50 images |
 | RL agent (benchmark baseline) | [`zzy-kevin/SEM-FASTGym`](https://github.com/zzy-kevin/SEM-FASTGym) at `95d5048`, `pretrained/plain47_64_64_32/policy.onnx` (PPO) | 50 images |
 | Fourier Focus (kyle) | `kyle_dfd/dfd2.py` and `kyle_dfd/bench2.py`, unedited | 50 images |
 | Bayesian search with maps, 80% stop (Kohen) | `koandgo/untrained-search` at `11cb06a`, `bayes_search/search.py` | 25 images |
 
-**Other versions** (the dropdown on the cube page): BO-Focus with brightness divided out; the Bayesian search with its uncalibrated defaults (stop at 10%, full step), with brightness left in or divided out; the Bayesian search with maps, 80% stop; Fourier Focus without its tie-break; and the RL agent with brightness divided out. BO-Focus and the uncalibrated search run the same code; only the two settings differ. On 30 random starts each, the page's BO-Focus takes the same images in the same order as the paper's runs (`untrained_search/results/h2h/ours_fastgym_*.json` on `koandgo/untrained-search`): 30 of 30 with brightness left in, divided out and recorded only.
+**Other versions** (the dropdown on the cube page): Hocus Focus with brightness divided out; the Bayesian search with its uncalibrated defaults (stop at 10%, full step), with brightness left in or divided out; the Bayesian search with maps, 80% stop; Fourier Focus without its tie-break; and the RL agent with brightness divided out. Hocus Focus and the uncalibrated search run the same code; only the two settings differ. On 30 random starts each, the page's Hocus Focus takes the same images in the same order as the paper's runs (`untrained_search/results/h2h/ours_fastgym_*.json` on `koandgo/untrained-search`): 30 of 30 with brightness left in, divided out and recorded only.
 
 `methods.py` wraps this code and records each image it asks for. The first Fourier Focus (`kyle_dfd/dfd.py`, `bench.py`) is only on the baseline page.
 
@@ -105,7 +105,7 @@ Methods ending `_ro` (`bofocus_ro`, `bofocus_nb_ro`, `bayes_ro`, `bayes80_ro`, `
 
 ## Making the reports again
 
-To regenerate the sampled BEACON and BO-Focus comparisons alongside existing scores, run `python playground/benchmark.py --sample 2000 beacon bofocus bofocus_nb bofocus_ro bofocus_nb_ro` and then `python playground/report.py`.
+To regenerate the sampled BEACON and Hocus Focus comparisons alongside existing scores, run `python playground/benchmark.py --sample 2000 beacon bofocus bofocus_nb bofocus_ro bofocus_nb_ro` and then `python playground/report.py`.
 
 ```bash
 python playground/benchmark.py --workers 14

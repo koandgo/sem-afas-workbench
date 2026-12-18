@@ -78,8 +78,8 @@ ol.refs{font-size:26px;line-height:1.4;padding-left:40px}ol.refs li{margin-botto
  <div class="ctl" style="position:absolute;left:60px;bottom:24px"><button id="cplay">⏸ Pause</button><button id="crestart">↺</button></div></section>
 <section class="slide-tpl" data-kind="bofocus"><h1></h1><div class="content">
  <div style="width:680px">
-  <img class="fitimg" id="boimg" alt="SEM image acquired by BO-Focus">
-  <div class="ctl"><button id="boplay">▶ Replay</button><input id="boseek" aria-label="BO-Focus image number" type="range" min="1" value="1"><b id="bocount" style="white-space:nowrap"></b></div>
+  <img class="fitimg" id="boimg" alt="SEM image acquired by Hocus Focus">
+  <div class="ctl"><button id="boplay">▶ Replay</button><input id="boseek" aria-label="Hocus Focus image number" type="range" min="1" value="1"><b id="bocount" style="white-space:nowrap"></b></div>
  </div>
  <div style="flex:1;font-size:27px">
   <div class="lab">Kohen · Bayesian optimization · 25 images maximum</div>
@@ -100,7 +100,7 @@ ol.refs{font-size:26px;line-height:1.4;padding-left:40px}ol.refs li{margin-botto
 // ======== SLIDES: edit order, titles and content here. One <section> per entry, in the same order, of the same kind. ========
 // The only methods this presentation shows. key: its results row; run: what the replay slides run. Colours match the results page.
 const PRESENT_METHODS=[
- {key:"bofocus",run:"bofocus",name:"BO-Focus",color:"#00b894"},
+ {key:"bofocus",run:"bofocus",name:"Hocus Focus",color:"#00b894"},
  {key:"v4",run:"v4",name:"Probe Jump",color:"#257de0"},
  {key:"dfd2",run:"dfd2",name:"Fourier Focus",color:"#f47230"},
  {key:"rl_heldout",run:"rl",name:"RL Agent (Baseline)",color:"#ee7fac"},   // charts: the held-out agents (rl_heldout); replays: the published agent (rl)
@@ -129,7 +129,7 @@ const SLIDES=[
  {kind:"setup",title:"Initial settings"},
  {kind:"run",title:"Search replay"},
  {kind:"compare",title:"Four methods, same start",methods:PRESENT_METHODS.map(m=>m.run)},
- {kind:"chart",title:"Exact-hit rate, testing data",chart:"scoring"},
+ {kind:"chart",title:"Success vs images needed",chart:"xytest"},
  {kind:"placeholder",title:"Benchmarking to New Materials and Instruments",ph:"Results page like the previous one (exact hit, images) for the DeepFocus data and Kevin's STEM images",
   foot:["DeepFocus: Schubert, Saxena & Kornfeld, Nat. Commun. (2024), doi:10.1038/s41467-024-45042-3",{t:"STEM images: ",ph:"Kevin, full name"}]},
  {kind:"text",title:"Next Steps and Review:",left:[{t:"Problems with the dataset and how some models ",ph:"sentence incomplete in the skeleton"}],
@@ -143,7 +143,8 @@ const SLIDES=[
 ];
 // Not shown. Move an entry into SLIDES to show it again.
 const APPENDIX=[
- {kind:"bofocus",title:"BO-Focus · How likely is a sharper image?"},
+ {kind:"bofocus",title:"Hocus Focus · How likely is a sharper image?"},
+ {kind:"chart",title:"Exact-hit rate, testing data",chart:"scoring"},
  {kind:"chart",title:"Accuracy vs images acquired",chart:"scatter"},
  {kind:"chart",title:"Compute per run",chart:"ms"},
 ];
@@ -342,12 +343,12 @@ function boPlay(){
 $("boplay").onclick=()=>boTimer?boPause():boPlay();
 $("boseek").oninput=e=>{if(boRun){boDraw(+e.target.value);boPause()}};
 async function boSlide(){
- const i=cur;boPause();boRun=null;status("Running BO-Focus…");
+ const i=cur;boPause();boRun=null;status("Running Hocus Focus…");
  try{
   const q=await runOf("bofocus");
   if(cur!==i)return;
   boRun=q;$("boseek").max=q.images;status("");boDraw(1);boPlay();
- }catch(e){if(cur===i)status("BO-Focus failed: "+e.message)}
+ }catch(e){if(cur===i)status("Hocus Focus failed: "+e.message)}
 }
 function stopAll(){boPause();clearTimeout(DT);clearInterval(DTT);clearInterval(RT);clearInterval(CT);RT=CT=0;$("rplay").textContent=$("cplay").textContent="▶ Play"}
 function rdraw(){const q=RQ,n=Math.min(RK,q.images),s=q.steps[n-1],done=n==q.images;$("rimg").src=pic(s);
@@ -391,9 +392,39 @@ function xy(){const P=main().filter(m=>m.exact!=null&&m.images!=null),L=130,R=60
  P.forEach(m=>{const px=X(m.images),py=Y(m.exact);if(m.ci)s+=`<line x1="${px}" x2="${px}" y1="${Y(m.ci[0])}" y2="${Y(m.ci[1])}" stroke="#555" stroke-width="3"/>`;
   s+=`<circle cx="${px}" cy="${py}" r="16" fill="${col(m.key)}" stroke="#fff" stroke-width="4"/><text x="${px+26}" y="${py+9}" style="font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:6px">${esc(nm(m))}</text>`});
  return s+"</svg>"}
+// success vs images on the Testing samples: one point per method, 95% range on success
+const MARK=["circle","square","diamond","triangle"];
+function marker(k,x,y,r,fill){const st=`fill="${fill}" stroke="#000" stroke-width="4"`;
+ return k=="square"?`<rect x="${x-r*.85}" y="${y-r*.85}" width="${r*1.7}" height="${r*1.7}" ${st}/>`:k=="diamond"?`<path d="M${x} ${y-r*1.2}L${x+r*1.2} ${y}L${x} ${y+r*1.2}L${x-r*1.2} ${y}Z" ${st}/>`:
+  k=="triangle"?`<path d="M${x} ${y-r*1.15}L${x+r*1.1} ${y+r*.8}L${x-r*1.1} ${y+r*.8}Z" ${st}/>`:`<circle cx="${x}" cy="${y}" r="${r}" ${st}/>`}
+function xytest(){const P=main().filter(m=>m.scoring&&m.scoring.exact!=null),L=150,R=70,T=60,B=110,
+ xs=P.map(m=>m.scoring.images),ylo=Math.min(...P.map(m=>(m.ci_scoring||[m.scoring.exact])[0])),
+ x0=Math.max(0,Math.floor(Math.min(...xs)/5)*5-5),x1=Math.ceil(Math.max(...xs)/5)*5+5,y0=Math.max(0,Math.floor(ylo/10)*10-10),
+ X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-(v-y0)/(100-y0)*(H-T-B);
+ let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="font-size:20px">`;
+ for(let t=x0;t<=x1;t+=(x1-x0>20?5:2.5))s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${H-B}" stroke="#e4e4e4" stroke-width="2"/><text x="${X(t)}" y="${H-B+34}" text-anchor="middle" style="fill:#555">${t}</text>`;
+ for(let t=y0;t<=100;t+=10)s+=`<line x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}" stroke="#e4e4e4" stroke-width="2"/><text x="${L-14}" y="${Y(t)+7}" text-anchor="end" style="fill:#555">${t}%</text>`;
+ s+=`<rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="none" stroke="#000" stroke-width="4"/>
+  <text x="${(L+W-R)/2}" y="${H-28}" text-anchor="middle" style="font-weight:700;font-size:22px">Average number of images needed</text>
+  <text transform="translate(44 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle" style="font-weight:700;font-size:22px">Success (%)</text>
+  <text x="${L}" y="${T-18}" style="font-weight:700;fill:#444;font-size:22px">↖ Better: more successes, fewer images</text>
+  <text x="${W-R}" y="${T-18}" text-anchor="end" style="fill:#555">Testing data · 15 samples · bars show the 95% range</text>`;
+ const pts=P.map(m=>({m,px:X(m.scoring.images),py:Y(m.scoring.exact),c:m.ci_scoring}));
+ // keep-out boxes: markers, error bars, the "Better" note; each label takes the first free spot around its point
+ const busy=[];pts.forEach(p=>{busy.push([p.px-22,p.py-22,p.px+22,p.py+22]);if(p.c)busy.push([p.px-14,Y(p.c[1]),p.px+14,Y(p.c[0])])});
+ const hit=(a,b)=>a[0]<b[2]&&b[0]<a[2]&&a[1]<b[3]&&b[1]<a[3],CW=14.4,LH=30;
+ const lab=pts.map(p=>{const t2=`${p.m.scoring.exact.toFixed(1)}% · ${p.m.scoring.images.toFixed(1)} images`,w=Math.max(nm(p.m).length,t2.length)*CW,h=2*LH;
+  const cand=[[p.px+34,p.py-h/2],[p.px+64,p.py-h/2],[p.px-34-w,p.py-h/2],[p.px-w/2,p.py-34-h],[p.px-w/2,p.py+34],[p.px+34,p.py-h-10],[p.px+34,p.py+10],[p.px-34-w,p.py-h-10],[p.px-34-w,p.py+10]];
+  let at=cand.find(([x,y])=>{const r=[x-6,y-4,x+w+6,y+h+4];return x>L+4&&x+w<W-R-4&&y>T+4&&y+h<H-B-4&&!busy.some(b=>hit(r,b))})||cand[0];
+  busy.push([at[0]-6,at[1]-4,at[0]+w+6,at[1]+h+4]);return {p,x:at[0],y:at[1],t2}});
+ pts.forEach(({px,c})=>{if(c)s+=`<path d="M${px} ${Y(c[0])}V${Y(c[1])}M${px-12} ${Y(c[0])}h24M${px-12} ${Y(c[1])}h24" stroke="#000" stroke-width="3" fill="none"/>`});
+ pts.forEach(p=>s+=marker(MARK[PRESENT_METHODS.findIndex(q=>q.key==p.m.key)]||"circle",p.px,p.py,17,col(p.m.key)));
+ lab.forEach(({p,x,y,t2})=>s+=`<text x="${x}" y="${y+24}" style="font-weight:700;font-size:24px">${esc(nm(p.m))}</text><text x="${x}" y="${y+24+LH}" style="font-size:22px;fill:#333">${t2}</text>`);
+ return s+"</svg>"}
 function chart(i){const c=SLIDES[i].chart,box=S(i).querySelector("[data-chart]");if(!RES){box.innerHTML='<div class="pending">Loading results…</div>';return}
  if(c=="scoring")box.innerHTML=hbars(main().map(m=>({key:m.key,label:nm(m),v:m.scoring&&m.scoring.exact,ci:m.ci_scoring})).sort((a,b)=>b.v-a.v),{max:100});
  else if(c=="scatter")box.innerHTML=xy();
+ else if(c=="xytest")box.innerHTML=xytest();
  else if(c=="ms")box.innerHTML=hbars(main().filter(m=>m.cpu_ms).map(m=>({key:m.key,label:nm(m),v:m.cpu_ms.median})).sort((a,b)=>a.v-b.v),{max:Math.max(...main().filter(m=>m.cpu_ms).map(m=>m.cpu_ms.median))*1.15,unit:" ms",dec:0});
 }
 

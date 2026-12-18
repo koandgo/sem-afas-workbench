@@ -293,7 +293,7 @@
   },
   {
    "key": "bofocus",
-   "name": "BO-Focus",
+   "name": "Hocus Focus",
    "by": "Kohen",
    "main": true,
    "n": 25346,
@@ -3407,7 +3407,7 @@
   },
   {
    "key": "bofocus_nb",
-   "name": "BO-Focus, brightness divided out",
+   "name": "Hocus Focus, brightness divided out",
    "by": "Kohen",
    "main": false,
    "n": 2000,
@@ -4547,7 +4547,7 @@
   },
   {
    "key": "bofocus_ro",
-   "name": "BO-Focus, recorded only",
+   "name": "Hocus Focus, recorded only",
    "by": "Kohen",
    "main": false,
    "n": 2000,
@@ -4833,7 +4833,7 @@
   },
   {
    "key": "bofocus_nb_ro",
-   "name": "BO-Focus, brightness divided out, recorded only",
+   "name": "Hocus Focus, brightness divided out, recorded only",
    "by": "Kohen",
    "main": false,
    "n": 2000,
@@ -8068,7 +8068,7 @@
  ],
  "recorded": [
   {
-   "name": "BO-Focus",
+   "name": "Hocus Focus",
    "how": "As the Bayesian search.",
    "with": {
     "exact": 84.0,
@@ -8083,7 +8083,7 @@
    "refused": 61.9
   },
   {
-   "name": "BO-Focus, brightness divided out",
+   "name": "Hocus Focus, brightness divided out",
    "how": "As the Bayesian search.",
    "with": {
     "exact": 69.2,
@@ -8263,7 +8263,7 @@
    }
   },
   {
-   "name": "BO-Focus",
+   "name": "Hocus Focus",
    "with": {
     "exact": 82.8,
     "images": 17.1,
