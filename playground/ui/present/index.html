@@ -42,8 +42,8 @@ ul.b{margin:0;padding-left:34px;font-size:32px;line-height:1.35}ul.b li{margin:0
 li [data-placeholder],p [data-placeholder]{display:inline-block;padding:6px 12px;margin-top:10px}
 .foot{font-size:20px;color:var(--dim);border-top:3px solid #000;padding-top:12px;margin-top:auto}.foot p{margin:4px 0}
 .cap{font-size:20px;color:var(--dim)}
-.dialfig{display:flex;flex-direction:column;align-items:center;gap:16px}.dials{display:flex;gap:24px;justify-content:center}.dial{width:250px;display:flex;flex-direction:column;align-items:center;text-align:center;font-weight:700;font-size:22px;line-height:1.25}.dial svg{width:150px;height:150px}.dial .needle{transition:transform 2.4s cubic-bezier(.45,0,.2,1);transform-origin:100px 100px}
-.xfade{position:relative;width:420px;height:420px}.xfade img{position:absolute;inset:0;width:100%;height:100%;transition:opacity 2.4s ease}
+.dialfig{display:flex;flex-direction:column;align-items:center;gap:16px}.dials{display:flex;gap:24px;justify-content:center}.dial{width:250px;display:flex;flex-direction:column;align-items:center;text-align:center;font-weight:700;font-size:22px;line-height:1.25}.dial svg{width:150px;height:150px}.dial .needle{transition:transform 5s cubic-bezier(.45,0,.2,1);transform-origin:100px 100px}
+.xfade{position:relative;width:420px;height:420px}.xfade img{position:absolute;inset:0;width:100%;height:100%;transition:opacity 5s ease-in-out}
 .legend4{display:flex;gap:30px;flex-wrap:wrap;font-size:22px;margin-top:auto;border-top:3px solid #000;padding-top:16px}.legend4 span{display:flex;align-items:center;gap:10px}.legend4 i{width:26px;height:26px;border:3px solid #000;display:inline-block}
 ol.refs{font-size:26px;line-height:1.4;padding-left:40px}ol.refs li{margin-bottom:22px}
 .pair{display:flex;gap:24px;justify-content:center}.pair figure{margin:0;text-align:center;font-size:18px}.pair img{width:220px}
@@ -55,6 +55,7 @@ ol.refs{font-size:26px;line-height:1.4;padding-left:40px}ol.refs li{margin-botto
 .chip{display:flex;align-items:center;gap:14px;border:4px solid #000;box-shadow:5px 5px 0 #888;background:#fff;padding:12px 16px;font-size:26px;font-weight:700;cursor:pointer;text-align:left;width:100%}.chip i{width:28px;height:28px;border:3px solid #000;flex:none}.chip[aria-pressed=true]{background:#fff3c4}
 .cite{border:3px solid #000;box-shadow:5px 5px 0 #888;background:#fff;padding:12px 16px;font-size:18px;margin-top:auto}
 .stack{display:flex;flex-direction:column;gap:16px;width:340px}.stack figure{margin:0;font-size:18px}.stack img{width:340px}
+.cols.big ul.b{font-size:38px;margin-top:70px}.cols.big ul.b li{margin-bottom:26px}.cols.big ul.b ul{font-size:33px}
 #status{position:absolute;left:50%;transform:translateX(-50%);bottom:34px;font-size:18px;color:var(--dim)}
 </style>
 <div id="stage">
@@ -110,13 +111,13 @@ const PRESENT_METHODS=[
 const DIAL_SAMPLE={vol:"vol_18",start:[1,6,2]};     // slide 2: sample and blurry starting setting for the dial animation
 const AXCOL=["#e67e22","#3498db","#8e44ad"];       // slide 5: focus, stigmator X, stigmator Y
 const SLIDES=[
- {kind:"title",title:"Hocus Auto-Focus",sub:"Automatic tuning of focus and stigmatism"},
- {kind:"text",title:"Focusing SEM Images",left:[
+ {kind:"title",title:"Hocus Auto-Focus",sub:"Automatic tuning of focus and stigmatism",names:"Kohen Goble, Kyle Hollars, Jess Gerac",event:"2026 Microscopy Hackathon"},
+ {kind:"text",title:"Focusing SEM Images",big:true,left:[
    "Focusing an SEM can be an art of tuning 3 dials to find the clearest image",
    "Long focusing times can result in wasted time and puts a sample at risk of charging and damage with high dose",
    "Automated methods of focusing exist but are typically either fine tuned to a single sample or instrument"],
-  right:[{fig:"dials"},{cap:"Image provided from ",ph:"image source",center:true}]},
- {kind:"text",title:"Goal: Efficient Autofocus",left:[{fig:"loop"}],right:[
+  right:[{fig:"dials"},{cap:"Images: SEM-FASTGym dataset",center:true}]},
+ {kind:"text",title:"Goal: Efficient Autofocus",big:true,left:[{fig:"loop"}],right:[
    "Create a model to choose optimal focus parameters",
    {t:"Goals:",sub:["Minimal images taken","Finds the best image each time","Generalizability to new samples, different length scales, and instruments"]}]},
  {kind:"text",title:"Our approach:",left:[{fig:"methods",what:{bofocus:"Bayesian optimization",v4:"Gradient boosting",dfd2:"Fourier transform features",rl_heldout:"Benchmark reinforcement learning"}}],
@@ -131,15 +132,12 @@ const SLIDES=[
  {kind:"compare",title:"Four methods, same start",methods:PRESENT_METHODS.map(m=>m.run)},
  {kind:"chart",title:"Success vs images needed",chart:"paper1"},
  {kind:"chart",title:"Benchmarking to New Materials and Instruments",chart:"paper3",   // the paper's Table 3; Probe Jump and Fourier Focus were not run on these datasets
-  foot:["DeepFocus: Schubert, Saxena & Kornfeld, Nat. Commun. (2024), doi:10.1038/s41467-024-45042-3",{t:"STEM images: ",ph:"Kevin, full name"}]},
- {kind:"text",title:"Next Steps and Review:",left:[{t:"Problems with the dataset and how some models ",ph:"sentence incomplete in the skeleton"}],
-  right:[{ph:"Another results page similar to the above that shows the results of the DeepFocus data and Kevin's images (same as slide 10? confirm)"}]},
+  foot:["DeepFocus: Schubert, Saxena & Kornfeld, Nat. Commun. (2024), doi:10.1038/s41467-024-45042-3","STEM images: Kevin Roccapriore"]},
  {kind:"refs",title:"References",refs:[
-   "Binding, Mikula & Denk, Microsc. Microanal. (2013), doi:10.1017/S1431927612013852",
+   "Binding, Mikula & Denk, Low-dosage maximum-a-posteriori focusing and stigmation (MAPFoSt), Microsc. Microanal. (2013), doi:10.1017/S1431927612013852",
    "Schubert, Saxena & Kornfeld, DeepFocus, Nat. Commun. (2024), doi:10.1038/s41467-024-45042-3",
-   "Pattison et al., BEACON, npj Comput. Mater. 11, 274 (2025), doi:10.1038/s41524-025-01766-4",
-   "Zhang, Howe & Hattrick-Simpers, SEM-FASTGym Dataset v1.0 (2026), doi:10.5281/zenodo.25042491",
-   {ph:"add further references"}]},
+   "Pattison et al., BEACON: automated aberration correction for STEM using Bayesian optimization, npj Comput. Mater. 11, 274 (2025), doi:10.1038/s41524-025-01766-4",
+   "Zhang, Howe & Hattrick-Simpers, SEM-FASTGym Dataset v1.0 (2026), doi:10.5281/zenodo.25042491"]},
 ];
 // Not shown. Move an entry into SLIDES to show it again.
 const APPENDIX=[
@@ -264,8 +262,8 @@ const FIG={
 function build(){const stage=$("stage"),anchor=$("status"),used=new Set;
  SLIDES.forEach((d,i)=>{let sec;const tpl=!used.has(d.kind)&&document.querySelector(`.slide-tpl[data-kind="${d.kind}"]`);
   if(tpl){sec=tpl;used.add(d.kind);sec.className="slide"}else{sec=document.createElement("section");sec.className="slide";sec.dataset.kind=d.kind;
-   sec.innerHTML=d.kind=="title"?`<div class="title"><h2></h2><p>${esc(d.sub||"")}</p></div>`:
-    d.kind=="text"?`<h1></h1><div class="cols"><div>${column(d.left)}</div><div>${column(d.right)}</div></div>${footer(d.foot)}`:
+   sec.innerHTML=d.kind=="title"?`<div class="title"><h2></h2><p>${esc(d.sub||"")}</p>${d.names?`<p style="color:#000;font-weight:700;font-size:36px;margin-top:40px">${esc(d.names)}</p>`:""}${d.event?`<p style="font-size:30px">${esc(d.event)}</p>`:""}</div>`:
+    d.kind=="text"?`<h1></h1><div class="cols${d.big?" big":""}"><div>${column(d.left)}</div><div>${column(d.right)}</div></div>${footer(d.foot)}`:
     d.kind=="placeholder"?`<h1></h1><div class="content"><div data-placeholder style="flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:40px">${esc(d.ph)}</div></div>${footer(d.foot)}`:
     d.kind=="dataset"?`<h1></h1><div class="ds"><div class="side"><div style="font-size:30px;font-weight:700">Cubic space with three parameters:</div>
       ${["Focus (dz)","Stigmator X (dx)","Stigmator Y (dy)"].map((n,i)=>`<button class="chip" data-axis="${i}" aria-pressed="false"><i style="background:${AXCOL[i]}"></i>${n}</button>`).join("")}
@@ -400,7 +398,7 @@ function marker(k,x,y,r,fill){const st=`fill="${fill}" stroke="#000" stroke-widt
  return k=="square"?`<rect x="${x-r*.85}" y="${y-r*.85}" width="${r*1.7}" height="${r*1.7}" ${st}/>`:k=="diamond"?`<path d="M${x} ${y-r*1.2}L${x+r*1.2} ${y}L${x} ${y+r*1.2}L${x-r*1.2} ${y}Z" ${st}/>`:
   k=="triangle"?`<path d="M${x} ${y-r*1.15}L${x+r*1.1} ${y+r*.8}L${x-r*1.1} ${y+r*.8}Z" ${st}/>`:`<circle cx="${x}" cy="${y}" r="${r}" ${st}/>`}
 // success vs images: one point per method; d = {key,exact,images,lo,hi (success bar),xlo,xhi (images bar)}
-function xyplot(D,note,foot=""){const L=150,R=70,T=foot?92:60,B=110,
+function xyplot(D,note,foot="",sq=false){const L=150,T=sq?60:foot?92:60,B=110,R=sq?W-L-(H-T-B):70,
  x0=Math.max(0,Math.floor(Math.min(...D.map(d=>d.xlo??d.images)))-1),x1=Math.ceil(Math.max(...D.map(d=>d.xhi??d.images)))+2,
  y0=Math.max(0,Math.floor(Math.min(...D.map(d=>d.lo??d.exact))/10)*10-10),X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-(v-y0)/(100-y0)*(H-T-B);
  let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="font-size:20px">`;
@@ -410,7 +408,7 @@ function xyplot(D,note,foot=""){const L=150,R=70,T=foot?92:60,B=110,
   <text x="${(L+W-R)/2}" y="${H-28}" text-anchor="middle" style="font-weight:700;font-size:22px">Average number of images needed</text>
   <text transform="translate(44 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle" style="font-weight:700;font-size:22px">Success (%)</text>
   <text x="${L}" y="${T-18}" style="font-weight:700;fill:#444;font-size:22px">↖ Better: more successes, fewer images</text>
-  <text x="${W-R}" y="${foot?T-46:T-18}" text-anchor="end" style="fill:#555">${esc(note)}</text><text x="${W-R}" y="${T-18}" text-anchor="end" style="fill:#555">${esc(foot)}</text>`;
+  ${sq?[...note.split(" · "),"",foot].map((t,k)=>`<text x="${W-R+70}" y="${T+470+k*32}" style="fill:#555;font-size:22px">${esc(t)}</text>`).join(""):`<text x="${W-R}" y="${foot?T-46:T-18}" text-anchor="end" style="fill:#555">${esc(note)}</text><text x="${W-R}" y="${T-18}" text-anchor="end" style="fill:#555">${esc(foot)}</text>`}`;
  const pts=D.map(d=>({...d,px:X(d.images),py:Y(d.exact)}));
  // keep-out boxes: markers and bars; each label takes the first free spot around its point
  const busy=[];pts.forEach(p=>{busy.push([p.px-22,p.py-22,p.px+22,p.py+22]);if(p.lo!=null)busy.push([p.px-14,Y(p.hi),p.px+14,Y(p.lo)]);if(p.xlo!=null)busy.push([X(p.xlo),p.py-14,X(p.xhi),p.py+14])});
@@ -422,13 +420,15 @@ function xyplot(D,note,foot=""){const L=150,R=70,T=foot?92:60,B=110,
  pts.forEach(p=>{if(p.lo!=null)s+=`<path d="M${p.px} ${Y(p.lo)}V${Y(p.hi)}M${p.px-12} ${Y(p.lo)}h24M${p.px-12} ${Y(p.hi)}h24" stroke="#000" stroke-width="3" fill="none"/>`;
   if(p.xlo!=null)s+=`<path d="M${X(p.xlo)} ${p.py}H${X(p.xhi)}M${X(p.xlo)} ${p.py-12}v24M${X(p.xhi)} ${p.py-12}v24" stroke="#000" stroke-width="3" fill="none"/>`});
  pts.forEach(p=>s+=marker(MARK[PRESENT_METHODS.findIndex(q=>q.key==p.key)]||"circle",p.px,p.py,17,col(p.key)));
+ if(sq){[...pts].sort((a,b)=>b.exact-a.exact).forEach((p,k)=>{const y=T+40+k*104,x=W-R+70,name=PRESENT_METHODS.find(q=>q.key==p.key)?.name||p.key;
+   s+=marker(MARK[PRESENT_METHODS.findIndex(q=>q.key==p.key)]||"circle",x+18,y,17,col(p.key))+`<text x="${x+56}" y="${y+2}" style="font-weight:700;font-size:28px">${esc(name)}</text><text x="${x+56}" y="${y+36}" style="font-size:24px;fill:#333">${p.exact.toFixed(1)}% success · ${p.images.toFixed(1)} images</text>`});return s+"</svg>"}
  lab.forEach(({name,x,y,t2})=>s+=`<text x="${x}" y="${y+24}" style="font-weight:700;font-size:24px">${esc(name)}</text><text x="${x}" y="${y+24+LH}" style="font-size:22px;fill:#333">${t2}</text>`);
  return s+"</svg>"}
 const xytest=()=>xyplot(main().filter(m=>m.scoring&&m.scoring.exact!=null).map(m=>({key:m.key,exact:m.scoring.exact,images:m.scoring.images,...(m.ci_scoring?{lo:m.ci_scoring[0],hi:m.ci_scoring[1]}:{})})),"Testing data · 15 samples · bars show the 95% range");
 // the paper's protocols (reports/paper_protocol.json). Hocus Focus and RL match the paper's Tables 1-2; Probe Jump and Fourier Focus are not in the paper: Probe Jump is our run on the same starts and rules; Fourier Focus is our saved run on every recorded setting as a start (a separate start set), and has no fair-rules point: bars are ± one SD between samples, clipped to 0-100%
 let PAPER=null;
 const xypaper=t=>{const T=PAPER[t];return xyplot(PRESENT_METHODS.map(p=>T.methods[p.key]&&{key:p.key,...T.methods[p.key]}).filter(Boolean).map(d=>({key:d.key,exact:d.exact,images:d.images,lo:Math.max(0,d.exact-d.exact_sd),hi:Math.min(100,d.exact+d.exact_sd),sd:d.images_sd})),
- t=="table1"?"Benchmark rules · 2,000 starts · 25-image limit · bars: success ± SD over 40 samples":"Recorded images only · 1,794 starts · 30 test samples · bars: ± SD",t=="table1"?"Fourier Focus: separate start set, not the paper's":"Probe Jump: our run, same starts and rules")};
+ t=="table1"?"Benchmark rules · 2,000 starts · 25-image limit · Bars: success ± SD over 40 samples":"Recorded images only · 1,794 starts · 30 test samples · bars: ± SD",t=="table1"?"Fourier Focus: separate start set, not the paper's":"Probe Jump: our run, same starts and rules",t=="table1")};
 // two other microscopes (paper Table 3): success bars per dataset, images written beside each bar
 function other(){const T=PAPER.table3.datasets,keys=["deepfocus","mos2"],PW=W/2-40;let s=`<svg width="${W}" height="${H-60}" viewBox="0 0 ${W} ${H-60}" style="font-size:22px">`;
  keys.forEach((k,j)=>{const D=T[k],ox=j*(W/2+40),L=ox+310,Rr=ox+PW-30,X=v=>L+v/100*(Rr-L),rows=Object.entries(D.methods),bh=74,gap=40,top=96;
