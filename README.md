@@ -82,7 +82,7 @@ the start.
 
 | Method | Who | Idea |
 |---|---|---|
-| BO-Focus | Kohen | Bayesian search with no training; stops when no neighbour is likely to be sharper |
+| Hocus Focus (formerly BO-Focus) | Kohen | Bayesian search with no training; stops when no neighbour is likely to be sharper |
 | Probe-jump v4 | Jess | Learned direction model jumps toward focus, then a local finish |
 | Fourier Focus | Kyle | Estimates defocus from the image's frequency content and jumps there |
 | RL agent | SEM-FASTGym benchmark | The benchmark's pretrained PPO agent, as a baseline |
