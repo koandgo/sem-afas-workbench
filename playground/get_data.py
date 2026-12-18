@@ -23,8 +23,9 @@ def main():
     ap.add_argument("--local-zip", type=Path, help="unpack this SEM-FASTGym_v1.0.zip instead of downloading")
     ap.add_argument("--keep-zip", action="store_true", help="keep the zip after unpacking")
     a = ap.parse_args()
+    extra = "" if a.dest.resolve() == DEFAULT else f" --data {a.dest}"
     if (a.dest / "volumes.csv").is_file() and any(a.dest.glob("vol_*/dataset_labels.csv")):
-        print(f"The images are already in {a.dest}. Start the playground with:\n\n    python playground/serve.py\n")
+        print(f"The images are already in {a.dest}. Start the playground with:\n\n    python playground/serve.py{extra}\n")
         return
     setup()                                            # fetches the benchmark code, downloader included
     script = VENDOR / GYM[0] / "scripts" / "download_dataset.py"
@@ -35,7 +36,6 @@ def main():
     code = dl.main(argv)
     if code:
         sys.exit(code)
-    extra = "" if a.dest.resolve() == DEFAULT else f" --data {a.dest}"
     print(f"\nDone. Start the playground with:\n\n    python playground/serve.py{extra}\n")
 
 
