@@ -23,21 +23,21 @@ rest = lambda used: [v for v in ALL if v not in used]
 SPLITS = {
     "bayes_fair": ("Nothing. It starts from zero on every sample.", "Stop rule and search neighbourhood picked from 12 combinations on 10 samples (2, 6, 10, 15, 19, 22, 26, 30, 34, 38).",
                    "The other 30 samples had no part in choosing settings, though they were looked at lightly during development.", DESIGN),
-    "v4": ("Recordings from the other 6 days. Each sample is scored by a model that saw nothing from its day. I trained these 7 models with jclmb7's code.", "Thresholds chosen on the 25 samples from the choosing days.",
-           "The scoring days are the cleaner number. Earlier versions of the thresholds were looked at on all 40 samples, so no sample is fully untouched.", CHOOSING),
+    "v4": ("Recordings from the other 6 days. Each sample is scored by a model that saw nothing from its day. I trained these 7 models with jclmb7's code.", "Thresholds chosen on the 25 Training samples.",
+           "Testing is the cleaner number. Earlier versions of the thresholds were looked at on all 40 samples, so no sample is fully untouched.", CHOOSING),
     "v4_all40": ("All 40 samples, including the one being scored.", "Same thresholds as v4.", "Not a fair test: it has seen every sample. It shows how much training on the test sample flatters the score.", ALL),
     "rl": ("All 40 samples, including the one being scored. 3.5 million practice steps.", "By the benchmark's authors. They don't say on which samples.", "Not a fair test: it has practised on these same images. Use the held-out row to judge the method.", ALL),
     "rl_heldout": ("32 samples. The other 8 are scored, over 5 folds and 3 repeats each. Same-day samples are on both sides.", "By the benchmark's authors. They don't say on which samples.",
                    "The benchmark's own test. The saved results have scores only, so the page can't replay these runs.", []),
-    "dfd2": ("Nothing. It calculates the answer from physics.", "17 settings, over 30 combinations tried, all on the 25 samples from the choosing days.",
-             "The scoring days are the cleaner number, with one catch: the noise fix was worked out by studying samples 25 to 31, which are scoring days. Without those 7 samples, 8 remain.", CHOOSING),
+    "dfd2": ("Nothing. It calculates the answer from physics.", "17 settings, over 30 combinations tried, all on the 25 Training samples.",
+             "Testing is the cleaner number, with one catch: the noise fix was worked out by studying samples 25 to 31, which are Testing samples. Without those 7 samples, 8 remain.", CHOOSING),
     "dfd2_notie": ("Nothing.", "As DfD v2, with the last contrast check turned off.", "Shows what the score is without any help from brightness drift.", CHOOSING),
     "dfd": ("Nothing.", "Set by hand. The samples used aren't recorded.", "Replaced by version 2.", []),
     "bayes80_fair": ("Sharpness maps of 32 samples. The other 8 are scored, over 5 folds. Same-day samples are on both sides.", "11 settings chosen on 20 samples, then frozen (bayes_search/source/config/sets.json).",
                      "The other 20 samples had no part in choosing settings, but all 40 have been looked at since.", TUNE),
     "kms": ("Maps of every sample recorded on another day (its own day is always left out): the learned search is fitted to them afresh for each scored day.",
-            "Signals, climb score and stopping rule chosen on the 25 samples of the choosing days, then frozen (koandgo/full-workspace, outputs/model_search/PLAN.md).",
-            "Scoring days are the clean test. Choosing-day samples were used to pick settings, so scores there lean optimistic.", CHOOSING),
+            "Signals, climb score and stopping rule chosen on the 25 Training samples, then frozen (koandgo/full-workspace, outputs/model_search/PLAN.md).",
+            "Testing is the clean test. Training samples were used to pick settings, so scores there lean optimistic; its maps always leave out the scored sample's own day.", CHOOSING),
 }
 SPLITS["kms_nb"] = SPLITS["kms"]
 SPLITS["bayes_nb"], SPLITS["bayes80_nb"], SPLITS["rl_nb"] = SPLITS["bayes_fair"], SPLITS["bayes80_fair"], SPLITS["rl"]
@@ -173,8 +173,8 @@ def main():
     c = lambda s: "n/a" if s is None else f"{s['exact']}% / {s['images']}"
     note = [f"**{', '.join(m['name'] for m in out if m['sample'])}: scored on a random sample of {js['sample_n']:,} starts so far. The full run is still going.**", ""] if any(m["sample"] for m in out) else []
     L = ["# What each method was trained and tested on", "", *note, "Each cell is the share of runs that stop exactly at the expert's setting / images per run. All methods follow the same rules (see fairness.md).", "",
-         "**Choosing days** (25 samples: 1 to 7, 14, 15, 18 to 24, 32 to 40) are where the team may tune. **Scoring days** (15 samples: 8 to 13, 16, 17, 25 to 31) are for the final check.", "",
-         "| Method | All 25,346 starts | Samples its settings were chosen on | Samples they weren't | Choosing days | Scoring days | Scoring days without 25 to 31 | Same 2,000 starts |", "|---|---|---|---|---|---|---|---|"]
+         "**Training** (25 samples: 1 to 7, 14, 15, 18 to 24, 32 to 40; recording days 03-29, 08-24, 10-08, 10-31) is where the team may tune. **Testing** (15 samples: 8 to 13, 16, 17, 25 to 31; days 04-03, 08-27, 10-29) is for the final check; samples 25 to 31 were used to diagnose DfD v2's noise problem. v4 and the trained search also train without the scored sample's own day, so their Training scores are still held out by day. **All data** is every sample.", "",
+         "| Method | All data (25,346 starts) | Samples its settings were chosen on | Samples they weren't | Training | Testing | Testing without 25 to 31 | Same 2,000 starts |", "|---|---|---|---|---|---|---|---|"]
     L += [f"| {m['name']} | {c(m)} | {c(m['tuned_on'])} | {c(m['not_tuned_on'])} | {c(m['choosing'])} | {c(m['scoring'])} | {c(m['scoring_clean'])} | {c(m['same'])} |" for m in out]
     L += ["", "| Method | Trained on | Settings chosen on | How to read the score |", "|---|---|---|---|"] + [f"| {m['name']} | {m['trained']} | {m['chosen']} | {m['read']} |" for m in out]
     (REP / "splits.md").write_text("\n".join(L) + "\n")
