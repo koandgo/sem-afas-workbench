@@ -2,6 +2,24 @@
 
 Pick a recorded sample and a blurry start, then watch our searches step to focus.
 
+## One branch
+
+All playground work lives on **`kyle/autofocus-playground`** (it includes kyle's `kyle/playground-beacon` work: BO-Focus, BEACON, the Fourier Focus rename). Work from that branch and push to it; start a short-lived branch from it only for a large change, and merge it back.
+
+```bash
+git fetch origin
+```
+
+```bash
+git switch kyle/autofocus-playground
+```
+
+```bash
+git pull --ff-only
+```
+
+Then follow the quick start below. To share the page on the team tailnet: `python playground/serve.py --no-browser --tailscale --port 5000`.
+
 ## Quick start
 
 From the top of this repo, with Python 3.12 or newer:
