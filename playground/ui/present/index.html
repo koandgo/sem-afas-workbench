@@ -55,6 +55,7 @@ ol.refs{font-size:26px;line-height:1.4;padding-left:40px}ol.refs li{margin-botto
 .chip{display:flex;align-items:center;gap:14px;border:4px solid #000;box-shadow:5px 5px 0 #888;background:#fff;padding:12px 16px;font-size:26px;font-weight:700;cursor:pointer;text-align:left;width:100%}.chip i{width:28px;height:28px;border:3px solid #000;flex:none}.chip[aria-pressed=true]{background:#fff3c4}
 .cite{border:3px solid #000;box-shadow:5px 5px 0 #888;background:#fff;padding:12px 16px;font-size:18px;margin-top:auto}
 .stack{display:flex;flex-direction:column;gap:16px;width:340px}.stack figure{margin:0;font-size:18px}.stack img{width:340px}
+.cols.big ul.b{font-size:38px;margin-top:70px}.cols.big ul.b li{margin-bottom:26px}.cols.big ul.b ul{font-size:33px}
 #status{position:absolute;left:50%;transform:translateX(-50%);bottom:34px;font-size:18px;color:var(--dim)}
 </style>
 <div id="stage">
@@ -111,12 +112,12 @@ const DIAL_SAMPLE={vol:"vol_18",start:[1,6,2]};     // slide 2: sample and blurr
 const AXCOL=["#e67e22","#3498db","#8e44ad"];       // slide 5: focus, stigmator X, stigmator Y
 const SLIDES=[
  {kind:"title",title:"Hocus Auto-Focus",sub:"Automatic tuning of focus and stigmatism",names:"Kohen Goble, Kyle Hollars, Jess Gerac",event:"2026 Microscopy Hackathon"},
- {kind:"text",title:"Focusing SEM Images",left:[
+ {kind:"text",title:"Focusing SEM Images",big:true,left:[
    "Focusing an SEM can be an art of tuning 3 dials to find the clearest image",
    "Long focusing times can result in wasted time and puts a sample at risk of charging and damage with high dose",
    "Automated methods of focusing exist but are typically either fine tuned to a single sample or instrument"],
   right:[{fig:"dials"},{cap:"Images: SEM-FASTGym dataset",center:true}]},
- {kind:"text",title:"Goal: Efficient Autofocus",left:[{fig:"loop"}],right:[
+ {kind:"text",title:"Goal: Efficient Autofocus",big:true,left:[{fig:"loop"}],right:[
    "Create a model to choose optimal focus parameters",
    {t:"Goals:",sub:["Minimal images taken","Finds the best image each time","Generalizability to new samples, different length scales, and instruments"]}]},
  {kind:"text",title:"Our approach:",left:[{fig:"methods",what:{bofocus:"Bayesian optimization",v4:"Gradient boosting",dfd2:"Fourier transform features",rl_heldout:"Benchmark reinforcement learning"}}],
@@ -262,7 +263,7 @@ function build(){const stage=$("stage"),anchor=$("status"),used=new Set;
  SLIDES.forEach((d,i)=>{let sec;const tpl=!used.has(d.kind)&&document.querySelector(`.slide-tpl[data-kind="${d.kind}"]`);
   if(tpl){sec=tpl;used.add(d.kind);sec.className="slide"}else{sec=document.createElement("section");sec.className="slide";sec.dataset.kind=d.kind;
    sec.innerHTML=d.kind=="title"?`<div class="title"><h2></h2><p>${esc(d.sub||"")}</p>${d.names?`<p style="color:#000;font-weight:700;font-size:36px;margin-top:40px">${esc(d.names)}</p>`:""}${d.event?`<p style="font-size:30px">${esc(d.event)}</p>`:""}</div>`:
-    d.kind=="text"?`<h1></h1><div class="cols"><div>${column(d.left)}</div><div>${column(d.right)}</div></div>${footer(d.foot)}`:
+    d.kind=="text"?`<h1></h1><div class="cols${d.big?" big":""}"><div>${column(d.left)}</div><div>${column(d.right)}</div></div>${footer(d.foot)}`:
     d.kind=="placeholder"?`<h1></h1><div class="content"><div data-placeholder style="flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:40px">${esc(d.ph)}</div></div>${footer(d.foot)}`:
     d.kind=="dataset"?`<h1></h1><div class="ds"><div class="side"><div style="font-size:30px;font-weight:700">Cubic space with three parameters:</div>
       ${["Focus (dz)","Stigmator X (dx)","Stigmator Y (dy)"].map((n,i)=>`<button class="chip" data-axis="${i}" aria-pressed="false"><i style="background:${AXCOL[i]}"></i>${n}</button>`).join("")}
