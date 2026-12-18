@@ -1,0 +1,135 @@
+Top-5 methods with edge starts included. Same methods, settings and rules as the non-edge runs (recorded images only,
+refusals cost an image, 25 images, nothing told about edges); only the starts differ: fixed_starts_100.csv = 1,794 non-edge
++ 2,206 edge starts (a knob at its first or last recorded position). Mean ± SD between samples; ranges: paired bootstrap.
+
+30 TEST SAMPLES, all 4,000 starts
+                                                                brightness divided out              brightness left in
+  Trained search 4 images, then climb                       76.3 ± 36.8% in 16.2 ± 1.7      78.0 ± 32.4% in 16.2 ± 1.7
+  Calibrated Bayesian search                                75.2 ± 40.9% in 17.3 ± 2.3      84.0 ± 28.7% in 17.3 ± 2.0
+  Climb only                                                69.3 ± 36.7% in 17.9 ± 1.5      69.6 ± 31.2% in 18.2 ± 1.9
+  Probes, formula jump, neighbour check                     63.0 ± 35.8% in 19.6 ± 2.8      67.6 ± 28.2% in 19.6 ± 2.5
+  Older trained map search, 50% stop                        72.3 ± 38.6% in 21.9 ± 3.8      76.4 ± 30.8% in 20.1 ± 3.6
+  RL agent, recorded images only                                              same run      47.7 ± 17.8% in 20.8 ± 1.7
+  RL agent as published (simulated frames past the edge)                        same run      63.5 ± 27.0% in 19.6 ± 2.2
+
+30 TEST SAMPLES, edge starts only (2,206)
+                                                                brightness divided out              brightness left in
+  Trained search 4 images, then climb                       73.0 ± 37.9% in 17.2 ± 1.9      74.7 ± 33.9% in 17.0 ± 2.0
+  Calibrated Bayesian search                                73.5 ± 41.5% in 19.1 ± 2.5      79.2 ± 32.6% in 19.2 ± 2.4
+  Climb only                                                62.9 ± 38.2% in 18.8 ± 2.2      60.9 ± 34.3% in 19.1 ± 2.6
+  Probes, formula jump, neighbour check                     55.6 ± 34.2% in 20.7 ± 2.6      58.2 ± 27.8% in 20.7 ± 2.4
+  Older trained map search, 50% stop                        72.1 ± 38.1% in 22.1 ± 3.6      76.4 ± 30.7% in 20.5 ± 3.4
+  RL agent, recorded images only                                              same run      29.3 ± 14.6% in 22.8 ± 1.2
+  RL agent as published (simulated frames past the edge)                        same run      56.4 ± 30.1% in 20.8 ± 2.1
+
+30 TEST SAMPLES, non-edge starts only (1,794, as before)
+                                                                brightness divided out              brightness left in
+  Trained search 4 images, then climb                       80.1 ± 36.4% in 15.1 ± 1.8      81.8 ± 31.3% in 15.2 ± 1.7
+  Calibrated Bayesian search                                76.9 ± 40.8% in 15.1 ± 2.6      89.5 ± 26.5% in 15.0 ± 2.1
+  Climb only                                                76.4 ± 37.1% in 16.7 ± 1.5      80.0 ± 30.6% in 16.9 ± 1.7
+  Probes, formula jump, neighbour check                     72.3 ± 39.2% in 18.2 ± 3.3      79.3 ± 30.7% in 18.2 ± 3.0
+  Older trained map search, 50% stop                        72.6 ± 39.4% in 21.6 ± 4.1      76.5 ± 31.1% in 19.6 ± 3.9
+  RL agent, recorded images only                                              same run      71.7 ± 25.5% in 18.2 ± 2.7
+  RL agent as published (simulated frames past the edge)                        same run      72.0 ± 25.5% in 18.2 ± 2.6
+
+30 TEST SAMPLES, differences (points, images; 95% range over samples)
+  [all ] Trained search 4 images, then climb | out                  minus RL recorded-only: +28.6 (+17.9 to +38.4), images -4.54
+  [all ] Trained search 4 images, then climb | in                   minus RL recorded-only: +30.4 (+21.5 to +38.7), images -4.61
+  [all ] Calibrated Bayesian search | out                           minus RL recorded-only: +27.5 (+16.1 to +38.1), images -3.47
+  [all ] Calibrated Bayesian search | in                            minus RL recorded-only: +36.3 (+28.5 to +43.7), images -3.47
+  [all ] Climb only | out                                           minus RL recorded-only: +21.6 (+10.7 to +32.0), images -2.87
+  [all ] Climb only | in                                            minus RL recorded-only: +21.9 (+13.4 to +30.3), images -2.59
+  [all ] Probes, formula jump, neighbour check | out                minus RL recorded-only: +15.3 (+4.8 to +25.5), images -1.23
+  [all ] Probes, formula jump, neighbour check | in                 minus RL recorded-only: +19.9 (+11.1 to +28.5), images -1.20
+  [all ] Older trained map search, 50% stop | out                   minus RL recorded-only: +24.6 (+13.6 to +34.8), images +1.09
+  [all ] Older trained map search, 50% stop | in                    minus RL recorded-only: +28.7 (+20.6 to +36.5), images -0.67
+  [all ] trained search + climb minus calibrated Bayesian | out:  +1.1 (-5.3 to +9.2), images -1.07 (-1.74 to -0.41)
+  [all ] trained search + climb minus calibrated Bayesian | in:  -6.0 (-18.1 to +5.9), images -1.15 (-1.88 to -0.45)
+  [edge] Trained search 4 images, then climb | out                  minus RL recorded-only: +43.7 (+32.5 to +54.0), images -5.57
+  [edge] Trained search 4 images, then climb | in                   minus RL recorded-only: +45.4 (+35.6 to +54.6), images -5.78
+  [edge] Calibrated Bayesian search | out                           minus RL recorded-only: +44.2 (+32.4 to +54.9), images -3.65
+  [edge] Calibrated Bayesian search | in                            minus RL recorded-only: +49.9 (+40.9 to +57.8), images -3.52
+  [edge] Climb only | out                                           minus RL recorded-only: +33.6 (+22.1 to +44.4), images -3.97
+  [edge] Climb only | in                                            minus RL recorded-only: +31.6 (+22.1 to +40.7), images -3.65
+  [edge] Probes, formula jump, neighbour check | out                minus RL recorded-only: +26.3 (+16.1 to +36.2), images -2.09
+  [edge] Probes, formula jump, neighbour check | in                 minus RL recorded-only: +28.9 (+20.1 to +37.2), images -2.04
+  [edge] Older trained map search, 50% stop | out                   minus RL recorded-only: +42.8 (+32.0 to +52.7), images -0.65
+  [edge] Older trained map search, 50% stop | in                    minus RL recorded-only: +47.1 (+38.3 to +55.2), images -2.28
+  [edge] trained search + climb minus calibrated Bayesian | out:  -0.5 (-7.9 to +7.9), images -1.92 (-2.73 to -1.11)
+  [edge] trained search + climb minus calibrated Bayesian | in:  -4.4 (-17.4 to +8.2), images -2.26 (-3.11 to -1.41)
+  edge minus non-edge, Trained search 4 images, then climb | out                   -7.1 (-11.1 to -3.6), images +2.12
+  edge minus non-edge, Trained search 4 images, then climb | in                    -7.1 (-10.1 to -4.3), images +1.82
+  edge minus non-edge, Calibrated Bayesian search | out                            -3.5 (-6.8 to -0.8), images +4.00
+  edge minus non-edge, Calibrated Bayesian search | in                            -10.3 (-16.3 to -5.1), images +4.29
+  edge minus non-edge, Climb only | out                                           -13.5 (-19.5 to -8.1), images +2.11
+  edge minus non-edge, Climb only | in                                            -19.1 (-26.2 to -12.5), images +2.19
+  edge minus non-edge, Probes, formula jump, neighbour check | out                -16.7 (-21.3 to -12.2), images +2.47
+  edge minus non-edge, Probes, formula jump, neighbour check | in                 -21.1 (-25.6 to -16.6), images +2.54
+  edge minus non-edge, Older trained map search, 50% stop | out                    -0.5 (-3.4 to +2.3), images +0.54
+  edge minus non-edge, Older trained map search, 50% stop | in                     -0.1 (-2.7 to +2.6), images +0.87
+
+ALL 40 SAMPLES, all 4,000 starts
+                                                                brightness divided out              brightness left in
+  Trained search 4 images, then climb                       78.8 ± 34.5% in 16.2 ± 1.6      82.8 ± 29.3% in 16.1 ± 1.6
+  Calibrated Bayesian search                                75.4 ± 38.6% in 17.3 ± 2.2      86.4 ± 25.7% in 17.2 ± 1.9
+  Climb only                                                71.4 ± 34.7% in 17.8 ± 1.5      74.2 ± 29.0% in 18.3 ± 1.7
+  Probes, formula jump, neighbour check                     66.2 ± 33.4% in 19.3 ± 2.7      71.4 ± 26.0% in 19.4 ± 2.5
+  Older trained map search, 50% stop                        71.5 ± 37.6% in 21.9 ± 3.8      78.4 ± 28.9% in 19.8 ± 3.6
+  RL agent, recorded images only                                              same run      49.9 ± 19.1% in 20.7 ± 1.7
+  RL agent as published (simulated frames past the edge)                        same run      65.7 ± 27.5% in 19.5 ± 2.1
+
+ALL 40 SAMPLES, edge starts only (2,206)
+                                                                brightness divided out              brightness left in
+  Trained search 4 images, then climb                       75.0 ± 36.0% in 17.2 ± 1.8      79.7 ± 30.7% in 17.0 ± 1.8
+  Calibrated Bayesian search                                71.7 ± 41.0% in 19.2 ± 2.5      81.8 ± 29.7% in 19.2 ± 2.2
+  Climb only                                                64.4 ± 37.1% in 18.8 ± 2.2      66.2 ± 32.8% in 19.4 ± 2.4
+  Probes, formula jump, neighbour check                     57.8 ± 32.8% in 20.5 ± 2.5      61.5 ± 26.8% in 20.6 ± 2.4
+  Older trained map search, 50% stop                        70.6 ± 37.5% in 22.1 ± 3.6      78.0 ± 28.5% in 20.2 ± 3.4
+  RL agent, recorded images only                                              same run      31.2 ± 14.9% in 22.7 ± 1.1
+  RL agent as published (simulated frames past the edge)                        same run      58.7 ± 30.1% in 20.7 ± 2.0
+
+ALL 40 SAMPLES, non-edge starts only (1,794, as before)
+                                                                brightness divided out              brightness left in
+  Trained search 4 images, then climb                       83.0 ± 33.4% in 15.1 ± 1.7      86.3 ± 28.1% in 15.0 ± 1.6
+  Calibrated Bayesian search                                79.3 ± 37.2% in 15.1 ± 2.4      91.6 ± 23.3% in 14.9 ± 1.9
+  Climb only                                                78.9 ± 34.3% in 16.6 ± 1.5      83.5 ± 27.5% in 16.8 ± 1.6
+  Probes, formula jump, neighbour check                     75.9 ± 35.9% in 18.0 ± 3.2      83.1 ± 27.6% in 18.0 ± 2.9
+  Older trained map search, 50% stop                        72.7 ± 38.1% in 21.5 ± 4.1      78.8 ± 29.7% in 19.3 ± 3.9
+  RL agent, recorded images only                                              same run      73.3 ± 26.4% in 18.1 ± 2.6
+  RL agent as published (simulated frames past the edge)                        same run      73.7 ± 26.4% in 18.0 ± 2.6
+
+ALL 40 SAMPLES, differences (points, images; 95% range over samples)
+  [all ] Trained search 4 images, then climb | out                  minus RL recorded-only: +28.8 (+19.4 to +37.8), images -4.41
+  [all ] Trained search 4 images, then climb | in                   minus RL recorded-only: +32.9 (+25.6 to +40.4), images -4.57
+  [all ] Calibrated Bayesian search | out                           minus RL recorded-only: +25.5 (+15.3 to +35.5), images -3.33
+  [all ] Calibrated Bayesian search | in                            minus RL recorded-only: +36.5 (+29.9 to +43.1), images -3.42
+  [all ] Climb only | out                                           minus RL recorded-only: +21.5 (+11.7 to +31.1), images -2.82
+  [all ] Climb only | in                                            minus RL recorded-only: +24.2 (+16.9 to +31.8), images -2.38
+  [all ] Probes, formula jump, neighbour check | out                minus RL recorded-only: +16.2 (+6.9 to +25.4), images -1.32
+  [all ] Probes, formula jump, neighbour check | in                 minus RL recorded-only: +21.5 (+13.9 to +29.0), images -1.24
+  [all ] Older trained map search, 50% stop | out                   minus RL recorded-only: +21.6 (+11.3 to +31.1), images +1.22
+  [all ] Older trained map search, 50% stop | in                    minus RL recorded-only: +28.5 (+21.4 to +35.4), images -0.86
+  [all ] trained search + climb minus calibrated Bayesian | out:  +3.4 (-2.5 to +10.1), images -1.08 (-1.66 to -0.51)
+  [all ] trained search + climb minus calibrated Bayesian | in:  -3.5 (-13.0 to +5.7), images -1.14 (-1.71 to -0.58)
+  [edge] Trained search 4 images, then climb | out                  minus RL recorded-only: +43.8 (+33.9 to +52.8), images -5.51
+  [edge] Trained search 4 images, then climb | in                   minus RL recorded-only: +48.5 (+40.6 to +56.0), images -5.71
+  [edge] Calibrated Bayesian search | out                           minus RL recorded-only: +40.4 (+29.4 to +50.9), images -3.49
+  [edge] Calibrated Bayesian search | in                            minus RL recorded-only: +50.5 (+43.3 to +57.3), images -3.50
+  [edge] Climb only | out                                           minus RL recorded-only: +33.1 (+22.9 to +43.2), images -3.95
+  [edge] Climb only | in                                            minus RL recorded-only: +35.0 (+26.8 to +43.0), images -3.31
+  [edge] Probes, formula jump, neighbour check | out                minus RL recorded-only: +26.5 (+17.4 to +35.3), images -2.20
+  [edge] Probes, formula jump, neighbour check | in                 minus RL recorded-only: +30.2 (+22.7 to +37.6), images -2.09
+  [edge] Older trained map search, 50% stop | out                   minus RL recorded-only: +39.4 (+29.3 to +48.6), images -0.58
+  [edge] Older trained map search, 50% stop | in                    minus RL recorded-only: +46.8 (+39.5 to +53.7), images -2.48
+  [edge] trained search + climb minus calibrated Bayesian | out:  +3.3 (-3.8 to +11.1), images -2.01 (-2.73 to -1.31)
+  [edge] trained search + climb minus calibrated Bayesian | in:  -2.0 (-12.1 to +8.1), images -2.21 (-2.90 to -1.54)
+  edge minus non-edge, Trained search 4 images, then climb | out                   -8.0 (-11.5 to -4.8), images +2.11
+  edge minus non-edge, Trained search 4 images, then climb | in                    -6.6 (-9.0 to -4.3), images +2.01
+  edge minus non-edge, Calibrated Bayesian search | out                            -7.6 (-12.7 to -3.3), images +4.13
+  edge minus non-edge, Calibrated Bayesian search | in                             -9.8 (-14.8 to -5.4), images +4.36
+  edge minus non-edge, Climb only | out                                           -14.5 (-20.3 to -9.3), images +2.19
+  edge minus non-edge, Climb only | in                                            -17.3 (-23.3 to -11.7), images +2.60
+  edge minus non-edge, Probes, formula jump, neighbour check | out                -18.2 (-22.2 to -14.2), images +2.56
+  edge minus non-edge, Probes, formula jump, neighbour check | in                 -21.6 (-25.7 to -17.8), images +2.66
+  edge minus non-edge, Older trained map search, 50% stop | out                    -2.1 (-4.8 to +0.5), images +0.59
+  edge minus non-edge, Older trained map search, 50% stop | in                     -0.8 (-3.3 to +1.7), images +0.98

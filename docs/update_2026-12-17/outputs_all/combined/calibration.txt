@@ -1,0 +1,30 @@
+DeepFocus TEST fields only; step size and stop set beforehand on the training fields (half step, stop below 5%) vs the planned settings (step as set, stop below 10%).
+Mean ± SD over the 7 original fields of view; windows averaged within each field first. Ranges: bootstrap over the 7 fields (few, so rough).
+
+original 7 fields, brightness left in:
+  Bayesian only              planned  96.8 ±  6.6% in 12.8 | calibrated 100.0 ±  0.0% in 14.2 | change +3.2 (+0.0 to +8.2) points, +1.40 images
+  Bayesian 4-6 + jump        planned  97.9 ±  4.7% in 12.3 | calibrated 100.0 ±  0.0% in 14.1 | change +2.1 (+0.0 to +5.7) points, +1.74 images
+  info-seeking 4-6 + jump    planned  96.4 ±  6.7% in 12.3 | calibrated  99.6 ±  0.9% in 14.1 | change +3.2 (+0.0 to +7.5) points, +1.85 images
+  calibrated: jump_top minus Bayesian only +0.0 (+0.0 to +0.0) points, -0.12 images
+  calibrated: info_jump minus Bayesian only -0.4 (-1.1 to +0.0) points, -0.07 images
+
+original 7 fields, brightness divided out:
+  Bayesian only              planned  89.6 ± 13.6% in 13.0 | calibrated  97.1 ±  6.5% in 14.0 | change +7.5 (+2.1 to +13.9) points, +1.01 images
+  Bayesian 4-6 + jump        planned  90.4 ± 12.1% in 12.6 | calibrated  97.5 ±  5.6% in 13.1 | change +7.1 (+1.1 to +14.6) points, +0.48 images
+  info-seeking 4-6 + jump    planned  94.6 ±  9.2% in 12.1 | calibrated  95.7 ±  9.3% in 13.3 | change +1.1 (-3.2 to +6.4) points, +1.23 images
+  calibrated: jump_top minus Bayesian only +0.4 (+0.0 to +1.1) points, -0.89 images
+  calibrated: info_jump minus Bayesian only -1.4 (-3.6 to +0.0) points, -0.67 images
+
+windows of those 7 fields, brightness left in:
+  Bayesian only              planned  93.9 ±  7.1% in 13.4 | calibrated  94.7 ±  6.5% in 13.1 | change +0.8 (-0.7 to +1.9) points, -0.30 images
+  Bayesian 4-6 + jump        planned  95.3 ±  5.7% in 12.8 | calibrated  95.0 ±  7.8% in 13.0 | change -0.3 (-2.6 to +1.3) points, +0.15 images
+  info-seeking 4-6 + jump    planned  93.9 ±  8.0% in 12.7 | calibrated  93.6 ±  8.3% in 13.2 | change -0.3 (-1.3 to +0.8) points, +0.47 images
+  calibrated: jump_top minus Bayesian only +0.3 (-2.0 to +2.1) points, -0.15 images
+  calibrated: info_jump minus Bayesian only -1.1 (-2.6 to +0.2) points, +0.05 images
+
+windows of those 7 fields, brightness divided out:
+  Bayesian only              planned  67.4 ± 23.4% in 14.0 | calibrated  73.8 ± 25.7% in 14.6 | change +6.4 (+2.9 to +12.0) points, +0.65 images
+  Bayesian 4-6 + jump        planned  77.8 ± 18.3% in 13.4 | calibrated  82.6 ± 15.9% in 14.0 | change +4.8 (+0.2 to +9.1) points, +0.56 images
+  info-seeking 4-6 + jump    planned  79.2 ± 15.1% in 13.1 | calibrated  81.9 ± 16.4% in 13.7 | change +2.7 (+0.6 to +4.8) points, +0.58 images
+  calibrated: jump_top minus Bayesian only +8.8 (+2.3 to +16.4) points, -0.65 images
+  calibrated: info_jump minus Bayesian only +8.1 (+0.7 to +16.1) points, -0.96 images

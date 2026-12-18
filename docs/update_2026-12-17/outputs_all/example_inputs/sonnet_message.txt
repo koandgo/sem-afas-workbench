@@ -1,0 +1,42 @@
+Candidate A:
+[image 1: PNG]
+Candidate C:
+[image 2: PNG]
+A scanning electron microscope has three knobs: focus (z), astigmatism x and astigmatism y, each with whole-number positions. Exactly one setting of all three gives the sharpest image, and the job is to find exactly that one with few images. Each image gets a sharpness score from a formula.
+
+What is known from other samples:
+- The score has one sharp peak at the best setting. One position off in focus typically leaves 70% of the peak score (range 60 to 82), two 35%, three 20%, four 14%. One position off on an astigmatism knob leaves 78% (65 to 92), two 47%, three 30%, four 20%. Errors on several knobs multiply, and both sides of a knob fall off about equally.
+- So comparing the two sides of a knob shows which way the peak leans: equal scores on both sides mean the knob is centred.
+- Far from the peak the score is low and nearly flat, so small differences there mean little; close to it, differences above about 5% are reliable.
+- Sometimes astigmatism and focus errors partly cancel, which makes a diagonal ridge or a small false peak 3 to 6 positions away. A false peak scores well below the true one.
+- The best setting is within about 4 positions of the start on each knob.
+
+A search program proposes to stop. Offsets are from its favourite, A (score 100). Settings tried, worst first:
+z-1 x-3 y+4: 16
+z+2 x+0 y+5: 23
+z+1 x-4 y+3: 26
+z+0 x+0 y+4: 27
+z-2 x+0 y+0: 28
+z+1 x-2 y+2: 30
+z+2 x+0 y+2: 30
+z+1 x-2 y+4: 32
+z+0 x+2 y+0: 33
+z+0 x-2 y+1: 33
+z+1 x+0 y-1: 49
+z+0 x-1 y-1: 55
+z+0 x+0 y-1: 66
+z+0 x+0 y+1: 77
+z+0 x+0 y+0: 100
+
+Lines through the favourite:
+focus z: -2: 28, +0: 100  (untried: -1 and +1)
+astigmatism x: +0: 100, +2: 33  (untried: -1 and +1)
+astigmatism y: -1: 66, +0: 100, +1: 77, +4: 27
+
+Candidates for the best setting, with the program's probabilities, which compare the scores with those of 32 other samples:
+A: offset z+0 x+0 y+0, score 100, program says 0.87
+B: offset z+1 x+0 y+0, untried, program says 0.08
+C: offset z+0 x+0 y+1, score 77, program says 0.03
+D: offset z+4 x+0 y+0, untried, program says 0.01
+
+The program is right about as often as it says, but it can miss a lean toward an untried neighbour or be caught on a false peak. Give your own probability that each candidate is exactly the best setting, and `other` for anything else, adding up to 1. In `check`, name the one untried setting (offset from A) that would best settle the remaining doubt.

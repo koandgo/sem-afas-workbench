@@ -1,0 +1,6 @@
+7 min: brightness divided out finished
+7 min: brightness left in finished
+7 min: divided out, looser noise cut-off finished
+14 min: left in, repeat finished
+14 min: left in, looser noise cut-off finished
+14 min: divided out, repeat finished

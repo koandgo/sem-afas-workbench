@@ -51,3 +51,10 @@ The paper reports no percent-correct, only mean residuals. Counting their 9 Fig.
 - The 30 FASTGym test samples have been scored with many versions over two days, so they are not untouched.
 - Brightness-divided-out scores are lower mainly on samples 14–40 (recorded radially); our correction may over-correct.
 - Nothing here has been run on a live microscope.
+
+## What else is in this folder (added later the same day)
+- `outputs_all/`: every summary text, markdown, json and csv from our `outputs/` (files over 1 MB and the raw Claude-agent logs left out).
+- `local_all/`: all our `local/` scripts and reports, including the DeepFocus search, combined-search and model-search code.
+- `baselines/`: our baseline and search code (`guided_search.py`, `landscape_bo.py`, `agentic_bo.py`, `claude_*.py`, the modified `methods.py`, and so on).
+- `paper/`: outline, summary draft and figure scripts (files over 5 MB left out).
+Zips, image data and `data_mos2/` are not included. `local_all/molab_search.py` embeds a data table, not a key.

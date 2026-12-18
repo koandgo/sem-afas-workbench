@@ -1,0 +1,16 @@
+key,label,kind,success,within_1,wrong_spot,never_terminate,left_area,landed,mean_steps,fail_mean_distance
+rl_plain47_s0,"RL agent (plain47 [64,64,32], seed 0)",rl,0.798728,0.065822,0.033928,0.090894,0.010628,0.816047,23.127831,2.419568
+quadratic_line_search,Quadratic line search,baseline,0.787402,0.098932,0.080577,0.01704,0.016049,0.797605,28.039567,4.828547
+rl_plain47_s2,"RL agent (plain47 [64,64,32], seed 2)",rl,0.780585,0.071516,0.051841,0.085578,0.01048,0.791335,22.421688,2.46827
+rl_plain47_s1,"RL agent (plain47 [64,64,32], seed 1)",rl,0.779486,0.079487,0.045694,0.086825,0.008508,0.794541,22.78623,2.423181
+hill_climb,Greedy hill climbing,baseline,0.708514,0.045464,0.157441,0.083051,0.00553,0.761446,37.639716,2.352708
+imitation_dagger,Imitation (DAgger),baseline,0.49242,0.213588,0.212397,0.060842,0.020752,0.499892,15.919431,2.174546
+imitation_dagger_aug,Imitation (DAgger) + augmentation,baseline,0.479965,0.256511,0.239753,0.014313,0.009458,0.480933,11.799699,1.99901
+coordinate_sweep,Fixed-step sweep (Batten 2000),baseline,0.374273,0.091691,0.530813,0.0,0.003224,0.374273,29.977881,4.355901
+nelder_mead,Nelder-Mead simplex (Rudnaya 2011),baseline,0.372245,0.113744,0.311683,0.024831,0.177497,0.37479,28.583416,5.189363
+beacon,BEACON (GP-BO),baseline,0.247415,0.021493,0.170984,0.0,0.560107,0.247415,22.796046,11.192193
+ong1997,FFT-sector rule (Ong 1997),baseline,0.201107,0.023111,0.106194,0.665878,0.00371,0.321711,37.82151,3.551109
+gpr_exploit,GP regression (exploitation only),baseline,0.155469,0.164083,0.578061,0.0,0.102387,0.155469,10.28972,4.703911
+random_sampling,Random sampling,baseline,0.086933,0.200455,0.712612,0.0,0.0,0.086933,50.0,3.06577
+mapfost,MAPFoSt (Binding 2013),baseline,0.068717,0.219347,0.686493,0.0,0.025443,0.068717,8.038015,3.300106
+stop_at_start,Stop at start,baseline,0.001842,0.011055,0.987103,0.0,0.0,0.001842,1.0,6.258104

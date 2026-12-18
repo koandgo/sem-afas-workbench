@@ -1,0 +1,10 @@
+re-measured unchanged images differ from the bank by at most 4.1e-07
+plain  climb, brightness out  78.9 ± 34.3% in 16.6 ± 1.5 | imaged 84%
+plain  climb, brightness in   83.5 ± 27.5% in 16.8 ± 1.6 | imaged 86%
+plain  search 4 + climb, out  83.0 ± 33.4% in 15.1 ± 1.7 | imaged 88%
+gain   climb, brightness out  78.9 ± 34.3% in 16.5 ± 1.4 | imaged 84%
+gain   climb, brightness in   36.0 ± 35.1% in 14.3 ± 2.0 | imaged 51%
+gain   search 4 + climb, out  83.3 ± 33.7% in 15.1 ± 1.6 | imaged 89%
+both   climb, brightness out  18.0 ± 26.1% in 13.3 ± 1.7 | imaged 39%
+both   climb, brightness in   34.2 ± 35.1% in 14.1 ± 2.0 | imaged 50%
+both   search 4 + climb, out  29.1 ± 39.4% in 14.1 ± 0.9 | imaged 65%

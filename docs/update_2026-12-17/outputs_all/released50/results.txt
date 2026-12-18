@@ -1,0 +1,29 @@
+Our calibrated Bayesian search under the benchmark's released rules (simulated 2-step margin, leaving it ends the run,
+25 images, return charged), on the standard 50 starts per sample (outputs/fixed_starts_50.csv, edge starts included).
+Mean ± SD between the 40 samples, as in outputs/starts50/baseline_table.md.
+
+Our Bayesian search, brightness left in  [55s]
+  all 40 samples       92.7 ± 22.1% in 14.0 ± 1.4 images
+  samples 1-13         98.9 ±  3.9% in 12.9 ± 0.9 images
+  samples 14-40        89.7 ± 26.4% in 14.5 ± 1.2 images
+  edge   starts only   85.0 ± 31.0% in 17.9 ± 2.6 images
+  border starts only   91.2 ± 25.1% in 15.9 ± 2.2 images
+  inner  starts only   93.8 ± 21.6% in 13.0 ± 1.5 images
+  left the area in 0.1% of runs; hit the 25-image limit in 1.1%
+
+Our Bayesian search, brightness divided out  [110s]
+  all 40 samples       80.2 ± 36.5% in 14.1 ± 1.7 images
+  samples 1-13         99.8 ±  0.6% in 12.8 ± 0.8 images
+  samples 14-40        70.7 ± 41.3% in 14.7 ± 1.7 images
+  edge   starts only   71.5 ± 41.2% in 17.3 ± 2.2 images
+  border starts only   75.5 ± 42.1% in 15.8 ± 2.3 images
+  inner  starts only   81.8 ± 36.2% in 13.2 ± 2.0 images
+  left the area in 0.3% of runs; hit the 25-image limit in 1.6%
+
+Paired against the benchmark's saved runs on the same 50 starts (20,000 bootstrap draws over samples, seed 0):
+  ours (left in) minus RL agent as published, 3 seeds: +17.7 points (+10.8 to +25.4), -3.71 images (-4.32 to -3.09); better on 38, worse on 2 samples
+  ours (left in) minus v3_clean (their main entry):  +4.2 points (-3.9 to +12.7), -2.46 images (-2.95 to -2.04); better on 17, worse on 5 samples
+  ours (left in) minus beacon: +64.4 points (+54.5 to +73.5), -7.72 images (-8.25 to -7.17); better on 38, worse on 2 samples
+  ours (divided out) minus RL agent as published, 3 seeds:  +5.1 points (-4.9 to +15.3), -3.61 images (-4.29 to -2.94); better on 30, worse on 10 samples
+  ours (divided out) minus v3_clean (their main entry):  -8.4 points (-17.4 to -1.1), -2.36 images (-2.75 to -1.97); better on 10, worse on 12 samples
+  ours (divided out) minus beacon: +51.9 points (+40.8 to +62.0), -7.62 images (-8.24 to -6.95); better on 34, worse on 3 samples

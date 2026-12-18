@@ -1,0 +1,209 @@
+{
+  "margin": 2,
+  "dataset": "C:\\Users\\koand\\Projects\\SEM-FASTGym\\data\\sem_fastgym_v1",
+  "renderer": "sem_fastgym.oob_synth.GridSynth",
+  "fit_cache": "C:\\Users\\koand\\Projects\\SEM-FASTGym\\outputs\\oob_fit_cache",
+  "agent_oob_tables": "C:\\Users\\koand\\Projects\\SEM-FASTGym\\outputs\\feature_tables\\oob_beam_lmin_ptot\\raw",
+  "grids": {
+    "vol_01": {
+      "rendered": 988,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_02": {
+      "rendered": 988,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_03": {
+      "rendered": 988,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_04": {
+      "rendered": 988,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_05": {
+      "rendered": 988,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_06": {
+      "rendered": 988,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_07": {
+      "rendered": 988,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_08": {
+      "rendered": 988,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_09": {
+      "rendered": 988,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_10": {
+      "rendered": 988,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_11": {
+      "rendered": 988,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_12": {
+      "rendered": 988,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_13": {
+      "rendered": 988,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_14": {
+      "rendered": 2044,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_15": {
+      "rendered": 2044,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_16": {
+      "rendered": 1468,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_17": {
+      "rendered": 1468,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_18": {
+      "rendered": 1468,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_19": {
+      "rendered": 1468,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_20": {
+      "rendered": 1468,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_21": {
+      "rendered": 1468,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_22": {
+      "rendered": 1468,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_23": {
+      "rendered": 1468,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_24": {
+      "rendered": 1468,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_25": {
+      "rendered": 1468,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_26": {
+      "rendered": 1468,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_27": {
+      "rendered": 1468,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_28": {
+      "rendered": 1468,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_29": {
+      "rendered": 1468,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_30": {
+      "rendered": 1468,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_31": {
+      "rendered": 1468,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_32": {
+      "rendered": 1468,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_33": {
+      "rendered": 1468,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_34": {
+      "rendered": 1468,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_35": {
+      "rendered": 1468,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_36": {
+      "rendered": 1468,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_37": {
+      "rendered": 1468,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_38": {
+      "rendered": 1468,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_39": {
+      "rendered": 1468,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    },
+    "vol_40": {
+      "rendered": 1468,
+      "real_frames_checked": 3,
+      "polar_total_vs_agent_rel": null
+    }
+  }
+}
