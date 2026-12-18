@@ -55,6 +55,23 @@ canvas.cube{display:block;background:#fff;border:3px solid #000;touch-action:non
 </div></section>
 <section class="slide" data-kind="compare"><h1></h1><div class="four" id="four"></div>
  <div class="ctl" style="position:absolute;left:60px;bottom:24px"><button id="cplay">⏸ Pause</button><button id="crestart">↺</button></div></section>
+<section class="slide" data-kind="bofocus"><h1></h1><div class="content">
+ <div style="width:680px">
+  <img class="fitimg" id="boimg" alt="SEM image acquired by BO-Focus">
+  <div class="ctl"><button id="boplay">▶ Replay</button><input id="boseek" aria-label="BO-Focus image number" type="range" min="1" value="1"><b id="bocount" style="white-space:nowrap"></b></div>
+ </div>
+ <div style="flex:1;font-size:27px">
+  <div class="lab">Kohen · Bayesian optimization · 25 images maximum</div>
+  <p><b>1. Probe focus.</b> Measure sharpness at the start and at two nearby focus settings.</p>
+  <p><b>2. Choose the next image.</b> A Gaussian process estimates which nearby setting has the best chance of beating the sharpest image so far.</p>
+  <p><b>3. Return to the sharpest setting.</b> Stop when every candidate falls below a 5% chance of improvement or the remaining budget is needed for the return.</p>
+  <div class="card" style="border-left:14px solid #00b894">
+   <div class="lab" id="bophase"></div><strong id="bonote"></strong>
+   <div class="read" id="boread" style="grid-template-columns:repeat(3,1fr)"></div>
+  </div>
+  <div class="verdict" id="boresult"></div>
+ </div>
+</div></section>
 <section class="slide" data-kind="chart"><h1></h1><div class="content" data-chart></div></section>
 <section class="slide" data-kind="chart"><h1></h1><div class="content" data-chart></div></section>
 <section class="slide" data-kind="chart"><h1></h1><div class="content" data-chart></div></section>
@@ -68,6 +85,7 @@ const SLIDES=[
  {kind:"setup",title:"Initial settings"},
  {kind:"run",title:"Search replay"},
  {kind:"compare",title:"Four methods, same start",methods:["v4","dfd2","bofocus","rl"]},
+ {kind:"bofocus",title:"BO-Focus · How likely is a sharper image?"},
  {kind:"chart",title:"Exact-hit rate, held-out recording days",chart:"scoring"},
  {kind:"chart",title:"Accuracy vs images acquired",chart:"scatter"},
  {kind:"chart",title:"Simulated edge images vs recorded only",chart:"recorded"},
@@ -159,9 +177,9 @@ const pic=s=>!s.recorded&&s.inside?`/sim/${G.vol}/${s.at.join("/")}.png`:s.img;
 
 // ---- navigation and scaling
 function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080),st=$("stage");st.style.transform=`scale(${s})`;st.style.left=(innerWidth-1920*s)/2+"px";st.style.top=(innerHeight-1080*s)/2+"px";redraw()}
-function show(i){i=Math.max(0,Math.min(SLIDES.length-1,i));if(cur!=i)stopAll();cur=i;document.querySelectorAll(".slide").forEach((s,j)=>s.classList.toggle("on",j==i));
+function show(i){i=Math.max(0,Math.min(SLIDES.length-1,i));if(cur!=i){stopAll();status("")}cur=i;document.querySelectorAll(".slide").forEach((s,j)=>s.classList.toggle("on",j==i));
  $("num").textContent=`${i+1} / ${SLIDES.length}`;[...$("dots").children].forEach((d,j)=>d.classList.toggle("on",j==i));if(location.hash!="#"+(i+1))history.replaceState(null,"","#"+(i+1));
- const k=SLIDES[i].kind;if(G)({setup:setup,run:()=>runSlide(false),compare:()=>compare(false),chart:()=>chart(i)})[k]()}
+ const k=SLIDES[i].kind;if(G)({setup:setup,run:()=>runSlide(false),compare:()=>compare(false),bofocus:boSlide,chart:()=>chart(i)})[k]()}
 addEventListener("keydown",e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;
  if(["ArrowRight","PageDown"," "].includes(e.key)){e.preventDefault();show(cur+1)}else if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();show(cur-1)}
  else if(e.key=="f"||e.key=="F"){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()}});
@@ -180,12 +198,45 @@ $("start").onclick=()=>{const i=SLIDES.findIndex(s=>s.kind=="run");show(i)};
 
 // ---- slide 2: live run
 let RT=0,RK=1,RQ=null;
-function stopAll(){clearInterval(RT);clearInterval(CT);RT=CT=0;$("rplay").textContent=$("cplay").textContent="▶ Play"}
+let boRun=null, boTimer=0;
+function boPause(){
+ clearInterval(boTimer);boTimer=0;
+ $("boplay").textContent=boRun && +$("boseek").value<boRun.images?"▶ Play":"▶ Replay";
+}
+function boDraw(n){
+ const q=boRun,s=q.steps[n-1];
+ $("boseek").value=n;$("bocount").textContent=n+" / "+q.images;
+ $("boimg").src=pic(s);
+ $("bophase").textContent=({start:"Starting image",probe:"Focus probe",check:"Prediction before acquisition",return:"Final selection"})[s.kind];
+ $("bonote").textContent=s.note||"Measure the initial sharpness";
+ $("boread").innerHTML=AX.map((a,i)=>`<div><small>${a} · Δ DAC</small><b>${rel(i,s.at[i],q.start)}</b></div>`).join("");
+ $("boresult").innerHTML=n===q.images?verdict(q):"";
+ if(n===q.images)boPause();
+}
+function boPlay(){
+ if(!boRun)return;
+ boPause();
+ if(+$("boseek").value>=boRun.images)boDraw(1);
+ if(boRun.images===1)return;
+ $("boplay").textContent="⏸ Pause";
+ boTimer=setInterval(()=>boDraw(+$("boseek").value+1),850);
+}
+$("boplay").onclick=()=>boTimer?boPause():boPlay();
+$("boseek").oninput=e=>{if(boRun){boDraw(+e.target.value);boPause()}};
+async function boSlide(){
+ const i=cur;boPause();boRun=null;status("Running BO-Focus…");
+ try{
+  const q=await runOf("bofocus");
+  if(cur!==i)return;
+  boRun=q;$("boseek").max=q.images;status("");boDraw(1);boPlay();
+ }catch(e){if(cur===i)status("BO-Focus failed: "+e.message)}
+}
+function stopAll(){boPause();clearInterval(RT);clearInterval(CT);RT=CT=0;$("rplay").textContent=$("cplay").textContent="▶ Play"}
 function rdraw(){const q=RQ,n=Math.min(RK,q.images),s=q.steps[n-1],done=n==q.images;$("rimg").src=pic(s);
  $("rread").innerHTML=AX.map((a,i)=>`<div><small>${a}</small><b>${rel(i,s.at[i],q.start)}</b></div>`).join("")+`<div><small>Images</small><b>${n}</b></div>`;
  $("rverdict").innerHTML=done?verdict(q):"";CUBES=[[$("rcube"),{...optsOf(q),steps:q.steps.slice(0,n)}]];redraw()}
 function rplay(){clearInterval(RT);if(RK>=RQ.images)RK=1;$("rplay").textContent="⏸ Pause";RT=setInterval(()=>{if(RK<RQ.images){RK++;rdraw()}if(RK>=RQ.images){clearInterval(RT);RT=0;$("rplay").textContent="▶ Play"}},+$("rspeed").value);rdraw()}
-async function runSlide(){status("Running…");try{RQ=await runOf(method);status("");RK=1;rplay()}catch(e){status("Run failed: "+e.message)}}
+async function runSlide(){status("Running…");try{const q=await runOf(method);if(SLIDES[cur].kind!="run")return;RQ=q;status("");RK=1;rplay()}catch(e){status("Run failed: "+e.message)}}
 $("rplay").onclick=()=>RT?stopAll():rplay();$("rspeed").onchange=()=>{if(RT)rplay()};$("rrestart").onclick=()=>{RK=1;rplay()};grab($("rcube"));
 
 // ---- slide 3: four methods side by side, in step
@@ -194,7 +245,7 @@ function cdraw(){CUBES=[];[...$("four").children].forEach((e,i)=>{const q=CQ[i],
   e.querySelector("img").src=pic(s);e.querySelector(".line").innerHTML=n==q.images?verdict(q):`${n} images`;CUBES.push([e.querySelector("canvas"),{...optsOf(q),steps:q.steps.slice(0,n)}])});redraw()}
 const cend=()=>Math.max(...CQ.map(q=>q.images));
 function cplay(){clearInterval(CT);if(CK>=cend())CK=1;$("cplay").textContent="⏸ Pause";CT=setInterval(()=>{if(CK<cend()){CK++;cdraw()}if(CK>=cend()){clearInterval(CT);CT=0;$("cplay").textContent="▶ Play"}},500);cdraw()}
-async function compare(){const ms=SLIDES[cur].methods;status("Running…");try{CQ=await Promise.all(ms.map(runOf));status("");
+async function compare(){const ms=SLIDES[cur].methods;status("Running…");try{const runs=await Promise.all(ms.map(runOf));if(SLIDES[cur].kind!="compare")return;CQ=runs;status("");
  $("four").innerHTML=CQ.map(q=>`<div class="card"><h2 style="border-left:12px solid ${col(q.method)};padding-left:12px">${esc(SHORTNAME[q.method]||q.name)}</h2><canvas class="cube" style="width:100%;aspect-ratio:1" tabindex="0" aria-label="3D view: ${esc(q.name)}"></canvas><img class="fitimg" style="width:240px;align-self:center" alt=""><div class="line"></div></div>`).join("");
  $("four").querySelectorAll("canvas").forEach(grab);CK=1;cplay()}catch(e){status("Run failed: "+e.message)}}
 $("cplay").onclick=()=>CT?stopAll():cplay();$("crestart").onclick=()=>{CK=1;cplay()};

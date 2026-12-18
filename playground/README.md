@@ -30,7 +30,7 @@ Other options: `--port N`, `--no-browser`. Keys during playback: left and right 
 | `/ui/cube/` | Watch a search, with every setting drawn as a cube you can turn. Includes the new DfD |
 | `/ui/dfd-explained/` | How DfD works, step by step, on real images |
 | `/ui/results/` | Scores, images, compute time, training and test samples, and the grid check |
-| `/ui/present/` | Slides for a video: initial settings, search replay, four methods side by side, key charts. Arrow keys or PageUp/PageDown, F for full screen, `#3` opens slide 3. Slide list: the `SLIDES` array at the top of the script |
+| `/ui/present/` | Slides for a video: initial settings, search replay, four methods side by side, BO-Focus walkthrough (`#4`), key charts. Arrow keys or PageUp/PageDown, F for full screen, `#3` opens slide 3. Slide list: the `SLIDES` array at the top of the script |
 | `/ui/baseline/` | The first version of the page, kept as it was on 17 December 2026 |
 
 To add a page, make `ui/<name>/index.html`, add `<name>` to `PAGES` in `serve.py`, and add a card to `ui/index.html`.
