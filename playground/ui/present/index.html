@@ -75,19 +75,17 @@ canvas.cube{display:block;background:#fff;border:3px solid #000;touch-action:non
 <section class="slide" data-kind="chart"><h1></h1><div class="content" data-chart></div></section>
 <section class="slide" data-kind="chart"><h1></h1><div class="content" data-chart></div></section>
 <section class="slide" data-kind="chart"><h1></h1><div class="content" data-chart></div></section>
-<section class="slide" data-kind="chart"><h1></h1><div class="content" data-chart></div></section>
 <div id="status"></div>
 <div id="nav"><div id="dots"></div><button id="prev" aria-label="Previous slide">◀</button><span id="num"></span><button id="next" aria-label="Next slide">▶</button></div>
 </div>
 <script>
 // ======== SLIDES: edit order, titles and content here. One <section> per entry, in the same order, of the same kind. ========
-// The only methods this presentation shows. key: its results row; run: what the replay slides run; recorded: its row in the
-// recorded-only table (null if there is none). Colours match the results page.
+// The only methods this presentation shows. key: its results row; run: what the replay slides run. Colours match the results page.
 const PRESENT_METHODS=[
- {key:"bofocus",run:"bofocus",name:"BO-Focus",color:"#00b894",recorded:"BO-Focus"},
- {key:"v4",run:"v4",name:"Probe Jump",color:"#257de0",recorded:"Probe-jump v4"},
- {key:"dfd2",run:"dfd2",name:"Fourier Focus",color:"#f47230",recorded:"Fourier Focus"},
- {key:"rl_heldout",run:"rl",name:"RL (held out)",color:"#ee7fac",recorded:null},   // replays show the published policy's path (the held-out agents' paths weren't saved) and the held-out agents' result
+ {key:"bofocus",run:"bofocus",name:"BO-Focus",color:"#00b894"},
+ {key:"v4",run:"v4",name:"Probe Jump",color:"#257de0"},
+ {key:"dfd2",run:"dfd2",name:"Fourier Focus",color:"#f47230"},
+ {key:"rl_heldout",run:"rl",name:"RL (held out)",color:"#ee7fac"},   // replays show the published policy's path (the held-out agents' paths weren't saved) and the held-out agents' result
 ];
 const SLIDES=[
  {kind:"setup",title:"Initial settings"},
@@ -96,7 +94,6 @@ const SLIDES=[
  {kind:"bofocus",title:"BO-Focus · How likely is a sharper image?"},
  {kind:"chart",title:"Exact-hit rate, testing data",chart:"scoring"},
  {kind:"chart",title:"Accuracy vs images acquired",chart:"scatter"},
- {kind:"chart",title:"Simulated edge images vs recorded only",chart:"recorded"},
  {kind:"chart",title:"Compute per run",chart:"ms"},
 ];
 const RUN_METHODS=PRESENT_METHODS.map(m=>m.run);      // buttons on the setup slide
@@ -286,9 +283,7 @@ function chart(i){const c=SLIDES[i].chart,box=S(i).querySelector("[data-chart]")
  if(c=="scoring")box.innerHTML=hbars(main().map(m=>({key:m.key,label:nm(m),v:m.scoring&&m.scoring.exact,ci:m.ci_scoring})).sort((a,b)=>b.v-a.v),{max:100});
  else if(c=="scatter")box.innerHTML=xy();
  else if(c=="ms")box.innerHTML=hbars(main().filter(m=>m.cpu_ms).map(m=>({key:m.key,label:nm(m),v:m.cpu_ms.median})).sort((a,b)=>a.v-b.v),{max:Math.max(...main().filter(m=>m.cpu_ms).map(m=>m.cpu_ms.median))*1.15,unit:" ms",dec:0});
- else if(c=="recorded"){const R=PRESENT_METHODS.filter(p=>p.recorded).map(p=>({p,r:(RES.recorded||[]).find(r=>r.name==p.recorded)})).filter(x=>x.r&&x.r.with&&x.r.without);
-  if(!R.length){box.innerHTML='<div class="pending">Pending: recorded-only run in progress</div>';return}
-  box.innerHTML=hbars(R.flatMap(({p,r})=>[{key:p.key,label:p.name+", simulated",v:r.with.exact},{key:p.key,label:"recorded only",v:r.without.exact,fill:"#fff"}]),{max:100,category:"Method and image source"})}}
+}
 
 function status(t){$("status").textContent=t}
 $("dots").innerHTML=SLIDES.map(()=>"<i></i>").join("");
