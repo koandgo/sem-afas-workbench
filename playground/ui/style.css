@@ -1,4 +1,4 @@
-/* Shared by the landing, results and DfD pages. MEDUSA brutalist style guide: monospace, 2-3px solid borders, solid offset shadows, square corners. Light only. */
+/* Shared by the landing, results and Fourier Focus pages. MEDUSA brutalist style guide: monospace, 2-3px solid borders, solid offset shadows, square corners. Light only. */
 :root{color-scheme:light;--bg:#fdfdfd;--card:#fff;--fg:#111;--dim:#444;--edge:#000;--blue:#3498db;--good:#28a745;--bad:#dc3545;--warn:#ffc107;--orange:#e67e22;--purple:#9b59b6}
 *{box-sizing:border-box;border-radius:0}body{margin:0;background:var(--bg);color:var(--fg);font:400 .875rem/1.6 "Roboto Mono",monospace}
 header{border-bottom:3px solid var(--edge);background:var(--card);padding:1.25rem 1.5rem}h1{font-size:1.4rem;letter-spacing:2px;margin:0 0 .25rem}

@@ -27,8 +27,8 @@ Other options: `--port N`, `--no-browser`. Keys during playback: left and right 
 | Address | What it is |
 |---|---|
 | `/` | Landing page, links to the others |
-| `/ui/cube/` | Watch a search, with every setting drawn as a cube you can turn. Includes the new DfD |
-| `/ui/dfd-explained/` | How DfD works, step by step, on real images |
+| `/ui/cube/` | Watch a search, with every setting drawn as a cube you can turn. Includes the new Fourier Focus |
+| `/ui/dfd-explained/` | How Fourier Focus (formerly DfD) works, step by step, on real images. `/ui/fourier-focus/` also leads here |
 | `/ui/results/` | Scores, images, compute time, training and test samples, and the grid check |
 | `/ui/present/` | Slides for a video: initial settings, search replay, four methods side by side, key charts. Arrow keys or PageUp/PageDown, F for full screen, `#3` opens slide 3. Slide list: the `SLIDES` array at the top of the script |
 | `/ui/baseline/` | The first version of the page, kept as it was on 17 December 2026 |
@@ -49,10 +49,10 @@ To add a page, make `ui/<name>/index.html`, add `<name>` to `PAGES` in `serve.py
 | Bayesian search (Kohen) | `koandgo/untrained-search` at `11cb06a`, the `bayes` arm of `untrained_search/code/combined.py`, brightness left in | 25 images |
 | Probe-jump v4 (jclmb7) | `jmgerac/night-survey` at `5c5d824`, `v4/ctrl.py` | 50 images |
 | RL agent (benchmark baseline) | [`zzy-kevin/SEM-FASTGym`](https://github.com/zzy-kevin/SEM-FASTGym) at `95d5048`, `pretrained/plain47_64_64_32/policy.onnx` (PPO) | 50 images |
-| Depth from defocus v2 (kyle) | `kyle_dfd/dfd2.py` and `kyle_dfd/bench2.py`, unedited | 50 images |
+| Fourier Focus (kyle) | `kyle_dfd/dfd2.py` and `kyle_dfd/bench2.py`, unedited | 50 images |
 | Bayesian search with maps, 80% stop (Kohen) | `koandgo/untrained-search` at `11cb06a`, `bayes_search/search.py` | 25 images |
 
-`methods.py` wraps this code and records each image it asks for. The first DfD (`kyle_dfd/dfd.py`, `bench.py`) is only on the baseline page.
+`methods.py` wraps this code and records each image it asks for. The first Fourier Focus (`kyle_dfd/dfd.py`, `bench.py`) is only on the baseline page.
 
 **Every search on the cube and results pages follows the same rules.** None is told where the recorded settings end. Up to 2 steps outside, it gets the benchmark's simulated image. Further out, the run fails. The baseline page still runs the older versions, where three methods had some knowledge of the edges (`reports/fairness.md`).
 
@@ -62,7 +62,7 @@ To add a page, make `ui/<name>/index.html`, add `<name>` to `PAGES` in `serve.py
 - **v4:** once the held-out models are trained, each run uses one that never saw any sample from that recording day.
 - **RL agent:** the only published model was trained on all 40 samples, so what you watch is optimistic. Quote the held-out row in `reports/splits.md`.
 - **The maps search** uses maps of 32 other samples, which can include ones recorded the same day. It also doesn't repeat exactly on every machine.
-- **Brightness:** Kohen's sharpness score, the RL agent's scores and DfD's last contrast check aren't corrected for the brightness drift on samples 14 to 40, so results there may be flattering.
+- **Brightness:** Kohen's sharpness score, the RL agent's scores and Fourier Focus's last contrast check aren't corrected for the brightness drift on samples 14 to 40, so results there may be flattering.
 
 ## Kohen's trained search, then climb (`kms`)
 

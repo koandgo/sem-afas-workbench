@@ -75,7 +75,7 @@ const SLIDES=[
 ];
 const RUN_METHODS=["v4","dfd2","bayes_fair","bayes80_fair","kms","rl"];      // buttons on the setup slide
 const COL={v4:"#257de0",dfd2:"#f47230",bayes_fair:"#00b894",bayes80_fair:"#f2a600",kms:"#6b4c9a",rl_heldout:"#ee7fac",rl:"#008a17"},col=k=>COL[k]||"#6a4ce2";
-const SHORTNAME={v4:"v4 (probe-jump)",dfd2:"DfD v2",bayes_fair:"Bayesian search",bayes80_fair:"Bayesian + maps",kms:"Trained search + climb",rl_heldout:"RL, held out",rl:"RL, as published"};
+const SHORTNAME={v4:"v4 (probe-jump)",dfd2:"Fourier Focus",bayes_fair:"Bayesian search",bayes80_fair:"Bayesian + maps",kms:"Trained search + climb",rl_heldout:"RL, held out",rl:"RL, as published"};
 // ==========================================================================================================================
 
 // ---- from ui/cube/index.html: helpers, 2D map, 3D cube, rotation
@@ -223,7 +223,7 @@ function chart(i){const c=SLIDES[i].chart,box=S(i).querySelector("[data-chart]")
  if(c=="scoring")box.innerHTML=hbars(main().map(m=>({key:m.key,label:nm(m),v:m.scoring&&m.scoring.exact,ci:m.ci_scoring})).sort((a,b)=>b.v-a.v),{max:100});
  else if(c=="scatter")box.innerHTML=xy();
  else if(c=="ms")box.innerHTML=hbars(main().filter(m=>m.cpu_ms).map(m=>({key:m.key,label:nm(m),v:m.cpu_ms.median})).sort((a,b)=>a.v-b.v),{max:Math.max(...main().filter(m=>m.cpu_ms).map(m=>m.cpu_ms.median))*1.15,unit:" ms",dec:0});
- else if(c=="recorded"){const R=(RES.recorded||[]).filter(r=>r.with&&r.without&&!/brightness|tie-break/.test(r.name)),key={"Bayesian search":"bayes_fair","Bayesian search with maps":"bayes80_fair","Probe-jump v4":"v4","RL agent, as published":"rl","Depth from defocus v2":"dfd2","Trained search, then climb":"kms"};
+ else if(c=="recorded"){const R=(RES.recorded||[]).filter(r=>r.with&&r.without&&!/brightness|tie-break/.test(r.name)),key={"Bayesian search":"bayes_fair","Bayesian search with maps":"bayes80_fair","Probe-jump v4":"v4","RL agent, as published":"rl","Fourier Focus":"dfd2","Trained search, then climb":"kms"};
   if(!R.length){box.innerHTML='<div class="pending">Pending: recorded-only run in progress</div>';return}
   box.innerHTML=hbars(R.flatMap(r=>[{key:key[r.name],label:(SHORTNAME[key[r.name]]||r.name)+", simulated",v:r.with.exact},{key:key[r.name],label:"recorded only",v:r.without.exact,fill:"#fff"}]),{max:100})}}
 

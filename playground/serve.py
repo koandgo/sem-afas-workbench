@@ -85,6 +85,11 @@ class Handler(BaseHTTPRequestHandler):
                 self.send(200, (UI / "index.html").read_bytes(), "text/html; charset=utf-8")
             elif u.path == "/ui/style.css":
                 self.send(200, (UI / "style.css").read_bytes(), "text/css; charset=utf-8")
+            elif part[0] == "ui" and len(part) == 2 and part[1] == "fourier-focus":     # second address of the Fourier Focus page (ui/dfd-explained)
+                self.send_response(301)
+                self.send_header("Location", "/ui/dfd-explained/")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
             elif part[0] == "ui" and len(part) == 2 and part[1] in PAGES:
                 if not u.path.endswith("/"):
                     self.send_response(301)
