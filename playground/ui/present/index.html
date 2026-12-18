@@ -93,7 +93,7 @@ const SLIDES=[
 ];
 const RUN_METHODS=["v4","dfd2","bofocus","rl","bayes_fair","bayes80_fair","kms","beacon"];      // buttons on the setup slide
 const COL={beacon:"#ba3269",v4:"#257de0",dfd2:"#f47230",bofocus:"#00b894",bayes_fair:"#6a4ce2",bayes80_fair:"#f2a600",kms:"#6b4c9a",rl_heldout:"#ee7fac",rl:"#008a17"},col=k=>COL[k]||"#6a4ce2";
-const SHORTNAME={beacon:"BEACON",v4:"v4 (probe-jump)",dfd2:"DfD v2",bofocus:"BO-Focus",bayes_fair:"Bayesian, uncalibrated",bayes80_fair:"Bayesian + maps",kms:"Trained search + climb",rl_heldout:"RL, held out",rl:"RL, as published"};
+const SHORTNAME={beacon:"BEACON",v4:"v4 (probe-jump)",dfd2:"DfD v2",bofocus:"BO-Focus",bayes_fair:"Bayesian search",bayes80_fair:"Bayesian + maps",kms:"Trained search + climb",rl_heldout:"RL, held out",rl:"RL, as published"};
 // ==========================================================================================================================
 
 // ---- from ui/cube/index.html: helpers, 2D map, 3D cube, rotation
@@ -253,20 +253,23 @@ $("cplay").onclick=()=>CT?stopAll():cplay();$("crestart").onclick=()=>{CK=1;cpla
 // ---- charts: drawn for a 1800x800 box, large type for video
 const W=1800,H=800,nice=(lo,hi,n)=>{const r=(hi-lo)/n||1,p=10**Math.floor(Math.log10(r)),s=[1,2,2.5,5,10].find(m=>m*p>=r)*p,o=[];for(let v=Math.ceil(lo/s)*s;v<=hi+1e-9;v+=s)o.push(+v.toPrecision(6));return o};
 const main=()=>RES.methods.filter(m=>m.main),nm=m=>SHORTNAME[m.key]||m.name;
-function hbars(rows,{max,unit="%",dec=1}){rows=rows.filter(r=>r.v!=null);const L=430,R=170,T=20,B=60,bh=Math.min(90,(H-T-B)/rows.length-22),x=v=>L+v/max*(W-L-R);
+function hbars(rows,{max,unit="%",dec=1,category="Method"}){rows=rows.filter(r=>r.v!=null);const L=category==="Method"?460:620,R=185,T=20,B=110,bh=Math.min(90,(H-T-B)/rows.length-22),x=v=>L+v/max*(W-L-R);
  let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="font-size:26px">`;
  for(const t of nice(0,max,5))s+=`<line x1="${x(t)}" x2="${x(t)}" y1="${T}" y2="${H-B}" stroke="#ddd" stroke-width="2"/><text x="${x(t)}" y="${H-B+38}" text-anchor="middle" style="fill:#555">${t}${unit}</text>`;
  rows.forEach((r,i)=>{const y=T+i*((H-T-B)/rows.length)+((H-T-B)/rows.length-bh)/2;
   s+=`<text x="${L-18}" y="${y+bh/2+9}" text-anchor="end" style="font-weight:700">${esc(r.label)}</text><rect x="${L}" y="${y}" width="${Math.max(2,x(r.v)-L)}" height="${bh}" fill="${r.fill||col(r.key)}" stroke="${col(r.key)}" stroke-width="4"/>`;
   if(r.ci)s+=`<path d="M${x(r.ci[0])} ${y+bh/2}H${x(r.ci[1])}M${x(r.ci[0])} ${y+bh*.25}V${y+bh*.75}M${x(r.ci[1])} ${y+bh*.25}V${y+bh*.75}" stroke="#000" stroke-width="3" fill="none"/>`;
   s+=`<text x="${Math.max(x(r.v),r.ci?x(r.ci[1]):0)+14}" y="${y+bh/2+10}" style="font-weight:700;font-size:30px">${r.v.toFixed(dec)}${unit}</text>`});
+ const metric=unit==="%"?"Exact success rate (%)":"Median CPU time per run (ms)";
+ s+=`<text x="${(L+W-R)/2}" y="${H-14}" text-anchor="middle" font-weight="700">${metric}</text>
+     <text transform="translate(32 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle" font-weight="700">${category}</text>`;
  return s+`<line x1="${L}" x2="${L}" y1="${T}" y2="${H-B}" stroke="#000" stroke-width="4"/></svg>`}
 function xy(){const P=main().filter(m=>m.exact!=null&&m.images!=null),L=130,R=60,T=30,B=100,xs=P.map(m=>m.images),ys=P.flatMap(m=>[m.exact,...(m.ci||[])]),
  x0=Math.floor(Math.min(...xs)-1),x1=Math.ceil(Math.max(...xs)+1),y0=Math.floor(Math.min(...ys)-3),y1=Math.min(100,Math.ceil(Math.max(...ys)+3)),X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-(v-y0)/(y1-y0)*(H-T-B);
  let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="font-size:26px">`;
  for(const t of nice(x0,x1,8))s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${H-B}" stroke="#ddd" stroke-width="2"/><text x="${X(t)}" y="${H-B+38}" text-anchor="middle" style="fill:#555">${t}</text>`;
  for(const t of nice(y0,y1,6))s+=`<line x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}" stroke="#ddd" stroke-width="2"/><text x="${L-14}" y="${Y(t)+9}" text-anchor="end" style="fill:#555">${t}%</text>`;
- s+=`<rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="none" stroke="#000" stroke-width="4"/><text x="${(L+W-R)/2}" y="${H-14}" text-anchor="middle" style="font-weight:700">Images acquired per run (fewer is better)</text><text transform="translate(34 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle" style="font-weight:700">Exact-hit rate</text><text x="${L+20}" y="${T+40}" style="font-weight:700;fill:#444">↖ Better</text>`;
+ s+=`<rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="none" stroke="#000" stroke-width="4"/><text x="${(L+W-R)/2}" y="${H-14}" text-anchor="middle" style="font-weight:700">Mean images per run (fewer is better)</text><text transform="translate(34 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle" style="font-weight:700">Exact success rate (%)</text><text x="${L+20}" y="${T+40}" style="font-weight:700;fill:#444">↖ Better</text>`;
  P.forEach(m=>{const px=X(m.images),py=Y(m.exact);if(m.ci)s+=`<line x1="${px}" x2="${px}" y1="${Y(m.ci[0])}" y2="${Y(m.ci[1])}" stroke="#555" stroke-width="3"/>`;
   s+=`<circle cx="${px}" cy="${py}" r="16" fill="${col(m.key)}" stroke="#fff" stroke-width="4"/><text x="${px+26}" y="${py+9}" style="font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:6px">${esc(nm(m))}</text>`});
  return s+"</svg>"}
@@ -276,7 +279,7 @@ function chart(i){const c=SLIDES[i].chart,box=S(i).querySelector("[data-chart]")
  else if(c=="ms")box.innerHTML=hbars(main().filter(m=>m.cpu_ms).map(m=>({key:m.key,label:nm(m),v:m.cpu_ms.median})).sort((a,b)=>a.v-b.v),{max:Math.max(...main().filter(m=>m.cpu_ms).map(m=>m.cpu_ms.median))*1.15,unit:" ms",dec:0});
  else if(c=="recorded"){const R=(RES.recorded||[]).filter(r=>r.with&&r.without&&!/brightness|tie-break/.test(r.name)),key={"Trained search, then climb":"kms","BO-Focus":"bofocus","Bayesian search":"bayes_fair","Bayesian search with maps":"bayes80_fair","Probe-jump v4":"v4","RL agent, as published":"rl","Depth from defocus v2":"dfd2"};
   if(!R.length){box.innerHTML='<div class="pending">Pending: recorded-only run in progress</div>';return}
-  box.innerHTML=hbars(R.flatMap(r=>[{key:key[r.name],label:(SHORTNAME[key[r.name]]||r.name)+", simulated",v:r.with.exact},{key:key[r.name],label:"recorded only",v:r.without.exact,fill:"#fff"}]),{max:100})}}
+  box.innerHTML=hbars(R.flatMap(r=>[{key:key[r.name],label:(SHORTNAME[key[r.name]]||r.name)+", simulated",v:r.with.exact},{key:key[r.name],label:"recorded only",v:r.without.exact,fill:"#fff"}]),{max:100,category:"Method and image source"})}}
 
 function status(t){$("status").textContent=t}
 $("dots").innerHTML=SLIDES.map(()=>"<i></i>").join("");
