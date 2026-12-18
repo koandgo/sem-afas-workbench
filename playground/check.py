@@ -36,6 +36,9 @@ for vol, starts in VOLS.items():
         assert abs(s[0] - g["label"][0]) >= 3
         for m, spec in methods.items():
             code, body = get(f"/api/run?vol={vol}&z={s[0]}&x={s[1]}&y={s[2]}&method={m}")
+            if code == 500 and b"needs PyTorch" in body:
+                print(f"| {vol} | {s} | {m} | skipped: PyTorch is not installed (optional) | | | |")
+                continue
             assert code == 200, body
             r = json.loads(body)
             st = r["steps"]
