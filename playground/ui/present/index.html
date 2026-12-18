@@ -81,19 +81,27 @@ canvas.cube{display:block;background:#fff;border:3px solid #000;touch-action:non
 </div>
 <script>
 // ======== SLIDES: edit order, titles and content here. One <section> per entry, in the same order, of the same kind. ========
+// The only methods this presentation shows. key: its results row; run: what the replay slides run; recorded: its row in the
+// recorded-only table (null if there is none). Colours match the results page.
+const PRESENT_METHODS=[
+ {key:"bofocus",run:"bofocus",name:"BO-Focus",color:"#00b894",recorded:"BO-Focus"},
+ {key:"v4",run:"v4",name:"Probe Jump",color:"#257de0",recorded:"Probe-jump v4"},
+ {key:"dfd2",run:"dfd2",name:"Fourier Focus",color:"#f47230",recorded:"Fourier Focus"},
+ {key:"rl_heldout",run:"rl",name:"RL (held out)",color:"#ee7fac",recorded:null},   // replays show the published policy's path (the held-out agents' paths weren't saved) and the held-out agents' result
+];
 const SLIDES=[
  {kind:"setup",title:"Initial settings"},
  {kind:"run",title:"Search replay"},
- {kind:"compare",title:"Four methods, same start",methods:["v4","dfd2","bofocus","rl"]},
+ {kind:"compare",title:"Four methods, same start",methods:PRESENT_METHODS.map(m=>m.run)},
  {kind:"bofocus",title:"BO-Focus · How likely is a sharper image?"},
  {kind:"chart",title:"Exact-hit rate, testing data",chart:"scoring"},
  {kind:"chart",title:"Accuracy vs images acquired",chart:"scatter"},
  {kind:"chart",title:"Simulated edge images vs recorded only",chart:"recorded"},
  {kind:"chart",title:"Compute per run",chart:"ms"},
 ];
-const RUN_METHODS=["v4","dfd2","bofocus","rl","bayes_fair","bayes80_fair","kms","beacon"];      // buttons on the setup slide
-const COL={beacon:"#ba3269",v4:"#257de0",dfd2:"#f47230",bofocus:"#00b894",bayes_fair:"#6a4ce2",bayes80_fair:"#f2a600",kms:"#6b4c9a",rl_heldout:"#ee7fac",rl:"#008a17"},col=k=>COL[k]||"#6a4ce2";
-const SHORTNAME={beacon:"BEACON",v4:"v4 (probe-jump)",dfd2:"Fourier Focus",bofocus:"BO-Focus",bayes_fair:"Bayesian search",bayes80_fair:"Bayesian + maps",kms:"Trained search + climb",rl_heldout:"RL, held out",rl:"RL, as published"};
+const RUN_METHODS=PRESENT_METHODS.map(m=>m.run);      // buttons on the setup slide
+const COL=Object.fromEntries(PRESENT_METHODS.flatMap(m=>[[m.key,m.color],[m.run,m.color]])),col=k=>COL[k]||"#6a4ce2";
+const SHORTNAME=Object.fromEntries(PRESENT_METHODS.flatMap(m=>[[m.key,m.name],[m.run,m.name]]));
 // ==========================================================================================================================
 
 // ---- from ui/cube/index.html: helpers, 2D map, 3D cube, rotation
@@ -172,7 +180,8 @@ async function get(u){const r=await fetch(u),d=await r.json();if(!r.ok)throw Err
 const runOf=m=>{const key=[G.vol,...start,m].join("/");return RUNS[key]||(RUNS[key]=get(`/api/run?vol=${G.vol}&z=${start[0]}&x=${start[1]}&y=${start[2]}&method=${m}`))};
 const S=i=>document.querySelectorAll(".slide")[i];
 const optsOf=q=>{const m=Math.min(2,Math.max(0,...q.steps.flatMap(t=>t.at.map((v,a)=>Math.max(-v,v-G.shape[a]+1))))),reach=Math.max(5,...q.steps.flatMap(t=>t.at.map((v,a)=>Math.abs(v-q.start[a]))));return{start:q.start,margin:m,reach,truth:true}};
-const verdict=q=>q.exact?`<span class="ok">✓ Expert setting reached · ${q.images} images</span>`:`<span class="bad">✗ ${q.outcome!="stopped"?q.outcome:`Missed by ${sum(q.offset)} step${sum(q.offset)==1?"":"s"}`} · ${q.images} images</span>`;
+const verdict=q=>q.heldout?`<span class="${q.heldout.filter(h=>h[0]).length>=2?"ok":"bad"}">Held-out agents: ${q.heldout.filter(h=>h[0]).length} of 3 reached it · ${Math.round(q.heldout.reduce((a,h)=>a+h[1],0)/3)} images</span><br><small>Path shown: published policy</small>`:verdict0(q);
+const verdict0=q=>q.exact?`<span class="ok">✓ Expert setting reached · ${q.images} images</span>`:`<span class="bad">✗ ${q.outcome!="stopped"?q.outcome:`Missed by ${sum(q.offset)} step${sum(q.offset)==1?"":"s"}`} · ${q.images} images</span>`;
 const pic=s=>!s.recorded&&s.inside?`/sim/${G.vol}/${s.at.join("/")}.png`:s.img;
 
 // ---- navigation and scaling
@@ -252,7 +261,7 @@ $("cplay").onclick=()=>CT?stopAll():cplay();$("crestart").onclick=()=>{CK=1;cpla
 
 // ---- charts: drawn for a 1800x800 box, large type for video
 const W=1800,H=800,nice=(lo,hi,n)=>{const r=(hi-lo)/n||1,p=10**Math.floor(Math.log10(r)),s=[1,2,2.5,5,10].find(m=>m*p>=r)*p,o=[];for(let v=Math.ceil(lo/s)*s;v<=hi+1e-9;v+=s)o.push(+v.toPrecision(6));return o};
-const main=()=>RES.methods.filter(m=>m.main),nm=m=>SHORTNAME[m.key]||m.name;
+const main=()=>PRESENT_METHODS.map(p=>RES.methods.find(m=>m.key==p.key)).filter(Boolean),nm=m=>SHORTNAME[m.key]||m.name;
 function hbars(rows,{max,unit="%",dec=1,category="Method"}){rows=rows.filter(r=>r.v!=null);const L=category==="Method"?460:620,R=185,T=20,B=110,bh=Math.min(90,(H-T-B)/rows.length-22),x=v=>L+v/max*(W-L-R);
  let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="font-size:26px">`;
  for(const t of nice(0,max,5))s+=`<line x1="${x(t)}" x2="${x(t)}" y1="${T}" y2="${H-B}" stroke="#ddd" stroke-width="2"/><text x="${x(t)}" y="${H-B+38}" text-anchor="middle" style="fill:#555">${t}${unit}</text>`;
@@ -277,9 +286,9 @@ function chart(i){const c=SLIDES[i].chart,box=S(i).querySelector("[data-chart]")
  if(c=="scoring")box.innerHTML=hbars(main().map(m=>({key:m.key,label:nm(m),v:m.scoring&&m.scoring.exact,ci:m.ci_scoring})).sort((a,b)=>b.v-a.v),{max:100});
  else if(c=="scatter")box.innerHTML=xy();
  else if(c=="ms")box.innerHTML=hbars(main().filter(m=>m.cpu_ms).map(m=>({key:m.key,label:nm(m),v:m.cpu_ms.median})).sort((a,b)=>a.v-b.v),{max:Math.max(...main().filter(m=>m.cpu_ms).map(m=>m.cpu_ms.median))*1.15,unit:" ms",dec:0});
- else if(c=="recorded"){const R=(RES.recorded||[]).filter(r=>r.with&&r.without&&!/brightness|tie-break/.test(r.name)),key={"Trained search, then climb":"kms","BO-Focus":"bofocus","Bayesian search":"bayes_fair","Bayesian search with maps":"bayes80_fair","Probe-jump v4":"v4","RL agent, as published":"rl","Fourier Focus":"dfd2"};
+ else if(c=="recorded"){const R=PRESENT_METHODS.filter(p=>p.recorded).map(p=>({p,r:(RES.recorded||[]).find(r=>r.name==p.recorded)})).filter(x=>x.r&&x.r.with&&x.r.without);
   if(!R.length){box.innerHTML='<div class="pending">Pending: recorded-only run in progress</div>';return}
-  box.innerHTML=hbars(R.flatMap(r=>[{key:key[r.name],label:(SHORTNAME[key[r.name]]||r.name)+", simulated",v:r.with.exact},{key:key[r.name],label:"recorded only",v:r.without.exact,fill:"#fff"}]),{max:100,category:"Method and image source"})}}
+  box.innerHTML=hbars(R.flatMap(({p,r})=>[{key:p.key,label:p.name+", simulated",v:r.with.exact},{key:p.key,label:"recorded only",v:r.without.exact,fill:"#fff"}]),{max:100,category:"Method and image source"})}}
 
 function status(t){$("status").textContent=t}
 $("dots").innerHTML=SLIDES.map(()=>"<i></i>").join("");
