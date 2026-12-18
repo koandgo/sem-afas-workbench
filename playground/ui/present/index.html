@@ -42,11 +42,19 @@ ul.b{margin:0;padding-left:34px;font-size:32px;line-height:1.35}ul.b li{margin:0
 li [data-placeholder],p [data-placeholder]{display:inline-block;padding:6px 12px;margin-top:10px}
 .foot{font-size:20px;color:var(--dim);border-top:3px solid #000;padding-top:12px;margin-top:auto}.foot p{margin:4px 0}
 .cap{font-size:20px;color:var(--dim)}
-.dials{display:flex;gap:30px;justify-content:center}.dial{text-align:center;font-weight:700;font-size:22px}.dial svg{width:150px;height:150px}.dial .needle{transition:transform 2.4s cubic-bezier(.45,0,.2,1);transform-origin:100px 100px}
-.xfade{position:relative;width:420px;height:420px;align-self:center}.xfade img{position:absolute;inset:0;width:100%;height:100%;transition:opacity 2.4s ease}
+.dialfig{display:flex;flex-direction:column;align-items:center;gap:16px}.dials{display:flex;gap:24px;justify-content:center}.dial{width:250px;display:flex;flex-direction:column;align-items:center;text-align:center;font-weight:700;font-size:22px;line-height:1.25}.dial svg{width:150px;height:150px}.dial .needle{transition:transform 2.4s cubic-bezier(.45,0,.2,1);transform-origin:100px 100px}
+.xfade{position:relative;width:420px;height:420px}.xfade img{position:absolute;inset:0;width:100%;height:100%;transition:opacity 2.4s ease}
 .legend4{display:flex;gap:30px;flex-wrap:wrap;font-size:22px;margin-top:auto;border-top:3px solid #000;padding-top:16px}.legend4 span{display:flex;align-items:center;gap:10px}.legend4 i{width:26px;height:26px;border:3px solid #000;display:inline-block}
 ol.refs{font-size:26px;line-height:1.4;padding-left:40px}ol.refs li{margin-bottom:22px}
 .pair{display:flex;gap:24px;justify-content:center}.pair figure{margin:0;text-align:center;font-size:18px}.pair img{width:220px}
+.loopfig{position:relative;width:700px;height:700px;align-self:center;margin:auto 0}.loopfig svg{position:absolute;inset:0}
+.node{position:absolute;transform:translate(-50%,-50%);background:#fff;border:4px solid #000;box-shadow:6px 6px 0 #888;padding:14px 20px;font-size:27px;font-weight:700;text-align:center;line-height:1.2;max-width:250px}
+.loopmid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;font-size:30px;font-weight:700;line-height:1.25;width:240px}
+.mcards{display:flex;flex-direction:column;gap:22px}.mcard{display:flex;border:4px solid #000;box-shadow:6px 6px 0 #888;background:#fff}.mcard i{width:44px;flex:none;border-right:4px solid #000}.mcard div{padding:16px 22px}.mcard b{display:block;font-size:34px}.mcard span{font-size:24px;color:var(--dim)}
+.ds{flex:1;min-height:0;display:flex;gap:40px;align-items:stretch}.ds .side{width:430px;display:flex;flex-direction:column;gap:18px}
+.chip{display:flex;align-items:center;gap:14px;border:4px solid #000;box-shadow:5px 5px 0 #888;background:#fff;padding:12px 16px;font-size:26px;font-weight:700;cursor:pointer;text-align:left;width:100%}.chip i{width:28px;height:28px;border:3px solid #000;flex:none}.chip[aria-pressed=true]{background:#fff3c4}
+.cite{border:3px solid #000;box-shadow:5px 5px 0 #888;background:#fff;padding:12px 16px;font-size:18px;margin-top:auto}
+.stack{display:flex;flex-direction:column;gap:16px;width:340px}.stack figure{margin:0;font-size:18px}.stack img{width:340px}
 #status{position:absolute;left:50%;transform:translateX(-50%);bottom:34px;font-size:18px;color:var(--dim)}
 </style>
 <div id="stage">
@@ -95,32 +103,29 @@ const PRESENT_METHODS=[
  {key:"bofocus",run:"bofocus",name:"BO-Focus",color:"#00b894"},
  {key:"v4",run:"v4",name:"Probe Jump",color:"#257de0"},
  {key:"dfd2",run:"dfd2",name:"Fourier Focus",color:"#f47230"},
- {key:"rl_heldout",run:"rl",name:"RL (held out)",color:"#ee7fac"},   // replays show the published policy's path (the held-out agents' paths weren't saved) and the held-out agents' result
+ {key:"rl_heldout",run:"rl",name:"RL Agent (Baseline)",color:"#ee7fac"},   // charts: the held-out agents (rl_heldout); replays: the published agent (rl)
 ];
 // Slide kinds: title, text (left/right columns), placeholder, refs, and the interactive ones: setup, run, compare, chart, bofocus.
 // Column items: "text", {t:"text",b:true (bold),sub:[...]}, {ph:"placeholder text"}, or a figure {fig:"dials"|"loop"|"cube"|"legend"}.
-const DIAL_SAMPLE={vol:"vol_20",start:[1,2,6]};     // slide 2: sample and blurry starting setting for the dial animation
+const DIAL_SAMPLE={vol:"vol_18",start:[1,6,2]};     // slide 2: sample and blurry starting setting for the dial animation
+const AXCOL=["#e67e22","#3498db","#8e44ad"];       // slide 5: focus, stigmator X, stigmator Y
 const SLIDES=[
  {kind:"title",title:"Hocus Auto-Focus",sub:"Automatic tuning of focus and stigmatism"},
  {kind:"text",title:"Focusing SEM Images",left:[
    "Focusing an SEM can be an art of tuning 3 dials to find the clearest image",
    "Long focusing times can result in wasted time and puts a sample at risk of charging and damage with high dose",
    "Automated methods of focusing exist but are typically either fine tuned to a single sample or instrument"],
-  right:[{fig:"dials"},{cap:"Image provided from ",ph:"image source"}]},
+  right:[{fig:"dials"},{cap:"Image provided from ",ph:"image source",center:true}]},
  {kind:"text",title:"Goal: Efficient Autofocus",left:[{fig:"loop"}],right:[
    "Create a model to choose optimal focus parameters",
    {t:"Goals:",sub:["Minimal images taken","Finds the best image each time","Generalizability to new samples, different length scales, and instruments"]}]},
- {kind:"text",title:"Our approach:",left:[
-   "Created multiple agent generated models in parallel using suggested approaches and guidelines to compete against the benchmark methods",
-   "Distilled the contenders down to the best and tested them against the provided dataset"],
-  right:[{t:"Models and approaches tested:",sub:["Anthropic Agent informed pipelines",
+ {kind:"text",title:"Our approach:",left:[{fig:"methods",what:{bofocus:"Bayesian optimization",v4:"Gradient boosting",dfd2:"Fourier transform features",rl_heldout:"Benchmark reinforcement learning"}}],
+  right:["Agent-generated models built in parallel, distilled to the best, and tested on the provided dataset",
+   {t:"Models and approaches tested:",sub:["Anthropic Agent informed pipelines",
      {t:"Alternative metrics and image featurization",sub:["Scale-invariant feature transform key points","Fourier transform features"]},
      {t:"Ensemble learning",sub:["Gradient boosting"]},
-     {t:"Probabilistic models",sub:[{t:"Bayesian optimization",b:true}]}]}],
-  foot:[{fig:"legend",what:{bofocus:"Bayesian optimization",v4:"gradient boosting",dfd2:"Fourier transform features",rl_heldout:"benchmark"}}]},
- {kind:"text",title:"Dataset:",left:[
-   {t:"Cubic space with three parameters:",sub:["Focus (dz), stigmator X (dx) and stigmator Y (dy)"]},
-   "Images from SEM-FASTGym dataset"],right:[{fig:"cube"}]},
+     {t:"Probabilistic models",sub:[{t:"Bayesian optimization",b:true}]}]}]},
+ {kind:"dataset",title:"Dataset:",cite:"Images: Zhang, Howe & Hattrick-Simpers, SEM-FASTGym Dataset v1.0 (2026), doi:10.5281/zenodo.25042491"},
  {kind:"setup",title:"Initial settings"},
  {kind:"run",title:"Search replay"},
  {kind:"compare",title:"Four methods, same start",methods:PRESENT_METHODS.map(m=>m.run)},
@@ -190,7 +195,7 @@ function cube3(cv,o){
  const line=(a,b,col,w,dash=[])=>{const p=P(a),q=P(b);g.beginPath();g.setLineDash(dash.map(d=>d*px));g.strokeStyle=col;g.lineWidth=w*px;g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.stroke();g.setLineDash([])};
  const frame=(a,b,col,w,dash)=>{for(let i=0;i<3;i++)for(const s of[0,1])for(const t of[0,1]){const j=(i+1)%3,k=(i+2)%3,p=[],q=[];p[i]=a[i]-.5;q[i]=b[i]+.5;p[j]=q[j]=s?b[j]+.5:a[j]-.5;p[k]=q[k]=t?b[k]+.5:a[k]-.5;line(p,q,col,w,dash)}};
  if(o.truth){frame([0,0,0],G.shape.map(n=>n-1),"#000",1.5);if(m)frame(lo,hi,"#888",1,[4,3])}else frame(lo,hi,"#999",1);
- const text=(s,p,size,col="#111",bold=true)=>{const q=P(p);g.font=`${bold?700:400} ${size*px}px "Roboto Mono",monospace`;g.lineWidth=3*px;g.strokeStyle="#fff";g.strokeText(s,q[0],q[1]);g.fillStyle=col;g.fillText(s,q[0],q[1])};
+ const text=(s,p,size,col="#111",bold=true)=>{const q=P(p);g.font=`${bold?700:400} ${size*px}px "Roboto Mono",monospace`;{const hw=g.measureText(String(s)).width/2+4*px;q[0]=Math.max(hw,Math.min(cv.width-hw,q[0]))}g.lineWidth=3*px;g.strokeStyle="#fff";g.strokeText(s,q[0],q[1]);g.fillStyle=col;g.fillText(s,q[0],q[1])};
  const box=(p,h,fill,edge,w=1,dash=[])=>{for(let f=0;f<6;f++){const[i,s]=FACES[f],j=(i+1)%3,k=(i+2)%3;
    // a face points at the viewer when its outward normal has negative depth
    const e=[0,0,0];e[i]=s;if(project(e,[0,0,0],1)[2]>=0)continue;
@@ -203,6 +208,7 @@ function cube3(cv,o){
  for(const q of seen.values()){if(o.truth&&G.label.every((v,i)=>v==q.at[i]))continue;put(q.at,()=>q.recorded?box(q.at,.36,tint(q.score/top),"#000",q===now?2.5:1.2):box(q.at,.36,null,"#000",1.6,[3,2]))}
  items.sort((a,b)=>b[0]-a[0]).forEach(i=>i[1]());
  for(let i=1;i<S.length;i++)line(S[i-1].at,S[i].at,i==S.length-1?"#dc3545":"#333",i==S.length-1?2.5:1.5);
+ if(o.hl)for(let t=0;t<=Math.min(o.hl.upto,G.shape[o.hl.axis]-1);t++){const p=[...o.start];p[o.hl.axis]=t;box(p,.4,null,o.hl.color,3)}
  box(o.start,.46,null,"#000",2);
  [...seen.values()].forEach(q=>text(q.n,q.at,q===now?15:11,q===now?"#dc3545":"#111"));
  // axes: values at both ends and the middle, from the start (search side) or from the expert's setting (truth side).
@@ -211,7 +217,7 @@ function cube3(cv,o){
  for(let i=0;i<3;i++){const j=i==0?1:i==1?2:1,k=i==0?2:0,D=i==0?.9:1;let at=null,bestv=1e9;
   for(const s of[0,1])for(const t of i==0?[0,1]:[0]){const f=ends(i,j,k,out(j,s,D),i==0?out(k,t,D):out(0,0,.6)),q=P(f((lo[i]+hi[i])/2)),v=i==0?q[0]:q[2];if(v<bestv){bestv=v;at=f}}
   const a=o.truth?0:lo[i],b=o.truth?G.shape[i]-1:hi[i],mid=Math.round((a+b)/2),v=t=>o.truth?dac(i,t):rel(i,t,o.start);
-  for(const t of[a,mid,b])text(v(t),at(t),10,"#444",false);text(SHORT[i]+" (DAC)",at(i==0?hi[0]+1.6:(a+mid)/2+(i==0?0:.1)),11)}}
+  for(const t of[a,mid,b])text(v(t),at(t),10,"#444",false);text(SHORT[i]+" (DAC)",at(i==0?hi[0]+1.6:(a+mid)/2+(i==0?0:.1)),11,o.axisCol?o.axisCol[i]:"#111")}}
 const redraw=()=>CUBES.forEach(([c,o])=>cube3(c,o));
 function turn(y,t=0,z=1){view.yaw+=y;view.tilt=Math.max(-1.5,Math.min(1.5,view.tilt+t));view.zoom=Math.max(.5,Math.min(4,view.zoom*z));redraw()}
 function grab(c){let p=null;c.onpointerdown=e=>{p=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(p){turn((e.clientX-p[0])*.01,(e.clientY-p[1])*.01);p=[e.clientX,e.clientY]}};c.onpointerup=c.onpointercancel=()=>p=null;
@@ -223,7 +229,7 @@ async function get(u){const r=await fetch(u),d=await r.json();if(!r.ok)throw Err
 const runOf=m=>{const key=[G.vol,...start,m].join("/");return RUNS[key]||(RUNS[key]=get(`/api/run?vol=${G.vol}&z=${start[0]}&x=${start[1]}&y=${start[2]}&method=${m}`))};
 const S=i=>document.querySelectorAll(".slide")[i];
 const optsOf=q=>{const m=Math.min(2,Math.max(0,...q.steps.flatMap(t=>t.at.map((v,a)=>Math.max(-v,v-G.shape[a]+1))))),reach=Math.max(5,...q.steps.flatMap(t=>t.at.map((v,a)=>Math.abs(v-q.start[a]))));return{start:q.start,margin:m,reach,truth:true}};
-const verdict=q=>q.heldout?`<span class="${q.heldout.filter(h=>h[0]).length>=2?"ok":"bad"}">Held-out agents: ${q.heldout.filter(h=>h[0]).length} of 3 reached it · ${Math.round(q.heldout.reduce((a,h)=>a+h[1],0)/3)} images</span><br><small>Path shown: published policy</small>`:verdict0(q);
+const verdict=q=>verdict0(q);
 const verdict0=q=>q.exact?`<span class="ok">✓ Expert setting reached · ${q.images} images</span>`:`<span class="bad">✗ ${q.outcome!="stopped"?q.outcome:`Missed by ${sum(q.offset)} step${sum(q.offset)==1?"":"s"}`} · ${q.images} images</span>`;
 const pic=s=>!s.recorded&&s.inside?`/sim/${G.vol}/${s.at.join("/")}.png`:s.img;
 
@@ -232,27 +238,24 @@ const PH=t=>`<span data-placeholder>${esc(t)}</span>`;
 function item(x){if(typeof x=="string")return `<li>${esc(x)}</li>`;
  const t=x.t?(x.b?`<b>${esc(x.t)}</b>`:esc(x.t)):"";return `<li>${t}${x.ph?PH(x.ph):""}${x.sub?`<ul>${x.sub.map(item).join("")}</ul>`:""}</li>`}
 function column(list){let h="",li=[];const flush=()=>{if(li.length)h+=`<ul class="b">${li.join("")}</ul>`;li=[]};
- for(const x of list||[]){if(x.fig){flush();h+=FIG[x.fig](x)}else if(x.cap!=null){flush();h+=`<div class="cap">${esc(x.cap)}${x.ph?PH(x.ph):""}</div>`}else if(x.ph&&!x.t){flush();h+=`<div data-placeholder style="font-size:28px">${esc(x.ph)}</div>`}else li.push(item(x))}
+ for(const x of list||[]){if(x.fig){flush();h+=FIG[x.fig](x)}else if(x.cap!=null){flush();h+=`<div class="cap" style="margin-top:14px;${x.center?"text-align:center":""}">${esc(x.cap)}${x.ph?PH(x.ph):""}</div>`}else if(x.ph&&!x.t){flush();h+=`<div data-placeholder style="font-size:28px">${esc(x.ph)}</div>`}else li.push(item(x))}
  flush();return h}
 const footer=f=>f?`<div class="foot">${f.map(x=>x.fig?FIG[x.fig](x):`<p>${esc(x.t||x)}${x.ph?PH(x.ph):""}</p>`).join("")}</div>`:"";
 const FIG={
- dials:()=>`<div class="dials">${["Focus (dz)","Stigmator X (dx)","Stigmator Y (dy)"].map((n,i)=>`<div class="dial"><svg viewBox="0 0 200 200" aria-hidden="true">
-   <circle cx="100" cy="100" r="86" fill="#fff" stroke="#000" stroke-width="6"/>${[...Array(11)].map((_,k)=>{const a=(-135+27*k)*Math.PI/180;return `<line x1="${100+70*Math.sin(a)}" y1="${100-70*Math.cos(a)}" x2="${100+82*Math.sin(a)}" y2="${100-82*Math.cos(a)}" stroke="#000" stroke-width="${k==5?6:3}"/>`}).join("")}
-   <g class="needle" id="needle${i}"><line x1="100" y1="100" x2="100" y2="34" stroke="#dc3545" stroke-width="9" stroke-linecap="square"/></g><circle cx="100" cy="100" r="12" fill="#000"/></svg><div>${n}</div><div class="cap" id="dialv${i}"></div></div>`).join("")}</div>
+ dials:()=>`<div class="dialfig"><div class="dials">${["Focus (dz)","Stigmator X (dx)","Stigmator Y (dy)"].map((n,i)=>`<div class="dial"><svg viewBox="0 0 200 200" aria-hidden="true">
+   <circle cx="100" cy="100" r="86" fill="#fff" stroke="#000" stroke-width="6"/>${[...Array(12)].map((_,k)=>{const a=k*30*Math.PI/180;return `<line x1="${100+70*Math.sin(a)}" y1="${100-70*Math.cos(a)}" x2="${100+82*Math.sin(a)}" y2="${100-82*Math.cos(a)}" stroke="#000" stroke-width="3"/>`}).join("")}
+   <g class="needle" id="needle${i}"><line x1="100" y1="100" x2="100" y2="30" stroke="#dc3545" stroke-width="9"/></g><circle cx="100" cy="100" r="12" fill="#000"/></svg><div>${n}</div><div class="cap" id="dialv${i}"></div></div>`).join("")}</div>
    <div class="xfade"><img id="dialA" alt="Image at the initial settings"><img id="dialB" alt="Image at the expert-selected settings" style="opacity:0"></div>
-   <div class="ctl" style="justify-content:center;margin-top:0"><button id="dialgo">↺ Replay</button><b id="dialstate"></b></div>`,
- loop:()=>{const P=[[330,110,"Scan image"],[560,470,"Evaluate blur"],[100,470,"Select scan parameters"]];
-  return `<svg viewBox="0 0 660 640" style="width:100%;max-height:680px" role="img" aria-label="Loop: scan image, evaluate blur, select scan parameters, scan again">
-   <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
-   <path d="M410 150 Q560 230 560 400" fill="none" stroke="#000" stroke-width="6" marker-end="url(#ah)"/><path d="M480 500 L180 500" fill="none" stroke="#000" stroke-width="6" marker-end="url(#ah)"/><path d="M100 400 Q100 230 250 150" fill="none" stroke="#000" stroke-width="6" marker-end="url(#ah)"/>
-   <path id="orbit" d="M330 110 Q600 200 560 470 L100 470 Q60 200 330 110" fill="none"/>
-   <circle r="16" fill="#dc3545" stroke="#000" stroke-width="4"><animateMotion dur="4s" repeatCount="indefinite"><mpath href="#orbit"/></animateMotion></circle>
-   ${P.map(([x,y,t])=>`<g><rect x="${x-130}" y="${y-44}" width="260" height="88" fill="#fff" stroke="#000" stroke-width="5"/><rect x="${x-124}" y="${y+50}" width="260" height="8" fill="#888"/><text x="${x}" y="${y+9}" text-anchor="middle" style="font-size:26px;font-weight:700">${t}</text></g>`).join("")}
-   <g transform="translate(330 330)"><rect x="-150" y="-34" width="300" height="68" fill="#000"/><text y="11" text-anchor="middle" style="font-size:26px;font-weight:700;fill:#ffc107">Minimize the loops</text></g></svg>`},
- cube:()=>`<div style="display:flex;flex-direction:column;gap:14px;align-items:center;height:100%">
-   <canvas class="cube" id="dcube" style="width:430px;height:430px" tabindex="0" aria-label="3D view of the recorded settings: expert-selected optimum and one random sample"></canvas>
-   <div class="legend"><span><i style="background:#28a745"></i>Expert-selected optimum</span><span><i></i>Random sample</span><button id="dnew" style="padding:4px 14px;font-size:18px">New random sample</button></div>
-   <div class="pair"><figure><img id="dopt" alt="Image at the expert-selected optimum"><figcaption id="doptc"></figcaption></figure><figure><img id="drand" alt="Image at the random sample"><figcaption id="drandc"></figcaption></figure></div></div>`,
+   <div class="ctl" style="margin-top:0"><button id="dialgo">↺ Replay</button><b id="dialstate"></b></div></div>`,
+ loop:()=>{const C=350,R=235,ang=[-90,30,150],txt=["Scan image","Evaluate blur","Select scan parameters"],pt=a=>[C+R*Math.cos(a*Math.PI/180),C+R*Math.sin(a*Math.PI/180)];
+  const arc=(a,b)=>{const[x0,y0]=pt(a),[x1,y1]=pt(b);return `<path d="M${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}" fill="none" stroke="#000" stroke-width="7" marker-end="url(#ah)"/>`};
+  return `<div class="loopfig" role="img" aria-label="Loop: scan image, evaluate blur, select scan parameters, then scan again"><svg viewBox="0 0 700 700" width="700" height="700">
+   <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
+   ${ang.map((a,i)=>arc(a+34,ang[(i+1)%3]+(i==2?360:0)-34)).join("")}
+   <circle r="15" fill="#000"><animateMotion dur="5s" repeatCount="indefinite" path="M${C} ${C-R}A${R} ${R} 0 1 1 ${C-.01} ${C-R}"/></circle></svg>
+   ${ang.map((a,i)=>{const[x,y]=pt(a);return `<div class="node" style="left:${x}px;top:${y}px">${txt[i]}</div>`}).join("")}
+   <div class="loopmid">Minimize number of scans</div></div>`},
+ methods:x=>`<div class="mcards">${PRESENT_METHODS.map(m=>`<div class="mcard"><i style="background:${m.color}"></i><div><b>${esc(m.name)}</b><span>${esc(x.what[m.key]||"")}</span></div></div>`).join("")}</div>`,
  legend:x=>`<div class="legend4">${PRESENT_METHODS.map(m=>`<span><i style="background:${m.color}"></i><b>${esc(m.name)}</b>${x.what&&x.what[m.key]?" · "+esc(x.what[m.key]):""}</span>`).join("")}</div>`,
 };
 function build(){const stage=$("stage"),anchor=$("status"),used=new Set;
@@ -261,30 +264,39 @@ function build(){const stage=$("stage"),anchor=$("status"),used=new Set;
    sec.innerHTML=d.kind=="title"?`<div class="title"><h2></h2><p>${esc(d.sub||"")}</p></div>`:
     d.kind=="text"?`<h1></h1><div class="cols"><div>${column(d.left)}</div><div>${column(d.right)}</div></div>${footer(d.foot)}`:
     d.kind=="placeholder"?`<h1></h1><div class="content"><div data-placeholder style="flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:40px">${esc(d.ph)}</div></div>${footer(d.foot)}`:
+    d.kind=="dataset"?`<h1></h1><div class="ds"><div class="side"><div style="font-size:30px;font-weight:700">Cubic space with three parameters:</div>
+      ${["Focus (dz)","Stigmator X (dx)","Stigmator Y (dy)"].map((n,i)=>`<button class="chip" data-axis="${i}" aria-pressed="false"><i style="background:${AXCOL[i]}"></i>${n}</button>`).join("")}
+      <div class="cap" style="font-size:22px">Three dials. 7³ to 11³ recorded settings per sample. Select a dial to sweep it.</div>
+      <button id="dnew" style="font-size:20px">New random sample</button><div class="cite">${esc(d.cite)}</div></div>
+     <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:10px"><canvas class="cube" id="dcube" style="width:760px;height:760px" tabindex="0" aria-label="3D view of the recorded settings"></canvas>
+      <div class="legend" style="margin-top:0"><span><i style="background:#28a745"></i>Expert-selected optimum</span><span><i></i>Random sample</span></div></div>
+     <div class="stack"><figure><img id="dopt" alt="Image at the expert-selected optimum"><figcaption id="doptc"></figcaption></figure><figure><img id="drand" alt="Image at the random sample"><figcaption id="drandc"></figcaption></figure></div></div>`:
     d.kind=="refs"?`<h1></h1><ol class="refs">${d.refs.map(r=>`<li>${typeof r=="string"?esc(r):PH(r.ph)}</li>`).join("")}</ol>`:
     `<h1></h1><div class="content" data-chart></div>`}
   stage.insertBefore(sec,anchor);(sec.querySelector("h1")||sec.querySelector(".title h2")).textContent=d.title})}
 
 // slide 2: dials turn from the initial setting to the expert-selected one while the image cross-fades
-let DG=null,DT=0;
-const angle=(i,a)=>-135+270*a/Math.max(1,DG.shape[i]-1);
-function dialSet(at,txt){at.forEach((a,i)=>{$("needle"+i).style.transform=`rotate(${angle(i,a)}deg)`;const d=DG.dac[i][a];$("dialv"+i).textContent=(d>0?"+":"")+d+" DAC"});$("dialstate").textContent=txt}
-async function dials(){clearTimeout(DT);if(!DG)DG=await get("/api/grid?vol="+DIAL_SAMPLE.vol);const s=DIAL_SAMPLE.start;
+let DG=null,DT=0,DIDEAL=[0,0,0];
+const perDac=i=>270/(DG.dac[i][DG.dac[i].length-1]-DG.dac[i][0]),offDac=i=>DG.dac[i][DG.label[i]]-DG.dac[i][DIAL_SAMPLE.start[i]];
+function dialSet(end,txt){[0,1,2].forEach(i=>{const a=DIDEAL[i]-(end?0:offDac(i)*perDac(i)),d=end?offDac(i):0;$("needle"+i).style.transform=`rotate(${a}deg)`;$("dialv"+i).textContent=(d>0?"+":d<0?"−":"")+Math.abs(d)+" DAC"});$("dialstate").textContent=txt}
+async function dials(){clearTimeout(DT);if(!DG)DG=await get("/api/grid?vol="+DIAL_SAMPLE.vol);const s=DIAL_SAMPLE.start;DIDEAL=[0,1,2].map(()=>Math.round(Math.random()*300-150));
  $("dialA").src=`/img/${DG.vol}/${s.join("/")}.png`;$("dialB").src=`/img/${DG.vol}/${DG.label.join("/")}.png`;
- document.querySelectorAll(".needle").forEach(n=>n.style.transition="none");$("dialB").style.transition="none";$("dialB").style.opacity=0;dialSet(s,"Initial settings");
- void $("dialB").offsetWidth;DT=setTimeout(()=>{document.querySelectorAll(".needle").forEach(n=>n.style.transition="");$("dialB").style.transition="";$("dialB").style.opacity=1;dialSet(DG.label,"Expert-selected settings")},1600)}
+ document.querySelectorAll(".needle").forEach(n=>n.style.transition="none");$("dialB").style.transition="none";$("dialB").style.opacity=0;dialSet(false,"Initial settings");
+ void $("dialB").offsetWidth;DT=setTimeout(()=>{document.querySelectorAll(".needle").forEach(n=>n.style.transition="");$("dialB").style.transition="";$("dialB").style.opacity=1;dialSet(true,"Expert-selected settings")},1600)}
 // slide 5: the recorded settings of the sample chosen on the setup slide, its optimum and one random setting
-let DR=null;
+let DR=null,DAX=null,DK=0,DTT=0;
+function dcube(){CUBES=[[$("dcube"),{start:DR.at,margin:0,reach:5,truth:true,steps:[],axisCol:AXCOL,hl:DAX==null?null:{axis:DAX,upto:DK,color:AXCOL[DAX]}}]];redraw()}
 function dataset(){if(!DR||DR.vol!=G.vol){const r=n=>Math.floor(Math.random()*n);do{DR={vol:G.vol,at:G.shape.map(r)}}while(DR.at.every((v,i)=>v==G.label[i]))}
- CUBES=[[$("dcube"),{start:DR.at,margin:0,reach:5,truth:true,steps:[]}]];redraw();
- $("dopt").src=`/img/${G.vol}/${G.label.join("/")}.png`;$("drand").src=`/img/${G.vol}/${DR.at.join("/")}.png`;
- $("doptc").textContent="Optimum: "+AX.map((n,i)=>`${n} ${dac(i,G.label[i])}`).join(", ");$("drandc").textContent="Random: "+AX.map((n,i)=>`${n} ${dac(i,DR.at[i])}`).join(", ")}
+ dcube();$("dopt").src=`/img/${G.vol}/${G.label.join("/")}.png`;$("drand").src=`/img/${G.vol}/${DR.at.join("/")}.png`;
+ $("doptc").innerHTML="<b>Expert-selected optimum</b><br>"+["dz","dx","dy"].map((n,i)=>`${n} ${dac(i,G.label[i])}`).join(" · ")+" DAC";$("drandc").innerHTML="<b>Random sample</b><br>"+["dz","dx","dy"].map((n,i)=>`${n} ${dac(i,DR.at[i])}`).join(" · ")+" DAC"}
+function sweep(a){clearInterval(DTT);DAX=DAX===a?null:a;document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",+c.dataset.axis===DAX));DK=0;dcube();
+ if(DAX!=null)DTT=setInterval(()=>{DK++;if(DK>=G.shape[DAX]){clearInterval(DTT)}dcube()},180)}
 
 // ---- navigation and scaling
 function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080),st=$("stage");st.style.transform=`scale(${s})`;st.style.left=(innerWidth-1920*s)/2+"px";st.style.top=(innerHeight-1080*s)/2+"px";redraw()}
 function show(i){i=Math.max(0,Math.min(SLIDES.length-1,i));if(cur!=i){stopAll();status("")}cur=i;document.querySelectorAll(".slide").forEach((s,j)=>s.classList.toggle("on",j==i));
  $("num").textContent=`${i+1} / ${SLIDES.length}`;[...$("dots").children].forEach((d,j)=>d.classList.toggle("on",j==i));if(location.hash!="#"+(i+1))history.replaceState(null,"","#"+(i+1));
- const d=SLIDES[i],figs=JSON.stringify(d);if(figs.includes('"dials"'))dials().catch(e=>status(e.message));if(!G)return;if(figs.includes('"cube"'))dataset();
+ const d=SLIDES[i],figs=JSON.stringify(d);if(figs.includes('"dials"'))dials().catch(e=>status(e.message));if(!G)return;if(d.kind=='dataset')dataset();
  ({setup,run:()=>runSlide(false),compare:()=>compare(false),bofocus:boSlide,chart:()=>chart(i)})[d.kind]?.()}
 addEventListener("keydown",e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;
  if(["ArrowRight","PageDown"," "].includes(e.key)){e.preventDefault();show(cur+1)}else if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();show(cur-1)}
@@ -337,7 +349,7 @@ async function boSlide(){
   boRun=q;$("boseek").max=q.images;status("");boDraw(1);boPlay();
  }catch(e){if(cur===i)status("BO-Focus failed: "+e.message)}
 }
-function stopAll(){boPause();clearTimeout(DT);clearInterval(RT);clearInterval(CT);RT=CT=0;$("rplay").textContent=$("cplay").textContent="▶ Play"}
+function stopAll(){boPause();clearTimeout(DT);clearInterval(DTT);clearInterval(RT);clearInterval(CT);RT=CT=0;$("rplay").textContent=$("cplay").textContent="▶ Play"}
 function rdraw(){const q=RQ,n=Math.min(RK,q.images),s=q.steps[n-1],done=n==q.images;$("rimg").src=pic(s);
  $("rread").innerHTML=AX.map((a,i)=>`<div><small>${a}</small><b>${rel(i,s.at[i],q.start)}</b></div>`).join("")+`<div><small>Images</small><b>${n}</b></div>`;
  $("rverdict").innerHTML=done?verdict(q):"";CUBES=[[$("rcube"),{...optsOf(q),steps:q.steps.slice(0,n)}]];redraw()}
@@ -389,7 +401,7 @@ function status(t){$("status").textContent=t}
 build();
 $("dots").innerHTML=SLIDES.map(()=>"<i></i>").join("");
 if($("dialgo"))$("dialgo").onclick=()=>dials();
-if($("dnew"))$("dnew").onclick=()=>{DR=null;dataset()};if($("dcube"))grab($("dcube"));
+if($("dnew"))$("dnew").onclick=()=>{DR=null;dataset()};document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>sweep(+c.dataset.axis));if($("dcube"))grab($("dcube"));
 (async()=>{fit();try{const d=await get("/api/methods");M=d.methods;VOLS=d.volumes;
  $("vol").innerHTML=VOLS.map(v=>`<option value="${v.vol}">${v.vol} · ${v.shape.join("×")}</option>`).join("");
  RUN_METHODS.filter(k=>M[k]).forEach(k=>{const b=document.createElement("button");b.textContent=SHORTNAME[k]||M[k].name;b.style.borderLeft=`12px solid ${col(k)}`;b.setAttribute("aria-pressed",k==method);b.onclick=()=>{method=k;[...$("methods").children].forEach(c=>c.setAttribute("aria-pressed",c==b))};$("methods").append(b)});
