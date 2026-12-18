@@ -21,6 +21,9 @@ rest = lambda used: [v for v in ALL if v not in used]
 
 # key: (trained on, settings chosen on, why read the score this way, samples used for choosing settings)
 SPLITS = {
+    "beacon": ("Fits a Gaussian process to each run's normalized variance scores. No prior training.",
+               "Fixed SEM-FASTGym grid settings, radius 2, five random probes, 15 decisions, UCB weight 2, noise 0.01, seed 11.",
+               "The search stays within two steps of the start on each axis. More distant optima are unreachable.", []),
     "bayes_fair": ("Nothing. It starts from zero on every sample.", "Stop rule and search neighbourhood picked from 12 combinations on 10 samples (2, 6, 10, 15, 19, 22, 26, 30, 34, 38).",
                    "The other 30 samples had no part in choosing settings, though they were looked at lightly during development.", DESIGN),
     "v4": ("Recordings from the other 6 days. Each sample is scored by a model that saw nothing from its day. I trained these 7 models with jclmb7's code.", "Thresholds chosen on the 25 Training samples.",
@@ -40,12 +43,14 @@ SPLITS = {
             "Testing is the clean test. Training samples were used to pick settings, so scores there lean optimistic; its maps always leave out the scored sample's own day.", CHOOSING),
 }
 SPLITS["kms_nb"] = SPLITS["kms"]
-SPLITS["bayes_nb"], SPLITS["bayes80_nb"], SPLITS["rl_nb"] = SPLITS["bayes_fair"], SPLITS["bayes80_fair"], SPLITS["rl"]
-NAMES = {"rl_heldout": "RL agent, held out", "rl": "RL agent, as published", "v4": "Probe-jump v4, day held out", "v4_all40": "Probe-jump v4, trained on all 40", "dfd": "Fourier Focus v1",
+SPLITS["bofocus"] = ("Nothing. It starts from zero on every sample.", "Search neighbourhood chosen on 10 samples (2, 6, 10, 15, 19, 22, 26, 30, 34, 38), as for the uncalibrated search; then the stop rule (5%) and step size (half a step) calibrated on the 40 DeepFocus training fields, a different SEM.",
+                     "The other 30 samples had no part in choosing settings, though they were looked at lightly during development.", DESIGN)
+SPLITS["bayes_nb"], SPLITS["bayes80_nb"], SPLITS["rl_nb"], SPLITS["bofocus_nb"] = SPLITS["bayes_fair"], SPLITS["bayes80_fair"], SPLITS["rl"], SPLITS["bofocus"]
+NAMES = {"bofocus": "BO-Focus", "bofocus_nb": "BO-Focus, brightness divided out", "bayes_fair": "Bayesian search, uncalibrated", "bayes_nb": "Bayesian search, uncalibrated, brightness divided out", "rl_heldout": "RL agent, held out", "rl": "RL agent, as published", "v4": "Probe-jump v4, day held out", "v4_all40": "Probe-jump v4, trained on all 40", "dfd": "Fourier Focus v1 (old)",
          "bayes": "Bayesian search, requests refused", "bayes80": "Bayesian search with maps, as released", "dfd2_edge": "Fourier Focus, edge copies"}
-MAIN = ["v4", "bayes_fair", "dfd2", "bayes80_fair", "kms", "rl_heldout", "rl"]
-OTHER = ["dfd2_notie", "dfd", "v4_all40", "bayes_nb", "rl_nb", "kms_nb"]   # bayes80_nb left out: it needs a brightness-level shift only the GPU version has (bayes_search/REPRODUCE.md)
-ONCE = {"kms": "Maps built per held-out day, about 3 s each on the GPU (RTX 4080 Laptop)", "kms_nb": "As above", "v4": "About 6.5 minutes of training per held-out day, 45 minutes for all 7 (6 threads)", "v4_all40": "One training run", "bayes_fair": "None", "bayes_nb": "None", "dfd2": "None", "dfd2_notie": "None", "dfd": "None",
+MAIN = ["v4", "bofocus", "dfd2", "bayes_fair", "bayes80_fair", "kms", "rl_heldout", "rl"]
+OTHER = ["beacon", "dfd2_notie", "dfd", "v4_all40", "bofocus_nb", "bayes_nb", "rl_nb", "kms_nb"]   # bayes80_nb left out: it needs a brightness-level shift only the GPU version has (bayes_search/REPRODUCE.md)
+ONCE = {"beacon": "None", "kms": "Maps built per held-out day, about 3 s each on the GPU (RTX 4080 Laptop)", "kms_nb": "As above", "bofocus": "None", "bofocus_nb": "None", "v4": "About 6.5 minutes of training per held-out day, 45 minutes for all 7 (6 threads)", "v4_all40": "One training run", "bayes_fair": "None", "bayes_nb": "None", "dfd2": "None", "dfd2_notie": "None", "dfd": "None",
         "bayes80_fair": "Sharpness maps from about 20,000 images, roughly half a minute", "bayes80_nb": "As above", "rl": "Trained by the benchmark's authors, time not published", "rl_heldout": "15 agents trained by the benchmark's authors, time not published", "rl_nb": "As above"}
 
 # method, what it knows about the grid, verdict, what was done, before key, after key
@@ -55,11 +60,13 @@ FAIR = [
     ("Probe-jump v4", "Doesn't know the edges, the centre, the brightness level, the magnification or the knob step size. Its jump model learned typical distances from other days. Its direction models are not trained order-blind; jclmb7 tested this (night-survey a5fa741): models trained only on raster-recorded samples score the same (-0.03 points).", "Fair", "No change needed.", None, "v4"),
     ("RL agent", "Sees only how far it has moved. But it was trained on these grids with a penalty for leaving them, so it may have picked up their size. The published version also trained on the samples it is scored on.", "Published version unfair as a score, held-out version fair", "Judge it by the held-out row. The benchmark's authors warn that a trained agent may also learn to spot simulated images.", "rl", "rl_heldout"),
     ("Fourier Focus", "Isn't told the edges. It expects the best setting near the start: usually within 3 focus steps and 2 stigmator steps.", "Fair", "Its own benchmark repeated the edge image outside the grid. It now gets the same simulated images as everyone else.", "dfd2_edge", "dfd2"),
-    ("Fourier Focus v1", "Never asks for a setting outside the grid, because it is told where the grid ends.", "Unfair, not fixed", "Replaced by version 2. Kept only on the baseline page.", None, "dfd"),
+    ("Fourier Focus v1 (old)", "Never asks for a setting outside the grid, because it is told where the grid ends.", "Unfair, not fixed", "Replaced by version 2. Kept only on the baseline page.", None, "dfd"),
 ]
 # Recorded images only (Kohen's head-to-head rule 2, koandgo/untrained-search 3a85fc5): a never-recorded setting is refused,
 # costs one image and returns nothing. (name, key with simulated images, key recorded only, what the method does on a refusal)
 RECORDED = [
+    ("BO-Focus", "bofocus", "bofocus_ro", "As the Bayesian search."),
+    ("BO-Focus, brightness divided out", "bofocus_nb", "bofocus_nb_ro", "As the Bayesian search."),
     ("Bayesian search", "bayes_fair", "bayes_ro", "Kohen's own handling: the setting is marked as refused and never asked for or chosen again."),
     ("Bayesian search with maps", "bayes80_fair", "bayes80_ro", "The refusal is not scored, and the refused setting is given zero probability of being the answer."),
     ("Probe-jump v4", "v4", "v4_ro", "Kohen's recorded-only controller: if a probe is refused the jump is skipped and the finish starts from the sharpest image; a refused neighbour is crossed off. Models retrained per held-out day on recorded images only, as Kohen did (train_v4_recorded.py)."),
@@ -89,7 +96,7 @@ def kohen_view(r):
     return {"exact": round(100 * float(ok.mean()), 1), "sd": round(100 * float(ok.std()), 1), "images": round(float(n.mean()), 1), "samples": len(test)}
 
 
-BRIGHT = [("Trained search, then climb", "kms", "kms_nb"), ("Bayesian search", "bayes_fair", "bayes_nb"), ("RL agent, as published", "rl", "rl_nb"), ("Fourier Focus, last contrast check off", "dfd2", "dfd2_notie")]
+BRIGHT = [("Trained search, then climb", "kms", "kms_nb"), ("BO-Focus", "bofocus", "bofocus_nb"), ("Bayesian search", "bayes_fair", "bayes_nb"), ("RL agent, as published", "rl", "rl_nb"), ("Fourier Focus, last contrast check off", "dfd2", "dfd2_notie")]
 
 
 def main():
@@ -131,7 +138,7 @@ def main():
         return {"exact": round(100 * float(r["ok"][sel].mean()), 1), "images": round(float(r["n"][sel].mean()), 1), "n": int(sel.sum())} if sel.any() else None
 
     timing = json.loads((OUT / "timing.json").read_text())
-    tkey = {"kms_nb": "kms", **{ro: base for _, base, ro, _ in RECORDED}, "rl_heldout": "rl", "rl_nb": "rl", "v4_all40": "v4", "bayes_nb": "bayes_fair", "bayes80_nb": "bayes80_fair"}
+    tkey = {"kms_nb": "kms", **{ro: base for _, base, ro, _ in RECORDED}, "rl_heldout": "rl", "rl_nb": "rl", "v4_all40": "v4", "bayes_nb": "bayes_fair", "bayes80_nb": "bayes80_fair", "bofocus_nb": "bofocus"}
     out = []
     for k in MAIN + OTHER + RO:
         if k not in res:
@@ -171,7 +178,7 @@ def main():
     (REP / "splits.json").write_text(json.dumps([{k: m[k] for k in ("key", "name", "trained", "chosen", "read", "exact", "images", "tuned_on", "not_tuned_on", "choosing", "scoring", "scoring_clean", "same")} for m in out], indent=1, ensure_ascii=False))
 
     c = lambda s: "n/a" if s is None else f"{s['exact']}% / {s['images']}"
-    note = [f"**{', '.join(m['name'] for m in out if m['sample'])}: scored on a random sample of {js['sample_n']:,} starts so far. The full run is still going.**", ""] if any(m["sample"] for m in out) else []
+    note = [f"**{', '.join(m['name'] for m in out if m['sample'])}: scored on a random sample of {js['sample_n']:,} starts.**", ""] if any(m["sample"] for m in out) else []
     L = ["# What each method was trained and tested on", "", *note, "Each cell is the share of runs that stop exactly at the expert's setting / images per run. All methods follow the same rules (see fairness.md).", "",
          "**Training** (25 samples: 1 to 7, 14, 15, 18 to 24, 32 to 40; recording days 03-29, 08-24, 10-08, 10-31) is where the team may tune. **Testing** (15 samples: 8 to 13, 16, 17, 25 to 31; days 04-03, 08-27, 10-29) is for the final check; samples 25 to 31 were used to diagnose Fourier Focus's noise problem. v4 and the trained search also train without the scored sample's own day, so their Training scores are still held out by day. **All data** is every sample.", "",
          "| Method | All data (25,346 starts) | Samples its settings were chosen on | Samples they weren't | Training | Testing | Testing without 25 to 31 | Same 2,000 starts |", "|---|---|---|---|---|---|---|---|"]
@@ -190,7 +197,7 @@ def main():
     L += ["", "## Simulated images point toward the answer", "",
           "Kohen found (koandgo/untrained-search d3f7885, results/h2h/sim_results.txt) that the benchmark's simulated images outside the grid are blurred by a beam model centred on the expert's setting, so they carry information about where it is. "
           "Every method here gets them under the team's rule. How much they help differs a lot: in Kohen's runs, Kohen's own search gained 0.3 points from them, while v4 went from 74.7% (recorded images only, days held out) to 88.7% (simulated images, official folds; two changes at once). "
-          "Share of runs that used at least one simulated image here: " + ", ".join(f"{m['name']} {m['outside']}%" for m in out if m["outside"] is not None and m["main"]) + ". "
+          "Share of runs that used at least one simulated image here: " + ", ".join(f"{m['name']} {m['outside']}%" for m in out if m["outside"] is not None and m["main"]) + "."
           "",
           f"### Recorded images only ({len(next(iter(samp.values()))['id'])} starts, identical for every method)", "",
           "Rule (Kohen's head-to-head, koandgo/untrained-search 3a85fc5, results/h2h/RULES.md, rule 2): a setting that was never recorded is refused. It costs one image and returns nothing, and the run goes on. "

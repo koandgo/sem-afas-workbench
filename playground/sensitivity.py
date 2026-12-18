@@ -6,7 +6,7 @@ import os
 import random
 
 JOBS = [("Bayesian search with maps", "Any distance up to 6 steps counts as equally likely", "bayes80", {"risk": 1.0}, {"risk": 1.0, "tail": 0.0}),
-        ("Depth from defocus v2", "Expected range doubled: 6 focus steps, 4 stigmator steps", "dfd2", {}, {"sz": 6.0, "sx": 4.0})]
+        ("Fourier Focus", "Expected range doubled: 6 focus steps, 4 stigmator steps", "dfd2", {}, {"sz": 6.0, "sx": 4.0})]
 
 
 def one(job):

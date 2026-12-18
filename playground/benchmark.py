@@ -18,7 +18,7 @@ import numpy as np
 
 OUT = Path(__file__).resolve().parent / "reports" / "data"
 OUTCOMES = ["stopped", "left the area", "ran out of images"]
-DEFAULT = ["bayes_fair", "v4", "rl", "dfd2", "bayes80_fair", "dfd2_notie", "bayes", "bayes80", "dfd2_edge", "bayes_nb", "bayes80_nb", "rl_nb", "v4_all40", "dfd"]
+DEFAULT = ["beacon", "bofocus", "bofocus_nb", "bayes_fair", "v4", "rl", "dfd2", "bayes80_fair", "dfd2_notie", "bayes", "bayes80", "dfd2_edge", "bayes_nb", "bayes80_nb", "rl_nb", "v4_all40", "dfd"]
 
 
 def one(job):

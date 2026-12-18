@@ -1,4 +1,4 @@
-"""Benchmark the training-free DfD estimator on SEM-FASTGym volumes (grid simulator).
+"""Benchmark the training-free Fourier Focus estimator on SEM-FASTGym volumes (grid simulator).
 
 usage:
   python bench.py DATA_ROOT [--vols vol_01 ...] [--out results.json] [--workers 8]
