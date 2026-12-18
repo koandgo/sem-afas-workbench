@@ -39,41 +39,41 @@
   }
  },
  {
-  "key": "bayes_fair",
-  "name": "Bayesian search",
+  "key": "bofocus",
+  "name": "BO-Focus",
   "trained": "Nothing. It starts from zero on every sample.",
-  "chosen": "Stop rule and search neighbourhood picked from 12 combinations on 10 samples (2, 6, 10, 15, 19, 22, 26, 30, 34, 38).",
+  "chosen": "Search neighbourhood chosen on 10 samples (2, 6, 10, 15, 19, 22, 26, 30, 34, 38), as for the uncalibrated search; then the stop rule (5%) and step size (half a step) calibrated on the 40 DeepFocus training fields, a different SEM.",
   "read": "The other 30 samples had no part in choosing settings, though they were looked at lightly during development.",
-  "exact": 82.0,
-  "images": 15.9,
+  "exact": 84.0,
+  "images": 17.1,
   "tuned_on": {
-   "exact": 92.9,
-   "images": 15.6,
-   "n": 6734
+   "exact": 94.7,
+   "images": 17.0,
+   "n": 564
   },
   "not_tuned_on": {
-   "exact": 78.0,
-   "images": 16.0,
-   "n": 18612
+   "exact": 79.7,
+   "images": 17.2,
+   "n": 1436
   },
   "choosing": {
-   "exact": 76.7,
-   "images": 15.8,
-   "n": 16727
+   "exact": 78.5,
+   "images": 17.0,
+   "n": 1291
   },
   "scoring": {
-   "exact": 92.2,
-   "images": 16.2,
-   "n": 8619
+   "exact": 93.9,
+   "images": 17.4,
+   "n": 709
   },
   "scoring_clean": {
-   "exact": 85.2,
-   "images": 16.0,
-   "n": 3516
+   "exact": 88.2,
+   "images": 17.0,
+   "n": 288
   },
   "same": {
-   "exact": 83.2,
-   "images": 16.0,
+   "exact": 84.0,
+   "images": 17.1,
    "n": 2000
   }
  },
@@ -113,6 +113,45 @@
   "same": {
    "exact": 85.0,
    "images": 15.0,
+   "n": 2000
+  }
+ },
+ {
+  "key": "bayes_fair",
+  "name": "Bayesian search, uncalibrated",
+  "trained": "Nothing. It starts from zero on every sample.",
+  "chosen": "Stop rule and search neighbourhood picked from 12 combinations on 10 samples (2, 6, 10, 15, 19, 22, 26, 30, 34, 38).",
+  "read": "The other 30 samples had no part in choosing settings, though they were looked at lightly during development.",
+  "exact": 82.0,
+  "images": 15.9,
+  "tuned_on": {
+   "exact": 92.9,
+   "images": 15.6,
+   "n": 6734
+  },
+  "not_tuned_on": {
+   "exact": 78.0,
+   "images": 16.0,
+   "n": 18612
+  },
+  "choosing": {
+   "exact": 76.7,
+   "images": 15.8,
+   "n": 16727
+  },
+  "scoring": {
+   "exact": 92.2,
+   "images": 16.2,
+   "n": 8619
+  },
+  "scoring_clean": {
+   "exact": 85.2,
+   "images": 16.0,
+   "n": 3516
+  },
+  "same": {
+   "exact": 83.2,
+   "images": 16.0,
    "n": 2000
   }
  },
@@ -261,6 +300,37 @@
   }
  },
  {
+  "key": "beacon",
+  "name": "BEACON (GP-BO)",
+  "trained": "Fits a Gaussian process to each run's normalized variance scores. No prior training.",
+  "chosen": "Fixed SEM-FASTGym grid settings, radius 2, five random probes, 15 decisions, UCB weight 2, noise 0.01, seed 11.",
+  "read": "The search stays within two steps of the start on each axis. More distant optima are unreachable.",
+  "exact": 2.0,
+  "images": 23.5,
+  "tuned_on": null,
+  "not_tuned_on": null,
+  "choosing": {
+   "exact": 1.7,
+   "images": 23.5,
+   "n": 1291
+  },
+  "scoring": {
+   "exact": 2.5,
+   "images": 23.5,
+   "n": 709
+  },
+  "scoring_clean": {
+   "exact": 3.5,
+   "images": 23.6,
+   "n": 288
+  },
+  "same": {
+   "exact": 2.0,
+   "images": 23.5,
+   "n": 2000
+  }
+ },
+ {
   "key": "dfd2_notie",
   "name": "Depth from defocus v2, no tie-break",
   "trained": "Nothing.",
@@ -366,8 +436,47 @@
   }
  },
  {
+  "key": "bofocus_nb",
+  "name": "BO-Focus, brightness divided out",
+  "trained": "Nothing. It starts from zero on every sample.",
+  "chosen": "Search neighbourhood chosen on 10 samples (2, 6, 10, 15, 19, 22, 26, 30, 34, 38), as for the uncalibrated search; then the stop rule (5%) and step size (half a step) calibrated on the 40 DeepFocus training fields, a different SEM.",
+  "read": "The other 30 samples had no part in choosing settings, though they were looked at lightly during development.",
+  "exact": 69.2,
+  "images": 17.0,
+  "tuned_on": {
+   "exact": 74.3,
+   "images": 16.7,
+   "n": 564
+  },
+  "not_tuned_on": {
+   "exact": 67.1,
+   "images": 17.2,
+   "n": 1436
+  },
+  "choosing": {
+   "exact": 71.3,
+   "images": 16.9,
+   "n": 1291
+  },
+  "scoring": {
+   "exact": 65.3,
+   "images": 17.2,
+   "n": 709
+  },
+  "scoring_clean": {
+   "exact": 59.0,
+   "images": 17.1,
+   "n": 288
+  },
+  "same": {
+   "exact": 69.2,
+   "images": 17.0,
+   "n": 2000
+  }
+ },
+ {
   "key": "bayes_nb",
-  "name": "Bayesian search, brightness divided out",
+  "name": "Bayesian search, uncalibrated, brightness divided out",
   "trained": "Nothing. It starts from zero on every sample.",
   "chosen": "Stop rule and search neighbourhood picked from 12 combinations on 10 samples (2, 6, 10, 15, 19, 22, 26, 30, 34, 38).",
   "read": "The other 30 samples had no part in choosing settings, though they were looked at lightly during development.",
@@ -475,6 +584,84 @@
   "same": {
    "exact": 75.9,
    "images": 15.8,
+   "n": 2000
+  }
+ },
+ {
+  "key": "bofocus_ro",
+  "name": "BO-Focus, recorded only",
+  "trained": "Nothing. It starts from zero on every sample.",
+  "chosen": "Search neighbourhood chosen on 10 samples (2, 6, 10, 15, 19, 22, 26, 30, 34, 38), as for the uncalibrated search; then the stop rule (5%) and step size (half a step) calibrated on the 40 DeepFocus training fields, a different SEM.",
+  "read": "The other 30 samples had no part in choosing settings, though they were looked at lightly during development.",
+  "exact": 83.0,
+  "images": 17.8,
+  "tuned_on": {
+   "exact": 91.5,
+   "images": 17.5,
+   "n": 564
+  },
+  "not_tuned_on": {
+   "exact": 79.7,
+   "images": 17.9,
+   "n": 1436
+  },
+  "choosing": {
+   "exact": 77.5,
+   "images": 17.8,
+   "n": 1291
+  },
+  "scoring": {
+   "exact": 93.2,
+   "images": 17.8,
+   "n": 709
+  },
+  "scoring_clean": {
+   "exact": 88.9,
+   "images": 17.7,
+   "n": 288
+  },
+  "same": {
+   "exact": 83.0,
+   "images": 17.8,
+   "n": 2000
+  }
+ },
+ {
+  "key": "bofocus_nb_ro",
+  "name": "BO-Focus, brightness divided out, recorded only",
+  "trained": "Nothing. It starts from zero on every sample.",
+  "chosen": "Search neighbourhood chosen on 10 samples (2, 6, 10, 15, 19, 22, 26, 30, 34, 38), as for the uncalibrated search; then the stop rule (5%) and step size (half a step) calibrated on the 40 DeepFocus training fields, a different SEM.",
+  "read": "The other 30 samples had no part in choosing settings, though they were looked at lightly during development.",
+  "exact": 69.6,
+  "images": 18.0,
+  "tuned_on": {
+   "exact": 75.2,
+   "images": 18.0,
+   "n": 564
+  },
+  "not_tuned_on": {
+   "exact": 67.4,
+   "images": 18.1,
+   "n": 1436
+  },
+  "choosing": {
+   "exact": 71.3,
+   "images": 17.9,
+   "n": 1291
+  },
+  "scoring": {
+   "exact": 66.4,
+   "images": 18.3,
+   "n": 709
+  },
+  "scoring_clean": {
+   "exact": 59.0,
+   "images": 18.4,
+   "n": 288
+  },
+  "same": {
+   "exact": 69.6,
+   "images": 18.0,
    "n": 2000
   }
  },

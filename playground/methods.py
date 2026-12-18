@@ -26,6 +26,7 @@ import bench                                   # kyle's volume loader and first 
 import bench2                                  # kyle's DfD v2 policy
 import dfd2
 import combined                                # Kohen's untrained Bayesian search
+import beacon
 import rl_agent                                # the benchmark's pretrained agent and simulator
 from train_v4_heldout import day_of, train_vols
 
@@ -53,6 +54,7 @@ METHODS = {
 # Every method under one set of rules: nobody is told where the recorded settings end. Settings up to 2 steps past them give
 # the benchmark's simulated image, and going further ends the run as a failure (the team's night/SCORING.md).
 FAIR = {
+    "beacon": {"name": "BEACON (GP-BO)", "by": "SEM-FASTGym", "cap": beacon.CAP, "group": "variant"},
     "bofocus": {"name": "BO-Focus", "by": "Kohen", "cap": 25, "group": "main"},
     "v4": {**METHODS["v4"], "group": "main"},
     "rl": {**METHODS["rl"], "group": "main"},
@@ -394,7 +396,23 @@ def run_rl(v, start, brightness=True):
     return steps, steps[-1]["at"], outcome, {"text": "Trained on this sample: score is optimistic", "ok": False}
 
 
-RUN = {"bayes": run_bayes, "v4": run_v4, "rl": run_rl, "dfd": run_dfd, "bayes80": run_bayes80,
+def run_beacon(v, start):
+    vol = volume(v)
+
+    def absolute(relative):
+        return tuple(a + b for a, b in zip(start, relative))
+
+    def measure(relative):
+        offset = tuple(a - o for a, o in zip(absolute(relative), vol.opt))
+        return beacon.score(DATA, v, offset)
+
+    trace, final = beacon.search(beacon.controller(DATA), measure)
+    steps = [step(absolute(pos), "start" if i == 0 else "probe", note)
+             for i, (pos, note) in enumerate(trace)]
+    return steps, absolute(final), "stopped", {"text": "No prior training. Fixed two-step radius and seed 11.", "ok": True}
+
+
+RUN = {"beacon": run_beacon, "bayes": run_bayes, "v4": run_v4, "rl": run_rl, "dfd": run_dfd, "bayes80": run_bayes80,
        "bayes_fair": run_bayes_fair, "bayes_nb": lambda v, s: run_bayes_fair(v, s, "lmin_over_mean2"),
        "bayes80_fair": lambda v, s: run_bayes80(v, s, {"risk": 1.0}),       # risk: avoid settings likely to be off the grid, judged by other samples' grid sizes
        "bayes80_nb": lambda v, s: run_bayes80(v, s, {"risk": 1.0, "measure": "lmin_over_mean2"}),

@@ -66,6 +66,13 @@ To add a page, make `ui/<name>/index.html`, add `<name>` to `PAGES` in `serve.py
 - **The maps search** uses maps of 32 other samples, which can include ones recorded the same day. It also doesn't repeat exactly on every machine.
 - **Brightness:** Kohen's sharpness score, the RL agent's scores and DfD's last contrast check aren't corrected for the brightness drift on samples 14 to 40, so results there may be flattering.
 
+## BEACON (`beacon`)
+
+Choose **Other versions → BEACON (GP-BO)** on the cube page or **BEACON** on the presentation setup slide.
+The adapter runs [SEM-FASTGym's implementation](https://github.com/zzy-kevin/SEM-FASTGym/blob/95d5048c8623050ba747a8a16940952c23c87350/baselines/methods.py#L158) with fixed settings from its parameter grid. It fits a Gaussian process to normalized variance and samples the highest predicted score plus two standard deviations. The final choice maximizes the predicted mean.
+
+The two-step radius keeps all requests inside the simulator margin, so a start more than two steps from the target on any axis cannot succeed. Seed 11 and noise 0.01 are fixed for repeatable playback. The playground counts one start, two calibration probes (reusing the start), five random probes, 15 guided probes and an optional return, for 23–24 images. These settings describe this demo and may differ from tuned benchmark results.
+
 ## Kohen's trained search, then climb (`kms`)
 
 `kohen_ms.py` runs Kohen's "trained search for 4 images, then climb" from `koandgo/full-workspace` (774f591), imported unedited from `vendor/koandgo_full-workspace`: a GPU search over maps learned from the samples of the other recording days, for at most 4 requests, then a climb on two sharpness scores. Settings are his frozen finalists. `kms` leaves brightness in and `kms_nb` divides it out. The `_ro` versions use his own rule, recorded images only. It needs PyTorch, and uses CUDA when there is a GPU. On the same GPU code, about 1 in 9 searches differ slightly from his saved runs, because his runs shared random numbers between 4 starts. Replaying his saved runs gives his published 83.0% / 86.3% (to within 0.1).
@@ -80,7 +87,7 @@ Methods ending `_ro` (`bofocus_ro`, `bofocus_nb_ro`, `bayes_ro`, `bayes80_ro`, `
 
 ## Making the reports again
 
-BO-Focus has no saved scores yet, so the results page doesn't show it. To add it: `python playground/benchmark.py bofocus` (every start), then `python playground/benchmark.py --sample 2000 bofocus_nb bofocus_ro bofocus_nb_ro`, then `python playground/report.py`. Until then the results page's "Bayesian search" row is the uncalibrated version.
+To regenerate the sampled BEACON and BO-Focus comparisons alongside existing scores, run `python playground/benchmark.py --sample 2000 beacon bofocus bofocus_nb bofocus_ro bofocus_nb_ro` and then `python playground/report.py`.
 
 ```bash
 python playground/benchmark.py --workers 14

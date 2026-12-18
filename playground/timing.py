@@ -53,7 +53,7 @@ def main():
         images.append(cv2.imread(str(M.volume(v).files[k]), cv2.IMREAD_GRAYSCALE))
         load.append(now() - t)
     lmin = lambda im: agent.steer_lmin_s2(im, 2.0)
-    score = {"bayes_fair": lmin, "bayes80_fair": lmin, "v4": feat.extract, "rl": policy.features, "dfd2": M.dfd2_features,
+    score = {"beacon": M.beacon.normvar, "bayes_fair": lmin, "bayes80_fair": lmin, "v4": feat.extract, "rl": policy.features, "dfd2": M.dfd2_features,
              "dfd2_notie": M.dfd2_features, "kms": feat.extract, "dfd": lambda im: M.volume("vol_01").bins.spectrum(im.astype(float))}
     old = json.loads((OUT / "timing.json").read_text()) if a.methods and (OUT / "timing.json").exists() else {"methods": {}}
     score = {m: f for m, f in score.items() if not a.methods or m in a.methods}
