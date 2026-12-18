@@ -19,12 +19,12 @@
     "source": "our run: jmgerac v4, each sample scored by a model trained without its recording day; not in the paper"
    },
    "dfd2": {
-    "exact": 89.1,
-    "exact_sd": 28.3,
-    "images": 13.0,
+    "exact": 86.7,
+    "exact_sd": 29.4,
+    "images": 14.7,
     "images_sd": 1.3,
     "samples": 40,
-    "source": "our run of Fourier Focus v2; not in the paper"
+    "source": "our saved Fourier Focus v2 run (reports/data/dfd2.npz): every one of the 25,346 recorded settings as a start, simulated images within 2 steps, 25-image limit applied afterwards (runs past 25 images count as misses at 25); a different start set from the paper's 2,000; not in the paper"
    },
    "rl_heldout": {
     "exact": 75.0,
@@ -62,14 +62,6 @@
     "images_sd": 2.7,
     "samples": 30,
     "source": "koandgo/full-workspace workspace/outputs/h2h/results.json, 30 test samples: for reference: RL agent, recorded images only"
-   },
-   "dfd2": {
-    "exact": 84.2,
-    "exact_sd": 31.8,
-    "images": 14.1,
-    "images_sd": 2.0,
-    "samples": 30,
-    "source": "our run of Fourier Focus v2, recorded images only, on fixed_starts_inner.csv; not in the paper"
    }
   }
  }

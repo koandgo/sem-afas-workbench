@@ -425,10 +425,10 @@ function xyplot(D,note,foot=""){const L=150,R=70,T=foot?92:60,B=110,
  lab.forEach(({name,x,y,t2})=>s+=`<text x="${x}" y="${y+24}" style="font-weight:700;font-size:24px">${esc(name)}</text><text x="${x}" y="${y+24+LH}" style="font-size:22px;fill:#333">${t2}</text>`);
  return s+"</svg>"}
 const xytest=()=>xyplot(main().filter(m=>m.scoring&&m.scoring.exact!=null).map(m=>({key:m.key,exact:m.scoring.exact,images:m.scoring.images,...(m.ci_scoring?{lo:m.ci_scoring[0],hi:m.ci_scoring[1]}:{})})),"Testing data · 15 samples · bars show the 95% range");
-// the paper's protocols (reports/paper_protocol.json). Hocus Focus and RL match the paper's Tables 1-2; Probe Jump and Fourier Focus are not in the paper (our runs on the same starts and rules): bars are ± one SD between samples, clipped to 0-100%
+// the paper's protocols (reports/paper_protocol.json). Hocus Focus and RL match the paper's Tables 1-2; Probe Jump and Fourier Focus are not in the paper: Probe Jump is our run on the same starts and rules; Fourier Focus is our saved run on every recorded setting as a start (a separate start set), and has no fair-rules point: bars are ± one SD between samples, clipped to 0-100%
 let PAPER=null;
 const xypaper=t=>{const T=PAPER[t];return xyplot(PRESENT_METHODS.map(p=>T.methods[p.key]&&{key:p.key,...T.methods[p.key]}).filter(Boolean).map(d=>({key:d.key,exact:d.exact,images:d.images,lo:Math.max(0,d.exact-d.exact_sd),hi:Math.min(100,d.exact+d.exact_sd),sd:d.images_sd})),
- t=="table1"?"Benchmark rules · 2,000 starts · 25-image limit · bars: success ± SD over 40 samples":"Recorded images only · 1,794 starts · 30 test samples · bars: ± SD","Probe Jump, Fourier Focus: our runs, same starts and rules")};
+ t=="table1"?"Benchmark rules · 2,000 starts · 25-image limit · bars: success ± SD over 40 samples":"Recorded images only · 1,794 starts · 30 test samples · bars: ± SD",t=="table1"?"Fourier Focus: separate start set, not the paper's":"Probe Jump: our run, same starts and rules")};
 function chart(i){const c=SLIDES[i].chart,box=S(i).querySelector("[data-chart]");if(!RES){box.innerHTML='<div class="pending">Loading results…</div>';return}
  if(c=="scoring")box.innerHTML=hbars(main().map(m=>({key:m.key,label:nm(m),v:m.scoring&&m.scoring.exact,ci:m.ci_scoring})).sort((a,b)=>b.v-a.v),{max:100});
  else if(c=="scatter")box.innerHTML=xy();
