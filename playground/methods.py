@@ -22,8 +22,8 @@ sys.path[:0] = [str(HERE / "kyle_dfd"), str(VENDOR / "koandgo_untrained-search" 
 
 import numpy as np
 
-import bench                                   # kyle's volume loader and first DfD policy
-import bench2                                  # kyle's DfD v2 policy
+import bench                                   # kyle's volume loader and first Fourier Focus policy
+import bench2                                  # kyle's Fourier Focus policy
 import dfd2
 import combined                                # Kohen's untrained Bayesian search
 import beacon
@@ -47,7 +47,7 @@ METHODS = {
     "bayes": {"name": "Bayesian search", "by": "Kohen", "cap": 25},
     "v4": {"name": "Probe-jump v4", "by": "jclmb7", "cap": 50},
     "rl": {"name": "RL agent (benchmark baseline)", "by": "SEM-FASTGym", "cap": rl_agent.MAX_IMAGES},
-    "dfd": {"name": "Depth from defocus", "by": "kyle", "cap": None, "experimental": True},
+    "dfd": {"name": "Fourier Focus v1", "by": "kyle", "cap": None, "experimental": True},
     "bayes80": {"name": "Bayesian search with maps, 80% stop", "by": "Kohen", "cap": 25},
 }                                              # the first version of the page (ui/baseline) shows these five, as they were then
 
@@ -58,12 +58,12 @@ FAIR = {
     "bofocus": {"name": "BO-Focus", "by": "Kohen", "cap": 25, "group": "main"},
     "v4": {**METHODS["v4"], "group": "main"},
     "rl": {**METHODS["rl"], "group": "main"},
-    "dfd2": {"name": "Depth from defocus v2", "by": "kyle", "cap": 50, "group": "main"},
+    "dfd2": {"name": "Fourier Focus", "by": "kyle", "cap": 50, "group": "main"},
     "bofocus_nb": {"name": "BO-Focus, brightness divided out", "by": "Kohen", "cap": 25, "group": "variant"},
     "bayes_fair": {"name": "Bayesian search, uncalibrated (10% stop, full step)", "by": "Kohen", "cap": 25, "group": "variant"},
     "bayes_nb": {"name": "Bayesian search, uncalibrated, brightness divided out", "by": "Kohen", "cap": 25, "group": "variant"},
     "bayes80_fair": {**METHODS["bayes80"], "group": "variant"},
-    "dfd2_notie": {"name": "Depth from defocus v2, no tie-break", "by": "kyle", "cap": 50, "group": "variant"},
+    "dfd2_notie": {"name": "Fourier Focus, no tie-break", "by": "kyle", "cap": 50, "group": "variant"},
     "rl_nb": {"name": "RL agent, brightness divided out", "by": "SEM-FASTGym", "cap": rl_agent.MAX_IMAGES, "group": "variant"},
 }
 FAIR.update({
@@ -77,7 +77,7 @@ FAIR.update({
 BO_FOCUS = {"GAP": 0.05, "GPS": 0.5}
 # Only for the before and after comparison in reports/
 CHECKS = {"bayes80_nb": {"name": "Bayesian search with maps, brightness divided out (needs a level shift only its GPU version has)", "by": "Kohen", "cap": 25, "group": "check"},
-          "dfd2_edge": {"name": "Depth from defocus v2, edge copies", "by": "kyle", "cap": 50, "group": "check"},
+          "dfd2_edge": {"name": "Fourier Focus, edge copies", "by": "kyle", "cap": 50, "group": "check"},
           "v4_all40": {"name": "Probe-jump v4, trained on all 40", "by": "jclmb7", "cap": 50, "group": "check"}}
 
 
@@ -296,7 +296,7 @@ SPECTRA = {}
 
 
 def dfd2_frame(v, off, sim=True):
-    """What DfD v2 takes from one image: (power, noise, normalised variance). off counts from the label."""
+    """What Fourier Focus takes from one image: (power, noise, normalised variance). off counts from the label."""
     vol = volume(v)
     if not sim:                                # kyle's own benchmark: past the recorded settings, repeat the nearest image
         off = tuple(a - o for a, o in zip(bench.clipk(vol, [a + o for a, o in zip(off, vol.opt)]), vol.opt))
@@ -575,7 +575,7 @@ def run_v4_ro(v, start):
 
 
 def run_dfd2_ro(v, start, **change):
-    """DfD v2, recorded only: a refused setting gives no frame and is left out of the fit (kyle_dfd/bench2.py, 3 lines).
+    """Fourier Focus, recorded only: a refused setting gives no frame and is left out of the fit (kyle_dfd/bench2.py, 3 lines).
     If the final setting itself was refused, the answer is the nearest recorded setting acquired (higher contrast on a tie)."""
     vol, cfg = volume(v), {**bench2.CFG, **change}
     steps, log, got = [], [], {}
@@ -652,13 +652,13 @@ RECORDED = {"bofocus_ro": {**FAIR["bofocus"], "name": "BO-Focus, recorded only",
             "bayes_ro": {**METHODS["bayes"], "name": "Bayesian search, recorded only", "group": "recorded"},
             "v4_ro": {**METHODS["v4"], "name": "Probe-jump v4, recorded only", "group": "recorded"},
             "rl_ro": {**METHODS["rl"], "name": "RL agent, recorded only", "group": "recorded"},
-            "dfd2_ro": {**FAIR["dfd2"], "name": "Depth from defocus v2, recorded only", "group": "recorded"},
+            "dfd2_ro": {**FAIR["dfd2"], "name": "Fourier Focus, recorded only", "group": "recorded"},
             "bayes80_ro": {**METHODS["bayes80"], "name": "Bayesian search with maps, recorded only", "group": "recorded"},
             "bayes_nb_ro": {**FAIR["bayes_nb"], "name": "Bayesian search, brightness divided out, recorded only", "group": "recorded"},
             "rl_nb_ro": {**FAIR["rl_nb"], "name": "RL agent, brightness divided out, recorded only", "group": "recorded"},
             "kms_ro": {**FAIR["kms"], "name": "Trained search, then climb, recorded only", "group": "recorded"},
             "kms_nb_ro": {**FAIR["kms_nb"], "name": "Trained search, then climb, brightness divided out, recorded only", "group": "recorded"},
-            "dfd2_notie_ro": {**FAIR["dfd2_notie"], "name": "Depth from defocus v2, no tie-break, recorded only", "group": "recorded"}}
+            "dfd2_notie_ro": {**FAIR["dfd2_notie"], "name": "Fourier Focus, no tie-break, recorded only", "group": "recorded"}}
 RUN.update(bayes_ro=run_bayes_ro, v4_ro=run_v4_ro, rl_ro=run_rl_ro, dfd2_ro=run_dfd2_ro, bayes80_ro=run_bayes80_ro,
            bayes_nb_ro=lambda v, s: run_bayes_ro(v, s, "lmin_over_mean2"), rl_nb_ro=lambda v, s: run_rl_ro(v, s, False),
            dfd2_notie_ro=lambda v, s: run_dfd2_ro(v, s, ties=0),

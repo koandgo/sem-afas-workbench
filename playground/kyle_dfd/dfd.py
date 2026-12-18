@@ -1,4 +1,4 @@
-"""Training-free depth-from-defocus (DfD) estimator for SEM autofocus / autostigmation.
+"""Training-free Fourier Focus estimator for SEM autofocus / autostigmation.
 
 Idea (extends kyle's spectral blur calibration, /dff/dff_lib.py):
   For two frames a, b of the same field, with Gaussian PSF covariances S_a, S_b,

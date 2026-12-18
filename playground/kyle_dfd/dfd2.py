@@ -1,4 +1,4 @@
-"""Training-free depth-from-defocus for SEM focus + stigmation, version 2 (numpy only).
+"""Training-free Fourier Focus for SEM focus + stigmation, version 2 (numpy only).
 
 Changes from dfd.py (v1)
  1. Noise. SEM noise is NOT white: it is low-passed along the fast scan line, so its power depends on |fx| only

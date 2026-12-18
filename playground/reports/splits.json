@@ -79,7 +79,7 @@
  },
  {
   "key": "dfd2",
-  "name": "Depth from defocus v2",
+  "name": "Fourier Focus",
   "trained": "Nothing. It calculates the answer from physics.",
   "chosen": "17 settings, over 30 combinations tried, all on the 25 samples from the choosing days.",
   "read": "The scoring days are the cleaner number, with one catch: the noise fix was worked out by studying samples 25 to 31, which are scoring days. Without those 7 samples, 8 remain.",
@@ -332,9 +332,9 @@
  },
  {
   "key": "dfd2_notie",
-  "name": "Depth from defocus v2, no tie-break",
+  "name": "Fourier Focus, no tie-break",
   "trained": "Nothing.",
-  "chosen": "As DfD v2, with the last contrast check turned off.",
+  "chosen": "As Fourier Focus, with the last contrast check turned off.",
   "read": "Shows what the score is without any help from brightness drift.",
   "exact": 75.8,
   "images": 14.0,
@@ -371,7 +371,7 @@
  },
  {
   "key": "dfd",
-  "name": "Depth from defocus v1 (old)",
+  "name": "Fourier Focus v1 (old)",
   "trained": "Nothing.",
   "chosen": "Set by hand. The samples used aren't recorded.",
   "read": "Replaced by version 2.",
@@ -819,7 +819,7 @@
  },
  {
   "key": "dfd2_ro",
-  "name": "Depth from defocus v2, recorded only",
+  "name": "Fourier Focus, recorded only",
   "trained": "Nothing. It calculates the answer from physics.",
   "chosen": "17 settings, over 30 combinations tried, all on the 25 samples from the choosing days.",
   "read": "The scoring days are the cleaner number, with one catch: the noise fix was worked out by studying samples 25 to 31, which are scoring days. Without those 7 samples, 8 remain.",
@@ -932,9 +932,9 @@
  },
  {
   "key": "dfd2_notie_ro",
-  "name": "Depth from defocus v2, no tie-break, recorded only",
+  "name": "Fourier Focus, no tie-break, recorded only",
   "trained": "Nothing.",
-  "chosen": "As DfD v2, with the last contrast check turned off.",
+  "chosen": "As Fourier Focus, with the last contrast check turned off.",
   "read": "Shows what the score is without any help from brightness drift.",
   "exact": 71.7,
   "images": 15.3,

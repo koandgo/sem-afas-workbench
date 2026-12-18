@@ -579,7 +579,7 @@
   },
   {
    "key": "dfd2",
-   "name": "Depth from defocus v2",
+   "name": "Fourier Focus",
    "by": "kyle",
    "main": true,
    "n": 25346,
@@ -2561,7 +2561,7 @@
   },
   {
    "key": "dfd2_notie",
-   "name": "Depth from defocus v2, no tie-break",
+   "name": "Fourier Focus, no tie-break",
    "by": "kyle",
    "main": false,
    "n": 2000,
@@ -2601,7 +2601,7 @@
    },
    "once": "None",
    "trained": "Nothing.",
-   "chosen": "As DfD v2, with the last contrast check turned off.",
+   "chosen": "As Fourier Focus, with the last contrast check turned off.",
    "read": "Shows what the score is without any help from brightness drift.",
    "n_used": 25,
    "tuned_on": {
@@ -2847,7 +2847,7 @@
   },
   {
    "key": "dfd",
-   "name": "Depth from defocus v1 (old)",
+   "name": "Fourier Focus v1 (old)",
    "by": "kyle",
    "main": false,
    "n": 2000,
@@ -6259,7 +6259,7 @@
   },
   {
    "key": "dfd2_ro",
-   "name": "Depth from defocus v2, recorded only",
+   "name": "Fourier Focus, recorded only",
    "by": "kyle",
    "main": false,
    "n": 2000,
@@ -7113,7 +7113,7 @@
   },
   {
    "key": "dfd2_notie_ro",
-   "name": "Depth from defocus v2, no tie-break, recorded only",
+   "name": "Fourier Focus, no tie-break, recorded only",
    "by": "kyle",
    "main": false,
    "n": 2000,
@@ -7153,7 +7153,7 @@
    },
    "once": "None",
    "trained": "Nothing.",
-   "chosen": "As DfD v2, with the last contrast check turned off.",
+   "chosen": "As Fourier Focus, with the last contrast check turned off.",
    "read": "Shows what the score is without any help from brightness drift.",
    "n_used": 25,
    "tuned_on": {
@@ -8036,7 +8036,7 @@
    }
   },
   {
-   "name": "Depth from defocus v2",
+   "name": "Fourier Focus",
    "knows": "Isn't told the edges. It expects the best setting near the start: usually within 3 focus steps and 2 stigmator steps.",
    "verdict": "Fair",
    "done": "Its own benchmark repeated the edge image outside the grid. It now gets the same simulated images as everyone else.",
@@ -8045,7 +8045,7 @@
     "images": 15.1,
     "n": 2000
    },
-   "before_name": "Depth from defocus v2, edge copies",
+   "before_name": "Fourier Focus, edge copies",
    "after": {
     "exact": 85.0,
     "images": 15.0,
@@ -8053,7 +8053,7 @@
    }
   },
   {
-   "name": "Depth from defocus v1 (old)",
+   "name": "Fourier Focus v1 (old)",
    "knows": "Never asks for a setting outside the grid, because it is told where the grid ends.",
    "verdict": "Unfair, not fixed",
    "done": "Replaced by version 2. Kept only on the baseline page.",
@@ -8158,7 +8158,7 @@
    "refused": 37.2
   },
   {
-   "name": "Depth from defocus v2",
+   "name": "Fourier Focus",
    "how": "The refused setting is left out of the fit. If the final setting was refused, the nearest recorded setting acquired is the answer.",
    "with": {
     "exact": 85.0,
@@ -8203,8 +8203,8 @@
    "refused": 40.8
   },
   {
-   "name": "Depth from defocus v2, no tie-break",
-   "how": "As DfD v2.",
+   "name": "Fourier Focus, no tie-break",
+   "how": "As Fourier Focus.",
    "with": {
     "exact": 75.8,
     "images": 14.0,
@@ -8302,7 +8302,7 @@
    }
   },
   {
-   "name": "Depth from defocus v2, last contrast check off",
+   "name": "Fourier Focus, last contrast check off",
    "with": {
     "exact": 83.7,
     "images": 15.0,

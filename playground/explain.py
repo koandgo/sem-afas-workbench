@@ -1,4 +1,4 @@
-"""Numbers for the DfD explainer page (ui/dfd-explained), from the recorded images and kyle's own DfD code."""
+"""Numbers for the Fourier Focus explainer page (ui/dfd-explained), from the recorded images and kyle's own Fourier Focus code."""
 from functools import lru_cache
 
 import numpy as np
@@ -107,7 +107,7 @@ def spectrum(v, at, ref):
 
 
 def trace(v, start):
-    """One DfD v2 run with the answer it held after every fit, in steps from the start."""
+    """One Fourier Focus run with the answer it held after every fit, in steps from the start."""
     check(v, start)
     log = []
     with M.LOCK:
