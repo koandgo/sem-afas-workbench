@@ -64,7 +64,10 @@ def params(kind):
 @lru_cache(maxsize=None)
 def model(day, kind):
     m, S, *_ = mods()
-    import torch
+    try:
+        import torch
+    except ImportError:
+        raise RuntimeError("This search needs PyTorch, which is optional. Install it with: pip install torch") from None
     p = params(kind)
     train = m.training(day, p)
     assert train and all(S.DAY[u] != day for u in train)

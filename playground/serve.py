@@ -41,7 +41,8 @@ def find_data(given):
         if (p / "volumes.csv").is_file() and any(p.glob("vol_*/dataset_labels.csv")):
             return p.resolve()
     sys.exit("SEM-FASTGym images not found. Looked in:\n" + "".join(f"    {p}\n" for p in places) +
-             "Point to the folder that holds volumes.csv and vol_01, vol_02, ...:\n\n    python playground/serve.py --data FOLDER\n\n"
+             "Download the images (about 2.6 GB) with:\n\n    python playground/get_data.py\n\n"
+             "or point to a folder that already holds volumes.csv and vol_01, vol_02, ...:\n\n    python playground/serve.py --data FOLDER\n\n"
              "Dataset: https://doi.org/10.5281/zenodo.25042491")
 
 
