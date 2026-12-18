@@ -84,7 +84,9 @@ const val=(i,a)=>{const d=G.dac[i],n=d.length;return Math.round(a<0?d[0]+a*(d[1]
 const rel=(i,a,b)=>sg(val(i,a)-val(i,b[i])),SHORT=["dZ focus","dSx","dSy"];
 const pos=a=>AX.map((n,i)=>`${n} ${dac(i,a[i])}`).join(", "),away=o=>sum(o)?`${sum(o)} step${sum(o)==1?"":"s"} from the expert-selected setting (${AX.map((n,i)=>n+" "+sg(o[i])).join(", ")})`:"at the expert-selected setting";
 // What each search is given, shown under its view.
-const EDGE=" Blank cells have not been acquired. Grid bounds are not provided.",KNOWS={bayes_fair:"Input per image: one sharpness score (gradient energy, not brightness-normalised). Also uses the setting changes it commanded. No training.",
+const EDGE=" Blank cells have not been acquired. Grid bounds are not provided.",KNOWS={bofocus:"Input per image: one sharpness score (gradient energy, not brightness-normalised). Also uses the setting changes it commanded. No training. Stop rule and step size calibrated on DeepFocus training fields (stops when no neighbour has a 5% chance of being sharper).",
+ bofocus_nb:"As BO-Focus, with the sharpness score divided by squared mean brightness. No training.",
+ bayes_fair:"Input per image: one sharpness score (gradient energy, not brightness-normalised). Also uses the setting changes it commanded. No training. The uncalibrated settings: stops at 10%, full step.",
  v4:"Input per image: 134 image features, compared between images; brightness level excluded. Also uses the setting changes it commanded. Models trained on other recording days (see badge).",
  rl:"Input per image: two sharpness scores (not brightness-normalised), relative to the start, the last five images and acquired neighbours; also the setting changes it commanded. Policy network trained on recorded volumes (see badge).",
  dfd2:"Input per image: binned power spectrum, noise spectrum and normalised variance (contrast). Also uses the setting changes it commanded. Prior: optimum near the start. No training.",
@@ -94,7 +96,7 @@ const EDGE=" Blank cells have not been acquired. Grid bounds are not provided.",
  rl_nb:"As the RL agent, with both scores normalised by image brightness. The policy was not trained on normalised scores.",
  kms:"Input per image: 3 learned mixes of 137 image features and gradient energy for the first 4 requests, then two sharpness scores (not brightness-normalised) for the climb. Also uses the setting changes it commanded. Maps learned on other recording days.",
  kms_nb:"As the trained search, with brightness-free features and scores divided by squared mean brightness."};
-let M={},VOLS=[],G=null,start=[0,0,0],method="bayes_fair",R=[],k=1,timer=0,job=0;
+let M={},VOLS=[],G=null,start=[0,0,0],method="bofocus",R=[],k=1,timer=0,job=0;
 async function get(u){const r=await fetch(u),d=await r.json();if(!r.ok)throw Error(d.error||r.statusText);return d}
 
 // One slice of the settings. v runs down, h runs across (0 focus, 1 stigmator X, 2 stigmator Y); the third knob is held at at[g].
@@ -181,7 +183,7 @@ async function go(ms){const j=++job;clear();busy(true,"Running.");const at=[...s
    <div class="strip" aria-label="Images the search has taken"></div></div></section>`).join("");
   [...$("runs").children].forEach((e,i)=>["sees","truth"].forEach(z=>{const c=e.querySelector(`.${z} canvas`);if(c)grab(c)}));R.forEach(q=>q.steps.forEach(s=>{new Image().src=pic(s)}));busy(false);draw();play();$("out").scrollIntoView({behavior:"smooth",block:"start"})
  }catch(e){if(j==job)busy(false,"Run failed: "+e.message)}}
-$("run").onclick=()=>go([method]);$("all").onclick=()=>go(["bayes_fair","v4","rl","dfd2"]);
+$("run").onclick=()=>go([method]);$("all").onclick=()=>go(["bofocus","v4","rl","dfd2"]);
 
 function verdict(q){const n=`${q.images} image${q.images==1?"":"s"}`;
  if(q.exact)return `<b>✓ Exact: stopped at the expert-selected setting after ${n}</b>`;
@@ -195,7 +197,7 @@ function draw(){CUBES=[];$("at").value=k;
   f(".sees .big").innerHTML=picture(s,q,true);f(".sees .count").textContent=`${n} image${n==1?"":"s"} acquired`;
   f(".now").innerHTML=AX.map((a,i)=>`<div><small>${a}, from start</small><b>${rel(i,s.at[i],q.start)}</b></div>`).join("");
   f(".off").innerHTML=AX.map((a,i)=>`<div><small>${a}, from expert</small><b>${dac(i,s.at[i])}</b></div>`).join("");
-  f(".think").innerHTML=esc(s.note||"Starting image")+(/^bayes\d*_fair$/.test(q.method)&&s.score!=null?`<br>Sharpness score: ${Math.round(100*s.score/best(S))}% of the highest acquired`:"")+(done&&q.outcome=="stopped"?"<br><b>Search terminated; final setting.</b>":"");
+  f(".think").innerHTML=esc(s.note||"Starting image")+(/^(bayes\d*_fair|bofocus(_nb)?)$/.test(q.method)&&s.score!=null?`<br>Sharpness score: ${Math.round(100*s.score/best(S))}% of the highest acquired`:"")+(done&&q.outcome=="stopped"?"<br><b>Search terminated; final setting.</b>":"");
   f(".verdict").className="say verdict"+(done?q.exact?" ok":" bad":"");f(".verdict").innerHTML=done?verdict(q):"Now "+away(s.off);
   f(".mine").innerHTML=two(false);f(".all").innerHTML=two(true);CUBES.push([f(".sees canvas"),o]);CUBES.push([f(".truth canvas"),{...o,truth:true}]);
   const strip=f(".strip");while(strip.children.length>n)strip.lastChild.remove();
@@ -212,6 +214,6 @@ addEventListener("keydown",e=>{if(!R.length||/INPUT|SELECT/.test(e.target.tagNam
 (async()=>{try{const d=await get("/api/methods");M=d.methods;VOLS=d.volumes;
  $("vol").innerHTML=VOLS.map(v=>`<option value="${v.vol}">${v.vol}: ${v.shape.join("×")} settings, ${v.date}${v.mag?`, ${(+v.mag).toLocaleString("en")}×`:""}</option>`).join("");
  for(const[key,m]of Object.entries(M)){if(m.group!="main"){$("variant").insertAdjacentHTML("beforeend",`<option value="${key}">${esc(m.name)}</option>`);continue}const b=document.createElement("button");b.textContent=m.name+(m.experimental?" (experimental)":"");b.setAttribute("aria-pressed",key==method);b.onclick=()=>{method=key;$("variant").value="";[...$("methods").children].forEach(c=>c.setAttribute("aria-pressed",c==b))};$("methods").append(b)}
- $("variant").onchange=e=>{const b=[...$("methods").children];method=e.target.value||"bayes_fair";b.forEach((c,i)=>c.setAttribute("aria-pressed",!e.target.value&&i==0))};
+ $("variant").onchange=e=>{const b=[...$("methods").children];method=e.target.value||"bofocus";b.forEach((c,i)=>c.setAttribute("aria-pressed",!e.target.value&&i==0))};
  await load(VOLS[0].vol);if(d.api!=4)busy(true,"This page is newer than the running server. Stop serve.py with Ctrl+C, start it again, then refresh.")}catch(e){busy(true,"Could not load the samples: "+e.message)}})();
 </script></html>

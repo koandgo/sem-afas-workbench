@@ -53,19 +53,26 @@ METHODS = {
 # Every method under one set of rules: nobody is told where the recorded settings end. Settings up to 2 steps past them give
 # the benchmark's simulated image, and going further ends the run as a failure (the team's night/SCORING.md).
 FAIR = {
-    "bayes_fair": {**METHODS["bayes"], "group": "main"},
+    "bofocus": {"name": "BO-Focus", "by": "Kohen", "cap": 25, "group": "main"},
     "v4": {**METHODS["v4"], "group": "main"},
     "rl": {**METHODS["rl"], "group": "main"},
     "dfd2": {"name": "Depth from defocus v2", "by": "kyle", "cap": 50, "group": "main"},
-    "bayes80_fair": {**METHODS["bayes80"], "group": "main"},
+    "bofocus_nb": {"name": "BO-Focus, brightness divided out", "by": "Kohen", "cap": 25, "group": "variant"},
+    "bayes_fair": {"name": "Bayesian search, uncalibrated (10% stop, full step)", "by": "Kohen", "cap": 25, "group": "variant"},
+    "bayes_nb": {"name": "Bayesian search, uncalibrated, brightness divided out", "by": "Kohen", "cap": 25, "group": "variant"},
+    "bayes80_fair": {**METHODS["bayes80"], "group": "variant"},
     "dfd2_notie": {"name": "Depth from defocus v2, no tie-break", "by": "kyle", "cap": 50, "group": "variant"},
-    "bayes_nb": {"name": "Bayesian search, brightness divided out", "by": "Kohen", "cap": 25, "group": "variant"},
     "rl_nb": {"name": "RL agent, brightness divided out", "by": "SEM-FASTGym", "cap": rl_agent.MAX_IMAGES, "group": "variant"},
 }
 FAIR.update({
-    "kms": {"name": "Trained search, then climb", "by": "Kohen", "cap": 25, "group": "main"},
+    "kms": {"name": "Trained search, then climb", "by": "Kohen", "cap": 25, "group": "variant"},
     "kms_nb": {"name": "Trained search, then climb, brightness divided out", "by": "Kohen", "cap": 25, "group": "variant"},
 })
+# BO-Focus is Kohen's calibrated Bayesian search: the same code as bayes_fair (untrained_search/code/combined.py, unchanged since the
+# pinned commit) with the stop threshold and step size calibrated on the DeepFocus training fields, as in the paper's runs
+# (koandgo/untrained-search, untrained_search/code/h2h_ours.py): stop when no neighbour has a 5% chance of being sharper, and a
+# half step as the search's idea of one step. combined.py reads these at import as GAP and GPS; they are set per run below.
+BO_FOCUS = {"GAP": 0.05, "GPS": 0.5}
 # Only for the before and after comparison in reports/
 CHECKS = {"bayes80_nb": {"name": "Bayesian search with maps, brightness divided out (needs a level shift only its GPU version has)", "by": "Kohen", "cap": 25, "group": "check"},
           "dfd2_edge": {"name": "Depth from defocus v2, edge copies", "by": "kyle", "cap": 50, "group": "check"},
@@ -395,6 +402,21 @@ RUN = {"bayes": run_bayes, "v4": run_v4, "rl": run_rl, "dfd": run_dfd, "bayes80"
        "rl_nb": lambda v, s: run_rl(v, s, False), "v4_all40": lambda v, s: run_v4(v, s, True)}
 
 
+def bo_focus(run_fn):
+    """Run one of the Bayesian-search adapters with BO-Focus's calibrated stop and step, then put the defaults back."""
+    def run_calibrated(v, start, *a, **kw):
+        old = combined.GAP, combined.GPS
+        combined.GAP, combined.GPS = BO_FOCUS["GAP"], BO_FOCUS["GPS"]
+        try:
+            return run_fn(v, start, *a, **kw)
+        finally:
+            combined.GAP, combined.GPS = old
+    return run_calibrated
+
+
+RUN.update(bofocus=bo_focus(run_bayes_fair), bofocus_nb=lambda v, s: bo_focus(run_bayes_fair)(v, s, "lmin_over_mean2"))
+
+
 # ---------------------------------------------------------------- recorded images only
 # Kohen's head-to-head rules (koandgo/untrained-search 3a85fc5, untrained_search/results/h2h/RULES.md, rule 2): asking for a
 # setting that was never recorded costs one image and returns nothing; the run goes on. No simulated images, and no method
@@ -607,7 +629,9 @@ RUN.update(kms=run_kms, kms_nb=lambda v, s: run_kms(v, s, "out"), kms_ro=lambda 
            kms_nb_ro=lambda v, s: run_kms(v, s, "out", sim=False))
 
 
-RECORDED = {"bayes_ro": {**METHODS["bayes"], "name": "Bayesian search, recorded only", "group": "recorded"},
+RECORDED = {"bofocus_ro": {**FAIR["bofocus"], "name": "BO-Focus, recorded only", "group": "recorded"},
+            "bofocus_nb_ro": {**FAIR["bofocus_nb"], "name": "BO-Focus, brightness divided out, recorded only", "group": "recorded"},
+            "bayes_ro": {**METHODS["bayes"], "name": "Bayesian search, recorded only", "group": "recorded"},
             "v4_ro": {**METHODS["v4"], "name": "Probe-jump v4, recorded only", "group": "recorded"},
             "rl_ro": {**METHODS["rl"], "name": "RL agent, recorded only", "group": "recorded"},
             "dfd2_ro": {**FAIR["dfd2"], "name": "Depth from defocus v2, recorded only", "group": "recorded"},
@@ -619,7 +643,8 @@ RECORDED = {"bayes_ro": {**METHODS["bayes"], "name": "Bayesian search, recorded 
             "dfd2_notie_ro": {**FAIR["dfd2_notie"], "name": "Depth from defocus v2, no tie-break, recorded only", "group": "recorded"}}
 RUN.update(bayes_ro=run_bayes_ro, v4_ro=run_v4_ro, rl_ro=run_rl_ro, dfd2_ro=run_dfd2_ro, bayes80_ro=run_bayes80_ro,
            bayes_nb_ro=lambda v, s: run_bayes_ro(v, s, "lmin_over_mean2"), rl_nb_ro=lambda v, s: run_rl_ro(v, s, False),
-           dfd2_notie_ro=lambda v, s: run_dfd2_ro(v, s, ties=0))
+           dfd2_notie_ro=lambda v, s: run_dfd2_ro(v, s, ties=0),
+           bofocus_ro=bo_focus(run_bayes_ro), bofocus_nb_ro=lambda v, s: bo_focus(run_bayes_ro)(v, s, "lmin_over_mean2"))
 
 
 # ---------------------------------------------------------------- what the page gets
