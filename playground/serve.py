@@ -100,6 +100,8 @@ class Handler(BaseHTTPRequestHandler):
                     self.send(200, (UI / part[1] / "index.html").read_bytes(), "text/html; charset=utf-8")
             elif u.path == "/api/methods":
                 self.json({"api": 4, "methods": M.FAIR, "volumes": volume_list()})
+            elif u.path == "/api/paper":     # the paper's Table 1 and 2 protocols, for the presentation (reports/data/paper_protocol.json)
+                self.json(json.loads((REPORTS / "data" / "paper_protocol.json").read_text()))
             elif u.path == "/api/results":
                 self.json(json.loads((REPORTS / "results.json").read_text()))
             elif u.path.startswith("/sim/") and u.path.endswith(".png"):

@@ -129,7 +129,7 @@ const SLIDES=[
  {kind:"setup",title:"Initial settings"},
  {kind:"run",title:"Search replay"},
  {kind:"compare",title:"Four methods, same start",methods:PRESENT_METHODS.map(m=>m.run)},
- {kind:"chart",title:"Success vs images needed",chart:"xytest"},
+ {kind:"chart",title:"Success vs images needed",chart:"paper1"},
  {kind:"placeholder",title:"Benchmarking to New Materials and Instruments",ph:"Results page like the previous one (exact hit, images) for the DeepFocus data and Kevin's STEM images",
   foot:["DeepFocus: Schubert, Saxena & Kornfeld, Nat. Commun. (2024), doi:10.1038/s41467-024-45042-3",{t:"STEM images: ",ph:"Kevin, full name"}]},
  {kind:"text",title:"Next Steps and Review:",left:[{t:"Problems with the dataset and how some models ",ph:"sentence incomplete in the skeleton"}],
@@ -144,6 +144,8 @@ const SLIDES=[
 // Not shown. Move an entry into SLIDES to show it again.
 const APPENDIX=[
  {kind:"bofocus",title:"Hocus Focus · How likely is a sharper image?"},
+ {kind:"chart",title:"Success vs images needed (recorded images only)",chart:"paper2"},
+ {kind:"chart",title:"Success vs images needed (Testing data)",chart:"xytest"},
  {kind:"chart",title:"Exact-hit rate, testing data",chart:"scoring"},
  {kind:"chart",title:"Accuracy vs images acquired",chart:"scatter"},
  {kind:"chart",title:"Compute per run",chart:"ms"},
@@ -397,34 +399,41 @@ const MARK=["circle","square","diamond","triangle"];
 function marker(k,x,y,r,fill){const st=`fill="${fill}" stroke="#000" stroke-width="4"`;
  return k=="square"?`<rect x="${x-r*.85}" y="${y-r*.85}" width="${r*1.7}" height="${r*1.7}" ${st}/>`:k=="diamond"?`<path d="M${x} ${y-r*1.2}L${x+r*1.2} ${y}L${x} ${y+r*1.2}L${x-r*1.2} ${y}Z" ${st}/>`:
   k=="triangle"?`<path d="M${x} ${y-r*1.15}L${x+r*1.1} ${y+r*.8}L${x-r*1.1} ${y+r*.8}Z" ${st}/>`:`<circle cx="${x}" cy="${y}" r="${r}" ${st}/>`}
-function xytest(){const P=main().filter(m=>m.scoring&&m.scoring.exact!=null),L=150,R=70,T=60,B=110,
- xs=P.map(m=>m.scoring.images),ylo=Math.min(...P.map(m=>(m.ci_scoring||[m.scoring.exact])[0])),
- x0=Math.max(0,Math.floor(Math.min(...xs)/5)*5-5),x1=Math.ceil(Math.max(...xs)/5)*5+5,y0=Math.max(0,Math.floor(ylo/10)*10-10),
- X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-(v-y0)/(100-y0)*(H-T-B);
+// success vs images: one point per method; d = {key,exact,images,lo,hi (success bar),xlo,xhi (images bar)}
+function xyplot(D,note,foot=""){const L=150,R=70,T=foot?92:60,B=110,
+ x0=Math.max(0,Math.floor(Math.min(...D.map(d=>d.xlo??d.images)))-1),x1=Math.ceil(Math.max(...D.map(d=>d.xhi??d.images)))+2,
+ y0=Math.max(0,Math.floor(Math.min(...D.map(d=>d.lo??d.exact))/10)*10-10),X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-(v-y0)/(100-y0)*(H-T-B);
  let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="font-size:20px">`;
- for(let t=x0;t<=x1;t+=(x1-x0>20?5:2.5))s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${H-B}" stroke="#e4e4e4" stroke-width="2"/><text x="${X(t)}" y="${H-B+34}" text-anchor="middle" style="fill:#555">${t}</text>`;
+ for(let t=x0;t<=x1;t+=(x1-x0>20?5:x1-x0>10?2:1))s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${H-B}" stroke="#e4e4e4" stroke-width="2"/><text x="${X(t)}" y="${H-B+34}" text-anchor="middle" style="fill:#555">${t}</text>`;
  for(let t=y0;t<=100;t+=10)s+=`<line x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}" stroke="#e4e4e4" stroke-width="2"/><text x="${L-14}" y="${Y(t)+7}" text-anchor="end" style="fill:#555">${t}%</text>`;
  s+=`<rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="none" stroke="#000" stroke-width="4"/>
   <text x="${(L+W-R)/2}" y="${H-28}" text-anchor="middle" style="font-weight:700;font-size:22px">Average number of images needed</text>
   <text transform="translate(44 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle" style="font-weight:700;font-size:22px">Success (%)</text>
   <text x="${L}" y="${T-18}" style="font-weight:700;fill:#444;font-size:22px">↖ Better: more successes, fewer images</text>
-  <text x="${W-R}" y="${T-18}" text-anchor="end" style="fill:#555">Testing data · 15 samples · bars show the 95% range</text>`;
- const pts=P.map(m=>({m,px:X(m.scoring.images),py:Y(m.scoring.exact),c:m.ci_scoring}));
- // keep-out boxes: markers, error bars, the "Better" note; each label takes the first free spot around its point
- const busy=[];pts.forEach(p=>{busy.push([p.px-22,p.py-22,p.px+22,p.py+22]);if(p.c)busy.push([p.px-14,Y(p.c[1]),p.px+14,Y(p.c[0])])});
+  <text x="${W-R}" y="${foot?T-46:T-18}" text-anchor="end" style="fill:#555">${esc(note)}</text><text x="${W-R}" y="${T-18}" text-anchor="end" style="fill:#555">${esc(foot)}</text>`;
+ const pts=D.map(d=>({...d,px:X(d.images),py:Y(d.exact)}));
+ // keep-out boxes: markers and bars; each label takes the first free spot around its point
+ const busy=[];pts.forEach(p=>{busy.push([p.px-22,p.py-22,p.px+22,p.py+22]);if(p.lo!=null)busy.push([p.px-14,Y(p.hi),p.px+14,Y(p.lo)]);if(p.xlo!=null)busy.push([X(p.xlo),p.py-14,X(p.xhi),p.py+14])});
  const hit=(a,b)=>a[0]<b[2]&&b[0]<a[2]&&a[1]<b[3]&&b[1]<a[3],CW=14.4,LH=30;
- const lab=pts.map(p=>{const t2=`${p.m.scoring.exact.toFixed(1)}% · ${p.m.scoring.images.toFixed(1)} images`,w=Math.max(nm(p.m).length,t2.length)*CW,h=2*LH;
-  const cand=[[p.px+34,p.py-h/2],[p.px+64,p.py-h/2],[p.px-34-w,p.py-h/2],[p.px-w/2,p.py-34-h],[p.px-w/2,p.py+34],[p.px+34,p.py-h-10],[p.px+34,p.py+10],[p.px-34-w,p.py-h-10],[p.px-34-w,p.py+10]];
+ const lab=[...pts].sort((a,b)=>a.px-b.px).map(p=>{const name=PRESENT_METHODS.find(q=>q.key==p.key)?.name||p.key,t2=`${p.exact.toFixed(1)}% · ${p.images.toFixed(1)} images`,w=Math.max(name.length,t2.length)*CW,h=2*LH;
+  const cand=[...(p.lo!=null?[[p.px-w/2,Y(p.lo)+14]]:[]),[p.px+34,p.py-h/2],[p.px+64,p.py-h/2],[p.px-34-w,p.py-h/2],[p.px+34,p.py-h-10],[p.px+34,p.py+10],[p.px-34-w,p.py-h-10],[p.px-34-w,p.py+10],[p.px-w/2,p.py-34-h],[p.px-w/2,p.py+34],[p.px+64,p.py-h-20],[p.px+64,p.py+20],[p.px+34,p.py+60],[p.px-34-w,p.py+60],[p.px+34,p.py+110],[p.px-34-w,p.py+110]];
   let at=cand.find(([x,y])=>{const r=[x-6,y-4,x+w+6,y+h+4];return x>L+4&&x+w<W-R-4&&y>T+4&&y+h<H-B-4&&!busy.some(b=>hit(r,b))})||cand[0];
-  busy.push([at[0]-6,at[1]-4,at[0]+w+6,at[1]+h+4]);return {p,x:at[0],y:at[1],t2}});
- pts.forEach(({px,c})=>{if(c)s+=`<path d="M${px} ${Y(c[0])}V${Y(c[1])}M${px-12} ${Y(c[0])}h24M${px-12} ${Y(c[1])}h24" stroke="#000" stroke-width="3" fill="none"/>`});
- pts.forEach(p=>s+=marker(MARK[PRESENT_METHODS.findIndex(q=>q.key==p.m.key)]||"circle",p.px,p.py,17,col(p.m.key)));
- lab.forEach(({p,x,y,t2})=>s+=`<text x="${x}" y="${y+24}" style="font-weight:700;font-size:24px">${esc(nm(p.m))}</text><text x="${x}" y="${y+24+LH}" style="font-size:22px;fill:#333">${t2}</text>`);
+  busy.push([at[0]-6,at[1]-4,at[0]+w+6,at[1]+h+4]);return {p,name,x:at[0],y:at[1],t2}});
+ pts.forEach(p=>{if(p.lo!=null)s+=`<path d="M${p.px} ${Y(p.lo)}V${Y(p.hi)}M${p.px-12} ${Y(p.lo)}h24M${p.px-12} ${Y(p.hi)}h24" stroke="#000" stroke-width="3" fill="none"/>`;
+  if(p.xlo!=null)s+=`<path d="M${X(p.xlo)} ${p.py}H${X(p.xhi)}M${X(p.xlo)} ${p.py-12}v24M${X(p.xhi)} ${p.py-12}v24" stroke="#000" stroke-width="3" fill="none"/>`});
+ pts.forEach(p=>s+=marker(MARK[PRESENT_METHODS.findIndex(q=>q.key==p.key)]||"circle",p.px,p.py,17,col(p.key)));
+ lab.forEach(({name,x,y,t2})=>s+=`<text x="${x}" y="${y+24}" style="font-weight:700;font-size:24px">${esc(name)}</text><text x="${x}" y="${y+24+LH}" style="font-size:22px;fill:#333">${t2}</text>`);
  return s+"</svg>"}
+const xytest=()=>xyplot(main().filter(m=>m.scoring&&m.scoring.exact!=null).map(m=>({key:m.key,exact:m.scoring.exact,images:m.scoring.images,...(m.ci_scoring?{lo:m.ci_scoring[0],hi:m.ci_scoring[1]}:{})})),"Testing data · 15 samples · bars show the 95% range");
+// the paper's protocols (reports/data/paper_protocol.json). Hocus Focus and RL match the paper's Tables 1-2; Probe Jump and Fourier Focus are not in the paper (our runs on the same starts and rules): bars are ± one SD between samples, clipped to 0-100%
+let PAPER=null;
+const xypaper=t=>{const T=PAPER[t];return xyplot(PRESENT_METHODS.map(p=>T.methods[p.key]&&{key:p.key,...T.methods[p.key]}).filter(Boolean).map(d=>({key:d.key,exact:d.exact,images:d.images,lo:Math.max(0,d.exact-d.exact_sd),hi:Math.min(100,d.exact+d.exact_sd),sd:d.images_sd})),
+ t=="table1"?"Benchmark rules · 2,000 starts · 25-image limit · bars: success ± SD over 40 samples":"Recorded images only · 1,794 starts · 30 test samples · bars: ± SD","Probe Jump, Fourier Focus: our runs, same starts and rules")};
 function chart(i){const c=SLIDES[i].chart,box=S(i).querySelector("[data-chart]");if(!RES){box.innerHTML='<div class="pending">Loading results…</div>';return}
  if(c=="scoring")box.innerHTML=hbars(main().map(m=>({key:m.key,label:nm(m),v:m.scoring&&m.scoring.exact,ci:m.ci_scoring})).sort((a,b)=>b.v-a.v),{max:100});
  else if(c=="scatter")box.innerHTML=xy();
  else if(c=="xytest")box.innerHTML=xytest();
+ else if(c=="paper1"||c=="paper2"){if(!PAPER){box.innerHTML='<div class="pending">Loading…</div>';get("/api/paper").then(d=>{PAPER=d;if(cur===i)chart(i)}).catch(e=>status(e.message));return}box.innerHTML=xypaper(c=="paper1"?"table1":"table2")}
  else if(c=="ms")box.innerHTML=hbars(main().filter(m=>m.cpu_ms).map(m=>({key:m.key,label:nm(m),v:m.cpu_ms.median})).sort((a,b)=>a.v-b.v),{max:Math.max(...main().filter(m=>m.cpu_ms).map(m=>m.cpu_ms.median))*1.15,unit:" ms",dec:0});
 }
 
