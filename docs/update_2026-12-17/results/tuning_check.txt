@@ -1,0 +1,6 @@
+  recounted: 0 of 2000 runs change by one image
+DeepFocus-tuned (0.05/0.5): exact 92.7 ± 22.1 | ±1 95.5 ± 16.0 | images 14.0 ± 1.4
+FASTGym-tuned (0.02/0.75): exact 93.2 ± 21.6 | ±1 95.8 ± 15.4 | images 14.8 ± 1.4
+  change exact: +0.50 (95% +0.20 to +0.85)
+  change ±1: +0.30 (95% +0.05 to +0.60)
+  change images: +0.80 (95% +0.67 to +0.93)
