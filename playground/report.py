@@ -36,12 +36,14 @@ SPLITS = {
     "bayes80_fair": ("Sharpness maps of 32 samples. The other 8 are scored, over 5 folds. Same-day samples are on both sides.", "11 settings chosen on 20 samples, then frozen (bayes_search/source/config/sets.json).",
                      "The other 20 samples had no part in choosing settings, but all 40 have been looked at since.", TUNE),
 }
-SPLITS["bayes_nb"], SPLITS["bayes80_nb"], SPLITS["rl_nb"] = SPLITS["bayes_fair"], SPLITS["bayes80_fair"], SPLITS["rl"]
-NAMES = {"rl_heldout": "RL agent, held out", "rl": "RL agent, as published", "v4": "Probe-jump v4, day held out", "v4_all40": "Probe-jump v4, trained on all 40", "dfd": "Depth from defocus v1 (old)",
+SPLITS["bofocus"] = ("Nothing. It starts from zero on every sample.", "Search neighbourhood chosen on 10 samples (2, 6, 10, 15, 19, 22, 26, 30, 34, 38), as for the uncalibrated search; then the stop rule (5%) and step size (half a step) calibrated on the 40 DeepFocus training fields, a different SEM.",
+                     "The other 30 samples had no part in choosing settings, though they were looked at lightly during development.", DESIGN)
+SPLITS["bayes_nb"], SPLITS["bayes80_nb"], SPLITS["rl_nb"], SPLITS["bofocus_nb"] = SPLITS["bayes_fair"], SPLITS["bayes80_fair"], SPLITS["rl"], SPLITS["bofocus"]
+NAMES = {"bofocus": "BO-Focus", "bofocus_nb": "BO-Focus, brightness divided out", "bayes_fair": "Bayesian search, uncalibrated", "bayes_nb": "Bayesian search, uncalibrated, brightness divided out", "rl_heldout": "RL agent, held out", "rl": "RL agent, as published", "v4": "Probe-jump v4, day held out", "v4_all40": "Probe-jump v4, trained on all 40", "dfd": "Depth from defocus v1 (old)",
          "bayes": "Bayesian search, requests refused", "bayes80": "Bayesian search with maps, as released", "dfd2_edge": "Depth from defocus v2, edge copies"}
-MAIN = ["v4", "bayes_fair", "dfd2", "bayes80_fair", "rl_heldout", "rl"]
-OTHER = ["dfd2_notie", "dfd", "v4_all40", "bayes_nb", "rl_nb"]   # bayes80_nb left out: it needs a brightness-level shift only the GPU version has (bayes_search/REPRODUCE.md)
-ONCE = {"v4": "About 6.5 minutes of training per held-out day, 45 minutes for all 7 (6 threads)", "v4_all40": "One training run", "bayes_fair": "None", "bayes_nb": "None", "dfd2": "None", "dfd2_notie": "None", "dfd": "None",
+MAIN = ["v4", "bofocus", "dfd2", "bayes_fair", "bayes80_fair", "rl_heldout", "rl"]
+OTHER = ["dfd2_notie", "dfd", "v4_all40", "bofocus_nb", "bayes_nb", "rl_nb"]   # bayes80_nb left out: it needs a brightness-level shift only the GPU version has (bayes_search/REPRODUCE.md)
+ONCE = {"bofocus": "None", "bofocus_nb": "None", "v4": "About 6.5 minutes of training per held-out day, 45 minutes for all 7 (6 threads)", "v4_all40": "One training run", "bayes_fair": "None", "bayes_nb": "None", "dfd2": "None", "dfd2_notie": "None", "dfd": "None",
         "bayes80_fair": "Sharpness maps from about 20,000 images, roughly half a minute", "bayes80_nb": "As above", "rl": "Trained by the benchmark's authors, time not published", "rl_heldout": "15 agents trained by the benchmark's authors, time not published", "rl_nb": "As above"}
 
 # method, what it knows about the grid, verdict, what was done, before key, after key
@@ -56,6 +58,8 @@ FAIR = [
 # Recorded images only (Kohen's head-to-head rule 2, koandgo/untrained-search 3a85fc5): a never-recorded setting is refused,
 # costs one image and returns nothing. (name, key with simulated images, key recorded only, what the method does on a refusal)
 RECORDED = [
+    ("BO-Focus", "bofocus", "bofocus_ro", "As the Bayesian search."),
+    ("BO-Focus, brightness divided out", "bofocus_nb", "bofocus_nb_ro", "As the Bayesian search."),
     ("Bayesian search", "bayes_fair", "bayes_ro", "Kohen's own handling: the setting is marked as refused and never asked for or chosen again."),
     ("Bayesian search with maps", "bayes80_fair", "bayes80_ro", "The refusal is not scored, and the refused setting is given zero probability of being the answer."),
     ("Probe-jump v4", "v4", "v4_ro", "Kohen's recorded-only controller: if a probe is refused the jump is skipped and the finish starts from the sharpest image; a refused neighbour is crossed off. Models retrained per held-out day on recorded images only, as Kohen did (train_v4_recorded.py)."),
@@ -83,7 +87,7 @@ def kohen_view(r):
     return {"exact": round(100 * float(ok.mean()), 1), "sd": round(100 * float(ok.std()), 1), "images": round(float(n.mean()), 1), "samples": len(test)}
 
 
-BRIGHT = [("Bayesian search", "bayes_fair", "bayes_nb"), ("RL agent, as published", "rl", "rl_nb"), ("Depth from defocus v2, last contrast check off", "dfd2", "dfd2_notie")]
+BRIGHT = [("BO-Focus", "bofocus", "bofocus_nb"), ("Bayesian search", "bayes_fair", "bayes_nb"), ("RL agent, as published", "rl", "rl_nb"), ("Depth from defocus v2, last contrast check off", "dfd2", "dfd2_notie")]
 
 
 def main():
@@ -125,7 +129,7 @@ def main():
         return {"exact": round(100 * float(r["ok"][sel].mean()), 1), "images": round(float(r["n"][sel].mean()), 1), "n": int(sel.sum())} if sel.any() else None
 
     timing = json.loads((OUT / "timing.json").read_text())
-    tkey = {**{ro: base for _, base, ro, _ in RECORDED}, "rl_heldout": "rl", "rl_nb": "rl", "v4_all40": "v4", "bayes_nb": "bayes_fair", "bayes80_nb": "bayes80_fair"}
+    tkey = {**{ro: base for _, base, ro, _ in RECORDED}, "rl_heldout": "rl", "rl_nb": "rl", "v4_all40": "v4", "bayes_nb": "bayes_fair", "bayes80_nb": "bayes80_fair", "bofocus": "bayes_fair", "bofocus_nb": "bayes_fair"}
     out = []
     for k in MAIN + OTHER + RO:
         if k not in res:
