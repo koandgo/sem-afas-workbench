@@ -20,7 +20,7 @@ Kohen's reports (koandgo/full-workspace, workspace/outputs/edge/results.txt) sto
 | Method | Ours: exact / images | Kohen's convention: exact (SD) / images |
 |---|---|---|
 | Probe-jump v4, day held out | 85.2% / 16.9 | 87.4% (± 27.1) / 16.9 |
-| BO-Focus | 84.0% / 17.1 | 83.7% (± 28.6) / 16.7 |
+| BO-Focus | 82.8% / 17.1 | 83.7% (± 28.3) / 16.6 |
 | Depth from defocus v2 | 83.7% / 15.0 | 82.5% (± 32.4) / 14.7 |
 | Bayesian search, uncalibrated | 82.0% / 15.9 | 82.8% (± 28.3) / 15.7 |
 | Bayesian search with maps, 80% stop | 80.2% / 13.9 | 82.6% (± 22.1) / 14.1 |
@@ -42,7 +42,7 @@ Kohen's reports (koandgo/full-workspace, workspace/outputs/edge/results.txt) sto
 
 ## Simulated images point toward the answer
 
-Kohen found (koandgo/untrained-search d3f7885, results/h2h/sim_results.txt) that the benchmark's simulated images outside the grid are blurred by a beam model centred on the expert's setting, so they carry information about where it is. Every method here gets them under the team's rule. How much they help differs a lot: in Kohen's runs, Kohen's own search gained 0.3 points from them, while v4 went from 74.7% (recorded images only, days held out) to 88.7% (simulated images, official folds; two changes at once). Share of runs that used at least one simulated image here: Probe-jump v4, day held out 83.8%, BO-Focus 61.9%, Depth from defocus v2 69.1%, Bayesian search, uncalibrated 62.0%, Bayesian search with maps, 80% stop 55.9%, Trained search, then climb 35.6%, RL agent, as published 37.5%.
+Kohen found (koandgo/untrained-search d3f7885, results/h2h/sim_results.txt) that the benchmark's simulated images outside the grid are blurred by a beam model centred on the expert's setting, so they carry information about where it is. Every method here gets them under the team's rule. How much they help differs a lot: in Kohen's runs, Kohen's own search gained 0.3 points from them, while v4 went from 74.7% (recorded images only, days held out) to 88.7% (simulated images, official folds; two changes at once). Share of runs that used at least one simulated image here: Probe-jump v4, day held out 83.8%, BO-Focus 62.0%, Depth from defocus v2 69.1%, Bayesian search, uncalibrated 62.0%, Bayesian search with maps, 80% stop 55.9%, Trained search, then climb 35.6%, RL agent, as published 37.5%.
 ### Recorded images only (2000 starts, identical for every method)
 
 Rule (Kohen's head-to-head, koandgo/untrained-search 3a85fc5, results/h2h/RULES.md, rule 2): a setting that was never recorded is refused. It costs one image and returns nothing, and the run goes on. Going back to the answer costs an image unless it is the last recorded image. night/SCORING.md does not cover refusals, so its counting is used for everything else.
@@ -70,7 +70,7 @@ Brightness isn't allowed as a clue either, because the sample can darken or brig
 | Method | As used | Corrected |
 |---|---|---|
 | Trained search, then climb | 82.6% / 15.6 | 75.9% / 15.8 |
-| BO-Focus | 84.0% / 17.1 | 69.2% / 17.0 |
+| BO-Focus | 82.8% / 17.1 | 69.2% / 17.0 |
 | Bayesian search | 82.0% / 15.9 | 67.8% / 15.9 |
 | RL agent, as published | 86.3% / 21.8 | 74.9% / 24.0 |
 | Depth from defocus v2, last contrast check off | 83.7% / 15.0 | 75.8% / 14.0 |
@@ -80,7 +80,7 @@ Brightness isn't allowed as a clue either, because the sample can darken or brig
 | Method | Runs | Runs that left the area |
 |---|---|---|
 | Probe-jump v4, day held out | 83.8% | 0.0% |
-| BO-Focus | 61.9% | 0.3% |
+| BO-Focus | 62.0% | 0.3% |
 | Depth from defocus v2 | 69.1% | 2.8% |
 | Bayesian search, uncalibrated | 62.0% | 0.0% |
 | Bayesian search with maps, 80% stop | 55.9% | 5.9% |

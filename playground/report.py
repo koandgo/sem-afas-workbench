@@ -138,7 +138,7 @@ def main():
         return {"exact": round(100 * float(r["ok"][sel].mean()), 1), "images": round(float(r["n"][sel].mean()), 1), "n": int(sel.sum())} if sel.any() else None
 
     timing = json.loads((OUT / "timing.json").read_text())
-    tkey = {"kms_nb": "kms", **{ro: base for _, base, ro, _ in RECORDED}, "rl_heldout": "rl", "rl_nb": "rl", "v4_all40": "v4", "bayes_nb": "bayes_fair", "bayes80_nb": "bayes80_fair", "bofocus": "bayes_fair", "bofocus_nb": "bayes_fair"}
+    tkey = {"kms_nb": "kms", **{ro: base for _, base, ro, _ in RECORDED}, "rl_heldout": "rl", "rl_nb": "rl", "v4_all40": "v4", "bayes_nb": "bayes_fair", "bayes80_nb": "bayes80_fair", "bofocus_nb": "bofocus"}
     out = []
     for k in MAIN + OTHER + RO:
         if k not in res:

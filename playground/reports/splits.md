@@ -1,6 +1,6 @@
 # What each method was trained and tested on
 
-**BO-Focus, Bayesian search with maps, 80% stop, Trained search, then climb, BEACON (GP-BO), Depth from defocus v2, no tie-break, Depth from defocus v1 (old), Probe-jump v4, trained on all 40, BO-Focus, brightness divided out, Bayesian search, uncalibrated, brightness divided out, RL agent, brightness divided out, Trained search, then climb, brightness divided out, BO-Focus, recorded only, BO-Focus, brightness divided out, recorded only, Bayesian search, recorded only, Bayesian search with maps, recorded only, Probe-jump v4, recorded only, RL agent, as published, recorded only, Depth from defocus v2, recorded only, Bayesian search, brightness divided out, recorded only, RL agent, brightness divided out, recorded only, Depth from defocus v2, no tie-break, recorded only, Trained search, then climb, recorded only, Trained search, then climb, brightness divided out, recorded only: scored on a random sample of 2,000 starts.**
+**Bayesian search with maps, 80% stop, Trained search, then climb, BEACON (GP-BO), Depth from defocus v2, no tie-break, Depth from defocus v1 (old), Probe-jump v4, trained on all 40, BO-Focus, brightness divided out, Bayesian search, uncalibrated, brightness divided out, RL agent, brightness divided out, Trained search, then climb, brightness divided out, BO-Focus, recorded only, BO-Focus, brightness divided out, recorded only, Bayesian search, recorded only, Bayesian search with maps, recorded only, Probe-jump v4, recorded only, RL agent, as published, recorded only, Depth from defocus v2, recorded only, Bayesian search, brightness divided out, recorded only, RL agent, brightness divided out, recorded only, Depth from defocus v2, no tie-break, recorded only, Trained search, then climb, recorded only, Trained search, then climb, brightness divided out, recorded only: scored on a random sample of 2,000 starts.**
 
 Each cell is the share of runs that stop exactly at the expert's setting / images per run. All methods follow the same rules (see fairness.md).
 
@@ -9,7 +9,7 @@ Each cell is the share of runs that stop exactly at the expert's setting / image
 | Method | All 25,346 starts | Samples its settings were chosen on | Samples they weren't | Choosing days | Scoring days | Scoring days without 25 to 31 | Same 2,000 starts |
 |---|---|---|---|---|---|---|---|
 | Probe-jump v4, day held out | 85.2% / 16.9 | 89.8% / 16.5 | 76.2% / 17.7 | 89.8% / 16.5 | 76.2% / 17.7 | 50.3% / 19.2 | 85.5% / 17.0 |
-| BO-Focus | 84.0% / 17.1 | 94.7% / 17.0 | 79.7% / 17.2 | 78.5% / 17.0 | 93.9% / 17.4 | 88.2% / 17.0 | 84.0% / 17.1 |
+| BO-Focus | 82.8% / 17.1 | 93.5% / 16.9 | 79.0% / 17.1 | 77.3% / 16.9 | 93.7% / 17.3 | 87.1% / 17.0 | 84.0% / 17.1 |
 | Depth from defocus v2 | 83.7% / 15.0 | 86.7% / 15.0 | 78.1% / 15.1 | 86.7% / 15.0 | 78.1% / 15.1 | 49.6% / 14.8 | 85.0% / 15.0 |
 | Bayesian search, uncalibrated | 82.0% / 15.9 | 92.9% / 15.6 | 78.0% / 16.0 | 76.7% / 15.8 | 92.2% / 16.2 | 85.2% / 16.0 | 83.2% / 16.0 |
 | Bayesian search with maps, 80% stop | 80.2% / 13.9 | 86.5% / 13.9 | 74.2% / 13.9 | 73.7% / 13.2 | 92.1% / 15.3 | 87.8% / 17.3 | 80.2% / 13.9 |

@@ -44,32 +44,32 @@
   "trained": "Nothing. It starts from zero on every sample.",
   "chosen": "Search neighbourhood chosen on 10 samples (2, 6, 10, 15, 19, 22, 26, 30, 34, 38), as for the uncalibrated search; then the stop rule (5%) and step size (half a step) calibrated on the 40 DeepFocus training fields, a different SEM.",
   "read": "The other 30 samples had no part in choosing settings, though they were looked at lightly during development.",
-  "exact": 84.0,
+  "exact": 82.8,
   "images": 17.1,
   "tuned_on": {
-   "exact": 94.7,
-   "images": 17.0,
-   "n": 564
+   "exact": 93.5,
+   "images": 16.9,
+   "n": 6734
   },
   "not_tuned_on": {
-   "exact": 79.7,
-   "images": 17.2,
-   "n": 1436
+   "exact": 79.0,
+   "images": 17.1,
+   "n": 18612
   },
   "choosing": {
-   "exact": 78.5,
-   "images": 17.0,
-   "n": 1291
+   "exact": 77.3,
+   "images": 16.9,
+   "n": 16727
   },
   "scoring": {
-   "exact": 93.9,
-   "images": 17.4,
-   "n": 709
+   "exact": 93.7,
+   "images": 17.3,
+   "n": 8619
   },
   "scoring_clean": {
-   "exact": 88.2,
+   "exact": 87.1,
    "images": 17.0,
-   "n": 288
+   "n": 3516
   },
   "same": {
    "exact": 84.0,
