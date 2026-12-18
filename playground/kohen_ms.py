@@ -44,6 +44,10 @@ class _Np:
 @lru_cache(maxsize=1)
 def mods():
     """(ms_search, ms_signals, ms_finish, ms_round2, ms_scores). ms_search makes an output folder on import: done in ROOT."""
+    try:
+        import torch  # noqa: F401
+    except ImportError:
+        raise RuntimeError("This search needs PyTorch, which is optional. Install it with: pip install torch") from None
     sys.path[:0] = [str(ROOT), str(ROOT / "local")]
     here = os.getcwd()
     os.chdir(ROOT)
@@ -64,10 +68,7 @@ def params(kind):
 @lru_cache(maxsize=None)
 def model(day, kind):
     m, S, *_ = mods()
-    try:
-        import torch
-    except ImportError:
-        raise RuntimeError("This search needs PyTorch, which is optional. Install it with: pip install torch") from None
+    import torch
     p = params(kind)
     train = m.training(day, p)
     assert train and all(S.DAY[u] != day for u in train)
